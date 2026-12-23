@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Single acceptance gate for acme-ui. Run before opening a PR:
+#   pnpm verify
+#
+# CI (.github/workflows/ci.yml) runs exactly this script in the `verify` job.
+# Never let local and CI diverge: if you add a gate step, add it here only.
+#
+# Honesty rule: do not claim a check passed if it could not run.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+step() { printf '\n\033[1m▶ %s\033[0m\n' "$1"; }
+
+# 1) Generate consumer-zero artifacts before typecheck: apps/docs/components/ui,
+#    apps/docs/lib/utils.ts and tokens.generated.css are gitignored and absent
+#    in a clean checkout.
+step "docs sync (consumer-zero generated files)"
+pnpm --filter docs sync
+
+step "typecheck"
+pnpm check:types
+
+step "build registry"
+pnpm build:registry
+
+step "validate registry (schema, graph, no cycles)"
+pnpm check:registry
+
+step "contrast check (R5)"
+pnpm check:contrast
+
+step "build docs (consumer-zero + registry-to-public)"
+pnpm --filter docs build
+
+step "system audit"
+node scripts/audit-system.mjs
+
+echo ""
+echo "✓ all checks passed"
