@@ -19,6 +19,9 @@ step() { printf '\n\033[1m▶ %s\033[0m\n' "$1"; }
 step "docs sync (consumer-zero generated files)"
 pnpm --filter docs sync
 
+step "workflow checks (docs/templates/ruleset/gate parity)"
+bash scripts/check-workflow.sh
+
 step "typecheck"
 pnpm check:types
 
@@ -30,6 +33,9 @@ pnpm check:registry
 
 step "contrast check (R5)"
 pnpm check:contrast
+
+step "docs drift check (consumer-zero / tokens / contracts)"
+node scripts/check-docs-drift.mjs
 
 step "build docs (consumer-zero + registry-to-public)"
 pnpm --filter docs build
