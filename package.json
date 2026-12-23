@@ -21,6 +21,8 @@
     "check:workflow": "bash scripts/check-workflow.sh",
     "check:styles": "node scripts/audit-styles.mjs",
     "check:drift": "node scripts/check-docs-drift.mjs",
+    "secrets": "node scripts/secret-scan.mjs",
+    "audit:gate": "node scripts/audit-gate.mjs",
     "check:all": "pnpm check:types && pnpm check:registry && pnpm check:contrast",
     "clean": "rm -rf node_modules .turbo apps/docs/.next apps/docs/public/r packages/registry/dist",
     "changeset": "changeset",
