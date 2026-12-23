@@ -158,7 +158,7 @@ export default function LandingPage() {
 
           <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
             El Design System de{" "}
-            <span className="bg-gradient-to-r from-primary via-indigo-500 to-purple-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary via-info to-chart-1 bg-clip-text text-transparent">
               Grado Ingeniería
             </span>
           </h1>

@@ -36,11 +36,12 @@ function categoryFor(n: number) {
 }
 
 function cleanDescription(raw: string): string {
-  // Descripciones de rules.json: "**R3:** theming = ..." o "R7 cn() ..."
+  // Descripciones de rules.json: "**R3:** theming = ..." (reglas individuales)
+  // o "R7 cn() al final, consumidor gana ·" (índice maestro de SPEC.md)
   return raw
-    .replace(/^\*\*R\d+:\*\*\s*/, "")
+    .replace(/^\*\*R\d+(?:\s*·[^*]*)?:\*\*\s*/, "")
     .replace(/^R\d+\s+/, "")
-    .replace(/^[^·]*·\s*/, "")
+    .replace(/\s*·\s*$/, "")
     .trim();
 }
 
@@ -56,7 +57,7 @@ export function getRules(): Rule[] {
     map.set(n, {
       id: `R${n}`,
       number: n,
-      title: description.split(/[:.]/)[0] || `Regla R${n}`,
+      title: description.split(/[.:]/)[0].trim() || `Regla R${n}`,
       category,
       description,
       level,

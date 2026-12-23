@@ -37,6 +37,9 @@ pnpm check:contrast
 step "docs drift check (consumer-zero / tokens / contracts)"
 node scripts/check-docs-drift.mjs
 
+step "style audit (tokens / layout / markdown)"
+node scripts/audit-styles.mjs
+
 step "build docs (consumer-zero + registry-to-public)"
 pnpm --filter docs build
 
