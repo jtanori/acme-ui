@@ -41,7 +41,14 @@ const child = spawn(process.execPath, [NEXT_BIN, "start", "-p", String(port), "-
   stdio: ["ignore", "pipe", "pipe"],
 });
 let logs = "";
-child.stdout.on("data", (d) => { logs += d.toString(); });
+let ready = false;
+let exited = false;
+child.once("exit", () => { exited = true; });
+child.once("error", () => { exited = true; });
+child.stdout.on("data", (d) => {
+  logs += d.toString();
+  if (/Ready in/i.test(logs)) ready = true;
+});
 child.stderr.on("data", (d) => { logs += d.toString(); });
 
 function cleanup() {
@@ -53,11 +60,17 @@ process.on("SIGTERM", () => { cleanup(); process.exit(143); });
 async function waitReady() {
   const start = Date.now();
   while (Date.now() - start < 60000) {
-    try {
-      const res = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(3000) });
-      if (res.status === 200) return;
-    } catch {
-      /* retry */
+    if (exited) {
+      throw new Error(`server exited before ready\n${logs.split("\n").slice(-10).join("\n")}`);
+    }
+    // Require OUR child to report Ready before trusting HTTP 200.
+    if (ready) {
+      try {
+        const res = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(3000) });
+        if (res.status === 200) return;
+      } catch {
+        /* retry */
+      }
     }
     await new Promise((r) => setTimeout(r, 500));
   }
@@ -83,7 +96,11 @@ try {
       });
       const page = await context.newPage();
       for (const [name, route] of ROUTES) {
-        await page.goto(`${base}${route}`, { waitUntil: "networkidle", timeout: 60000 });
+        if (exited) throw new Error("server exited during screenshots");
+        const response = await page.goto(`${base}${route}`, { waitUntil: "networkidle", timeout: 60000 });
+        if (!response || response.status() !== 200) {
+          throw new Error(`GET ${route} returned ${response ? response.status() : "no response"}`);
+        }
         await page.waitForTimeout(300);
         const file = path.join(OUT_DIR, `${name}-${theme}.png`);
         await page.screenshot({ path: file, fullPage: true });

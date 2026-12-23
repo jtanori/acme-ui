@@ -35,24 +35,26 @@ function getFreePort() {
   });
 }
 
-function waitForServer(url, child, timeoutMs = 60000) {
+function waitForServer(url, timeoutMs = 60000) {
   const start = Date.now();
   return new Promise((resolve, reject) => {
-    let exited = false;
-    child.once("exit", (code, signal) => {
-      exited = true;
-      reject(new Error(`server exited before becoming ready (code=${code}, signal=${signal})`));
-    });
     const tick = async () => {
-      if (exited) return;
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
-        if (res.status === 200) return resolve();
-      } catch {
-        /* not ready yet */
+      if (serverExited) {
+        return reject(new Error("server exited before becoming ready"));
+      }
+      // Only accept HTTP 200 when OUR child printed Ready: another listener
+      // that grabbed the released loopback port between getFreePort() and
+      // spawn() must not satisfy readiness.
+      if (serverReady) {
+        try {
+          const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
+          if (res.status === 200) return resolve();
+        } catch {
+          /* server still starting */
+        }
       }
       if (Date.now() - start > timeoutMs) {
-        return reject(new Error(`server did not respond within ${timeoutMs}ms`));
+        return reject(new Error(`server did not become ready within ${timeoutMs}ms`));
       }
       setTimeout(tick, 500);
     };
@@ -69,7 +71,14 @@ const child = spawn(process.execPath, [NEXT_BIN, "start", "-p", String(port), "-
 });
 
 let serverLogs = "";
-child.stdout.on("data", (d) => { serverLogs += d.toString(); });
+let serverReady = false;
+let serverExited = false;
+child.once("exit", () => { serverExited = true; });
+child.once("error", () => { serverExited = true; });
+child.stdout.on("data", (d) => {
+  serverLogs += d.toString();
+  if (/Ready in/i.test(serverLogs)) serverReady = true;
+});
 child.stderr.on("data", (d) => { serverLogs += d.toString(); });
 
 function cleanup() {
@@ -91,7 +100,7 @@ function check(name, ok, detail = "") {
 }
 
 try {
-  await waitForServer(`${base}/api/health`, child);
+  await waitForServer(`${base}/api/health`);
 
   const pages = [
     ["/", "ACME-UI"],
@@ -117,11 +126,20 @@ try {
   const regRes = await fetch(`${base}/r/button.json`);
   const regBody = await regRes.text();
   const headers = regRes.headers;
+  const contentType = headers.get("content-type") || "";
+  const mediaType = contentType.split(";")[0].trim().toLowerCase();
+  const cacheControl = headers.get("cache-control") || "";
+  const cacheDirectives = new Map(
+    cacheControl.split(",").map((part) => {
+      const [key, ...rest] = part.trim().split("=");
+      return [key.trim().toLowerCase(), rest.join("=").trim().replace(/^"|"$/g, "")];
+    })
+  );
   check("GET /r/button.json -> 200", regRes.status === 200);
   check(
-    "/r/button.json content-type json",
-    (headers.get("content-type") || "").includes("application/json"),
-    headers.get("content-type") || "missing"
+    "/r/button.json content-type is application/json",
+    mediaType === "application/json",
+    contentType || "missing"
   );
   check(
     "/r/button.json CORS Access-Control-Allow-Origin: *",
@@ -129,13 +147,14 @@ try {
     headers.get("access-control-allow-origin") || "missing"
   );
   check(
-    "/r/button.json Cache-Control present",
-    (headers.get("cache-control") || "").includes("max-age=3600"),
-    headers.get("cache-control") || "missing"
+    "/r/button.json Cache-Control public + max-age=3600",
+    cacheDirectives.get("public") !== undefined && cacheDirectives.get("max-age") === "3600",
+    cacheControl || "missing"
   );
   check("/r/button.json body parses and has name=button", (() => {
     try { return JSON.parse(regBody).name === "button"; } catch { return false; }
   })());
+  check("spawned server process stayed alive", !serverExited);
 } catch (err) {
   failures += 1;
   console.error(`docs route smoke failed: ${err.message}`);
