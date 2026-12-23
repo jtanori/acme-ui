@@ -130,9 +130,10 @@ Aplicar con:
 | 6 | Secret scan + dependency audit gate | #1 | ✅ (follow-up #16) |
 | 7 | `.coderabbit.yaml` | #2 | ✅ |
 | 8 | Branch protection, labels, milestones | #1, #3, #4 | ✅ |
-| 9 | Remediación visual/tokens (gates en rojo → verde) | #5 | pendiente |
-| 10 | Route smoke + screenshots light/dark | #1, #9 | pendiente |
+| 9 | Remediación visual/tokens (gates en rojo → verde) | #5 | ✅ |
+| 10 | Route smoke + screenshots light/dark | #1, #9 | ✅ |
 | 16 | Remediate baseline dependency advisories | #6 | follow-up |
+| 20 | PR review flow: request CodeRabbit review, wait CI + review, triage | #3, #7 | pendiente |
 
 ## 6. Adversarial review del flujo
 

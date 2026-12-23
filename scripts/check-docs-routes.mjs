@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+/**
+ * HTTP smoke test for the production docs build (`next start`).
+ *
+ * Requires a previous `pnpm --filter docs build`. Starts the server on an
+ * ephemeral free port, waits for it, checks key routes and headers, then kills
+ * the child process. Fails if the port cannot be bound or the server dies.
+ */
+import { spawn } from "node:child_process";
+import net from "node:net";
+import path from "node:path";
+import { existsSync } from "node:fs";
+
+const DOCS_DIR = path.resolve("apps/docs");
+const NEXT_BIN = path.join(DOCS_DIR, "node_modules", "next", "dist", "bin", "next");
+
+if (!existsSync(path.join(DOCS_DIR, ".next", "BUILD_ID"))) {
+  console.error("docs route smoke: missing apps/docs/.next build — run `pnpm --filter docs build` first");
+  process.exit(1);
+}
+if (!existsSync(NEXT_BIN)) {
+  console.error(`docs route smoke: next binary not found at ${NEXT_BIN}`);
+  process.exit(1);
+}
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on("error", reject);
+    srv.listen(0, "127.0.0.1", () => {
+      const { port } = srv.address();
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
+function waitForServer(url, child, timeoutMs = 60000) {
+  const start = Date.now();
+  return new Promise((resolve, reject) => {
+    let exited = false;
+    child.once("exit", (code, signal) => {
+      exited = true;
+      reject(new Error(`server exited before becoming ready (code=${code}, signal=${signal})`));
+    });
+    const tick = async () => {
+      if (exited) return;
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
+        if (res.status === 200) return resolve();
+      } catch {
+        /* not ready yet */
+      }
+      if (Date.now() - start > timeoutMs) {
+        return reject(new Error(`server did not respond within ${timeoutMs}ms`));
+      }
+      setTimeout(tick, 500);
+    };
+    tick();
+  });
+}
+
+const port = await getFreePort();
+const base = `http://127.0.0.1:${port}`;
+const child = spawn(process.execPath, [NEXT_BIN, "start", "-p", String(port), "-H", "127.0.0.1"], {
+  cwd: DOCS_DIR,
+  env: { ...process.env, NODE_ENV: "production" },
+  stdio: ["ignore", "pipe", "pipe"],
+});
+
+let serverLogs = "";
+child.stdout.on("data", (d) => { serverLogs += d.toString(); });
+child.stderr.on("data", (d) => { serverLogs += d.toString(); });
+
+function cleanup() {
+  if (!child.killed) child.kill("SIGTERM");
+}
+process.on("SIGINT", () => { cleanup(); process.exit(130); });
+process.on("SIGTERM", () => { cleanup(); process.exit(143); });
+
+let failures = 0;
+let passed = 0;
+function check(name, ok, detail = "") {
+  if (ok) {
+    passed += 1;
+    console.log(`  ✓ ${name}`);
+  } else {
+    failures += 1;
+    console.error(`  ✗ ${name}${detail ? ` — ${detail}` : ""}`);
+  }
+}
+
+try {
+  await waitForServer(`${base}/api/health`, child);
+
+  const pages = [
+    ["/", "ACME-UI"],
+    ["/docs", "Getting started"],
+    ["/docs/tokens", "Tabla de tokens semánticos"],
+    ["/docs/rules", "Catálogo interactivo"],
+    ["/docs/surfaces", "Visualizador de superficies"],
+    ["/docs/components/button", "Vista previa en vivo"],
+    ["/docs/blocks/dashboard", "Demo interactiva"],
+  ];
+
+  for (const [route, needle] of pages) {
+    const res = await fetch(`${base}${route}`, { redirect: "manual" });
+    const html = await res.text();
+    check(`GET ${route} -> 200`, res.status === 200, `got ${res.status}`);
+    check(`GET ${route} contains "${needle}"`, html.includes(needle));
+  }
+
+  const healthRes = await fetch(`${base}/api/health`);
+  const health = await healthRes.json().catch(() => null);
+  check("GET /api/health -> 200 JSON", healthRes.status === 200 && health?.status === "ok");
+
+  const regRes = await fetch(`${base}/r/button.json`);
+  const regBody = await regRes.text();
+  const headers = regRes.headers;
+  check("GET /r/button.json -> 200", regRes.status === 200);
+  check(
+    "/r/button.json content-type json",
+    (headers.get("content-type") || "").includes("application/json"),
+    headers.get("content-type") || "missing"
+  );
+  check(
+    "/r/button.json CORS Access-Control-Allow-Origin: *",
+    headers.get("access-control-allow-origin") === "*",
+    headers.get("access-control-allow-origin") || "missing"
+  );
+  check(
+    "/r/button.json Cache-Control present",
+    (headers.get("cache-control") || "").includes("max-age=3600"),
+    headers.get("cache-control") || "missing"
+  );
+  check("/r/button.json body parses and has name=button", (() => {
+    try { return JSON.parse(regBody).name === "button"; } catch { return false; }
+  })());
+} catch (err) {
+  failures += 1;
+  console.error(`docs route smoke failed: ${err.message}`);
+  if (serverLogs.trim()) console.error(serverLogs.split("\n").slice(-15).join("\n"));
+} finally {
+  cleanup();
+}
+
+console.log(`\ndocs route smoke: ${passed} passed, ${failures} failed`);
+if (failures > 0) process.exit(1);
+console.log("docs route smoke OK");

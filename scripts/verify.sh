@@ -43,6 +43,9 @@ node scripts/audit-styles.mjs
 step "build docs (consumer-zero + registry-to-public)"
 pnpm --filter docs build
 
+step "docs route smoke (production build)"
+node scripts/check-docs-routes.mjs
+
 step "secret scan"
 node scripts/secret-scan.mjs
 
