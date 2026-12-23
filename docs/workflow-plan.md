@@ -132,7 +132,7 @@ Aplicar con:
 | 8 | Branch protection, labels, milestones | #1, #3, #4 | ✅ |
 | 9 | Remediación visual/tokens (gates en rojo → verde) | #5 | ✅ |
 | 10 | Route smoke + screenshots light/dark | #1, #9 | ✅ |
-| 16 | Remediate baseline dependency advisories | #6 | follow-up |
+| 16 | Remediate baseline dependency advisories | #6 | ✅ |
 | 20 | PR review flow: request CodeRabbit review, wait CI + review, triage | #3, #7 | ✅ |
 
 ## 5.1 Flujo de PR y review (CodeRabbit)
