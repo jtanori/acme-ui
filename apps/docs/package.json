@@ -17,7 +17,7 @@
     "check": "pnpm check:types"
   },
   "dependencies": {
-    "@next/mdx": "^16.0.0",
+    "@next/mdx": "^16.5.3",
     "@radix-ui/react-alert-dialog": "*",
     "@radix-ui/react-avatar": "*",
     "@radix-ui/react-checkbox": "*",
@@ -36,7 +36,7 @@
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.95.0",
     "marked": "^18.4.4",
-    "next": "16.0.0",
+    "next": "16.5.3",
     "next-themes": "^0.4.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",

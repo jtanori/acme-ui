@@ -132,7 +132,7 @@ Aplicar con:
 | 8 | Branch protection, labels, milestones | #1, #3, #4 | ✅ |
 | 9 | Remediación visual/tokens (gates en rojo → verde) | #5 | pendiente |
 | 10 | Route smoke + screenshots light/dark | #1, #9 | pendiente |
-| 16 | Remediate baseline dependency advisories | #6 | follow-up |
+| 16 | Remediate baseline dependency advisories | #6 | ✅ |
 
 ## 6. Adversarial review del flujo
 
