@@ -64,13 +64,17 @@ const contract = {
 - [ ] pnpm verify
 
 ## Adversarial review
-- [ ] scope checked`,
+- [ ] scope checked
+
+## Review & merge gate
+- [ ] CodeRabbit review requested and triaged`,
 };
 
 contract.noLinkedIssue = contract.good.replace("Closes #1", "Refs nothing");
 contract.linkOnly = "Closes #1";
 contract.emptyBody = "";
 contract.missingSection = contract.good.replace("## Adversarial review", "## Notes");
+contract.missingReviewGate = contract.good.replace("## Review & merge gate", "## Gate");
 contract.fencedTemplate = `Closes #1
 \`\`\`
 ## Issue acceptance criteria
@@ -93,6 +97,7 @@ const expectations = {
   linkOnly: false,
   emptyBody: false,
   missingSection: false,
+  missingReviewGate: false,
   fencedTemplate: false,
 };
 
