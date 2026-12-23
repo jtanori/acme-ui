@@ -16,7 +16,13 @@ async function main() {
 
   // b) copy tokens
   console.log("b) Copiando tokens a app/tokens.generated.css...");
-  const tokensCss = readFileSync(join(ROOT, "packages", "tokens", "globals.css"), "utf-8");
+  const rawTokensCss = readFileSync(join(ROOT, "packages", "tokens", "globals.css"), "utf-8");
+  // globals.css imports tailwindcss and declares the dark variant once; strip
+  // them from the generated copy so importing it does not duplicate them.
+  const tokensCss = rawTokensCss
+    .replace(/^\s*@import\s+"tailwindcss";\s*$/m, "")
+    .replace(/^\s*@custom-variant\s+dark\s*\(&:is\(\.dark \*\)\);\s*$/m, "")
+    .trimStart();
   writeFileSync(join(DOCS_DIR, "app", "tokens.generated.css"), tokensCss);
 
   // c) read registry.json y orden topológico

@@ -36,12 +36,28 @@ function categoryFor(n: number) {
 }
 
 function cleanDescription(raw: string): string {
-  // Descripciones de rules.json: "**R3:** theming = ..." o "R7 cn() ..."
+  // Descripciones de rules.json: "**R3:** theming = ..." (reglas individuales)
+  // o "R7 cn() al final, consumidor gana ·" (índice maestro de SPEC.md)
   return raw
-    .replace(/^\*\*R\d+:\*\*\s*/, "")
+    .replace(/^\*\*R\d+(?:\s*·[^*]*)?:\*\*\s*/, "")
     .replace(/^R\d+\s+/, "")
-    .replace(/^[^·]*·\s*/, "")
+    .replace(/\s*·\s*$/, "")
     .trim();
+}
+
+/** First sentence separator (`.`/`:`) that is not inside a backtick code span. */
+function extractTitle(description: string, n: number): string {
+  let inCode = false;
+  for (let i = 0; i < description.length; i += 1) {
+    const ch = description[i];
+    if (ch === "`") {
+      inCode = !inCode;
+    } else if (!inCode && (ch === "." || ch === ":")) {
+      const candidate = description.slice(0, i).trim();
+      if (candidate) return candidate;
+    }
+  }
+  return description.trim() || `Regla R${n}`;
 }
 
 export function getRules(): Rule[] {
@@ -56,7 +72,7 @@ export function getRules(): Rule[] {
     map.set(n, {
       id: `R${n}`,
       number: n,
-      title: description.split(/[:.]/)[0] || `Regla R${n}`,
+      title: extractTitle(description, n),
       category,
       description,
       level,

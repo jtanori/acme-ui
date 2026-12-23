@@ -53,6 +53,20 @@ if (!existsSync(utilsDst) || readFileSync(utilsSrc, "utf8") !== readFileSync(uti
   pass("lib/utils.ts matches registry source");
 }
 
+// 2b) token parity: tokens.generated.css must equal packages/tokens/globals.css
+// minus the tailwind import / dark variant (declared once in globals.css).
+const tokensSrc = readFileSync("packages/tokens/globals.css", "utf8");
+const expectedTokens = tokensSrc
+  .replace(/^\s*@import\s+"tailwindcss";\s*$/m, "")
+  .replace(/^\s*@custom-variant\s+dark\s*\(&:is\(\.dark \*\)\);\s*$/m, "")
+  .trimStart();
+const tokensDstPath = "apps/docs/app/tokens.generated.css";
+if (!existsSync(tokensDstPath) || readFileSync(tokensDstPath, "utf8") !== expectedTokens) {
+  bad("apps/docs/app/tokens.generated.css drifted from packages/tokens/globals.css");
+} else {
+  pass("tokens.generated.css matches packages/tokens/globals.css (transformed)");
+}
+
 // 3) tracked generated artifacts up to date
 const trackedGenerated = [
   "apps/docs/lib/generated",
