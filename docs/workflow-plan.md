@@ -57,9 +57,14 @@
 
 ## 4. Branch protection de `main`
 
-Estado objetivo (issue #8), tras mergear #1 y #3. Una sola fuente de verdad:
-**ruleset** (no duplicar con classic protection como en `asistente`, donde
-ruleset y classic protection tenían criterios contradictorios).
+> **Estado: aplicado (2026-12-23, issue #8).**
+> `gh api repos/jtanori/acme-ui/rulesets` → un ruleset activo `main` con las
+> reglas de abajo; sin classic protection duplicada. Repo settings:
+> `delete_branch_on_merge: true`, `allow_update_branch: true`.
+
+Una sola fuente de verdad: **ruleset** (no duplicar con classic protection
+como en `asistente`, donde ruleset y classic protection tenían criterios
+contradictorios).
 
 ```json
 {
@@ -115,18 +120,19 @@ Aplicar con:
 
 ## 5. Plan de issues
 
-| # | Issue | Depende de |
-|---|---|---|
-| 1 | ✅ CI pnpm conflict + gate único `pnpm verify` | — |
-| 2 | AGENTS.md + DoD + workflow-plan | #1 |
-| 3 | PR scope contract (template + pr-scope.yml + selftest) | #2 |
-| 4 | Issue templates YAML + config | #2 |
-| 5 | `check-workflow.sh` + `audit-styles.mjs` + drift gates | #1, #2, #3 |
-| 6 | Secret scan + dependency audit gate | #1 |
-| 7 | `.coderabbit.yaml` | #2 |
-| 8 | Branch protection, labels, milestones | #1, #3, #4 |
-| 9 | Remediación visual/tokens (gates en rojo → verde) | #5 |
-| 10 | Route smoke + screenshots light/dark | #1, #9 |
+| # | Issue | Depende de | Estado |
+|---|---|---|---|
+| 1 | CI pnpm conflict + gate único `pnpm verify` | — | ✅ |
+| 2 | AGENTS.md + DoD + workflow-plan | #1 | ✅ |
+| 3 | PR scope contract (template + pr-scope.yml + selftest) | #2 | ✅ |
+| 4 | Issue templates YAML + config | #2 | ✅ |
+| 5 | `check-workflow.sh` + `audit-styles.mjs` + drift gates | #1, #2, #3 | ✅ |
+| 6 | Secret scan + dependency audit gate | #1 | ✅ (follow-up #16) |
+| 7 | `.coderabbit.yaml` | #2 | ✅ |
+| 8 | Branch protection, labels, milestones | #1, #3, #4 | ✅ |
+| 9 | Remediación visual/tokens (gates en rojo → verde) | #5 | pendiente |
+| 10 | Route smoke + screenshots light/dark | #1, #9 | pendiente |
+| 16 | Remediate baseline dependency advisories | #6 | follow-up |
 
 ## 6. Adversarial review del flujo
 
