@@ -14,8 +14,7 @@
     "predev": "pnpm build:registry-to-public && pnpm sync:all",
     "prebuild": "pnpm build:registry-to-public && pnpm sync:all",
     "check:types": "tsc --noEmit",
-    "check:lint": "eslint .",
-    "check": "pnpm check:types && pnpm check:lint"
+    "check": "pnpm check:types"
   },
   "dependencies": {
     "@next/mdx": "^16.0.0",

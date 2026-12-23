@@ -19,9 +19,14 @@ pnpm dev
 ```bash
 pnpm dev              # docs + hot reload
 pnpm dev:registry     # registry en :3001 (para test cross-proyecto)
-pnpm check:all        # typecheck + lint + registry + contrast
+pnpm verify           # gate único de aceptación (mismos pasos que CI)
 pnpm build            # build registry + docs
 ```
+
+`pnpm verify` (`scripts/verify.sh`) es la única definición del gate: sincroniza
+los artefactos consumer-zero, corre typecheck, valida el registry, verifica
+contraste (R5), construye la documentación y ejecuta la auditoría del sistema.
+CI ejecuta exactamente el mismo comando en el job `verify`.
 
 ## Estructura
 

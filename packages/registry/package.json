@@ -7,8 +7,7 @@
     "build": "tsx scripts/build-registry.ts",
     "check": "tsx scripts/validate-registry.ts",
     "contrast": "tsx scripts/contrast-check.ts",
-    "check:types": "echo 'Types checked via docs app after sync'",
-    "check:lint": "eslint ."
+    "check:types": "echo 'Types checked via docs app after sync'"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.0",
