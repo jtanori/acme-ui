@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/**
+ * Drift guard for the consumer-zero docs site.
+ *
+ * Regenerates docs artifacts and verifies:
+ *  - apps/docs/components/ui/* matches packages/registry/components/ui/* (byte parity)
+ *  - apps/docs/lib/utils.ts matches packages/registry/lib/utils.ts
+ *  - tracked generated artifacts (lib/generated/*.json, content/docs/components,
+ *    content/docs/blocks) are up to date (git diff is empty after regeneration)
+ */
+import { execSync } from "node:child_process";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+let failures = 0;
+const pass = (m) => console.log(`  ✓ ${m}`);
+const bad = (m) => {
+  console.error(`  ✗ ${m}`);
+  failures += 1;
+};
+
+function run(cmd) {
+  execSync(cmd, { stdio: "inherit", env: { ...process.env, CI: "true" } });
+}
+
+console.log("  → regenerating docs artifacts (sync + sync-data + sync-contracts)");
+run("pnpm --filter docs sync");
+run("pnpm --filter docs sync-data");
+run("pnpm --filter docs sync-contracts");
+
+// 1) consumer-zero component parity
+const registryUi = "packages/registry/components/ui";
+const docsUi = "apps/docs/components/ui";
+const registryFiles = readdirSync(registryUi).filter((f) => f.endsWith(".tsx")).sort();
+
+for (const file of registryFiles) {
+  const src = join(registryUi, file);
+  const dst = join(docsUi, file);
+  if (!existsSync(dst)) {
+    bad(`docs/ui missing ${file}`);
+  } else if (readFileSync(src, "utf8") !== readFileSync(dst, "utf8")) {
+    bad(`docs/ui/${file} drifted from registry source`);
+  }
+}
+if (failures === 0) pass(`${registryFiles.length} consumer-zero ui files match registry`);
+
+// 2) utils parity
+const utilsSrc = "packages/registry/lib/utils.ts";
+const utilsDst = "apps/docs/lib/utils.ts";
+if (!existsSync(utilsDst) || readFileSync(utilsSrc, "utf8") !== readFileSync(utilsDst, "utf8")) {
+  bad("apps/docs/lib/utils.ts drifted from packages/registry/lib/utils.ts");
+} else {
+  pass("lib/utils.ts matches registry source");
+}
+
+// 3) tracked generated artifacts up to date
+const trackedGenerated = [
+  "apps/docs/lib/generated",
+  "apps/docs/content/docs/components",
+  "apps/docs/content/docs/blocks",
+];
+
+try {
+  execSync(`git diff --quiet -- ${trackedGenerated.join(" ")}`, { stdio: "pipe" });
+  pass("generated json/MDX are up to date (no git diff)");
+} catch {
+  const diff = execSync(`git diff --name-only -- ${trackedGenerated.join(" ")}`, {
+    encoding: "utf8",
+  });
+  bad(`tracked generated artifacts are stale; rerun sync:all:\n${diff.trim()}`);
+}
+
+if (failures > 0) {
+  console.error(`docs drift check: ${failures} failure(s)`);
+  process.exit(1);
+}
+console.log("docs drift check OK");

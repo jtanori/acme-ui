@@ -1,9 +1,19 @@
-# Default owners for everything in the repo
-* @jtanori/design-system-core
+# CODEOWNERS — único mantenedor del repositorio (@jtanori).
+# Rutas críticas documentan intención y orden; la protección real vive en el
+# ruleset de main (PR + checks verify / PR scope contract; ver docs/workflow-plan.md).
+# Patrones específicos ANTES que los generales (la última coincidencia gana).
 
-# Registry and tokens are owned by core team
-/packages/registry/ @jtanori/design-system-core
-/packages/tokens/ @jtanori/design-system-core
-/SPEC.md @jtanori/design-system-core
-/apps/docs/content/docs/rules.mdx @jtanori/design-system-core
-/apps/docs/lib/ @jtanori/design-system-core
+# API, tokens y paquetes compartidos
+/packages/tokens/**    @jtanori
+/packages/registry/**  @jtanori
+/SPEC.md               @jtanori
+
+# CI, workflow y configuración sensible
+/.github/**            @jtanori
+/scripts/**            @jtanori
+
+# Documentación de proceso y contratos
+/docs/**               @jtanori
+
+# Default: cualquier otro cambio requiere revisión
+* @jtanori
