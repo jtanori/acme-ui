@@ -32,6 +32,11 @@ pnpm check:types      # tsc (docs, after sync)
 pnpm check:registry   # validate registry.json graph (no cycles, deps exist)
 pnpm check:contrast   # R5 WCAG 2.1 contrast check, light + dark
 pnpm check:all        # check:types + check:registry + check:contrast
+pnpm check:workflow   # workflow docs/templates/ruleset/parity checks
+pnpm check:styles     # style/token integration audit (docs)
+pnpm check:drift      # consumer-zero / tokens / contracts drift guard
+pnpm check:routes     # HTTP smoke of the production docs build (next start)
+node scripts/screenshots.mjs  # optional: light/dark screenshots (needs Playwright Chromium)
 ```
 
 `scripts/verify.sh` is the single definition of the gate and CI
@@ -117,6 +122,30 @@ body (*Adversarial review* section):
 **Prove a gate can fail.** A new check that has only ever been seen passing is
 unverified. Reintroduce the bug (or point the script at stale input), watch
 the gate go red, then restore. Record the evidence in the PR (`✗ …` output).
+
+## PR lifecycle and merge gate
+
+Every issue/PR follows the same flow:
+
+1. **Adversarial review** of the diff before opening the PR (section above),
+   recorded in the PR body.
+2. Open the PR with `Closes #N` and every template section, including
+   `## Review & merge gate`.
+3. **Request CodeRabbit review** by commenting `@coderabbitai review` when
+   `.coderabbit.yaml` is configured (this repo has <10 stars, so CodeRabbit
+   skips automatic reviews; the explicit request — or its "Trigger review"
+   checkbox — is required).
+4. **Wait for CI and for any review in progress**: required checks `verify`
+   and `PR scope contract` green, and CodeRabbit (or any other reviewer)
+   finished.
+5. **Triage every review finding** as fixed / deferred to follow-up issue /
+   rejected with rationale; record the dispositions in the PR (reply comment
+   or body).
+6. **Only then merge** (squash). Never merge with open in-scope defects,
+   pending required checks, or a review still in progress.
+7. If CodeRabbit is unavailable or rate-limited (e.g. review cap), record
+   `CodeRabbit: unavailable/skipped — <reason>` in the PR and continue. Never
+   invent a review result.
 
 ## Workflow references
 
