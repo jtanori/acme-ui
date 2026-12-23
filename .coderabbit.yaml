@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Reviews are advisory: branch protection only requires `verify` and
+# `PR scope contract`. Do not block PRs on out-of-scope findings.
+language: "en-US"
+early_access: false
+
+# Keep under 250 chars (CodeRabbit enforces a strict schema limit here)
+tone_instructions: "Be concise and technical. Report only concrete bugs, security issues, token/contract drift, a11y defects, or R1-R35 violations. Skip style nitpicks."
+
+reviews:
+  profile: "chill"
+  # advisory: a request-changes ratchet would block PRs on out-of-scope findings
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  changed_files_summary: false
+  abort_on_close: true
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: false
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+
+  # Exclude generated / build artifacts and lockfiles to shrink context
+  path_filters:
+    - "!pnpm-lock.yaml"
+    - "!**/package-lock.json"
+    - "!**/dist/**"
+    - "!**/.next/**"
+    - "!apps/docs/components/ui/**"
+    - "!apps/docs/lib/utils.ts"
+    - "!apps/docs/app/tokens.generated.css"
+    - "!apps/docs/public/r/**"
+    - "!apps/docs/lib/generated/**"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        - Scope discipline: Ground every finding in the PR's linked issue
+          acceptance criteria and declared scope (see .github/PULL_REQUEST_TEMPLATE.md
+          and AGENTS.md). Only require fixes for defects introduced by this PR or
+          violations of the linked issue. Treat pre-existing machinery, opportunistic
+          refactors, and unrelated hardening as non-blocking follow-up suggestions;
+          state "Out of scope - follow-up" once and do not repeat it across rounds.
+        - One issue per PR. Do not suggest expanding the PR scope.
+    - path: "packages/registry/components/ui/**"
+      instructions: |
+        - R1: only semantic tokens (bg-card, text-primary), never hex or primitives
+          (--neutral-*).
+        - R7: cn() last, consumer className wins. R8: forwardRef + native prop spread.
+        - R9: states via aria-*/data-* attributes, not ad-hoc color props.
+        - R10: icon sizes fixed by the component ([&_svg]:size-4 / size-3).
+        - R11: stable data-slot on every part. Removing/renaming a data-slot or
+          variant is breaking (contractsVersion major + changeset).
+        - R15: only z-tiers (z-(--z-*)), never z-50. R16: animate by data-state.
+        - Flag missing aria wiring, focus-visible, disabled/loading semantics.
+    - path: "packages/registry/blocks/**"
+      instructions: |
+        - R19-R25: DataState order pending > error > empty > success; ErrorState
+          retry; skeletons replicate geometry; a11y of states.
+        - R26-R30: view state in URL, explicit scroll regions (no double scrollbar),
+          sticky surfaces use z-tiers + bg-*/80 + blur, mobile adaptation.
+        - Blocks must compose registry primitives only, no ad-hoc libraries.
+    - path: "packages/tokens/**"
+      instructions: |
+        - R1-R6: 3-layer tokens (primitives -> semantic -> components), every
+          surface token has a -foreground pair (R2), same names remapped in .dark
+          (R3), R5 contrast minimums, R6 brand themes by hue rotation only.
+        - R14: dark depth via luminosity + alpha borders. R18: shadows are tokens.
+        - Flag any hex or primitive usage added to components.
+    - path: "packages/registry/contracts/**"
+      instructions: |
+        - Contract must match the implementation (API, data-slots, states, a11y).
+        - Breaking changes (data-slot rename, variant removal, API change) require
+          contractsVersion bump in SPEC.md (R35) and a changeset.
+    - path: "packages/registry/registry.json"
+      instructions: |
+        - R31-R32: valid shadcn schema, complete topological registryDependencies,
+          no cycles, every file path exists, dependencies declared.
+    - path: "SPEC.md"
+      instructions: |
+        - SPEC.md is the source of truth (R1-R35). Flag code/spec contradictions.
+        - contractsVersion must follow semver (R35).
+    - path: "apps/docs/**"
+      instructions: |
+        - Consumer-zero invariant: never edit apps/docs/components/ui/,
+          apps/docs/lib/utils.ts or apps/docs/app/tokens.generated.css by hand;
+          source lives in packages/registry or packages/tokens and is synced.
+        - Docs must not import from packages/registry directly; use @/components/ui/*.
+        - Generated pages/data come from scripts; MDX/contracts must stay in sync.
+        - Flag broken internal links, missing routes, or dark/light token breakage.
+    - path: ".github/**"
+      instructions: |
+        - Workflow permissions must be least-privilege; no secrets in YAML.
+        - Do not weaken gates or skip checks. Required contexts must match workflow
+          job names (verify, PR scope contract).
+    - path: "scripts/**"
+      instructions: |
+        - Gate parity: local pnpm verify and CI must run the same steps.
+        - Scripts must fail closed (missing parser/network != green), no broad
+          allowlists for secrets/advisories, and must be deterministic.
+
+  tools:
+    eslint:
+      enabled: false
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+    yamllint:
+      enabled: false
+    gitleaks:
+      enabled: true
+    semgrep:
+      enabled: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "auto"
+  issues:
+    scope: "auto"
+  pull_requests:
+    scope: "auto"
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+      - "docs/definition-of-done.md"
+      - "docs/workflow-plan.md"
+      - "SPEC.md"
