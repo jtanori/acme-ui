@@ -40,6 +40,12 @@ node scripts/check-docs-drift.mjs
 step "build docs (consumer-zero + registry-to-public)"
 pnpm --filter docs build
 
+step "secret scan"
+node scripts/secret-scan.mjs
+
+step "dependency audit (documented allow-list)"
+node scripts/audit-gate.mjs
+
 step "system audit"
 node scripts/audit-system.mjs
 

@@ -1,0 +1,14 @@
+# Gitleaks configuration: extend the default rules. Real secrets fail the scan.
+# Known fake credentials would be allowlisted explicitly by path/regex here,
+# never via a broad docs/ allowance.
+title = "ACME-UI gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Lockfiles only (hashes are not credentials)"
+paths = [
+  '''pnpm-lock\.yaml$''',
+  '''package-lock\.json$''',
+]
