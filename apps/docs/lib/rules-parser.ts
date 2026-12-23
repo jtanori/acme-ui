@@ -45,6 +45,21 @@ function cleanDescription(raw: string): string {
     .trim();
 }
 
+/** First sentence separator (`.`/`:`) that is not inside a backtick code span. */
+function extractTitle(description: string, n: number): string {
+  let inCode = false;
+  for (let i = 0; i < description.length; i += 1) {
+    const ch = description[i];
+    if (ch === "`") {
+      inCode = !inCode;
+    } else if (!inCode && (ch === "." || ch === ":")) {
+      const candidate = description.slice(0, i).trim();
+      if (candidate) return candidate;
+    }
+  }
+  return description.trim() || `Regla R${n}`;
+}
+
 export function getRules(): Rule[] {
   const rawRules = (rulesData as { rules?: Array<{ id: string; description: string }> }).rules ?? [];
   const map = new Map<number, Rule>();
@@ -57,7 +72,7 @@ export function getRules(): Rule[] {
     map.set(n, {
       id: `R${n}`,
       number: n,
-      title: description.split(/[.:]/)[0].trim() || `Regla R${n}`,
+      title: extractTitle(description, n),
       category,
       description,
       level,

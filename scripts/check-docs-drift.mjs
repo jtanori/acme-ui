@@ -58,7 +58,7 @@ if (!existsSync(utilsDst) || readFileSync(utilsSrc, "utf8") !== readFileSync(uti
 const tokensSrc = readFileSync("packages/tokens/globals.css", "utf8");
 const expectedTokens = tokensSrc
   .replace(/^\s*@import\s+"tailwindcss";\s*$/m, "")
-  .replace(/^\s*@custom-variant\s+dark\s+\(&:is\(\.dark \*\)\);\s*$/m, "")
+  .replace(/^\s*@custom-variant\s+dark\s*\(&:is\(\.dark \*\)\);\s*$/m, "")
   .trimStart();
 const tokensDstPath = "apps/docs/app/tokens.generated.css";
 if (!existsSync(tokensDstPath) || readFileSync(tokensDstPath, "utf8") !== expectedTokens) {
