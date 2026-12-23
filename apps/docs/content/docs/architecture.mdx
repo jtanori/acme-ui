@@ -1,0 +1,30 @@
+---
+title: Arquitectura
+description: Modelo de 3 capas de tokens y patrón de componente.
+---
+
+# Arquitectura
+
+## Modelo de 3 capas
+
+| Capa | Nombre | Qué hace |
+|---|---|---|
+| 1 | Primitivos | Paleta OKLCH cruda. Prohibido en componentes. |
+| 2 | Semánticos | Contrato: `--background`, `--card`, `--primary`... |
+| 3 | Componentes | Solo consumen tokens de la Capa 2. |
+
+## Patrón de 6 piezas
+
+1. `cva()` — variantes como data
+2. `forwardRef` — ref al DOM real
+3. `{...props}` — spread nativo
+4. `cn()` — className del consumidor al final
+5. `data-slot` — hook estable
+6. `asChild` — polimorfismo
+
+## Anti-patrones prohibidos
+
+- Hexadecimales en componentes
+- Props de color (`color="red"`)
+- z-index mágicos
+- `bg-black` hardcodeado

@@ -1,0 +1,25 @@
+---
+title: Getting started
+description: Filosofía y primeros pasos con ACME-UI.
+---
+
+# Getting started
+
+ACME-UI es un design system distribuido como **código, no como dependencia**. Inspirado en shadcn/ui, te da control total sobre cada componente sin vendor lock-in.
+
+## Filosofía
+
+- Los componentes residen en tu carpeta `components/ui` — eres dueño del código.
+- El theming vive en tokens semánticos (OKLCH de 3 capas), nunca en los componentes.
+- Los estados son ciudadanos de primera clase: `pending > error > empty > success`.
+- La accesibilidad se hereda vía moléculas (`FormField`, `Label`, `Input`), no se recuerda.
+
+## Instalación rápida
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest add https://ui.acme.dev/r/theme-base.json
+npx shadcn@latest add https://ui.acme.dev/r/button.json
+```
+
+Luego explora la documentación por la barra lateral.

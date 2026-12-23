@@ -1,0 +1,27 @@
+---
+title: Migración
+description: Cómo migrar desde shadcn/ui estándar o CSS plano.
+---
+
+# Migración
+
+## Desde shadcn/ui estándar
+
+1. Instala `theme-base` de ACME-UI (añade `success/warning/info` que shadcn no tiene).
+2. Copia los componentes de ACME-UI sobre los tuyos.
+3. Actualiza `globals.css` con los tokens de Capa 1 y 2.
+4. Ejecuta `pnpm check:contrast` (R5).
+
+## Desde CSS plano
+
+1. Define los primitivos OKLCH en `globals.css`.
+2. Mapea a tokens semánticos Capa 2.
+3. Reescribe componentes consumiendo solo tokens semánticos (R1).
+
+## Cambios clave
+
+| shadcn estándar | ACME-UI |
+|---|---|
+| Sin `success/warning/info` | Tokens de estado completos |
+| Sombras en dark | Luminosidad + bordes alpha |
+| z-50 en todo | Tiers z (10–80) |

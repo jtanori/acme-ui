@@ -1,0 +1,47 @@
+---
+title: Instalación
+description: Guía paso a paso para instalar ACME-UI en tu proyecto.
+---
+
+# Instalación
+
+## Paso 1: Inicializa tu proyecto
+
+```bash
+npx shadcn@latest init
+```
+
+Detecta tu framework (Next/Vite/...) y Tailwind v4, y crea `components.json`.
+
+## Paso 2: Apunta a nuestro registry
+
+Añade en `components.json` del consumidor:
+
+```json
+{
+  "registries": {
+    "@acme": {
+      "url": "https://ui.acme.dev/r/{name}.json",
+      "headers": { "Authorization": "Bearer ${ACME_REGISTRY_TOKEN}" }
+    }
+  }
+}
+```
+
+## Paso 3: Instala el tema base
+
+```bash
+npx shadcn@latest add @acme/theme-base
+```
+
+## Paso 4: Instala tu primer componente
+
+```bash
+npx shadcn@latest add @acme/button
+# Arrastra utils + spinner automáticamente
+```
+
+## Solución de problemas
+
+- **Contraste:** si cambias un token, ejecuta `pnpm check:contrast` (R5).
+- **Registry privado:** nunca hardcodees el token; usa `${ACME_REGISTRY_TOKEN}`.

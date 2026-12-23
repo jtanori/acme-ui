@@ -1,0 +1,12 @@
+# Contrato: settings
+- **Tipo:** `registry:block` · **Archivo:** `blocks/settings/page.tsx` · **Target:** `components/settings-block.tsx` · **RegDeps:** `page`, `card`, `form-field`, `input`, `textarea`, `button`, `alert-dialog`
+- **Estructura:** navegación por anclas + secciones Card + SaveBar.
+- **API:** `initialValues`, `onSave`, `onDelete?`.
+- **SaveBar:** sticky inferior y visible solamente cuando hay cambios.
+- **Danger zone:** opcional, renderizada solamente si `onDelete` está presente.
+- **Confirmación destructiva:** obligatoria mediante `AlertDialog`.
+- **Checklist:**
+  - [ ] Descartar restaura los últimos valores guardados.
+  - [ ] SaveBar no aparece en estado limpio.
+  - [ ] Guardado muestra `Button loading`.
+  - [ ] La acción destructiva nunca se ejecuta sin confirmación.

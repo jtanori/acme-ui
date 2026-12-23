@@ -1,0 +1,24 @@
+{
+  "title": "Documentación",
+  "pages": [
+    "---Empezar---",
+    "index",
+    "getting-started",
+    "installation",
+    "---Fundamentos---",
+    "architecture",
+    "theming",
+    "tokens",
+    "surfaces",
+    "states",
+    "rules",
+    "---Ecosistema---",
+    "distribution",
+    "migration",
+    "changelog",
+    "---Componentes---",
+    "components",
+    "---Bloques---",
+    "blocks"
+  ]
+}

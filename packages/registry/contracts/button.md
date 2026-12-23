@@ -1,0 +1,13 @@
+# Contrato: button
+- **Tipo:** `registry:ui` · **Archivo:** `components/ui/button.tsx` · **Deps:** `@radix-ui/react-slot`, `class-variance-authority` · **RegDeps:** `utils`, `spinner`
+- **API:** `Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.
+  - `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)
+  - `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)
+- **Anatomía:** `data-slot="button"`, `data-loading` cuando `loading=true`.
+- **Estados & A11y:** `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy="true"` e inyecta `<Spinner aria-hidden="true" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).
+- **Reglas:** `size="icon"` exige `aria-label`. `loading + asChild` no soportado (documentado).
+- **Checklist:**
+  - [ ] Matriz 6×4 renderiza.
+  - [ ] `asChild` con `<a>` funciona.
+  - [ ] `loading` bloquea clicks y anuncia `aria-busy`.
+  - [ ] `className` gana (R7).

@@ -1,0 +1,28 @@
+---
+title: Distribución
+description: Cómo distribuir e instalar el registry.
+---
+
+# Distribución
+
+## Modelo A: registry + copy
+
+El consumidor recibe el código fuente copiado a su proyecto. El registry es la compilación instalable de la spec.
+
+## Instalación
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest add https://ui.acme.dev/r/theme-base.json
+npx shadcn@latest add @acme/button
+```
+
+## Temas instalables
+
+```bash
+npx shadcn@latest add @acme/brand-indigo   # fusión CSS, cero código tocado
+```
+
+## Actualización sin deriva (R34)
+
+La personalización vive fuera de los archivos del componente (tokens en `globals.css`, overrides vía `className`). Un consumidor conforme tiene componentes byte-idénticos al upstream → `add --overwrite` es upgrade limpio.

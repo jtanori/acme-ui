@@ -1,0 +1,27 @@
+---
+title: Bloques
+description: Catálogo de los 8 arquetipos de página.
+---
+
+# Bloques / Arquetipos
+
+Composición completa de componentes con estados y routing incluidos.
+
+| Block | Descripción |
+|---|---|
+| `shell` | Sidebar colapsable + header sticky + breadcrumbs |
+| `crud` | Tabla con filtros, selección, bulk bar y AlertDialog |
+| `empty-first` | Primer uso con CTA de creación |
+| `dashboard` | Grid de KPIs, gráficos y actividad |
+| `master-detail` | Lista con búsqueda y panel de detalle |
+| `three-column` | Master-detail con sidebar de recursos |
+| `settings` | Configuración con SaveBar y zona de peligro |
+| `auth` | Login, registro y onboarding multi-paso |
+
+Instala un block con:
+
+```bash
+npx shadcn@latest add @acme/<block>
+```
+
+Los blocks arrastran toda su máquina de estados (R28).

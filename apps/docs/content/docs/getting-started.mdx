@@ -1,0 +1,27 @@
+---
+title: Manifiesto
+description: Principios rectores y modelo mental de ACME-UI.
+---
+
+# Manifiesto
+
+## Control total, cero lock-in
+
+A diferencia de librerías npm cerradas (MUI, Mantine, Chakra), ACME-UI no es una dependencia compilada. Los componentes se copian a tu proyecto y tú los editas libremente. El registry solo distribuye el fuente.
+
+## Arquitectura de 3 capas
+
+```
+Componentes (Capa 3) → solo consumen tokens semánticos
+Tokens semánticos (Capa 2) → --background, --card, --primary...
+Primitivos (Capa 1) → --neutral-900, --blue-600... (prohibido en componentes)
+```
+
+## Patrón de 6 piezas
+
+Cada componente sigue: `cva()` → `forwardRef` → `{...props}` → `cn()` al final → `data-slot` → `asChild`.
+
+## Estados sistémicos
+
+Toda vista de datos pasa por `DataState` con orden inviolable:
+`pending > error > empty > success`.

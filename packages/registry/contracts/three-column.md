@@ -1,0 +1,12 @@
+# Contrato: three-column
+- **Tipo:** `registry:block` · **Archivo:** `blocks/three-column/page.tsx` · **Target:** `components/three-column-block.tsx` · **RegDeps:** `master-detail`
+- **Estructura:** composición de `master-detail` + resources sidebar.
+- **API adicional:** `renderResources(item | undefined)`.
+- **Desktop:** lista + contenido + resources sidebar en `xl`.
+- **Mobile/tablet:** resources sidebar oculto; el consumidor puede presentarlo mediante `Sheet`.
+- **Reglas:** reutiliza la selección, búsqueda y estados de `master-detail`.
+- **Checklist:**
+  - [ ] No duplica la lógica de lista/detalle.
+  - [ ] Resources recibe el item seleccionado o `undefined`.
+  - [ ] No introduce scroll anidado accidental.
+  - [ ] En móvil el contenido principal permanece accesible.

@@ -1,0 +1,21 @@
+---
+title: Temas OKLCH
+description: Cómo crear temas de marca rotando el matiz (Hue).
+---
+
+# Temas OKLCH
+
+## ¿Por qué OKLCH?
+
+La luminancia (L) es perceptualmente uniforme. Rotar el matiz (H) manteniendo L y C genera temas de marca con contraste automático (R6).
+
+## Crear un tema de marca
+
+```css
+:root  { --primary: var(--indigo-600); --ring: var(--indigo-400); }
+.dark  { --primary: var(--indigo-500); }
+```
+
+## Modo oscuro
+
+En dark, `--card` se eleva (`950→900`) y los bordes usan alpha (`white/10%`) para comunicar profundidad sin sombras (R14).

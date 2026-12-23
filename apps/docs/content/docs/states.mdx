@@ -1,0 +1,26 @@
+---
+title: Estados
+description: Máquina de estados sistémica pending > error > empty > success.
+---
+
+# Estados sistémicos
+
+## Máquina canónica
+
+```
+pending → error →(retry)→ pending
+   │
+   ├──▶ empty (0 items, consulta OK)
+   └──▶ success (filled)
+```
+
+**R19:** orden de resolución inviolable `pending > error > empty > success`.
+
+## Componentes
+
+- **`Empty`**: base de todo estado no-content (CTA crear).
+- **`ErrorState`**: `role="alert"` + retry obligatorio (R22).
+- **`DataState<T>`**: orquestador de estados.
+- **`Spinner`**: átomo de carga.
+
+**R20:** Empty (crear) ≠ NotFound (navegar) ≠ empty-por-filtros (limpiar).

@@ -1,0 +1,9 @@
+# Default owners for everything in the repo
+* @jtanori/design-system-core
+
+# Registry and tokens are owned by core team
+/packages/registry/ @jtanori/design-system-core
+/packages/tokens/ @jtanori/design-system-core
+/SPEC.md @jtanori/design-system-core
+/apps/docs/content/docs/rules.mdx @jtanori/design-system-core
+/apps/docs/lib/ @jtanori/design-system-core

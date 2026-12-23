@@ -1,0 +1,17 @@
+---
+title: Superficies
+description: Jerarquía de 4 niveles de elevación y profundidad.
+---
+
+# Superficies
+
+| Nivel | Nombre | Superficie | z | Componentes |
+|---|---|---|---|---|
+| 0 | Canvas | `background` | — | `body` |
+| 1 | Contenido | `card` | base | Card, Table |
+| 2 | Flotante | `popover` | 60 | Popover, Dropdown, Select |
+| 3 | Overlay | `card` + scrim | 40/50 | Dialog, Drawer |
+
+**Regla R15:** jerarquía z inviolable. `tooltip(80) > toast(70) > popover(60) > modal(50) > overlay(40)`.
+
+**Regla R14:** en dark, profundidad por luminosidad + bordes alpha.

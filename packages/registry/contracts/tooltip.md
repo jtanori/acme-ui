@@ -1,0 +1,10 @@
+# Contrato: tooltip
+- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tooltip.tsx` · **Deps:** `@radix-ui/react-tooltip` · **RegDeps:** `utils`
+- **Superficie:** **Nivel 2 — Excepción invertida** (`z-(--z-tooltip) rounded-md bg-foreground px-2.5 py-1.5 text-xs text-background shadow-md`).
+- **API:** `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` (`sideOffset=4`).
+- **Anatomía:** `data-slot="tooltip-content"` en `Portal`, `max-w-64`.
+- **Estados & A11y:** `data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).
+- **Checklist:**
+  - [ ] Visible sobre `Dialog` y `Popover` (z-80).
+  - [ ] Funciona con foco de teclado además de hover.
+  - [ ] Contraste invertido válido en ambos temas.

@@ -1,0 +1,61 @@
+---
+title: Reglas (SPEC)
+description: Las 35 reglas R1–R35 del design system.
+---
+
+# Reglas R1–R35
+
+Esta página está sincronizada directamente desde `SPEC.md`.
+
+## Tokens (R1–R6)
+
+- **R1:** Solo tokens semánticos en componentes.
+- **R2:** Todo token de superficie tiene par `-foreground`.
+- **R3:** Theming = remapeo en `.dark`.
+- **R4:** Estados sutiles vía opacidad.
+- **R5:** Contraste mínimo ≥4.5:1.
+- **R6:** Temas de marca por rotación de Hue.
+
+## Componentes (R7–R12)
+
+- **R7:** `cn()` al final, consumidor gana.
+- **R8:** `forwardRef` + spread de props.
+- **R9:** Estados por atributos (`aria-*`, `data-*`).
+- **R10:** Iconos controlados por el componente.
+- **R11:** `data-slot` estable.
+- **R12:** Exportar variantes CVA es contrato.
+
+## Superficies (R13–R18)
+
+- **R13:** Elevación por nivel (0–3).
+- **R14:** Dark = luminosidad + alpha.
+- **R15:** Jerarquía z inviolable.
+- **R16:** Animación por `data-state`.
+- **R17:** Scrim desde tokens.
+- **R18:** Sombras son tokens.
+
+## Estados (R19–R25)
+
+- **R19:** Orden `pending > error > empty > success`.
+- **R20:** Empty ≠ NotFound.
+- **R21:** Revalidación sin skeleton.
+- **R22:** Retry obligatorio en ErrorState.
+- **R23:** Disabled explica por qué.
+- **R24:** Skeleton = geometría real.
+- **R25:** A11y de estados.
+
+## Arquetipos (R26–R30)
+
+- **R26:** Estado de vista en URL.
+- **R27:** Regiones de scroll explícitas.
+- **R28:** Estados heredados en arquetipos.
+- **R29:** Sticky con z-tiers + blur.
+- **R30:** Adaptación móvil contractual.
+
+## Distribución (R31–R35)
+
+- **R31:** Esquema shadcn válido.
+- **R32:** Grafo de dependencias completo.
+- **R33:** Temas sin tocar componentes.
+- **R34:** Personalización fuera del componente.
+- **R35:** Semver en contratos.

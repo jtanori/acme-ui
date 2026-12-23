@@ -1,0 +1,15 @@
+# Contrato: dashboard
+- **Tipo:** `registry:block` · **Archivo:** `blocks/dashboard/page.tsx` · **Target:** `components/dashboard-block.tsx` · **RegDeps:** `page`, `card`, `badge`, `data-state`, `skeleton`
+- **Estructura:**
+  - `PageContainer` + `PageHeader`.
+  - Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`.
+  - Gráfica placeholder + actividad reciente.
+- **API:** `data`, `status`, `onRetry`, `empty`.
+- **Estados:** hereda `pending > error > empty > success` mediante `DataState`.
+- **Skeleton:** replica la geometría de KPI y paneles (R24).
+- **Responsive:** las gráficas y feed de actividad se apilan en pantallas pequeñas.
+- **Checklist:**
+  - [ ] Pending muestra skeletons con geometría equivalente.
+  - [ ] Error incluye retry cuando `onRetry` está disponible.
+  - [ ] Empty puede sobrescribirse desde el consumidor.
+  - [ ] KPI y badges funcionan en light/dark.

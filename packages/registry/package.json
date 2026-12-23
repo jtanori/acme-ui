@@ -1,0 +1,23 @@
+{
+  "name": "@acme/registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsx scripts/build-registry.ts",
+    "check": "tsx scripts/validate-registry.ts",
+    "contrast": "tsx scripts/contrast-check.ts",
+    "check:types": "echo 'Types checked via docs app after sync'",
+    "check:lint": "eslint ."
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

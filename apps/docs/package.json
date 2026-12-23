@@ -1,0 +1,52 @@
+{
+  "name": "docs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "sync": "tsx scripts/docs-sync.ts",
+    "sync-data": "tsx scripts/sync-docs-data.ts",
+    "sync:all": "pnpm sync && pnpm sync-data",
+    "predev": "pnpm sync:all",
+    "prebuild": "pnpm sync:all",
+    "check:types": "tsc --noEmit",
+    "check:lint": "eslint .",
+    "check": "pnpm check:types && pnpm check:lint"
+  },
+  "dependencies": {
+    "@next/mdx": "^16.0.0",
+    "@radix-ui/react-avatar": "*",
+    "@radix-ui/react-checkbox": "*",
+    "@radix-ui/react-dialog": "*",
+    "@radix-ui/react-dropdown-menu": "*",
+    "@radix-ui/react-label": "*",
+    "@radix-ui/react-popover": "*",
+    "@radix-ui/react-select": "*",
+    "@radix-ui/react-separator": "*",
+    "@radix-ui/react-slot": "*",
+    "@radix-ui/react-switch": "*",
+    "@radix-ui/react-tabs": "*",
+    "@radix-ui/react-tooltip": "*",
+    "class-variance-authority": "*",
+    "clsx": "^2.1.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.95.0",
+    "marked": "^18.4.4",
+    "next": "16.0.0",
+    "next-themes": "^0.4.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "sonner": "*",
+    "tailwind-merge": "^2.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.2.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

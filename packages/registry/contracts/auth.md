@@ -1,0 +1,12 @@
+# Contrato: auth
+- **Tipo:** `registry:block` · **Archivo:** `blocks/auth/page.tsx` · **Target:** `components/auth-block.tsx` · **RegDeps:** `card`, `form-field`, `input`, `button`, `separator`
+- **Componentes:** `AuthBlock`: login y registro; `OnboardingBlock`: flujo multi-paso.
+- **Estados de formulario:** errores mediante `FormField` + `aria-invalid`.
+- **Pending:** `Button loading` + `aria-busy`.
+- **OAuth:** botón opcional mediante `onOAuth`.
+- **Onboarding:** progreso accesible con `role="progressbar"`.
+- **Checklist:**
+  - [ ] Login y registro share el mismo marco visual.
+  - [ ] Errores se anuncian mediante el wiring de `FormField`.
+  - [ ] Onboarding evita avanzar con `total = 0`.
+  - [ ] El último paso cambia el CTA a "Finalizar".

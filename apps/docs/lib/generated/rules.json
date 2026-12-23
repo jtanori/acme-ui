@@ -1,0 +1,180 @@
+{
+  "count": 35,
+  "rules": [
+    {
+      "id": "R3",
+      "category": "Individual",
+      "description": "**R3:** theming = remapear los MISMOS nombres en `.dark`. El componente nunca sabe el tema."
+    },
+    {
+      "id": "R4",
+      "category": "Individual",
+      "description": "**R4:** estados sutiles vía opacidad: `bg-primary/10`, `text-destructive/80`."
+    },
+    {
+      "id": "R5",
+      "category": "Individual",
+      "description": "**R5:** contraste mínimo: `fg/bg ≥ 15:1` · `muted ≥ 4.5:1` · `primary ≥ 4.5:1`. Verificable."
+    },
+    {
+      "id": "R6",
+      "category": "Individual",
+      "description": "**R6:** tema de marca = rotar HUE manteniendo L y C. No inventar valores."
+    },
+    {
+      "id": "R20",
+      "category": "Individual",
+      "description": "**R20:** Empty (CTA crear) ≠ NotFound (CTA navegar). Tercer caso: empty-por-filtros (CTA limpiar)."
+    },
+    {
+      "id": "R21",
+      "category": "Individual",
+      "description": "**R21:** revalidación con datos → nunca skeleton; contenido + indicador sutil."
+    },
+    {
+      "id": "R23",
+      "category": "Individual",
+      "description": "**R23:** todo disabled explica por qué (tooltip; wrapper `<span>` porque disabled no emite eventos)."
+    },
+    {
+      "id": "R24",
+      "category": "Individual",
+      "description": "**R24:** skeletons replican geometría real — cero layout shift."
+    },
+    {
+      "id": "R25",
+      "category": "Individual",
+      "description": "**R25:** a11y: contenedor en carga `aria-busy` · error `role=\"alert\"` · skeletons `aria-hidden` · anuncios `aria-live=\"polite\"`."
+    },
+    {
+      "id": "R31",
+      "category": "Individual",
+      "description": "**R31:** todo item válido contra el esquema oficial; sin CLI propio obligatorio."
+    },
+    {
+      "id": "R32",
+      "category": "Individual",
+      "description": "**R32:** `dependencies` (npm) y `registryDependencies` (grafo) completas y topológicas."
+    },
+    {
+      "id": "R33",
+      "category": "Individual",
+      "description": "**R33:** los temas se instalan sin modificar componentes (fusión CSS)."
+    },
+    {
+      "id": "R35",
+      "category": "Individual",
+      "description": "**R35:** la spec se versiona (`contractsVersion`). Renombrar `data-slot` o eliminar variantes = breaking → major + codemod."
+    },
+    {
+      "id": "R1",
+      "category": "General",
+      "description": "R1 solo semánticos ·"
+    },
+    {
+      "id": "R2",
+      "category": "General",
+      "description": "R2 par -foreground ·"
+    },
+    {
+      "id": "R7",
+      "category": "General",
+      "description": "R7 cn() al final, consumidor gana ·"
+    },
+    {
+      "id": "R8",
+      "category": "General",
+      "description": "R8 forwardRef+spread ·"
+    },
+    {
+      "id": "R9",
+      "category": "General",
+      "description": "R9 estados por atributos ·"
+    },
+    {
+      "id": "R10",
+      "category": "General",
+      "description": "R10 iconos controlados por el componente ·"
+    },
+    {
+      "id": "R11",
+      "category": "General",
+      "description": "R11 data-slot estable ·"
+    },
+    {
+      "id": "R12",
+      "category": "General",
+      "description": "R12 exportar variantes CVA es contrato.\n\n"
+    },
+    {
+      "id": "R13",
+      "category": "General",
+      "description": "R13 elevación por nivel ·"
+    },
+    {
+      "id": "R14",
+      "category": "General",
+      "description": "R14 dark = luminosidad+alpha ·"
+    },
+    {
+      "id": "R15",
+      "category": "General",
+      "description": "R15 jerarquía z ·"
+    },
+    {
+      "id": "R16",
+      "category": "General",
+      "description": "R16 animación por data-state ·"
+    },
+    {
+      "id": "R17",
+      "category": "General",
+      "description": "R17 scrim desde tokens ·"
+    },
+    {
+      "id": "R18",
+      "category": "General",
+      "description": "R18 sombras son tokens.\n\n"
+    },
+    {
+      "id": "R19",
+      "category": "General",
+      "description": "R19 orden pending>error>empty>success ·"
+    },
+    {
+      "id": "R22",
+      "category": "General",
+      "description": "R22 retry obligatorio ·"
+    },
+    {
+      "id": "R26",
+      "category": "General",
+      "description": "R26 estado en URL ·"
+    },
+    {
+      "id": "R27",
+      "category": "General",
+      "description": "R27 scroll explícito ·"
+    },
+    {
+      "id": "R28",
+      "category": "General",
+      "description": "R28 estados heredados ·"
+    },
+    {
+      "id": "R29",
+      "category": "General",
+      "description": "R29 sticky con z-tiers+blur ·"
+    },
+    {
+      "id": "R30",
+      "category": "General",
+      "description": "R30 adaptación móvil contractual.\n\n"
+    },
+    {
+      "id": "R34",
+      "category": "General",
+      "description": "R34 personalización fuera del componente ·"
+    }
+  ]
+}

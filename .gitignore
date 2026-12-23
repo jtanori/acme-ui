@@ -1,0 +1,34 @@
+node_modules
+.turbo
+dist
+*.env
+*.env.local
+*.env.*.local
+.next
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+*.local
+
+# Registry build output
+packages/registry/dist
+
+# Docs generated (consumer-zero)
+apps/docs/components/ui/
+apps/docs/lib/utils.ts
+apps/docs/app/tokens.generated.css
+apps/docs/.source/
+
+# Changesets
+.changeset/*.md
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.code-workspace
+
+# OS
+Thumbs.db
