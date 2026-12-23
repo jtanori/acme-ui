@@ -1,0 +1,95 @@
+# Definition of Done — ACME-UI
+
+> Un cambio está **terminado** solo cuando cumple **todos** los criterios de
+> esta lista. Si falta uno, el PR no se fusiona.
+>
+> **Qué verifica el CI automáticamente:** `pnpm verify` (`scripts/verify.sh`)
+> corre `docs sync` consumer-zero, typecheck, build + validación del registry,
+> contrast check (R5), build de docs (56 páginas + registry público) y
+> `scripts/audit-system.mjs`. El resto de esta lista es checklist del PR
+> (ver `.github/PULL_REQUEST_TEMPLATE.md`, enforced por
+> `.github/workflows/pr-scope.yml` cuando esté activo).
+
+## 1. Alcance y trazabilidad
+
+- [ ] El PR enlaza **un** issue (`Closes #N`). Un issue por PR; sin refactors
+      ni cambios fuera de alcance.
+- [ ] Cada archivo cambiado está declarado en *In scope* del PR.
+- [ ] Cada hallazgo de revisión se triagea: defecto en alcance / regresión
+      del PR (se corrige aquí) o fuera de alcance (follow-up issue). Tras 2
+      rondas de revisión, pausa para revisión de alcance.
+
+## 2. Tokens y contratos (R1–R35)
+
+- [ ] Los componentes solo consumen tokens semánticos (R1); sin hex ni
+      primitivos (`--neutral-*`) en `components/ui` ni en `blocks`.
+- [ ] Si cambia un token: actualizado `packages/tokens/globals.css` + contrato;
+      `pnpm check:contrast` pasa en light y dark (R5).
+- [ ] Si cambia API, variantes o `data-slot`: actualizado
+      `packages/registry/contracts/<name>.md` y `registry.json` si cambian
+      archivos/dependencias.
+- [ ] Si es breaking (renombra `data-slot`, elimina variante): bump de
+      `contractsVersion` en `SPEC.md` (R35) + changeset `major`.
+- [ ] `registryDependencies` completas y sin ciclos: `pnpm check:registry` (R32).
+- [ ] Nunca se editan archivos generados: `apps/docs/components/ui/`,
+      `apps/docs/lib/utils.ts`, `apps/docs/app/tokens.generated.css`.
+
+## 3. Código y gate
+
+- [ ] `pnpm verify` sale 0 (`scripts/verify.sh`).
+- [ ] `pnpm check:types` sin errores.
+- [ ] `pnpm check:registry` sin errores (40 items, sin ciclos).
+- [ ] `pnpm check:contrast` sin errores.
+- [ ] `pnpm --filter docs build` genera las 56 páginas sin errores.
+- [ ] `node scripts/audit-system.mjs` en 100%.
+- [ ] Cuando existan (issues #5/#9): `node scripts/audit-styles.mjs` y
+      `node scripts/check-docs-drift.mjs` en verde.
+
+## 4. Tests y gates
+
+- [ ] Si el cambio agrega comportamiento o corrige un bug, hay un gate/script
+      que lo verifica (o se explica por qué no aplica).
+- [ ] Un gate nuevo se vio **fallar** con el problema presente antes de darlo
+      por bueno (reintroduce el fallo, observa el rojo, restaura). Evidencia en
+      el PR.
+
+## 5. Documentación
+
+- [ ] Si cambia un comando, script, contrato o flujo, se actualiza
+      `README.md`, `CONTRIBUTING.md`, `SPEC.md` o la página de docs
+      correspondiente.
+- [ ] Si cambia comportamiento visible de un componente/bloque, la página
+      `/docs/components/<name>` o `/docs/blocks/<name>` lo refleja
+      (`contracts.json`/MDX regenerados con `sync:all`).
+- [ ] Cambio de contrato indicado en el PR (breaking o "sin breaking changes").
+
+## 6. Seguridad
+
+- [ ] Sin secretos en código, logs ni commits (cuando exista #6: `pnpm secrets`).
+- [ ] Sin cambios en infraestructura compartida (tokens/registry/CI) fuera del
+      alcance del issue.
+- [ ] Dependencias nuevas justificadas y `pnpm-lock.yaml` actualizado en el PR.
+
+## 7. Verificación en entorno real
+
+- [ ] El cambio se probó en local con `pnpm dev` (o se explica por qué no aplica).
+- [ ] Si toca UI de docs: evidencia light + dark (captura o descripción de lo
+      verificado; #10 automatizará screenshots).
+- [ ] Si toca a11y: teclado/foco/ARIA revisados.
+- [ ] Si toca despliegue: se indica qué se probó y qué queda pendiente
+      (Railway no se prueba en PRs normales).
+
+## 8. Adversarial review (antes de abrir el PR)
+
+- [ ] Pasada adversarial registrada en el PR: alcance, R1–R35/contratos,
+      a11y, tests/gates, documentación.
+- [ ] Cada hallazgo con disposición: fixed / deferred to follow-up issue /
+      rejected with rationale.
+
+## 9. Revisión
+
+- [ ] CI en verde en la rama del PR (job `verify`; cuando #3/#8 estén
+      activos: `PR scope contract`).
+- [ ] Branch protection de `main` respetada: PR enlazado a issue, checks
+      requeridos verdes (`verify`, `PR scope contract`), sin force-push ni
+      borrado de rama.
