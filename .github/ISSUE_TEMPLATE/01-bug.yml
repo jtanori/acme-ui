@@ -1,0 +1,79 @@
+name: Bug report
+description: Reporta un comportamiento incorrecto en el design system, el registry o la documentación
+title: "[Bug] "
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: Qué falla, en una o dos frases.
+      placeholder: "Ej.: En /docs/components/button todas las variantes se ven con el mismo color."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Pasos exactos, incluyendo entorno (local / CI) y datos de prueba.
+      placeholder: |
+        1. pnpm dev
+        2. Ir a http://localhost:3000/docs/...
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+      description: Según el contrato o SPEC.md.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamiento actual
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia
+      description: "Archivo:línea, logs, captura, salida de comando/audit. Sin evidencia no hay bug."
+      placeholder: "Ej.: apps/docs/app/globals.css:15 — --primary usa var(--neutral-900) pero --neutral-900 no está definido."
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Tema
+      options:
+        - Light
+        - Dark
+        - Ambos
+        - No aplica
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - packages/registry (ui)
+        - packages/registry (blocks)
+        - packages/tokens
+        - apps/docs
+        - registry / distribución
+        - ci / workflow
+        - docs / contratos
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Checklist
+      options:
+        - label: "Reproducible en local con pnpm dev o en CI (indicar cuál)"
+        - label: "Incluye criterios de aceptación verificables"
+        - label: "El fix respetará R1–R35 y el contrato del componente"
+        - label: "No edité archivos generados (apps/docs/components/ui, lib/utils.ts, tokens.generated.css)"

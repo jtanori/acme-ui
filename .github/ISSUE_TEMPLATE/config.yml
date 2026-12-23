@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: RFC / Discussion
-    url: https://github.com/jtanori/acme-ui/discussions/new?category=rfc
-    about: Para propuestas que cambian la arquitectura o el contrato
+  - name: Definition of Done
+    url: https://github.com/jtanori/acme-ui/blob/main/docs/definition-of-done.md
+    about: Lee la Definition of Done antes de abrir un issue o PR.
+  - name: Workflow plan
+    url: https://github.com/jtanori/acme-ui/blob/main/docs/workflow-plan.md
+    about: Flujo de trabajo, branch protection y plan de issues.
+  - name: SPEC (R1–R35)
+    url: https://github.com/jtanori/acme-ui/blob/main/SPEC.md
+    about: Reglas inviolables del design system.

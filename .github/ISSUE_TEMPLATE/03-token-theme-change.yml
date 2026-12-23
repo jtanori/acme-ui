@@ -1,0 +1,73 @@
+name: Token / Theme change
+description: Propone un cambio en tokens o tema (OKLCH, surfaces, sombras, contraste)
+title: "[Token] "
+labels: ["type: token", "status: needs-review"]
+body:
+  - type: input
+    id: tokens
+    attributes:
+      label: Token(s) afectado(s)
+      placeholder: "Ej.: --primary, --radius, --shadow-md"
+    validations:
+      required: true
+  - type: textarea
+    id: light
+    attributes:
+      label: Cambio propuesto — Light
+      description: Tabla token / valor actual / valor propuesto.
+      placeholder: |
+        | Token | Valor actual | Valor propuesto |
+        |-------|--------------|-----------------|
+        | `--primary` | `oklch(...)` | `oklch(...)` |
+    validations:
+      required: true
+  - type: textarea
+    id: dark
+    attributes:
+      label: Cambio propuesto — Dark
+      placeholder: |
+        | Token | Valor actual | Valor propuesto |
+        |-------|--------------|-----------------|
+        | `--primary` | `oklch(...)` | `oklch(...)` |
+    validations:
+      required: true
+  - type: textarea
+    id: contrast
+    attributes:
+      label: Verificación de contraste (R5)
+      description: Ratios antes y después para los pares afectados (≥ 4.5:1, fg/bg ≥ 15:1).
+      placeholder: |
+        | Combinación | Contraste actual | Contraste propuesto | Mínimo |
+        |-------------|------------------|---------------------|--------|
+        | `primary/primary-foreground` | | | ≥4.5:1 |
+        | `muted-foreground/background` | | | ≥4.5:1 |
+      value: "| Combinación | Contraste actual | Contraste propuesto | Mínimo |\n|-------------|------------------|---------------------|--------|\n| `primary/primary-foreground` | | | ≥4.5:1 |\n| `muted-foreground/background` | | | ≥4.5:1 |"
+    validations:
+      required: true
+  - type: textarea
+    id: surfaces
+    attributes:
+      label: Impacto en surfaces
+      description: ¿Cambia la jerarquía de niveles 0–3 (R13/R14) o los bordes alpha en dark?
+  - type: dropdown
+    id: version
+    attributes:
+      label: contractsVersion (R35)
+      options:
+        - Patch (cambio de valor, mismo nombre)
+        - Minor (nuevo token semántico)
+        - Major (renombra / elimina token)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      placeholder: |
+        - [ ] packages/tokens/globals.css actualizado (light + dark)
+        - [ ] contrato actualizado
+        - [ ] pnpm check:contrast verde
+        - [ ] changeset añadido
+        - [ ] pnpm verify verde
+    validations:
+      required: true
