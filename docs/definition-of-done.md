@@ -86,10 +86,15 @@
 - [ ] Cada hallazgo con disposición: fixed / deferred to follow-up issue /
       rejected with rationale.
 
-## 9. Revisión
+## 9. Revisión y merge gate
 
-- [ ] CI en verde en la rama del PR (job `verify`; cuando #3/#8 estén
-      activos: `PR scope contract`).
+- [ ] CodeRabbit review solicitado (`@coderabbitai review` si está
+      configurado) y completado; o disponibilidad/limitación registrada en el
+      PR (`CodeRabbit: unavailable/skipped — <razón>`).
+- [ ] Todos los hallazgos del review (CodeRabbit u otros) con disposición
+      registrada: fixed / deferred to follow-up issue / rejected with rationale.
+- [ ] CI en verde en la rama del PR (`verify` y `PR scope contract`).
+- [ ] Antes del merge: sin checks requeridos pendientes y sin reviews en curso.
 - [ ] Branch protection de `main` respetada: PR enlazado a issue, checks
       requeridos verdes (`verify`, `PR scope contract`), sin force-push ni
       borrado de rama.

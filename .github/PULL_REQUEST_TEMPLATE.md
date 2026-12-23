@@ -35,6 +35,16 @@ Closes #
 - [ ] Tests / gates: un test o gate reproduce el bug / verifica el fix (o por qué no aplica)
 - [ ] Docs: comandos, contratos o páginas de docs actualizados si cambiaron
 
+## Review & merge gate
+
+<!-- Solicita review a CodeRabbit comentando @coderabbitai review cuando esté
+     configurado. Espera CI + review, triagea cada hallazgo y solo entonces mergea.
+     Si CodeRabbit está limitado/no disponible, regístralo aquí. -->
+
+- [ ] CodeRabbit review requested (`@coderabbitai review`) and completed (or unavailable/skipped recorded)
+- [ ] All review findings triaged (fixed / deferred to follow-up / rejected with rationale)
+- [ ] CI `verify` + `PR scope contract` green; no pending reviews before merge
+
 ## contractsVersion
 
 - [ ] No aplica (sin cambio de contrato)

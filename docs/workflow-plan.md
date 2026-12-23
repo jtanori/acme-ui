@@ -133,6 +133,25 @@ Aplicar con:
 | 9 | Remediación visual/tokens (gates en rojo → verde) | #5 | pendiente |
 | 10 | Route smoke + screenshots light/dark | #1, #9 | pendiente |
 | 16 | Remediate baseline dependency advisories | #6 | follow-up |
+| 20 | PR review flow: request CodeRabbit review, wait CI + review, triage | #3, #7 | ✅ |
+
+## 5.1 Flujo de PR y review (CodeRabbit)
+
+Flujo obligatorio por issue/PR:
+
+**adversarial review del diff → abrir PR → solicitar review a CodeRabbit (`@coderabbitai review`) si está configurado → esperar CI + resultado del review → triage de hallazgos → recién entonces merge.**
+
+- **Auto-review omitido en este repo:** CodeRabbit omite reviews automáticos en
+  repos con <10 estrellas (*"This repository does not receive automatic reviews
+  because it has fewer than 10 stars"*); hay que solicitarlo explícitamente con
+  un comentario `@coderabbitai review` (o su checkbox "Trigger review").
+  Si está rate-limited/no disponible, se registra
+  `CodeRabbit: unavailable/skipped — <razón>` en el PR y se continúa.
+- **Merge gate:** no se mergea con defectos en alcance abiertos, checks
+  requeridos pendientes (`verify`, `PR scope contract`) o un review en curso.
+- **Enforcement:** `.github/PULL_REQUEST_TEMPLATE.md` incluye la sección
+  `## Review & merge gate`; `pr-scope.yml` la exige y `check-workflow.sh`
+  valida los marcadores en template/AGENTS/DoD.
 
 ## 6. Adversarial review del flujo
 

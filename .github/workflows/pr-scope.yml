@@ -36,6 +36,7 @@ jobs:
               ["Out of scope / deferred", /^##\s+Out of scope(?:\s*\/\s*deferred)?\s*$/im],
               ["Verification", /^##\s+Verification\s*$/im],
               ["Adversarial review", /^##\s+Adversarial review\s*$/im],
+              ["Review & merge gate", /^##\s+Review & merge gate\s*$/im],
             ];
 
             for (const [label, pattern] of sections) {

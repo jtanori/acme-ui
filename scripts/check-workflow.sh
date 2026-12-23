@@ -50,13 +50,28 @@ if grep -Fq "Closes #" .github/PULL_REQUEST_TEMPLATE.md 2>/dev/null; then
 else
   bad "PR template missing 'Closes #'"
 fi
-for section in "Issue acceptance criteria" "In scope" "Out of scope" "Verification" "Adversarial review"; do
+for section in "Issue acceptance criteria" "In scope" "Out of scope" "Verification" "Adversarial review" "Review & merge gate"; do
   if grep -Eq "^## ${section}" .github/PULL_REQUEST_TEMPLATE.md 2>/dev/null; then
     pass "PR template section: ## ${section}"
   else
     bad "PR template missing section: ## ${section}"
   fi
 done
+if grep -Fq "@coderabbitai review" .github/PULL_REQUEST_TEMPLATE.md 2>/dev/null && grep -Fq "no pending reviews before merge" .github/PULL_REQUEST_TEMPLATE.md; then
+  pass "PR template documents CodeRabbit request and wait-for-review gate"
+else
+  bad "PR template missing CodeRabbit request / wait-for-review gate"
+fi
+if grep -Fq "Review & merge gate" AGENTS.md 2>/dev/null && grep -Fq "@coderabbitai review" AGENTS.md; then
+  pass "AGENTS.md documents PR lifecycle / merge gate"
+else
+  bad "AGENTS.md missing PR lifecycle / merge gate"
+fi
+if grep -Fq "CodeRabbit review solicitado" docs/definition-of-done.md 2>/dev/null; then
+  pass "Definition of Done includes CodeRabbit review gate"
+else
+  bad "Definition of Done missing CodeRabbit review gate"
+fi
 
 # --- issue forms YAML (fail closed) ------------------------------------------
 if node scripts/check-issue-forms.mjs >/dev/null 2>&1; then
