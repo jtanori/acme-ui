@@ -1,0 +1,101 @@
+name: Component proposal
+description: Propone un nuevo componente o bloque para el registry
+title: "[Component] "
+labels: ["type: feature", "status: needs-review"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Nombre propuesto
+      placeholder: "Ej.: Combobox, Sheet, DataTable"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo
+      options:
+        - Átomo (registry:ui)
+        - Molécula (registry:ui)
+        - Componente complejo (registry:component)
+        - Bloque / arquetipo (registry:block)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resuelve
+      description: ¿Qué patrón de UI necesita estandarización?
+    validations:
+      required: true
+  - type: textarea
+    id: anatomy
+    attributes:
+      label: Anatomía propuesta
+      description: Subcomponentes y data-slots estables.
+      placeholder: |
+        <Component data-slot="component">
+          <ComponentHeader data-slot="component-header" />
+          <ComponentContent data-slot="component-content" />
+        </Component>
+    validations:
+      required: true
+  - type: textarea
+    id: cva
+    attributes:
+      label: Matriz de variantes (CVA)
+      description: variantes × tamaños y defaultVariants.
+      placeholder: |
+        | Variante | Valores | Default |
+        |----------|---------|---------|
+        | variant  | default, outline, ... | default |
+        | size     | sm, default, lg | default |
+    validations:
+      required: true
+  - type: textarea
+    id: states
+    attributes:
+      label: Estados sistémicos
+      description: Cómo cumple la máquina pending > error > empty > success (R19), loading, disabled, readonly.
+      placeholder: |
+        - pending: skeleton con geometría real
+        - error: ErrorState con retry
+        - empty: Empty con CTA contextual
+        - success: contenido
+    validations:
+      required: true
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Plan de accesibilidad
+      description: Roles ARIA, navegación por teclado, wiring en moléculas, prefers-reduced-motion.
+    validations:
+      required: true
+  - type: input
+    id: deps
+    attributes:
+      label: Dependencias
+      description: "Headless (Radix X), npm (Y), registryDependencies (Z)"
+      placeholder: "Ej.: @radix-ui/react-x, utils, button"
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: ¿Es breaking?
+      options:
+        - "No, es aditivo"
+        - "Sí, cambia un contrato existente (requiere major bump)"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Lista verificable de cómo saber que está terminado (ver docs/definition-of-done.md).
+      placeholder: |
+        - [ ] componente en packages/registry/components/ui/<name>.tsx
+        - [ ] contrato en packages/registry/contracts/<name>.md
+        - [ ] item en registry.json con registryDependencies
+        - [ ] página de docs + demo
+        - [ ] pnpm verify verde
+    validations:
+      required: true

@@ -1,0 +1,58 @@
+name: Design system drift
+description: Reporta deriva entre tokens, contratos, registry y documentación (gates de drift)
+title: "[Drift] "
+labels: ["type: bug", "scope: registry"]
+body:
+  - type: dropdown
+    id: drift_type
+    attributes:
+      label: Tipo de drift
+      options:
+        - tokens / styles (globals.css vs packages/tokens)
+        - consumer-zero (apps/docs/components/ui vs registry)
+        - contracts / registry (contracts.json, MDX, registry.json)
+        - docs / contenido desactualizado
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: Qué fuente de verdad y qué copia/derivado divergen.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia
+      description: Salida del gate o comando (pnpm verify, audit-styles, check-docs-drift, git diff).
+      placeholder: |
+        ```
+        $ node scripts/audit-styles.mjs
+        ❌ FAIL : ...
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamiento actual
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      placeholder: |
+        - [ ] fuente de verdad corregida (no el generado)
+        - [ ] artefactos regenerados con sync
+        - [ ] gate de drift en verde
+        - [ ] pnpm verify verde
+    validations:
+      required: true
