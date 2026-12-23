@@ -1,0 +1,26 @@
+---
+title: data-state
+description: Orquestador de la máquina de estados pending > error > empty > success (R19).
+---
+
+# data-state
+
+Orquestador de la máquina de estados pending > error > empty > success (R19).
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/data-state
+```
+
+## API
+
+`DataState<T>` (`status: "pending" | "error" | "success"`, `data?: T`, `isEmpty?: (data: T) => boolean`, `onRetry?: () => void`, `loading?: ReactNode`, `error?: ReactNode`, `empty?: ReactNode`, `children: (data: T) => ReactNode`).
+
+## Anatomía
+
+
+
+## Estados
+
+

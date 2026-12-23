@@ -1,0 +1,26 @@
+---
+title: sheet
+description: Panel lateral/inferior Nivel 3 para filtros, detalles en móvil y formularios secundarios.
+---
+
+# sheet
+
+Panel lateral/inferior Nivel 3 para filtros, detalles en móvil y formularios secundarios.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/sheet
+```
+
+## API
+
+`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: "right" | "left" | "top" | "bottom"`, default `"right"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.
+
+## Anatomía
+
+`data-slot="sheet-overlay"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.
+
+## Estados
+
+Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.

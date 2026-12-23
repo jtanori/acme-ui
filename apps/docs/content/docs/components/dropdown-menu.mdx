@@ -1,0 +1,26 @@
+---
+title: dropdown-menu
+description: Menú contextual Nivel 2 con items, checkboxes, radios, submenús y variante destructive.
+---
+
+# dropdown-menu
+
+Menú contextual Nivel 2 con items, checkboxes, radios, submenús y variante destructive.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/dropdown-menu
+```
+
+## API
+
+`DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem` (`variant?: "default" | "destructive"`, `inset?: boolean`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`.
+
+## Anatomía
+
+`data-slot="dropdown-menu-*"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.
+
+## Estados
+
+

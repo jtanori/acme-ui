@@ -1,0 +1,26 @@
+---
+title: form-field
+description: Molécula Label + Control + Message con wiring ARIA automático.
+---
+
+# form-field
+
+Molécula Label + Control + Message con wiring ARIA automático.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/form-field
+```
+
+## API
+
+`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).
+
+## Anatomía
+
+`data-slot="form-field"` (`grid gap-1.5`) > `Label` + control clonado + `<p data-slot="form-message" data-state="error|hint">`.
+
+## Estados
+
+Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden="true"`.

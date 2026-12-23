@@ -22,7 +22,7 @@
     "release": "changeset publish",
     "test:consumer": "tsx packages/registry/scripts/verify-consumer.ts",
     "docs:sync": "pnpm --filter docs sync",
-    "docs:sync-data": "tsx apps/docs/scripts/sync-docs-data.ts",
+    "docs:sync-data": "pnpm --filter docs sync-data",
     "sync:all": "pnpm docs:sync && pnpm docs:sync-data"
   },
   "devDependencies": {

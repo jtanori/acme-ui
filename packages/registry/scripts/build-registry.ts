@@ -52,8 +52,12 @@ function buildRegistry(outDir: string = OUTPUT_DIR) {
   console.log(`\n✓ Registry built: ${registryJson.items.length} items`);
 }
 
-const outDir = process.argv.find((a) => a.startsWith("--out-dir="))
-  ? process.argv.find((a) => a.startsWith("--out-dir="))!.split("=")[1]
-  : OUTPUT_DIR;
+function resolveOutDir(): string {
+  const eqArg = process.argv.find((a) => a.startsWith("--out-dir="));
+  if (eqArg) return eqArg.split("=")[1];
+  const idx = process.argv.indexOf("--out-dir");
+  if (idx >= 0 && process.argv[idx + 1]) return process.argv[idx + 1];
+  return OUTPUT_DIR;
+}
 
-buildRegistry(outDir);
+buildRegistry(resolveOutDir());

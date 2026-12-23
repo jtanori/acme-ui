@@ -1,0 +1,26 @@
+---
+title: popover
+description: Superficie flotante Nivel 2 con animación scale por data-state.
+---
+
+# popover
+
+Superficie flotante Nivel 2 con animación scale por data-state.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/popover
+```
+
+## API
+
+`Popover`, `PopoverTrigger`, `PopoverContent` (`align="center"`, `sideOffset=4`), `PopoverAnchor`.
+
+## Anatomía
+
+`data-slot="popover-content"` dentro de `Portal`.
+
+## Estados
+
+Anima vía `data-[state=open]:animate-scale-in` / `closed:animate-scale-out` (R16). `Esc` cierra y devuelve foco al trigger.

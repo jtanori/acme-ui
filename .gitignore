@@ -14,12 +14,14 @@ pnpm-debug.log*
 
 # Registry build output
 packages/registry/dist
+*.tsbuildinfo
 
 # Docs generated (consumer-zero)
 apps/docs/components/ui/
 apps/docs/lib/utils.ts
 apps/docs/app/tokens.generated.css
 apps/docs/.source/
+apps/docs/public/r/
 
 # Changesets
 .changeset/*.md

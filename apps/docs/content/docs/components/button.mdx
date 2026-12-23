@@ -1,0 +1,26 @@
+---
+title: button
+description: Botón con 6 variantes, 4 tamaños, polimorfismo asChild y estado loading integrado.
+---
+
+# button
+
+Botón con 6 variantes, 4 tamaños, polimorfismo asChild y estado loading integrado.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+## API
+
+`Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.
+
+## Anatomía
+
+`data-slot="button"`, `data-loading` cuando `loading=true`.
+
+## Estados
+
+`focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy="true"` e inyecta `<Spinner aria-hidden="true" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).

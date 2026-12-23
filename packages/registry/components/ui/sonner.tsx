@@ -1,10 +1,12 @@
 "use client";
+import * as React from "react";
 import { Toaster as SonnerToaster, type ToasterProps } from "sonner";
 import { CircleCheck, CircleAlert, TriangleAlert, Info, Loader2 } from "lucide-react";
 
 function Toaster(props: ToasterProps) {
   return (
     <SonnerToaster
+      data-slot="sonner"
       position="bottom-right"
       icons={{
         success: <CircleCheck className="size-4 text-success" />,

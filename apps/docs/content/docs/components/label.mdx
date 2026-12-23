@@ -1,0 +1,26 @@
+---
+title: label
+description: Etiqueta accesible basada en Radix Label.
+---
+
+# label
+
+Etiqueta accesible basada en Radix Label.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/label
+```
+
+## API
+
+`Label` (`React.ComponentProps<typeof LabelPrimitive.Root>`, `forwardRef`).
+
+## Anatomía
+
+`<LabelPrimitive.Root data-slot="label">` (`flex items-center gap-2 text-sm font-medium leading-none select-none`).
+
+## Estados
+
+Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).

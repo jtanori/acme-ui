@@ -38,16 +38,32 @@ function DataState<T>({
   children,
 }: DataStateProps<T>) {
   if (status === "pending") {
-    return <>{loading ?? <Skeleton className="h-32 w-full" />}</>;
+    return (
+      <div data-slot="data-state" data-status="pending">
+        {loading ?? <Skeleton className="h-32 w-full" />}
+      </div>
+    );
   }
   if (status === "error") {
-    return <>{error ?? <ErrorState onRetry={onRetry} />}</>;
+    return (
+      <div data-slot="data-state" data-status="error">
+        {error ?? <ErrorState onRetry={onRetry} />}
+      </div>
+    );
   }
   const emptyByDefault = Array.isArray(data) && data.length === 0;
   if (data == null || emptyByDefault || isEmpty?.(data)) {
-    return <>{empty ?? <DefaultEmpty />}</>;
+    return (
+      <div data-slot="data-state" data-status="empty">
+        {empty ?? <DefaultEmpty />}
+      </div>
+    );
   }
-  return <>{children(data)}</>;
+  return (
+    <div data-slot="data-state" data-status="success">
+      {children(data)}
+    </div>
+  );
 }
 
 export { DataState };

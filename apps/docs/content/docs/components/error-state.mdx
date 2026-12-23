@@ -1,0 +1,26 @@
+---
+title: error-state
+description: Estado de error compuesto sobre Empty con role=alert y retry obligatorio (R22).
+---
+
+# error-state
+
+Estado de error compuesto sobre Empty con role=alert y retry obligatorio (R22).
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/error-state
+```
+
+## API
+
+`ErrorState` (`title?`, `description?`, `onRetry?: () => void`, `retryLabel?` + props de `Empty`).
+
+## Anatomía
+
+Compone `Empty` con `data-slot="error-state"`, `role="alert"`, `EmptyMedia` en `bg-destructive/10 text-destructive` + `TriangleAlert`, y botón `outline sm` con `RotateCcw`.
+
+## Estados
+
+

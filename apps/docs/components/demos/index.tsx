@@ -1,0 +1,707 @@
+"use client";
+
+import * as React from "react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  ArrowRight,
+  Bell,
+  Check,
+  ChevronRight,
+  Copy,
+  Download,
+  Mail,
+  MoreHorizontal,
+  Search,
+  Settings,
+  ShieldAlert,
+  Sparkles,
+  Trash2,
+  User,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { Spinner } from "@/components/ui/spinner";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { FormField } from "@/components/ui/form-field";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { ErrorState } from "@/components/ui/error-state";
+import { DataState } from "@/components/ui/data-state";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import {
+  PageActions,
+  PageContainer,
+  PageDescription,
+  PageHeader,
+  PageTitle,
+} from "@/components/ui/page";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+
+function SpinnerDemo() {
+  return (
+    <div className="flex items-center gap-3 text-sm text-muted-foreground">
+      <Spinner />
+      <span>Cargando datos…</span>
+    </div>
+  );
+}
+
+function ButtonDemo() {
+  const [loading, setLoading] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button
+        loading={loading}
+        onClick={() => {
+          setLoading(true);
+          setTimeout(() => setLoading(false), 1500);
+        }}
+      >
+        Probar loading
+      </Button>
+    </div>
+  );
+}
+
+function BadgeDemo() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Badge>Default</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="success">Success</Badge>
+      <Badge variant="warning">Warning</Badge>
+      <Badge variant="info">Info</Badge>
+    </div>
+  );
+}
+
+function KbdDemo() {
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>
+      <span>Abrir búsqueda</span>
+      <KbdGroup>
+        <Kbd>Ctrl</Kbd>
+        <Kbd>B</Kbd>
+      </KbdGroup>
+      <span>Alternar sidebar</span>
+    </div>
+  );
+}
+
+function SeparatorDemo() {
+  return (
+    <div className="w-full max-w-sm">
+      <div className="text-sm">Contenido superior</div>
+      <Separator className="my-3" />
+      <div className="text-sm">Contenido inferior</div>
+    </div>
+  );
+}
+
+function SkeletonDemo() {
+  return (
+    <div className="flex w-full max-w-sm items-center gap-4">
+      <Skeleton className="size-10 rounded-full" />
+      <div className="grid flex-1 gap-2">
+        <Skeleton className="h-4 w-40" />
+        <Skeleton className="h-4 w-24" />
+      </div>
+    </div>
+  );
+}
+
+function AvatarDemo() {
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar>
+        <AvatarImage src="https://github.com/shadcn.png" alt="Usuario" />
+        <AvatarFallback>AC</AvatarFallback>
+      </Avatar>
+      <Avatar className="size-10">
+        <AvatarFallback>JD</AvatarFallback>
+      </Avatar>
+    </div>
+  );
+}
+
+function InputDemo() {
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Input placeholder="tu@email.com" type="email" />
+      <Input placeholder="Con error" aria-invalid="true" defaultValue="invalido@" />
+      <Input placeholder="Deshabilitado" disabled />
+    </div>
+  );
+}
+
+function TextareaDemo() {
+  return (
+    <Textarea className="w-full max-w-sm" placeholder="Escribe tu mensaje…" rows={3} />
+  );
+}
+
+function LabelDemo() {
+  return (
+    <div className="grid gap-2">
+      <Label htmlFor="demo-email">Correo electrónico</Label>
+      <Input id="demo-email" type="email" placeholder="tu@email.com" className="max-w-sm" />
+    </div>
+  );
+}
+
+function CheckboxDemo() {
+  return (
+    <div className="flex items-center gap-6">
+      <label className="flex items-center gap-2 text-sm">
+        <Checkbox defaultChecked /> Acepto términos
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <Checkbox checked="indeterminate" /> Parcial
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <Checkbox disabled /> Deshabilitado
+      </label>
+    </div>
+  );
+}
+
+function SwitchDemo() {
+  return (
+    <div className="flex items-center gap-4">
+      <label className="flex items-center gap-2 text-sm">
+        <Switch defaultChecked /> Notificaciones
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <Switch /> Modo oscuro
+      </label>
+    </div>
+  );
+}
+
+function SelectDemo() {
+  return (
+    <Select>
+      <SelectTrigger className="w-56">
+        <SelectValue placeholder="Selecciona un rol" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="admin">Administrador</SelectItem>
+        <SelectItem value="member">Miembro</SelectItem>
+        <SelectItem value="viewer">Solo lectura</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function FormFieldDemo() {
+  const [email, setEmail] = React.useState("");
+  const invalid = email.length > 0 && !email.includes("@");
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <FormField
+        label="Email"
+        required
+        error={invalid ? "Introduce un email válido" : undefined}
+        hint="Usaremos este email para notificaciones."
+      >
+        <Input
+          type="email"
+          placeholder="tu@email.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </FormField>
+    </div>
+  );
+}
+
+function CardDemo() {
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Ingresos</CardTitle>
+        <CardDescription>Últimos 30 días</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-2xl font-semibold tabular-nums">$12,430</p>
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" size="sm">Ver detalle</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function PopoverDemo() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">Abrir popover</Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-64">
+        <p className="text-sm font-medium">Configuración rápida</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Superficie Nivel 2 con animación scale por data-state.
+        </p>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function TooltipDemo() {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="outline">Hover o enfoca</Button>
+        </TooltipTrigger>
+        <TooltipContent>Superficie invertida en z-tooltip (80)</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+
+function DialogDemo() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Abrir dialog</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Editar perfil</DialogTitle>
+          <DialogDescription>
+            Actualiza tu información personal. Los cambios se guardan al confirmar.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-2">
+          <Label htmlFor="dialog-name">Nombre</Label>
+          <Input id="dialog-name" defaultValue="Ada Lovelace" />
+        </div>
+        <DialogFooter>
+          <Button variant="outline">Cancelar</Button>
+          <Button>Guardar</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function AlertDialogDemo() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive">Eliminar proyecto</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>¿Eliminar proyecto?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Esta acción es irreversible. Se eliminarán todos los datos asociados.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">Eliminar definitivamente</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+function SheetDemo() {
+  const sides = ["top", "right", "bottom", "left"] as const;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {sides.map((side) => (
+        <Sheet key={side}>
+          <SheetTrigger asChild>
+            <Button variant="outline" className="capitalize">{side}</Button>
+          </SheetTrigger>
+          <SheetContent side={side}>
+            <SheetHeader>
+              <SheetTitle>Sheet {side}</SheetTitle>
+              <SheetDescription>Panel lateral con animación desde el borde.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+      ))}
+    </div>
+  );
+}
+
+function DropdownMenuDemo() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">
+          <MoreHorizontal className="size-4" /> Acciones
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>Mi cuenta</DropdownMenuLabel>
+        <DropdownMenuItem><User className="size-4" /> Perfil</DropdownMenuItem>
+        <DropdownMenuItem><Settings className="size-4" /> Ajustes</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive"><Trash2 className="size-4" /> Eliminar</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function TabsDemo() {
+  return (
+    <Tabs defaultValue="general" className="w-full max-w-sm">
+      <TabsList>
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="miembros">Miembros</TabsTrigger>
+        <TabsTrigger value="facturacion">Facturación</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general" className="text-sm text-muted-foreground">
+        Configuración general del espacio de trabajo.
+      </TabsContent>
+      <TabsContent value="miembros" className="text-sm text-muted-foreground">
+        Gestiona los miembros de tu equipo.
+      </TabsContent>
+      <TabsContent value="facturacion" className="text-sm text-muted-foreground">
+        Planes, facturas y métodos de pago.
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+function EmptyDemo() {
+  return (
+    <Empty className="max-w-md">
+      <EmptyMedia variant="icon"><Mail className="size-5" /></EmptyMedia>
+      <EmptyTitle>No hay mensajes</EmptyTitle>
+      <EmptyDescription>
+        Cuando recibas mensajes aparecerán aquí. Crea una carpeta para empezar.
+      </EmptyDescription>
+      <EmptyContent>
+        <Button size="sm">Nuevo mensaje</Button>
+      </EmptyContent>
+    </Empty>
+  );
+}
+
+function ErrorStateDemo() {
+  return (
+    <ErrorState
+      title="No se pudieron cargar los datos"
+      description="Comprueba tu conexión e inténtalo de nuevo."
+      onRetry={() => {}}
+    />
+  );
+}
+
+function DataStateDemo() {
+  const [status, setStatus] = React.useState<"pending" | "error" | "success">("success");
+  const [empty, setEmpty] = React.useState(false);
+  const data = empty ? [] : ["Elemento 1", "Elemento 2", "Elemento 3"];
+  return (
+    <div className="grid w-full gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant={status === "pending" ? "default" : "outline"} onClick={() => setStatus("pending")}>pending</Button>
+        <Button size="sm" variant={status === "error" ? "default" : "outline"} onClick={() => setStatus("error")}>error</Button>
+        <Button size="sm" variant={empty ? "default" : "outline"} onClick={() => { setEmpty(!empty); setStatus("success"); }}>empty</Button>
+        <Button size="sm" variant={status === "success" && !empty ? "default" : "outline"} onClick={() => { setEmpty(false); setStatus("success"); }}>success</Button>
+      </div>
+      <div className="rounded-xl border border-border p-4">
+        <DataState
+          status={status}
+          data={data}
+          onRetry={() => setStatus("success")}
+          loading={
+            <div className="grid gap-2">
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="h-5 w-1/2" />
+              <Skeleton className="h-5 w-1/3" />
+            </div>
+          }
+        >
+          {(items) => (
+            <ul className="grid gap-2 text-sm">
+              {items.map((item) => (
+                <li key={item} className="rounded-md border border-border px-3 py-1.5">{item}</li>
+              ))}
+            </ul>
+          )}
+        </DataState>
+      </div>
+    </div>
+  );
+}
+
+function SonnerDemo() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="outline" onClick={() => toast("Evento creado")}>Toast</Button>
+      <Button variant="outline" onClick={() => toast.success("Cambios guardados")}>Success</Button>
+      <Button variant="outline" onClick={() => toast.error("No se pudo eliminar")}>Error</Button>
+      <Button variant="outline" onClick={() => toast.warning("Quedan 2 créditos")}>Warning</Button>
+      <Button variant="outline" onClick={() => toast.info("Nueva versión disponible")}>Info</Button>
+    </div>
+  );
+}
+
+function TableDemo() {
+  return (
+    <Table className="max-w-lg">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Usuario</TableHead>
+          <TableHead>Estado</TableHead>
+          <TableHead className="text-right">Acciones</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {[
+          { name: "Ada Lovelace", active: true },
+          { name: "Alan Turing", active: true },
+          { name: "Grace Hopper", active: false },
+        ].map((user) => (
+          <TableRow key={user.name}>
+            <TableCell className="font-medium">{user.name}</TableCell>
+            <TableCell>
+              <Badge variant={user.active ? "success" : "secondary"}>
+                {user.active ? "Activo" : "Inactivo"}
+              </Badge>
+            </TableCell>
+            <TableCell className="text-right">
+              <Button variant="ghost" size="sm">Ver</Button>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+function BreadcrumbDemo() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Inicio</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Proyectos</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Acme Corp</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+function PageDemo() {
+  return (
+    <div className="w-full rounded-xl border border-border">
+      <PageContainer>
+        <PageHeader>
+          <div>
+            <PageTitle>Proyectos</PageTitle>
+            <PageDescription>Gestiona los proyectos de tu equipo.</PageDescription>
+          </div>
+          <PageActions>
+            <Button size="sm"><Sparkles className="size-4" /> Nuevo proyecto</Button>
+          </PageActions>
+        </PageHeader>
+      </PageContainer>
+    </div>
+  );
+}
+
+function SidebarDemo() {
+  return (
+    <div className="h-64 w-full max-w-md overflow-hidden rounded-xl border border-border">
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarHeader>
+            <div className="size-5 rounded-md bg-primary" />
+            <span className="text-sm font-semibold">Acme</span>
+          </SidebarHeader>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>General</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive>
+                    <Search className="size-4" />
+                    <span>Panel</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>
+                    <Bell className="size-4" />
+                    <span>Notificaciones</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <div className="flex h-full flex-col p-4">
+            <SidebarTrigger />
+            <p className="mt-4 text-sm text-muted-foreground">Contenido principal</p>
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  );
+}
+
+const DEMOS: Record<string, React.ComponentType> = {
+  spinner: SpinnerDemo,
+  button: ButtonDemo,
+  badge: BadgeDemo,
+  kbd: KbdDemo,
+  separator: SeparatorDemo,
+  skeleton: SkeletonDemo,
+  avatar: AvatarDemo,
+  input: InputDemo,
+  textarea: TextareaDemo,
+  label: LabelDemo,
+  checkbox: CheckboxDemo,
+  switch: SwitchDemo,
+  select: SelectDemo,
+  "form-field": FormFieldDemo,
+  card: CardDemo,
+  popover: PopoverDemo,
+  tooltip: TooltipDemo,
+  dialog: DialogDemo,
+  "alert-dialog": AlertDialogDemo,
+  sheet: SheetDemo,
+  "dropdown-menu": DropdownMenuDemo,
+  tabs: TabsDemo,
+  empty: EmptyDemo,
+  "error-state": ErrorStateDemo,
+  "data-state": DataStateDemo,
+  sonner: SonnerDemo,
+  table: TableDemo,
+  breadcrumb: BreadcrumbDemo,
+  page: PageDemo,
+  sidebar: SidebarDemo,
+};
+
+export function ComponentDemo({ name }: { name: string }) {
+  const Demo = DEMOS[name] ?? SpinnerDemo;
+  return <Demo />;
+}
+
+export function hasDemo(name: string): boolean {
+  return name in DEMOS;
+}

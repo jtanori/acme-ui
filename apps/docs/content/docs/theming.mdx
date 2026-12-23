@@ -1,21 +1,90 @@
 ---
 title: Temas OKLCH
-description: Cómo crear temas de marca rotando el matiz (Hue).
+description: Cómo crear temas de marca rotando el matiz (Hue) y cómo funciona el modo oscuro.
 ---
 
 # Temas OKLCH
 
 ## ¿Por qué OKLCH?
 
-La luminancia (L) es perceptualmente uniforme. Rotar el matiz (H) manteniendo L y C genera temas de marca con contraste automático (R6).
+`oklch(Lightness Chroma Hue)` separa la **luminosidad perceptual (L)** del tono. A diferencia de HSL, `L=0.97` siempre se ve "casi blanco" sin importar el tono. Esto permite garantizar contraste de forma matemática.
 
-## Crear un tema de marca
+En ACME-UI, el theming consiste en **remapear los mismos nombres de tokens** en `.dark` (R3). Un componente nunca sabe en qué tema está.
+
+## Regla R6 — Temas de marca por rotación de Hue
+
+Para crear un tema de marca, **rota el matiz (H) manteniendo L y C** de los primitivos. No inventes valores nuevos. Como L y C se conservan, el contraste mínimo (R5) se mantiene automáticamente.
+
+Ejemplo: un tema esmeralda y un tema violeta, cambiando solo `--primary` y `--ring`:
 
 ```css
-:root  { --primary: var(--indigo-600); --ring: var(--indigo-400); }
-.dark  { --primary: var(--indigo-500); }
+/* theme-emerald.css */
+:root {
+  --primary: oklch(0.60 0.22 160);   /* L=0.60, C=0.22, H=160° (esmeralda) */
+  --ring: oklch(0.60 0.22 160);
+}
+.dark {
+  --primary: oklch(0.60 0.22 160);
+}
 ```
 
-## Modo oscuro
+```css
+/* theme-violet.css */
+:root {
+  --primary: oklch(0.60 0.22 290);   /* mismo L y C, H=290° (violeta) */
+  --ring: oklch(0.60 0.22 290);
+}
+```
 
-En dark, `--card` se eleva (`950→900`) y los bordes usan alpha (`white/10%`) para comunicar profundidad sin sombras (R14).
+> **Importante:** mantén L (0.60) y C (0.22) constantes. Solo cambia el número final de tono (H). Eso es R6 en acción.
+
+### Los temas son items instalables
+
+Un tema es un item `registry:theme` que se fusiona con el CSS del consumidor sin tocar código de componentes (R33):
+
+```bash
+npx shadcn@latest add @acme/theme-violet
+```
+
+## Modo oscuro — física de superficies (R14)
+
+En light, la profundidad se comunica con **sombras**. En dark, las sombras son casi invisibles; la profundidad se comunica con **luminosidad** y **bordes alpha**.
+
+1. **`--card` se eleva un paso:** en dark es `neutral-900` frente a un `background` `neutral-950`. Lo más cercano = más claro.
+2. **Bordes con alpha:** `--border: oklch(1 0 0 / 10%)`. El borde "flota" sobre cualquier superficie sin importar su tono.
+3. **Scrim adaptativo:** los overlays usan `bg-background/80 backdrop-blur-sm` en lugar de `bg-black` fijo (R17).
+
+```css
+.dark {
+  --background: var(--neutral-950);
+  --card: var(--neutral-900);          /* elevado */
+  --border: oklch(1 0 0 / 10%);        /* alpha, se adapta a cualquier superficie */
+}
+```
+
+## Toggle de tema
+
+El toggle añade o quita la clase `.dark` en `<html>` (estrategia `class` de `next-themes`). Ningún componente reacciona al tema — solo los tokens cambian.
+
+```tsx
+<NextThemesProvider attribute="class" defaultTheme="system" enableSystem>
+  {children}
+</NextThemesProvider>
+```
+
+## Tokens de sombra por tema (R18)
+
+Las sombras son tokens (`--shadow-sm/md/lg/xl`). En light son suaves; en dark son negras y densas (estilo GitHub). Los componentes usan `shadow-md` sin conocer el valor.
+
+```css
+:root  { --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.08), ...; }
+.dark  { --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.5), ...; }
+```
+
+## Checklist de theming
+
+- [ ] Cambiar `.dark` recolorea todo sin tocar componentes (R3)
+- [ ] Un tema de marca solo redefine tokens semánticos (R6)
+- [ ] El contraste `foreground/background` ≥ 15:1 en ambos temas (R5)
+- [ ] Los bordes en dark usan alpha (R14)
+- [ ] `pnpm check:contrast` pasa sin errores

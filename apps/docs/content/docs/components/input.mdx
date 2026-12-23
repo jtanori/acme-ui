@@ -1,0 +1,26 @@
+---
+title: input
+description: Campo de texto de una línea con validación declarativa vía aria-invalid.
+---
+
+# input
+
+Campo de texto de una línea con validación declarativa vía aria-invalid.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/input
+```
+
+## API
+
+`Input` (`React.ComponentProps<"input">`, `forwardRef`). Altura fija `h-9` (par con `Button default`).
+
+## Anatomía
+
+`<input data-slot="input">`.
+
+## Estados
+
+`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.

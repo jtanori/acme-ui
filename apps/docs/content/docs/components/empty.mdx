@@ -1,0 +1,26 @@
+---
+title: empty
+description: Familia componible base para todo estado no-content (Empty, ErrorState, NotFound).
+---
+
+# empty
+
+Familia componible base para todo estado no-content (Empty, ErrorState, NotFound).
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/empty
+```
+
+## API
+
+`Empty`, `EmptyMedia` (`variant?: "default" | "icon"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12).
+
+## Anatomía
+
+`data-slot="empty"` (`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media`, `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.
+
+## Estados
+
+

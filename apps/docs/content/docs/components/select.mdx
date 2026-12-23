@@ -1,0 +1,26 @@
+---
+title: select
+description: Selector desplegable accesible con superficie Nivel 2.
+---
+
+# select
+
+Selector desplegable accesible con superficie Nivel 2.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/select
+```
+
+## API
+
+`Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton`.
+
+## Anatomía
+
+`data-slot="select-trigger"` (`h-9`, paridad exacta con `Input` + `ChevronDown`), `data-slot="select-content"` (Portal + `animate-scale-in/out`), `data-slot="select-item"` (`Check` a la derecha, `focus:bg-accent focus:text-accent-foreground`).
+
+## Estados
+
+Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 import { marked } from "marked";
+import { PageEnhancements } from "@/components/docs/page-enhancements";
 
 const CONTENT_DIR = join(process.cwd(), "content/docs");
 
@@ -28,9 +29,10 @@ function parseFrontmatter(raw: string): { frontMatter: Record<string, unknown>; 
   return { frontMatter, content };
 }
 
-export default async function DocPage({ params }: { params: Promise<{ slug: string[] }> }) {
+export default async function DocPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const resolvedParams = await params;
-  const slugPath = resolvedParams.slug.join("/");
+  const slug = resolvedParams?.slug ?? [];
+  const slugPath = slug.length > 0 ? slug.join("/") : "index";
   const filePath = join(CONTENT_DIR, `${slugPath}.mdx`);
 
   let raw: string;
@@ -54,10 +56,11 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
       : "Untitled";
 
   return (
-    <div className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
+    <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
       <h1 className="text-2xl font-bold tracking-tight mb-4">{title}</h1>
       <div className="markdown-body" dangerouslySetInnerHTML={{ __html: html }} />
-    </div>
+      <PageEnhancements slug={slugPath} />
+    </article>
   );
 }
 
@@ -86,5 +89,10 @@ export async function generateStaticParams() {
     }
   }
   walk(CONTENT_DIR);
-  return files.map((slug) => ({ slug: slug.split("/") }));
+  return [
+    { slug: [] as string[] },
+    ...files
+      .filter((s) => s !== "index")
+      .map((slug) => ({ slug: slug.split("/") })),
+  ];
 }

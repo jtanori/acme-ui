@@ -5,12 +5,60 @@ description: Historial de versiones de ACME-UI.
 
 # Changelog
 
-## v1.0.0
+Todos los cambios notables de ACME-UI se documentan aquí. El proyecto sigue [Semantic Versioning](https://semver.org/lang/es/) a través de `contractsVersion` en `SPEC.md` (R35).
 
-- Registro inicial con 40 items: 1 tema, 1 lib, 30 componentes UI, 8 bloques.
-- Tokens OKLCH de 3 capas (light + dark).
-- Máquina de estados sistémica (`DataState`, `ErrorState`, `Empty`).
-- Surface system de 4 niveles con z-tiers inviolables.
-- Registry compatible con esquema shadcn v1.
+## v1.0.0 — 2026-12-22
 
-La spec se versiona con `contractsVersion: 1.0.0`. Cualquier cambio de `data-slot` o variante es breaking (major + codemod).
+**Release inicial.** El design system completo: tokens, componentes, bloques, contratos, registry y documentación.
+
+### Arquitectura
+
+- **Tokens OKLCH de 3 capas** — primitivos (`--neutral-*`, acentos), semánticos (light + dark), y mapeo a utilidades Tailwind vía `@theme inline` con soporte de opacidad (`bg-primary/10`).
+- **35 reglas SPEC (R1–R35)** — contrato de ingeniería inviolable, verificable en CI.
+- **Sistema de superficies de 4 niveles** — con z-tiers explícitos (`sticky:10` → `tooltip:80`) y headers con `backdrop-blur`.
+- **Contraste WCAG 2.1 automatizado** — `pnpm check:contrast` verifica todos los pares semánticos en light y dark.
+- **Paleta extendida de estado** — `success`, `warning`, `info` además de `destructive`, cada uno con su par `-foreground`.
+
+### Componentes (30 `registry:ui`)
+
+- **12 átomos** — `spinner`, `button` (6 variantes × 4 tamaños + `loading` + `asChild`), `input`, `textarea`, `label`, `badge` (7 variantes), `avatar`, `skeleton`, `separator`, `checkbox` (indeterminate), `switch`, `kbd`.
+- **3 moléculas** — `form-field` (wiring ARIA automático), `select`, `breadcrumb`.
+- **7 superficies** — `card` (+ 6 subpartes), `popover`, `tooltip`, `dialog`, `alert-dialog`, `dropdown-menu`, `sheet` (4 lados animados).
+- **3 de estados** — `empty` (+ subpartes), `error-state` (retry obligatorio + `role="alert"`), `data-state` (orquestador `pending > error > empty > success`).
+- **2 de datos** — `table` (+ 8 subpartes), `tabs`.
+- **3 de shell** — `page`, `sidebar` (colapso a riel + cookie + ⌘B + offcanvas móvil), `sonner`.
+
+### Bloques (8 `registry:block`)
+
+- `shell` — App Shell con sidebar colapsable, header sticky y breadcrumbs.
+- `crud` — Data grid con filtros, búsqueda, selección en lote y confirmación destructiva.
+- `empty-first` — Patrón de primer uso con `DataState` a nivel página.
+- `dashboard` — Grid de KPIs, gráfico y actividad reciente.
+- `master-detail` — Lista con búsqueda + panel de detalle.
+- `three-column` — Master-detail con sidebar de recursos.
+- `settings` — Configuración con SaveBar sticky y zona de peligro.
+- `auth` — Login, registro y onboarding multi-paso.
+
+### Registry y tooling
+
+- **40 items** — 1 tema + 1 utilidad + 30 componentes + 8 bloques, con grafo de `registryDependencies` topológico sin ciclos.
+- **`docs:sync` — consumidor cero** — la app de docs se instala a sí misma desde el build del registry.
+- **Deploy** — Dockerfile multi-stage (Next.js standalone) + `railway.json` con health check.
+- **Documentación** — 17 páginas generadas, con landing interactiva (DataState sandbox + slider de Hue).
+
+### Versionado de contratos (R35)
+
+`contractsVersion: 1.0.0`. Un cambio que renombre un `data-slot` o elimine una variante es **breaking** → major bump + codemod. Los valores de tokens que cambian sin renombrar son patch.
+
+---
+
+## Formato de una entrada
+
+Cada entrada debe indicar:
+
+- **Tipo:** añadido / cambiado / corregido / breaking.
+- **Reglas afectadas:** qué R de `SPEC.md` se tocan.
+- **Items del registry:** qué componentes o bloques cambian.
+- **Migración:** si es breaking, cómo actualizar.
+
+> Los cambios se declaran con `pnpm changeset` y se consolidan en el siguiente release.

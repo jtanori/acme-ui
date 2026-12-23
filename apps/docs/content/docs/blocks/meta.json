@@ -1,0 +1,13 @@
+{
+  "title": "Bloques",
+  "pages": [
+    "shell",
+    "crud",
+    "empty-first",
+    "dashboard",
+    "master-detail",
+    "three-column",
+    "settings",
+    "auth"
+  ]
+}

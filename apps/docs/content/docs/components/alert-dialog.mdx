@@ -1,0 +1,26 @@
+---
+title: alert-dialog
+description: Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en cancelar.
+---
+
+# alert-dialog
+
+Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en cancelar.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/alert-dialog
+```
+
+## API
+
+`AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`.
+
+## Anatomía
+
+`data-slot="alert-dialog-*"`. `AlertDialogAction` reutiliza `buttonVariants()` (soporta `variant="destructive"`); `AlertDialogCancel` reutiliza `buttonVariants({ variant: "outline" })` (R12).
+
+## Estados
+
+

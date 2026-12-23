@@ -1,17 +1,89 @@
 ---
 title: Superficies
-description: Jerarquía de 4 niveles de elevación y profundidad.
+description: Los 4 niveles de elevación, scrim adaptativo y la regla de centrado de Dialog.
 ---
 
 # Superficies
 
-| Nivel | Nombre | Superficie | z | Componentes |
-|---|---|---|---|---|
-| 0 | Canvas | `background` | — | `body` |
-| 1 | Contenido | `card` | base | Card, Table |
-| 2 | Flotante | `popover` | 60 | Popover, Dropdown, Select |
-| 3 | Overlay | `card` + scrim | 40/50 | Dialog, Drawer |
+La profundidad de ACME-UI no se define solo con sombras: es una **jerarquía de superficies por nivel**. La elevación es una propiedad semántica del componente (R13), no una clase ad-hoc.
 
-**Regla R15:** jerarquía z inviolable. `tooltip(80) > toast(70) > popover(60) > modal(50) > overlay(40)`.
+## Los 4 niveles
 
-**Regla R14:** en dark, profundidad por luminosidad + bordes alpha.
+| Nivel | Nombre | Superficie | Borde | Sombra | Blur | z-index | Componentes |
+|---|---|---|---|---|---|---|---|
+| **0** | Canvas | `bg-background` | — | — | — | — | `body` |
+| **1** | Contenido | `bg-card` | `border` | `shadow-sm` | — | base | Card, Table, Empty |
+| **2** | Flotante | `bg-popover` | `border` | `shadow-md` | opcional | `--z-popover` (60) | Popover, DropdownMenu, Select, Tooltip*, Command |
+| **3** | Overlay | `bg-card` + scrim | `border` | `shadow-lg` | scrim `backdrop-blur-sm` | `--z-overlay` (40) / `--z-modal` (50) | Dialog, AlertDialog, Sheet, Sidebar móvil |
+
+\* Tooltip es la **excepción deliberada**: superficie invertida (`bg-foreground text-background`) para máxima notoriedad en una píldora pequeña.
+
+### Nivel 0 — Canvas
+
+El fondo de la aplicación (`bg-background`). No tiene borde ni sombra. Todo el contenido descansa sobre él.
+
+### Nivel 1 — Contenido
+
+Tarjetas, tablas y paneles. En light se separan con `shadow-sm` y borde sutil. En dark se separan por **luminosidad** (`--card` más claro que `--background`) y borde alpha (R14).
+
+```tsx
+<Card>          {/* rounded-xl border bg-card shadow-sm */}
+  <CardHeader>...</CardHeader>
+  <CardContent>...</CardContent>
+</Card>
+```
+
+### Nivel 2 — Flotante
+
+Popovers, dropdowns, selects. Se renderizan en un Portal con `z-(--z-popover)` y animan con `scale` según `data-state` (R16):
+
+```tsx
+<PopoverContent   {/* z-(--z-popover) rounded-lg border bg-popover shadow-md */}
+  className="data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out"
+/>
+```
+
+**Regla de oro de z-index:** `--z-popover (60) > --z-modal (50)`. Un dropdown abierto *dentro* de un modal siempre queda por encima (R15).
+
+### Nivel 3 — Overlay / Modal
+
+Dialog, AlertDialog y Sheet. Tienen dos piezas:
+
+1. **Scrim / Overlay** — `fixed inset-0 z-(--z-overlay) bg-background/80 backdrop-blur-sm`. Derivado de tokens, nunca `bg-black` fijo (R17). Se adapta al tema: en light da un overlay claro estilo Vercel.
+2. **Panel** — `z-(--z-modal) rounded-xl border bg-card shadow-lg` con animación `scale-in/out`.
+
+## La regla de centrado del Dialog
+
+El contenido del Dialog se centra con la propiedad `translate` de CSS, **no** con utilidades `transform`:
+
+```
+fixed left-1/2 top-1/2 z-(--z-modal) [translate:-50%_-50%]
+```
+
+**¿Por qué?** Los keyframes de `scale-in`/`scale-out` animan la propiedad `transform`. Si usáramos `-translate-x-1/2` (que también escribe en `transform`), la animación la sobrescribiría y el modal saltaría a la esquina. La propiedad `translate` es independiente de `transform`, así que ambos coexisten sin choques.
+
+## Sombras como tokens (R18)
+
+Los componentes usan `shadow-sm`, `shadow-md`, `shadow-lg` sin conocer los valores. Cada tema define su propia densidad:
+
+| Token | Light | Dark |
+|---|---|---|
+| `shadow-sm` | sombra suave | negra densa |
+| `shadow-md` | sombra media | negra más opaca |
+| `shadow-lg` | sombra grande | negra profunda |
+
+## Radios anidados
+
+Relación ideal: *radio exterior ≈ radio interior + padding*. Por eso todo deriva de `--radius`:
+
+- Átomos (botones, inputs): `rounded-md`
+- Cards / contenedores: `rounded-xl` (un paso por encima del contenido)
+
+## Checklist
+
+- [ ] En dark, una Card se distingue del fondo sin sombra visible (luminosidad + borde alpha)
+- [ ] Un Popover dentro de un Dialog flota por encima sin z-index manual
+- [ ] El scrim del Dialog cambia de tono al alternar `.dark`
+- [ ] Las animaciones de entrada/salida se completan antes del desmontaje
+- [ ] `prefers-reduced-motion` desactiva las animaciones
+- [ ] Ningún componente usa `z-50` ni `bg-black` hardcodeado
