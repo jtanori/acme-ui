@@ -16,6 +16,9 @@ pnpm-debug.log*
 packages/registry/dist
 *.tsbuildinfo
 
+# Screenshots artifacts (scripts/screenshots.mjs)
+artifacts/
+
 # Docs generated (consumer-zero)
 apps/docs/components/ui/
 apps/docs/lib/utils.ts

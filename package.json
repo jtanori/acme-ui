@@ -21,6 +21,7 @@
     "check:workflow": "bash scripts/check-workflow.sh",
     "check:styles": "node scripts/audit-styles.mjs",
     "check:drift": "node scripts/check-docs-drift.mjs",
+    "check:routes": "node scripts/check-docs-routes.mjs",
     "secrets": "node scripts/secret-scan.mjs",
     "audit:gate": "node scripts/audit-gate.mjs",
     "check:all": "pnpm check:types && pnpm check:registry && pnpm check:contrast",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",
+    "playwright": "^1.66.1",
     "turbo": "^2.3.0",
     "typescript": "^5.7.0",
     "yaml": "^2.9.1"
