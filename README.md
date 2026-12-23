@@ -44,3 +44,9 @@ npx shadcn@latest add https://ui.acme.dev/r/button.json
 ## Contribuir
 
 Ver [CONTRIBUTING.md](./CONTRIBUTING.md). Lee [SPEC.md](./SPEC.md) antes de proponer cambios.
+
+## Flujo de trabajo
+
+- [AGENTS.md](./AGENTS.md) — guía operativa para agentes y colaboradores.
+- [docs/definition-of-done.md](./docs/definition-of-done.md) — checklist de cierre.
+- [docs/workflow-plan.md](./docs/workflow-plan.md) — auditoría del flujo, branch protection y plan de issues.
