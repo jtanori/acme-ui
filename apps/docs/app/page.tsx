@@ -43,6 +43,7 @@ import { Label } from "@/components/ui/label";
 import { DataState } from "@/components/ui/data-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@/components/ui/empty";
+import { registryItemUrl } from "@/lib/config";
 
 export default function LandingPage() {
   const { theme, setTheme, resolvedTheme } = useTheme();
@@ -63,8 +64,10 @@ export default function LandingPage() {
     setMounted(true);
   }, []);
 
+  const installCommand = `npx shadcn@latest add ${registryItemUrl("theme-base")}`;
+
   const copyInstall = () => {
-    navigator.clipboard.writeText("npx shadcn@latest add https://registry.acme.dev/theme-base.json");
+    navigator.clipboard.writeText(installCommand);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -187,7 +190,7 @@ export default function LandingPage() {
           <div className="mt-8 flex w-full max-w-md items-center justify-between rounded-xl border border-border bg-card/80 px-4 py-2.5 font-mono text-xs shadow-sm backdrop-blur-sm sm:text-sm">
             <div className="flex items-center gap-2 overflow-hidden text-muted-foreground">
               <Terminal className="size-4 shrink-0 text-primary" />
-              <span className="truncate">npx shadcn@latest init</span>
+              <span className="truncate">{installCommand}</span>
             </div>
             <button
               onClick={copyInstall}
