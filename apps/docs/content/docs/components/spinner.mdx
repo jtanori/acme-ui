@@ -21,6 +21,12 @@ npx shadcn@latest add @acme/spinner
 
 `<svg data-slot="spinner">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap="round"`).
 
-## Estados
+## A11y
 
+`role="status"` + `aria-label="Cargando"` por defecto. Cuando vive dentro de un elemento que ya anuncia `aria-busy` (ej. `Button`), el padre pasa `aria-hidden="true"`.
 
+## Checklist
+
+- [ ] Hereda color del padre.
+- [ ] Respeta `prefers-reduced-motion`.
+- [ ] `className` puede sobreescribir tamaño.

@@ -21,6 +21,12 @@ npx shadcn@latest add @acme/checkbox
 
 `data-slot="checkbox"` (`size-4 shrink-0 rounded-[4px] border border-input shadow-sm`) > `data-slot="checkbox-indicator"` (`Check` o `Minus` en indeterminate, `size-3.5`).
 
-## Estados
+## Estados & A11y
 
 `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.
+
+## Checklist
+
+- [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).
+- [ ] `aria-invalid` funciona.
+- [ ] `Space` alterna con foco visible.

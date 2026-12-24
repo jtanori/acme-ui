@@ -74,6 +74,38 @@ const trackedGenerated = [
   "apps/docs/content/docs/blocks",
 ];
 
+function emptySections(mdx) {
+  const lines = mdx.split(/\r?\n/);
+  const empty = [];
+  for (let i = 0; i < lines.length; i++) {
+    const match = /^##\s+(.+)$/.exec(lines[i]);
+    if (!match) continue;
+    let hasContent = false;
+    for (let j = i + 1; j < lines.length; j++) {
+      const next = lines[j].trim();
+      if (!next) continue;
+      if (/^#{1,6}\s/.test(next)) break;
+      hasContent = true;
+      break;
+    }
+    if (!hasContent) empty.push(match[1]);
+  }
+  return empty;
+}
+
+let scannedMdx = 0;
+for (const dir of ["apps/docs/content/docs/components", "apps/docs/content/docs/blocks"]) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
+    const content = readFileSync(join(dir, file), "utf8");
+    scannedMdx += 1;
+    const empty = emptySections(content);
+    if (empty.length > 0) {
+      bad(`${dir}/${file} has empty contract section(s): ${empty.join(", ")}`);
+    }
+  }
+}
+if (scannedMdx > 0) pass(`${scannedMdx} generated component/block MDX files have no empty ## sections`);
+
 try {
   execSync(`git diff --quiet -- ${trackedGenerated.join(" ")}`, { stdio: "pipe" });
   pass("generated json/MDX are up to date (no git diff)");

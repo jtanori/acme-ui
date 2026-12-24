@@ -15,8 +15,29 @@ npx shadcn@latest add @acme/master-detail
 
 ## Estructura
 
+lista con búsqueda + panel de detalle.
 
+## API
 
-## Reglas
+**API genérica:** `items`, `selectedId`, `onSelect`, `renderDetail`, `status`, `onRetry`.
 
+## Selección
 
+controlada por el consumidor. El adaptador Next puede guardarla en `?id=...` para cumplir R26.
+
+## Empty
+
+- Sin selección: "Selecciona un elemento".
+- Sin items: empty genérico.
+- Sin resultados de búsqueda: empty con CTA para limpiar.
+
+## Responsive
+
+en móvil las regiones se apilan; la lista tiene altura limitada.
+
+## Checklist
+
+- [ ] La selección es deep-linkable mediante el adaptador del consumidor.
+- [ ] La búsqueda no confunde empty con error.
+- [ ] El detalle no se desmonta al filtrar la lista.
+- [ ] Sin selección siempre aparece el Empty obligatorio.
