@@ -152,8 +152,8 @@ function BlockPreview({ name }: { name: string }) {
             <div className="font-mono font-bold text-primary">INV-0042</div>
             <div className="text-[10px] text-foreground font-medium">€2.340</div>
           </div>
-          <div className="p-2 rounded-[6px] bg-card border border-border/80 text-xs opacity-60">
-            <div className="font-mono font-medium text-foreground">INV-0041</div>
+          <div className="p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+            <div className="font-mono font-medium text-muted-foreground">INV-0041</div>
             <div className="text-[10px] text-muted-foreground">€1.100</div>
           </div>
         </div>
@@ -181,7 +181,9 @@ function BlockPreview({ name }: { name: string }) {
           <div className="font-medium text-foreground">Notificaciones por email</div>
           <div className="text-[10px] text-muted-foreground">Resumen semanal de actividad</div>
         </div>
-        <Switch defaultChecked aria-label="Notificaciones por email" />
+        <span aria-hidden="true" className="inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary shadow-sm">
+          <span className="ml-auto mr-0.5 block size-4 rounded-full bg-background shadow-sm" />
+        </span>
       </div>
       <div className="p-2.5 rounded-[6px] bg-card border border-border/80 flex items-center justify-between text-xs">
         <div>
@@ -202,14 +204,27 @@ export default function LandingPage() {
   const [sandboxDisabled, setSandboxDisabled] = React.useState(false);
 
   const installCommand = `npx shadcn@latest add ${registryItemUrl("button")}`;
-  const codeSnippet = `<Button variant="${sandboxVariant}" size="${sandboxSize}">Guardar cambios</Button>`;
+  const sandboxProps = [
+    `variant="${sandboxVariant}"`,
+    `size="${sandboxSize}"`,
+    sandboxLoading ? "loading" : null,
+    sandboxDisabled ? "disabled" : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const codeSnippet = `<Button ${sandboxProps}>${sandboxLoading ? "Guardando…" : "Guardar cambios"}</Button>`;
 
-  const copyCommand = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      void navigator.clipboard.writeText(installCommand);
+  const copyCommand = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) {
+      return;
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(installCommand);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const brandGradient: React.CSSProperties = {
@@ -487,6 +502,7 @@ export default function LandingPage() {
                         key={variant}
                         type="button"
                         onClick={() => setSandboxVariant(variant)}
+                        aria-pressed={sandboxVariant === variant}
                         className={`px-2.5 py-1 rounded-[6px] border text-xs capitalize transition-colors ${
                           sandboxVariant === variant
                             ? "border-primary bg-primary/10 text-primary font-medium"
@@ -507,6 +523,7 @@ export default function LandingPage() {
                         key={size}
                         type="button"
                         onClick={() => setSandboxSize(size)}
+                        aria-pressed={sandboxSize === size}
                         className={`px-2.5 py-1 rounded-[6px] border text-xs capitalize transition-colors ${
                           sandboxSize === size
                             ? "border-primary bg-primary/10 text-primary font-medium"
