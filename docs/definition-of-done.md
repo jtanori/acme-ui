@@ -41,7 +41,10 @@
 - [ ] `pnpm check:registry` sin errores (40 items, sin ciclos).
 - [ ] `pnpm check:contrast` sin errores.
 - [ ] `pnpm --filter docs build` genera las 56 páginas sin errores.
-- [ ] `node scripts/audit-system.mjs` en 100%.
+- [ ] `node scripts/audit-system.mjs` en 100% (inventario dinámico desde
+      `packages/registry/registry.json`; el reporte por defecto
+      `scripts/audit-report.json` está ignorado por git, usar `--out <path>` o
+      `AUDIT_REPORT_PATH` para otra ruta).
 - [ ] Cuando existan (issues #5/#9): `node scripts/audit-styles.mjs` y
       `node scripts/check-docs-drift.mjs` en verde.
 
