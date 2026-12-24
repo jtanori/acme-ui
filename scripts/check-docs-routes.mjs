@@ -145,6 +145,16 @@ try {
     docsNavHtml.includes('aria-label="Navegación de documentación"')
   );
 
+  const componentDetailHtml = await (await fetch(`${base}/docs/components/button`)).text();
+  check(
+    "GET /docs/components/button has detail tabs and breadcrumb",
+    componentDetailHtml.includes('role="tablist"') &&
+      componentDetailHtml.includes("Ejemplos &amp; Estados") &&
+      componentDetailHtml.includes("API Props") &&
+      componentDetailHtml.includes("A11y") &&
+      componentDetailHtml.includes('aria-label="breadcrumb"')
+  );
+
   const healthRes = await fetch(`${base}/api/health`);
   const health = await healthRes.json().catch(() => null);
   check("GET /api/health -> 200 JSON", healthRes.status === 200 && health?.status === "ok");

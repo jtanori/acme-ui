@@ -1,13 +1,30 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 import { marked } from "marked";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
-import { InstallCommand } from "@/components/docs/install-command";
-import { BlockInstallCommand } from "@/components/docs/block-install-command";
 import { canonicalizeRegistryUrls } from "@/lib/config";
+import catalogData from "@/lib/generated/catalog.json";
 
 const CONTENT_DIR = join(process.cwd(), "content/docs");
+
+interface CatalogSection {
+  id: string;
+  label: string;
+  group: string;
+  items: Array<{ name: string; title: string; href: string }>;
+}
+
+const catalog = catalogData as { sections: CatalogSection[] };
 
 export const dynamicParams = true;
 
@@ -85,25 +102,61 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const body = isComponent || isBlock || isKitchenSink
     ? null
     : marked(canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description)));
+  const componentSection = isComponent
+    ? catalog.sections.find((section) =>
+        section.items.some((item) => item.name === slug[1])
+      )
+    : undefined;
 
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
+      {(isComponent || isBlock) && (
+        <Breadcrumb className="mb-4">
+          <BreadcrumbList>
+            {isComponent ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link href="/docs/components">Componentes</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                {componentSection && (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <span className="text-muted-foreground">{componentSection.label}</span>
+                    </BreadcrumbItem>
+                  </>
+                )}
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{title}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            ) : (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link href="/docs/blocks">Bloques</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{title}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            )}
+          </BreadcrumbList>
+        </Breadcrumb>
+      )}
       <header className="mb-6 border-b border-border pb-4">
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         {description && (
           <p className="mt-2 text-muted-foreground">{description}</p>
         )}
       </header>
-      {isComponent ? (
-        <>
-          <InstallCommand item={slug[1]} />
-          <PageEnhancements slug={slugPath} />
-        </>
-      ) : isBlock ? (
-        <>
-          <BlockInstallCommand block={slug[1]} />
-          <PageEnhancements slug={slugPath} />
-        </>
+      {isComponent || isBlock ? (
+        <PageEnhancements slug={slugPath} />
       ) : isKitchenSink ? (
         <PageEnhancements slug={slugPath} />
       ) : (
