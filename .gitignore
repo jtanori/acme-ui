@@ -19,6 +19,9 @@ packages/registry/dist
 # Screenshots artifacts (scripts/screenshots.mjs)
 artifacts/
 
+# System audit report (generated; override with --out or AUDIT_REPORT_PATH)
+scripts/audit-report.json
+
 # Docs generated (consumer-zero)
 apps/docs/components/ui/
 apps/docs/lib/utils.ts
