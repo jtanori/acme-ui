@@ -5,610 +5,656 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  Copy,
-  Terminal,
-  ShieldCheck,
-  Sparkles,
-  Layers,
-  Cpu,
-  RefreshCw,
-  Palette,
-  AlertCircle,
-  FolderOpen,
   CheckCircle2,
+  ChevronRight,
+  Code2,
+  Copy,
   ExternalLink,
+  Layers,
+  LayoutGrid,
+  Package,
+  RefreshCw,
+  Server,
+  ShieldCheck,
   Sliders,
-  Moon,
-  Sun,
-  BookOpen,
 } from "lucide-react";
-
-import { useTheme } from "next-themes";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardAction,
-  CardFooter,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { Spinner } from "@/components/ui/spinner";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { DataState } from "@/components/ui/data-state";
-import { ErrorState } from "@/components/ui/error-state";
-import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@/components/ui/empty";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { registryItemUrl } from "@/lib/config";
 
-export default function LandingPage() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
+type SandboxVariant = "default" | "secondary" | "destructive" | "outline";
+type SandboxSize = "sm" | "default" | "lg";
 
-  const [sandboxState, setSandboxState] = React.useState<"success" | "loading" | "error" | "empty">("success");
-  const [buttonLoading, setButtonLoading] = React.useState(false);
-  const [brandHue, setBrandHue] = React.useState(265);
+const PILLARS = [
+  {
+    icon: Code2,
+    title: "Copia y pega el código",
+    description:
+      "Control absoluto del código fuente. Modifica estilos, comportamiento y lógica directamente en tu aplicación.",
+    note: "Zero vendor lock-in",
+  },
+  {
+    icon: Layers,
+    title: "Tokens semánticos OKLCH",
+    description:
+      "Escala de color perceptualmente uniforme con soporte nativo para modo claro, oscuro y temas dinámicos.",
+    note: "WCAG AAA contrast",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Accesibilidad Radix UI",
+    description:
+      "Primitivas WAI-ARIA completas: navegación por teclado, gestión de foco, trampas de diálogo y lectores de pantalla.",
+    note: "WAI-ARIA 1.2 compliant",
+  },
+  {
+    icon: LayoutGrid,
+    title: "8 Bloques de aplicación",
+    description:
+      "Patrones SaaS completos: Shell de navegación, Dashboard con gráficos, vistas CRUD, Master-Detail y Settings.",
+    note: "Composición modular",
+  },
+];
 
-  const mockClients = [
-    { name: "Acme Corp", email: "billing@acme.corp", plan: "Enterprise", status: "Active" },
-    { name: "Stark Industries", email: "tony@stark.com", plan: "Pro", status: "Active" },
-    { name: "Wayne Enterprises", email: "bruce@wayne.tech", plan: "Pro", status: "Active" },
-  ];
+const FEATURED_BLOCKS = [
+  {
+    name: "dashboard",
+    title: "Dashboard",
+    description: "Panel analítico con KPIs e ingresos mensuales",
+  },
+  {
+    name: "crud",
+    title: "CRUD",
+    description: "Gestión de clientes, filtros, toolbar y acciones masivas",
+  },
+  {
+    name: "master-detail",
+    title: "Master-Detail",
+    description: "Lista dividida con panel detallado de facturación",
+  },
+  {
+    name: "settings",
+    title: "Settings",
+    description: "Configuración, perfil, preferencias y zonas de peligro",
+  },
+];
 
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+function BlockPreview({ name }: { name: string }) {
+  if (name === "dashboard") {
+    return (
+      <div className="rounded-[8px] border border-border bg-muted/40 p-4 space-y-3">
+        <div className="grid grid-cols-2 gap-2">
+          <div className="p-2.5 rounded-[6px] bg-card border border-border/80">
+            <div className="text-[10px] text-muted-foreground">Ingresos</div>
+            <div className="text-sm font-bold font-mono text-foreground mt-0.5">€48.230</div>
+            <div className="text-[10px] text-success font-medium mt-0.5">+12% este mes</div>
+          </div>
+          <div className="p-2.5 rounded-[6px] bg-card border border-border/80">
+            <div className="text-[10px] text-muted-foreground">Facturas</div>
+            <div className="text-sm font-bold font-mono text-foreground mt-0.5">128</div>
+            <div className="text-[10px] text-muted-foreground mt-0.5">14 pendientes</div>
+          </div>
+        </div>
+        <div className="h-16 rounded-[6px] bg-card border border-border/80 p-2 flex items-end gap-1.5 justify-between">
+          {[40, 65, 30, 85, 55, 95, 75, 100].map((height, index) => (
+            <div
+              key={index}
+              className="flex-1 bg-primary/20 hover:bg-primary rounded-t-[2px] transition-all"
+              style={{ height: `${height}%` }}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
-  const installCommand = `npx shadcn@latest add ${registryItemUrl("theme-base")}`;
-
-  const copyInstall = () => {
-    navigator.clipboard.writeText(installCommand);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const dynamicPrimaryStyle = {
-    "--primary": `oklch(0.60 0.22 ${brandHue})`,
-    "--ring": `oklch(0.60 0.22 ${brandHue})`,
-  } as React.CSSProperties;
-
-  return (
-    <div className="relative min-h-svh bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.1),rgba(0,0,0,0))]" />
-
-      {/* 1. NAVBAR */}
-      <header className="sticky top-0 z-20 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
-        <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold shadow-sm">
-              A
+  if (name === "crud") {
+    return (
+      <div className="rounded-[8px] border border-border bg-muted/40 p-4 space-y-2">
+        <div className="flex items-center justify-between text-xs pb-1">
+          <span className="font-medium text-foreground">Clientes (86)</span>
+          <span className="text-[10px] font-mono text-primary font-medium">+ Nuevo cliente</span>
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+            <div>
+              <div className="font-medium text-foreground">Acme Corp</div>
+              <div className="text-[10px] text-muted-foreground">contact@acme.com</div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold tracking-tight text-lg">ACME-UI</span>
-              <Badge variant="outline" className="hidden sm:inline-flex text-[11px] font-mono">
-                v1.0.0
-              </Badge>
+            <div className="flex items-center gap-3">
+              <Badge variant="success" className="text-[10px] py-0 px-1.5">Pagada</Badge>
+              <span className="font-mono text-xs font-semibold">€1.420</span>
             </div>
           </div>
+          <div className="flex items-center justify-between p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+            <div>
+              <div className="font-medium text-foreground">Vercel Inc</div>
+              <div className="text-[10px] text-muted-foreground">billing@vercel.com</div>
+            </div>
+            <div className="flex items-center gap-3">
+              <Badge variant="warning" className="text-[10px] py-0 px-1.5">Pendiente</Badge>
+              <span className="font-mono text-xs font-semibold">€890</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-          <nav className="flex items-center gap-2 sm:gap-4">
-            <Link
-              href="/docs"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Documentación
+  if (name === "master-detail") {
+    return (
+      <div className="rounded-[8px] border border-border bg-muted/40 p-4 grid grid-cols-12 gap-3">
+        <div className="col-span-5 space-y-1.5">
+          <div className="p-2 rounded-[6px] bg-primary/10 border border-primary/30 text-xs">
+            <div className="font-mono font-bold text-primary">INV-0042</div>
+            <div className="text-[10px] text-foreground font-medium">€2.340</div>
+          </div>
+          <div className="p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+            <div className="font-mono font-medium text-muted-foreground">INV-0041</div>
+            <div className="text-[10px] text-muted-foreground">€1.100</div>
+          </div>
+        </div>
+        <div className="col-span-7 rounded-[6px] bg-card border border-border/80 p-2.5 text-xs flex flex-col justify-between">
+          <div>
+            <div className="flex justify-between items-center mb-1">
+              <span className="font-bold text-foreground">INV-0042</span>
+              <Badge variant="success" className="text-[9px] py-0">Pagada</Badge>
+            </div>
+            <div className="text-[10px] text-muted-foreground">Cliente: Acme Technologies</div>
+          </div>
+          <div className="pt-2 border-t border-border/60 flex justify-between font-mono font-bold text-xs">
+            <span>Total</span>
+            <span>€2.340</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-[8px] border border-border bg-muted/40 p-4 space-y-2">
+      <div className="p-2.5 rounded-[6px] bg-card border border-border/80 flex items-center justify-between text-xs">
+        <div>
+          <div className="font-medium text-foreground">Notificaciones por email</div>
+          <div className="text-[10px] text-muted-foreground">Resumen semanal de actividad</div>
+        </div>
+        <span aria-hidden="true" className="inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary shadow-sm">
+          <span className="ml-auto mr-0.5 block size-4 rounded-full bg-background shadow-sm" />
+        </span>
+      </div>
+      <div className="p-2.5 rounded-[6px] bg-card border border-border/80 flex items-center justify-between text-xs">
+        <div>
+          <div className="font-medium text-foreground">Tema de la interfaz</div>
+          <div className="text-[10px] text-muted-foreground">Claro / Oscuro / Sistema</div>
+        </div>
+        <Badge variant="outline" className="text-[10px]">Sistema</Badge>
+      </div>
+    </div>
+  );
+}
+
+export default function LandingPage() {
+  const [copied, setCopied] = React.useState(false);
+  const [sandboxVariant, setSandboxVariant] = React.useState<SandboxVariant>("default");
+  const [sandboxSize, setSandboxSize] = React.useState<SandboxSize>("default");
+  const [sandboxLoading, setSandboxLoading] = React.useState(false);
+  const [sandboxDisabled, setSandboxDisabled] = React.useState(false);
+
+  const installCommand = `npx shadcn@latest add ${registryItemUrl("button")}`;
+  const sandboxProps = [
+    `variant="${sandboxVariant}"`,
+    `size="${sandboxSize}"`,
+    sandboxLoading ? "loading" : null,
+    sandboxDisabled ? "disabled" : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const codeSnippet = `<Button ${sandboxProps}>${sandboxLoading ? "Guardando…" : "Guardar cambios"}</Button>`;
+
+  const copyCommand = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(installCommand);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const brandGradient: React.CSSProperties = {
+    backgroundImage:
+      "linear-gradient(90deg, var(--gradient-brand-from), var(--gradient-brand-via), var(--gradient-brand-to))",
+  };
+
+  return (
+    <div className="min-h-svh bg-background text-foreground flex flex-col selection:bg-primary/20 selection:text-primary">
+      {/* 1. NAVBAR */}
+      <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
+        <div className="container max-w-7xl mx-auto flex h-14 items-center justify-between px-4 sm:px-8">
+          <div className="flex items-center gap-6">
+            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-foreground">
+              <span className="h-6 w-6 rounded-[6px] bg-primary flex items-center justify-center text-primary-foreground font-mono text-xs font-bold shadow-sm">
+                A
+              </span>
+              <span>ACME-UI</span>
             </Link>
-            <Link
-              href="/docs/rules"
-              className="hidden md:inline-block text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              SPEC (35 Reglas)
-            </Link>
-            <Link
-              href="/docs/components/button"
-              className="hidden sm:inline-block text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
+            <Badge variant="outline" className="hidden sm:inline-flex text-xs font-mono font-normal text-muted-foreground border-border">
+              v1.0.0 · 30 UI · 8 Bloques
+            </Badge>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground" aria-label="Navegación principal">
+            <Link href="/docs/components" className="hover:text-foreground transition-colors">
               Componentes
             </Link>
+            <Link href="/docs/blocks" className="hover:text-foreground transition-colors">
+              Bloques
+            </Link>
+            <Link href="/docs/tokens" className="hover:text-foreground transition-colors">
+              Tokens
+            </Link>
+            <Link href="/docs" className="hover:text-foreground transition-colors">
+              Documentación
+            </Link>
+          </nav>
 
-            <Separator orientation="vertical" className="h-5 mx-1" />
-
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Alternar tema"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            >
-              {mounted && (resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />)}
-            </Button>
-
-            <Link
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
+            <a
               href="https://github.com/jtanori/acme-ui"
               target="_blank"
               rel="noreferrer"
-              className={buttonVariants({ variant: "ghost", size: "icon" })}
               aria-label="GitHub"
+              className="hidden sm:inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               <ExternalLink className="size-4" />
-            </Link>
-
+            </a>
             <Link
-              href="/docs/getting-started"
-              className={buttonVariants({ variant: "default", size: "sm" })}
+              href="/docs"
+              className={buttonVariants({ size: "sm", className: "h-8 px-3 text-xs font-medium" })}
             >
               Empezar
+              <ArrowRight className="ml-1.5 size-3.5" />
             </Link>
-          </nav>
+          </div>
         </div>
       </header>
 
-      {/* 2. HERO SECTION */}
-      <section className="container mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-8 sm:pt-24 lg:pt-32">
-        <div className="flex flex-col items-center text-center">
-          <Link
-            href="/docs/rules"
-            className="group mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground shadow-sm"
-          >
-            <ShieldCheck className="size-3.5 text-success" />
-            <span>35 Reglas Inviolables de Ingeniería</span>
-            <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+      {/* 2. HERO */}
+      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden border-b border-border/40">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7 flex flex-col items-start text-left">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground mb-6">
+                <span className="flex size-1.5 rounded-full bg-primary" />
+                <span className="font-medium text-foreground">Tokens OKLCH</span>
+                <span className="text-border">|</span>
+                <span>Radix UI Primitives</span>
+              </div>
 
-          <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-            El Design System de{" "}
-            <span className="bg-gradient-to-r from-primary via-info to-chart-1 bg-clip-text text-transparent">
-              Grado Ingeniería
-            </span>
-          </h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1] mb-6">
+                Un sistema de diseño que{" "}
+                <span className="bg-clip-text text-transparent" style={brandGradient}>
+                  es tuyo
+                </span>
+              </h1>
 
-          <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-xl sm:leading-8">
-            Arquitectura compatible con shadcn/ui construida sobre tokens OKLCH de 3 capas, máquinas de
-            estado universales y contratos inmutables. Código que posees, sin lock-in.
-          </p>
+              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed">
+                30 componentes UI artesanales y 8 bloques de aplicación SaaS listos para producción. Accesibles por defecto, construidos con Tailwind CSS y compatibles con el CLI de shadcn.
+              </p>
 
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-8">
+                <Link
+                  href="/docs/components"
+                  className={buttonVariants({ size: "lg", className: "h-10 px-5 text-sm font-medium" })}
+                >
+                  Explorar componentes
+                  <ArrowRight className="ml-2 size-4" />
+                </Link>
+                <Link
+                  href="/docs"
+                  className={buttonVariants({ variant: "outline", size: "lg", className: "h-10 px-5 text-sm font-medium" })}
+                >
+                  Documentación
+                </Link>
+              </div>
+
+              <div className="w-full max-w-md flex items-center justify-between gap-3 rounded-[8px] border border-border bg-muted/60 px-3.5 py-2.5 font-mono text-xs">
+                <div className="flex items-center gap-2 text-muted-foreground overflow-x-auto">
+                  <span className="text-primary font-bold">$</span>
+                  <span className="text-foreground whitespace-nowrap">{installCommand}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyCommand}
+                  className="text-muted-foreground hover:text-foreground transition-colors p-1"
+                  aria-label="Copiar comando de instalación"
+                >
+                  {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto w-full max-w-md rounded-[14px] border border-border bg-card p-6 shadow-lg shadow-black/5">
+                <div className="flex items-center justify-between pb-4 border-b border-border mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="size-9 rounded-[8px] bg-primary/10 text-primary flex items-center justify-center">
+                      <Server className="size-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Despliegue en producción</div>
+                      <div className="text-sm font-semibold text-foreground">acme-production-eu</div>
+                      <div className="text-xs text-muted-foreground font-mono">edge-cluster-04</div>
+                    </div>
+                  </div>
+                  <Badge variant="success" className="gap-1.5 font-medium text-xs">
+                    <span className="size-1.5 rounded-full bg-current animate-pulse" />
+                    Activo
+                  </Badge>
+                </div>
+
+                <div className="space-y-4 mb-5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">Latencia P95</span>
+                    <span className="font-mono font-medium text-foreground">18ms</span>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
+                    <div className="bg-primary h-full rounded-full w-[24%]" />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 pt-2">
+                    <div className="rounded-[8px] border border-border bg-muted/30 p-2.5">
+                      <div className="text-[11px] text-muted-foreground">Disponibilidad</div>
+                      <div className="text-sm font-semibold font-mono text-foreground mt-0.5">99.99%</div>
+                    </div>
+                    <div className="rounded-[8px] border border-border bg-muted/30 p-2.5">
+                      <div className="text-[11px] text-muted-foreground">Peticiones / seg</div>
+                      <div className="text-sm font-semibold font-mono text-foreground mt-0.5">4.820 req/s</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between gap-3">
+                  <Button variant="outline" size="sm" className="w-full text-xs font-medium h-8">
+                    Métricas
+                  </Button>
+                  <Button size="sm" className="w-full text-xs font-medium h-8">
+                    Desplegar
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. BENTO GRID: 4 PILARES */}
+      <section className="py-20 md:py-24 border-b border-border/40 bg-muted/20">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
+              Arquitectura diseñada para desarrolladores
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Sin dependencias opacas ni cajas negras. El código vive en tu propio repositorio.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="rounded-[14px] border border-border bg-card p-6 flex flex-col justify-between shadow-sm hover:border-primary/40 transition-colors"
+                >
+                  <div>
+                    <div className="size-10 rounded-[8px] bg-primary/10 text-primary flex items-center justify-center mb-4">
+                      <Icon className="size-5" />
+                    </div>
+                    <h3 className="text-base font-semibold text-foreground mb-2">{pillar.title}</h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{pillar.description}</p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-border/60 font-mono text-[11px] text-muted-foreground flex items-center gap-1.5">
+                    <CheckCircle2 className="size-3.5 text-success" />
+                    <span>{pillar.note}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. LIVE INTERACTIVE SANDBOX */}
+      <section className="py-20 md:py-24 border-b border-border/40">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
+              Sandbox interactivo de componentes
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Comprueba la reactividad, variantes y estados directamente en el navegador.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto rounded-[14px] border border-border bg-card shadow-sm overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-border bg-muted/30">
+              <div className="flex items-center gap-2">
+                <Sliders className="size-4 text-primary" />
+                <span className="text-xs font-semibold text-foreground font-mono">Controlador de Estado</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 text-xs">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <span className="text-muted-foreground">Cargando:</span>
+                  <Switch checked={sandboxLoading} onCheckedChange={setSandboxLoading} aria-label="Estado cargando" />
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <span className="text-muted-foreground">Deshabilitado:</span>
+                  <Switch checked={sandboxDisabled} onCheckedChange={setSandboxDisabled} aria-label="Estado deshabilitado" />
+                </label>
+              </div>
+            </div>
+
+            <Tabs defaultValue="preview">
+              <div className="px-4 py-2 border-b border-border flex items-center justify-between gap-3">
+                <TabsList>
+                  <TabsTrigger value="preview">Vista previa</TabsTrigger>
+                  <TabsTrigger value="code">Código</TabsTrigger>
+                </TabsList>
+                <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-1.5">
+                  <RefreshCw className="size-3.5" />
+                  {sandboxLoading ? "pending" : sandboxDisabled ? "disabled" : "ready"}
+                </span>
+              </div>
+              <div className="p-8 sm:p-12 flex flex-col items-center justify-center min-h-[220px] bg-background/50">
+                <TabsContent value="preview" className="w-full flex justify-center">
+                  <Button
+                    variant={sandboxVariant}
+                    size={sandboxSize}
+                    loading={sandboxLoading}
+                    disabled={sandboxDisabled || sandboxLoading}
+                    className="transition-all"
+                  >
+                    {sandboxLoading ? "Guardando…" : "Guardar cambios"}
+                  </Button>
+                </TabsContent>
+                <TabsContent value="code" className="w-full max-w-xl">
+                  <pre className="rounded-[8px] border border-border bg-muted/50 p-4 font-mono text-xs text-foreground overflow-x-auto">
+                    {codeSnippet}
+                  </pre>
+                </TabsContent>
+              </div>
+
+              <div className="p-4 border-t border-border bg-muted/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="text-muted-foreground font-medium w-16">Variante:</span>
+                  <div className="flex gap-1.5 flex-wrap">
+                    {(["default", "secondary", "destructive", "outline"] as const).map((variant) => (
+                      <button
+                        key={variant}
+                        type="button"
+                        onClick={() => setSandboxVariant(variant)}
+                        aria-pressed={sandboxVariant === variant}
+                        className={`px-2.5 py-1 rounded-[6px] border text-xs capitalize transition-colors ${
+                          sandboxVariant === variant
+                            ? "border-primary bg-primary/10 text-primary font-medium"
+                            : "border-border text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {variant}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-muted-foreground font-medium w-16">Tamaño:</span>
+                  <div className="flex gap-1.5">
+                    {(["sm", "default", "lg"] as const).map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSandboxSize(size)}
+                        aria-pressed={sandboxSize === size}
+                        className={`px-2.5 py-1 rounded-[6px] border text-xs capitalize transition-colors ${
+                          sandboxSize === size
+                            ? "border-primary bg-primary/10 text-primary font-medium"
+                            : "border-border text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Tabs>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. PRODUCTION BLOCK PREVIEWS */}
+      <section className="py-20 md:py-24 border-b border-border/40 bg-muted/20">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-primary mb-2">
+                <Package className="size-3.5" />
+                <span>PLANTILLAS COMPLETAS</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                Bloques listos para producción
+              </h2>
+            </div>
             <Link
-              href="/docs/getting-started"
-              className={buttonVariants({ size: "lg", className: "gap-2 px-6 shadow-md" })}
+              href="/docs/blocks"
+              className={buttonVariants({ variant: "outline", size: "sm", className: "h-8 text-xs font-medium" })}
             >
-              <BookOpen className="size-4" />
-              Explorar Documentación
-            </Link>
-            <Link
-              href="/docs/components/button"
-              className={buttonVariants({ variant: "outline", size: "lg", className: "gap-2" })}
-            >
-              Ver 30 Componentes
+              Ver los 8 bloques
+              <ChevronRight className="ml-1 size-3.5" />
             </Link>
           </div>
 
-          <div className="mt-8 flex w-full max-w-md items-center justify-between rounded-xl border border-border bg-card/80 px-4 py-2.5 font-mono text-xs shadow-sm backdrop-blur-sm sm:text-sm">
-            <div className="flex items-center gap-2 overflow-hidden text-muted-foreground">
-              <Terminal className="size-4 shrink-0 text-primary" />
-              <span className="truncate">{installCommand}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {FEATURED_BLOCKS.map((block) => (
+              <Link key={block.name} href={`/docs/blocks/${block.name}`} className="group block">
+                <div className="rounded-[14px] border border-border bg-card p-5 shadow-sm transition-all group-hover:border-primary/50 group-hover:shadow-md h-full">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
+                    <div>
+                      <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                        {block.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground">{block.description}</p>
+                    </div>
+                    <Badge variant="secondary" className="font-mono text-[10px]">
+                      {block.name}
+                    </Badge>
+                  </div>
+                  <BlockPreview name={block.name} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. INSTALL CTA */}
+      <section className="py-20 md:py-24 text-center">
+        <div className="container max-w-4xl mx-auto px-4 sm:px-8">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
+            Empieza a construir en minutos
+          </h2>
+          <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Añade componentes individuales mediante el CLI o clona los bloques completos listos para producción.
+          </p>
+
+          <div className="max-w-md mx-auto flex items-center justify-between gap-3 rounded-[8px] border border-border bg-muted/60 px-3.5 py-2.5 font-mono text-xs mb-6">
+            <div className="flex items-center gap-2 text-muted-foreground overflow-x-auto">
+              <span className="text-primary font-bold">$</span>
+              <span className="text-foreground whitespace-nowrap">{installCommand}</span>
             </div>
             <button
-              onClick={copyInstall}
-              className="ml-2 flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-              aria-label="Copiar comando"
+              type="button"
+              onClick={copyCommand}
+              className="text-muted-foreground hover:text-foreground transition-colors p-1"
+              aria-label="Copiar comando de instalación"
             >
               {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
             </button>
           </div>
 
-          {/* HERO SHOWCASE CARD */}
-          <div className="mt-16 sm:mt-24">
-            <Card className="overflow-hidden border-border/80 shadow-xl">
-              <div className="flex items-center justify-between border-b border-border bg-muted/30 px-4 py-3 sm:px-6">
-                <div className="flex items-center gap-2">
-                  <div className="size-3 rounded-full bg-destructive/60" />
-                  <div className="size-3 rounded-full bg-warning/60" />
-                  <div className="size-3 rounded-full bg-success/60" />
-                  <span className="ml-2 font-mono text-xs text-muted-foreground">ACME-UI Live Preview</span>
-                </div>
-                <Badge variant="outline" className="font-mono text-[10px]">
-                  OKLCH Native
-                </Badge>
-              </div>
-              <CardContent className="grid gap-6 p-6 sm:p-8 lg:grid-cols-3">
-                <div className="space-y-4">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Botones & Loading States
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="default">Primary</Button>
-                    <Button variant="secondary">Secondary</Button>
-                    <Button variant="outline">Outline</Button>
-                    <Button variant="destructive">Destructive</Button>
-                  </div>
-                  <div className="flex items-center gap-2 pt-2">
-                    <Button
-                      loading={buttonLoading}
-                      onClick={() => {
-                        setButtonLoading(true);
-                        setTimeout(() => setButtonLoading(false), 2000);
-                      }}
-                    >
-                      {buttonLoading ? "Guardando..." : "Click para Probar Loading"}
-                    </Button>
-                    <Button variant="ghost" size="icon" aria-label="Icono">
-                      <Sparkles className="size-4" />
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Feedback Semántico (R2)
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="default">Default</Badge>
-                    <Badge variant="success">Success</Badge>
-                    <Badge variant="warning">Warning</Badge>
-                    <Badge variant="info">Info</Badge>
-                    <Badge variant="destructive">Destructive</Badge>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <Kbd>⌘</Kbd>
-                    <Kbd>B</Kbd>
-                    <span>Toggle Sidebar</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Accesibilidad Nativa
-                  </span>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="hero-email">Correo de Organización</Label>
-                    <Input id="hero-email" placeholder="dev@acme.corp" defaultValue="invalido@" aria-invalid="true" />
-                    <p className="text-[11px] font-medium text-destructive flex items-center gap-1">
-                      <AlertCircle className="size-3" /> Formato de correo inválido
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. BENTO GRID */}
-      <section className="container mx-auto max-w-7xl px-4 py-20 sm:px-8 border-t border-border">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="secondary" className="mb-3">
-            Principios de Arquitectura
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Diseñado para Equipos que no Aceptan Compromisos
-          </h2>
-          <p className="mt-4 text-muted-foreground text-base sm:text-lg">
-            35 reglas contractuales que garantizan que cada componente se comporte exactamente igual en cualquier contexto.
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
-            <CardHeader>
-              <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-2">
-                <Cpu className="size-5" />
-              </div>
-              <CardTitle>Cero Lock-In. Código en tu Repositorio.</CardTitle>
-              <CardDescription>
-                A diferencia de librerías npm cerradas, los componentes residen en tu carpeta `components/ui`.
-                Eres dueño absoluto del código, estilizado con Tailwind CSS v4 y Radix UI.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="rounded-lg bg-muted/50 p-4 font-mono text-xs text-muted-foreground border border-border">
-                <p className="text-foreground font-semibold">// R34: Actualizaciones limpias vía shadcn CLI</p>
-                <p className="mt-1">$ npx shadcn@latest add @acme/button --overwrite</p>
-                <p className="text-success mt-2">✓ components/ui/button.tsx sincronizado sin deriva</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-2">
-                <Palette className="size-5" />
-              </div>
-              <CardTitle>Modelo OKLCH de 3 Capas</CardTitle>
-              <CardDescription>
-                Primitivas → Semánticos → Componentes. Uniformidad perceptual en light y dark mode garantizada matemáticamente.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-col gap-2 font-mono text-xs">
-                <div className="flex items-center justify-between rounded p-2 bg-muted/40 border border-border">
-                  <span>Capa 1: Primitiva</span>
-                  <span className="text-muted-foreground">--neutral-900</span>
-                </div>
-                <div className="flex items-center justify-between rounded p-2 bg-primary/10 border border-primary/20 text-primary font-medium">
-                  <span>Capa 2: Semántico</span>
-                  <span>--card</span>
-                </div>
-                <div className="flex items-center justify-between rounded p-2 bg-muted/40 border border-border">
-                  <span>Capa 3: Componente</span>
-                  <span className="text-muted-foreground">&lt;Card /&gt;</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-2">
-                <RefreshCw className="size-5" />
-              </div>
-              <CardTitle>Máquina de Estados R19</CardTitle>
-              <CardDescription>
-                Resolución estricta e inviolable: &ldquo;pending &gt; error &gt; empty &gt; success&rdquo;. Nunca más un estado asíncrono no gestionado.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2 text-xs font-mono">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Badge variant="outline" className="text-[10px]">1</Badge>
-                <span>Pending (Skeletons exactos)</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Badge variant="outline" className="text-[10px]">2</Badge>
-                <span>Error (con retry obligatorio)</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Badge variant="outline" className="text-[10px]">3</Badge>
-                <span>Empty (vs No-results)</span>
-              </div>
-              <div className="flex items-center gap-2 text-success font-semibold">
-                <Badge variant="success" className="text-[10px]">4</Badge>
-                <span>Success (Datos poblados)</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="lg:col-span-2">
-            <CardHeader>
-              <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-2">
-                <Layers className="size-5" />
-              </div>
-              <CardTitle>Superficies y Escala Z Inviolable (R15)</CardTitle>
-              <CardDescription>
-                8 tiers explícitos de z-index (&ldquo;sticky:10&rdquo; &lt; &ldquo;modal:50&rdquo; &lt; &ldquo;tooltip:80&rdquo;) eliminando colisiones y números mágicos en CSS.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
-                <div className="rounded border border-border p-2 bg-muted/20">
-                  <span className="text-muted-foreground">z-sticky</span>
-                  <p className="font-bold text-foreground">10</p>
-                </div>
-                <div className="rounded border border-border p-2 bg-muted/20">
-                  <span className="text-muted-foreground">z-modal</span>
-                  <p className="font-bold text-foreground">50</p>
-                </div>
-                <div className="rounded border border-border p-2 bg-muted/20">
-                  <span className="text-muted-foreground">z-popover</span>
-                  <p className="font-bold text-foreground">60</p>
-                </div>
-                <div className="rounded border border-primary/40 p-2 bg-primary/10 text-primary">
-                  <span>z-tooltip</span>
-                  <p className="font-bold">80</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* 4. LIVE SYSTEM SANDBOX */}
-      <section className="container mx-auto max-w-7xl px-4 py-20 sm:px-8 border-t border-border">
-        <div className="flex flex-col lg:flex-row gap-12 items-start">
-          <div className="w-full lg:w-1/3 space-y-6">
-            <div>
-              <Badge variant="outline" className="mb-2">
-                Prueba en Vivo
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                El Laboratorio de Contratos
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Interactúa con los estados asíncronos y observa cómo la rotación de Hue en OKLCH recalcula los contrastes sin romper la interfaz.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase">
-                Simular Estado (DataState)
-              </Label>
-              <div className="grid grid-cols-2 gap-2">
-                {(["success", "loading", "error", "empty"] as const).map((st) => (
-                  <Button
-                    key={st}
-                    size="sm"
-                    variant={sandboxState === st ? "default" : "outline"}
-                    onClick={() => setSandboxState(st)}
-                    className="capitalize text-xs"
-                  >
-                    {st}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-border">
-              <div className="flex justify-between items-center">
-                <Label htmlFor="hue-slider" className="text-xs font-semibold text-muted-foreground uppercase">
-                  Rotar Matiz de Marca (H: {brandHue}°)
-                </Label>
-                <Sliders className="size-3.5 text-muted-foreground" />
-              </div>
-              <input
-                id="hue-slider"
-                type="range"
-                min="0"
-                max="360"
-                value={brandHue}
-                onChange={(e) => setBrandHue(Number(e.target.value))}
-                className="w-full accent-primary cursor-pointer"
-              />
-              <p className="text-[11px] text-muted-foreground">
-                R6: Rotar H manteniendo L (0.60) y C (0.22) garantiza contraste accesible automático.
-              </p>
-            </div>
-          </div>
-
-          <div className="w-full lg:w-2/3" style={dynamicPrimaryStyle}>
-            <Card className="min-h-[380px] p-6 flex flex-col justify-between border-2 border-primary/30 shadow-lg">
-              <CardHeader className="p-0 pb-4 flex flex-row items-center justify-between border-b border-border">
-                <div>
-                  <CardTitle className="text-base">Listado de Clientes Activos</CardTitle>
-                  <CardDescription className="text-xs">
-                    Renderizado controlado por <code>{`DataState status="${sandboxState}"`}</code>
-                  </CardDescription>
-                </div>
-                <Badge variant="default" className="text-xs">
-                  Hue: {brandHue}°
-                </Badge>
-              </CardHeader>
-
-              <CardContent className="p-0 py-6 flex-1 flex items-center justify-center">
-                <DataState
-                  status={sandboxState === "loading" ? "pending" : sandboxState === "empty" ? "success" : sandboxState}
-                  data={sandboxState === "empty" ? undefined : mockClients}
-                  onRetry={() => setSandboxState("loading")}
-                  error={
-                    <ErrorState
-                      title="Falla de Conexión"
-                      description="No se pudo sincronizar con el cluster de base de datos."
-                      onRetry={() => setSandboxState("success")}
-                    />
-                  }
-                  empty={
-                    <Empty>
-                      <EmptyMedia>
-                        <FolderOpen className="size-10 text-muted-foreground" />
-                      </EmptyMedia>
-                      <EmptyTitle>No hay clientes registrados</EmptyTitle>
-                      <EmptyDescription>
-                        Comienza creando el primer registro de tu organización.
-                      </EmptyDescription>
-                      <EmptyContent>
-                        <Button size="sm" onClick={() => setSandboxState("success")}>
-                          Crear Cliente
-                        </Button>
-                      </EmptyContent>
-                    </Empty>
-                  }
-                >
-                  {(clients) => (
-                    <div className="w-full space-y-3">
-                      {clients.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center justify-between p-3 rounded-lg border border-border bg-card/60"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
-                              {item.name[0]}
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium leading-none">{item.name}</p>
-                            <p className="text-xs text-muted-foreground mt-1">{item.email}</p>
-                          </div>
-                        </div>
-                        <Badge variant="success" className="text-xs">
-                          {item.plan}
-                        </Badge>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                </DataState>
-              </CardContent>
-
-              <CardFooter className="p-0 pt-4 border-t border-border flex justify-between items-center text-xs text-muted-foreground">
-                <span>
-                  Estado: <strong className="text-foreground capitalize">{sandboxState}</strong>
-                </span>
-                <span className="flex items-center gap-1 text-success">
-                  <CheckCircle2 className="size-3.5" /> Contrato R19 Verificado
-                </span>
-              </CardFooter>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. ARQUETIPOS Y BLOQUES */}
-      <section className="container mx-auto max-w-7xl px-4 py-20 sm:px-8 border-t border-border">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <Badge variant="secondary" className="mb-2">
-            8 Arquetipos Listos
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            De Componentes a Páginas Completas en Segundos
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Estructuras completas con routing, mobile offcanvas y manejo de estado incluidas en el registry.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { title: "Shell de Aplicación", desc: "Sidebar colapsable con ⌘B, cookies y header dinámico.", href: "/docs/blocks/shell" },
-            { title: "Dashboard Analítico", desc: "KPIs con deltas porcentuales, gráficos y data-state.", href: "/docs/blocks/dashboard" },
-            { title: "Panel de 3 Columnas", desc: "Listas, hilos centrales y recursos colapsables.", href: "/docs/blocks/three-column" },
-            { title: "Settings con SaveBar", desc: "Detección isDirty y barra fija flotante de guardado.", href: "/docs/blocks/settings" },
-          ].map((block, i) => (
-            <Link key={i} href={block.href} className="group">
-              <Card className="h-full transition-all group-hover:border-foreground/30 group-hover:shadow-md">
-                <CardHeader>
-                  <CardTitle className="text-base group-hover:text-primary transition-colors flex items-center justify-between">
-                    {block.title}
-                    <ArrowRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </CardTitle>
-                  <CardDescription className="text-xs mt-2">{block.desc}</CardDescription>
-                </CardHeader>
-              </Card>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              href="/docs"
+              className={buttonVariants({ size: "lg", className: "h-10 px-6 text-sm font-medium" })}
+            >
+              Ver Documentación
+              <ArrowRight className="ml-2 size-4" />
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. CTA FINAL & FOOTER */}
-      <footer className="border-t border-border bg-card/40">
-        <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-8 text-center flex flex-col items-center">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Comienza a Construir con ACME-UI
-          </h2>
-          <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-            Instala el tema base y añade componentes individualmente según los necesites.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            <Link href="/docs/installation" className={buttonVariants({ size: "lg" })}>
-              Guía de Instalación
-            </Link>
-            <Link href="/docs/rules" className={buttonVariants({ variant: "outline", size: "lg" })}>
-              Leer el SPEC.md
+            <Link
+              href="/docs/components"
+              className={buttonVariants({ variant: "outline", size: "lg", className: "h-10 px-6 text-sm font-medium" })}
+            >
+              Explorar los 30 componentes
             </Link>
           </div>
+        </div>
+      </section>
 
-          <Separator className="my-12" />
-
-          <div className="w-full flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-4">
-            <p>© {new Date().getFullYear()} ACME-UI. Arquitectura inspirada en shadcn/ui. Licencia MIT.</p>
-            <div className="flex items-center gap-6">
-              <Link href="/docs/architecture" className="hover:text-foreground">Arquitectura</Link>
-              <Link href="/docs/theming" className="hover:text-foreground">Temas OKLCH</Link>
-              <Link href="/docs/distribution" className="hover:text-foreground">Distribución</Link>
-              <Link href="/api/health" className="hover:text-foreground">API Health</Link>
-            </div>
+      {/* 7. FOOTER */}
+      <footer className="mt-auto border-t border-border/80 bg-background py-8 text-xs text-muted-foreground">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="size-5 rounded-[4px] bg-primary flex items-center justify-center text-primary-foreground font-mono text-[10px] font-bold">
+              A
+            </span>
+            <span className="font-semibold text-foreground">ACME-UI</span>
+            <span>— © 2025 ACME-UI. Todos los derechos reservados.</span>
+          </div>
+          <div className="flex items-center gap-6">
+            <Link href="/docs" className="hover:text-foreground transition-colors">
+              Docs
+            </Link>
+            <Link href="/docs/components" className="hover:text-foreground transition-colors">
+              Componentes
+            </Link>
+            <Link href="/docs/blocks" className="hover:text-foreground transition-colors">
+              Bloques
+            </Link>
+            <Link href="/docs/tokens" className="hover:text-foreground transition-colors">
+              Tokens
+            </Link>
+            <Link href="/docs/rules" className="hover:text-foreground transition-colors">
+              Reglas
+            </Link>
           </div>
         </div>
       </footer>
