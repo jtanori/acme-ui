@@ -26,8 +26,12 @@ add(
   "Fumadocs -> tokens mapping (--color-fd-background -> var(--background))",
   globals.includes("--color-fd-background") && globals.includes("var(--background)")
 );
-const hasDarkAlphaBorder = (css) =>
-  /\.dark\s*\{[\s\S]*?--(?:border|input):\s*oklch\([^)]*\/\s*(?:0?\.\d+|\d+%)\)/.test(css);
+const hasDarkAlphaBorder = (css) => {
+  for (const match of css.matchAll(/\.dark\s*\{([^}]*)\}/g)) {
+    if (/--(?:border|input):\s*oklch\([^)]*\/\s*(?:0?\.\d+|\d+%)\s*\)/.test(match[1])) return true;
+  }
+  return false;
+};
 add(
   "dark theme with alpha borders (in docs CSS chain)",
   hasDarkAlphaBorder(globals) || (globals.includes("tokens.generated.css") && hasDarkAlphaBorder(generated))
