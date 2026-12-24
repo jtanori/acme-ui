@@ -15,6 +15,12 @@ import { DoDont } from "./do-dont";
 import { BlockDemo } from "./block-demo";
 import { ComponentCatalog } from "./component-catalog";
 import { BlockCatalog } from "./block-catalog";
+import {
+  DataNavigationKitchenSink,
+  FormsActionsKitchenSink,
+  FoundationsKitchenSink,
+  OverlaysKitchenSink,
+} from "./kitchen-sink-views";
 import { ComponentDemo } from "@/components/demos";
 
 export function PageEnhancements({ slug }: { slug: string }) {
@@ -75,6 +81,15 @@ export function PageEnhancements({ slug }: { slug: string }) {
         <RuleCatalog />
       </section>
     );
+  }
+
+  if (slug.startsWith("kitchen-sink/")) {
+    const view = slug.split("/")[1];
+    if (view === "foundations") return <FoundationsKitchenSink />;
+    if (view === "forms-actions") return <FormsActionsKitchenSink />;
+    if (view === "overlays") return <OverlaysKitchenSink />;
+    if (view === "data-navigation") return <DataNavigationKitchenSink />;
+    return null;
   }
 
   if (slug.startsWith("components/")) {

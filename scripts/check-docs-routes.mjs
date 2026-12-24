@@ -112,6 +112,10 @@ try {
     ["/docs/components/button", "Vista previa en vivo"],
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Demo interactiva"],
+    ["/docs/kitchen-sink/foundations", "Escala de color primitiva"],
+    ["/docs/kitchen-sink/forms-actions", "Matriz de botones"],
+    ["/docs/kitchen-sink/overlays", "Popover de filtros"],
+    ["/docs/kitchen-sink/data-navigation", "Tabla de facturas"],
   ];
 
   for (const [route, needle] of pages) {
