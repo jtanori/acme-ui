@@ -123,6 +123,24 @@ try {
     check(`GET ${route} renders exactly one <h1>`, h1Count === 1, `got ${h1Count}`);
   }
 
+  const docsNavHtml = await (await fetch(`${base}/docs`)).text();
+  const topNavMatch = docsNavHtml.match(
+    /<nav[^>]*aria-label="Secciones de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
+  check(
+    "GET /docs includes TopNav tabs",
+    Boolean(
+      topNavMatch &&
+        ["Foundations", "Components", "Blocks", "Kitchen Sink"].every((label) =>
+          topNavMatch[0].includes(label)
+        )
+    )
+  );
+  check(
+    "GET /docs includes sidebar nav",
+    docsNavHtml.includes('aria-label="Navegación de documentación"')
+  );
+
   const healthRes = await fetch(`${base}/api/health`);
   const health = await healthRes.json().catch(() => null);
   check("GET /api/health -> 200 JSON", healthRes.status === 200 && health?.status === "ok");

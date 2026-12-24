@@ -55,9 +55,15 @@ add("button has destructive variant", button.includes("destructive"));
 
 // 4) docs layout / sidebar vertical & markdown styles
 const layout = read("apps/docs/app/docs/layout.tsx");
+const sidebarNav = read("apps/docs/components/docs/sidebar-nav.tsx");
 add("docs layout exists", layout.length > 0);
 add("docs sidebar is vertical (flex-col)", layout.includes("flex-col"));
-add("docs nav links are block-level", /<a[^>]*className="[^"]*\bblock\b/.test(layout) || layout.includes("SidebarMenuButton"));
+add(
+  "docs nav links are block-level",
+  sidebarNav.includes("flex items-center") ||
+    /<a[^>]*className="[^"]*\bblock\b/.test(layout) ||
+    layout.includes("SidebarMenuButton")
+);
 add("markdown body styles exist", globals.includes(".markdown-body"));
 
 console.log("\n=== AUDITORÍA DE ESTILOS ===\n");
