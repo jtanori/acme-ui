@@ -124,11 +124,21 @@ try {
   }
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
+  const topNavMatch = docsNavHtml.match(
+    /<nav[^>]*aria-label="Secciones de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
   check(
-    "GET /docs includes TopNav tabs and sidebar nav",
-    docsNavHtml.includes("Kitchen Sink") &&
-      docsNavHtml.includes("Foundations") &&
-      docsNavHtml.includes("Navegación de documentación")
+    "GET /docs includes TopNav tabs",
+    Boolean(
+      topNavMatch &&
+        ["Foundations", "Components", "Blocks", "Kitchen Sink"].every((label) =>
+          topNavMatch[0].includes(label)
+        )
+    )
+  );
+  check(
+    "GET /docs includes sidebar nav",
+    docsNavHtml.includes('aria-label="Navegación de documentación"')
   );
 
   const healthRes = await fetch(`${base}/api/health`);

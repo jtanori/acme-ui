@@ -511,6 +511,11 @@ ${sections.join("\n")}`;
   const catalog = {
     version: 1,
     sections: catalogSections,
+    ecosystem: [
+      { name: "distribution", title: "Distribución", href: "/docs/distribution" },
+      { name: "migration", title: "Migración", href: "/docs/migration" },
+      { name: "changelog", title: "Changelog", href: "/docs/changelog" },
+    ],
   };
   writeFileSync(join(GENERATED_DIR, "catalog.json"), JSON.stringify(catalog, null, 2));
   console.log(

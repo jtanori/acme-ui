@@ -507,5 +507,22 @@
       ],
       "count": 4
     }
+  ],
+  "ecosystem": [
+    {
+      "name": "distribution",
+      "title": "Distribución",
+      "href": "/docs/distribution"
+    },
+    {
+      "name": "migration",
+      "title": "Migración",
+      "href": "/docs/migration"
+    },
+    {
+      "name": "changelog",
+      "title": "Changelog",
+      "href": "/docs/changelog"
+    }
   ]
 }

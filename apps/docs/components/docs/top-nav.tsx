@@ -40,7 +40,7 @@ interface CatalogSection {
   items: CatalogItem[];
 }
 
-const catalog = catalogData as { sections: CatalogSection[] };
+const catalog = catalogData as { sections: CatalogSection[]; ecosystem?: CatalogItem[] };
 
 const TABS = [
   { id: "foundations", label: "Foundations", href: "/docs" },
@@ -49,13 +49,20 @@ const TABS = [
   { id: "kitchen-sink", label: "Kitchen Sink", href: "/docs/kitchen-sink/foundations" },
 ] as const;
 
-const SEARCH_ITEMS = catalog.sections.flatMap((section) =>
-  section.items.map((item) => ({
+const SEARCH_ITEMS = [
+  ...catalog.sections.flatMap((section) =>
+    section.items.map((item) => ({
+      ...item,
+      sectionLabel: section.label,
+      group: section.group,
+    }))
+  ),
+  ...(catalog.ecosystem ?? []).map((item) => ({
     ...item,
-    sectionLabel: section.label,
-    group: section.group,
-  }))
-);
+    sectionLabel: "Ecosistema",
+    group: "foundations",
+  })),
+];
 
 function activeTab(pathname: string): (typeof TABS)[number]["id"] {
   if (pathname.startsWith("/docs/components")) return "components";
@@ -109,7 +116,7 @@ export function TopNavBar() {
     if (!searchOpen) return;
     const active = document.getElementById(`search-result-${activeIndex}`);
     active?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex, searchOpen]);
+  }, [activeIndex, searchOpen, query]);
 
   const openResult = (href: string) => {
     setSearchOpen(false);
@@ -226,6 +233,9 @@ export function TopNavBar() {
               onKeyDown={onSearchKeyDown}
               placeholder="Buscar componentes, bloques y docs…"
               aria-label="Buscar componentes, bloques y docs"
+              role="combobox"
+              aria-expanded="true"
+              aria-autocomplete="list"
               aria-controls="search-results"
               aria-activedescendant={
                 results[activeIndex] ? `search-result-${activeIndex}` : undefined
@@ -233,52 +243,50 @@ export function TopNavBar() {
               className="pl-9"
             />
           </div>
-          <div
-            id="search-results"
-            role="listbox"
-            aria-label="Resultados de búsqueda"
-            className="max-h-80 overflow-y-auto"
-          >
-            {results.length === 0 ? (
-              <p className="p-4 text-center text-sm text-muted-foreground">
-                No hay resultados para “{query.trim()}”.
-              </p>
-            ) : (
-              <ul className="grid gap-1">
-                {results.map((item, index) => {
-                  const active = index === activeIndex;
-                  return (
-                    <li key={`${item.group}-${item.href}`}>
-                      <button
-                        id={`search-result-${index}`}
-                        type="button"
-                        role="option"
-                        aria-selected={active}
-                        onMouseEnter={() => setActiveIndex(index)}
-                        onClick={() => openResult(item.href)}
-                        className={
-                          active
-                            ? "flex w-full items-center justify-between gap-3 rounded-md bg-primary/10 px-3 py-2 text-left text-primary"
-                            : "flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-foreground transition-colors hover:bg-accent"
-                        }
-                      >
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm font-medium">{item.title}</span>
-                          <span className="block truncate text-xs text-muted-foreground">
-                            {item.sectionLabel}
-                            {item.description ? ` · ${item.description}` : ""}
-                          </span>
-                        </span>
-                        <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                          {item.name}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
+          {results.length === 0 ? (
+            <p className="p-4 text-center text-sm text-muted-foreground">
+              No hay resultados para “{query.trim()}”.
+            </p>
+          ) : (
+            <div
+              id="search-results"
+              role="listbox"
+              aria-label="Resultados de búsqueda"
+              className="grid max-h-80 gap-1 overflow-y-auto"
+            >
+              {results.map((item, index) => {
+                const active = index === activeIndex;
+                return (
+                  <button
+                    key={`${item.group}-${item.href}`}
+                    id={`search-result-${index}`}
+                    type="button"
+                    role="option"
+                    tabIndex={-1}
+                    aria-selected={active}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onClick={() => openResult(item.href)}
+                    className={
+                      active
+                        ? "flex w-full items-center justify-between gap-3 rounded-md bg-primary/10 px-3 py-2 text-left text-primary"
+                        : "flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-foreground transition-colors hover:bg-accent"
+                    }
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-medium">{item.title}</span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {item.sectionLabel}
+                        {item.description ? ` · ${item.description}` : ""}
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                      {item.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </header>
