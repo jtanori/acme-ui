@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Sliders,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -260,12 +260,13 @@ export default function LandingPage() {
             >
               <ExternalLink className="size-4" />
             </a>
-            <Button asChild size="sm" className="h-8 px-3 text-xs font-medium">
-              <Link href="/docs">
-                Empezar
-                <ArrowRight className="ml-1.5 size-3.5" />
-              </Link>
-            </Button>
+            <Link
+              href="/docs"
+              className={buttonVariants({ size: "sm", className: "h-8 px-3 text-xs font-medium" })}
+            >
+              Empezar
+              <ArrowRight className="ml-1.5 size-3.5" />
+            </Link>
           </div>
         </div>
       </header>
@@ -294,17 +295,19 @@ export default function LandingPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-8">
-                <Button asChild size="lg" className="h-10 px-5 text-sm font-medium">
-                  <Link href="/docs/components">
-                    Explorar componentes
-                    <ArrowRight className="ml-2 size-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="h-10 px-5 text-sm font-medium">
-                  <Link href="/docs">
-                    Documentación
-                  </Link>
-                </Button>
+                <Link
+                  href="/docs/components"
+                  className={buttonVariants({ size: "lg", className: "h-10 px-5 text-sm font-medium" })}
+                >
+                  Explorar componentes
+                  <ArrowRight className="ml-2 size-4" />
+                </Link>
+                <Link
+                  href="/docs"
+                  className={buttonVariants({ variant: "outline", size: "lg", className: "h-10 px-5 text-sm font-medium" })}
+                >
+                  Documentación
+                </Link>
               </div>
 
               <div className="w-full max-w-md flex items-center justify-between gap-3 rounded-[8px] border border-border bg-muted/60 px-3.5 py-2.5 font-mono text-xs">
@@ -534,12 +537,13 @@ export default function LandingPage() {
                 Bloques listos para producción
               </h2>
             </div>
-            <Button asChild variant="outline" size="sm" className="h-8 text-xs font-medium">
-              <Link href="/docs/blocks">
-                Ver los 8 bloques
-                <ChevronRight className="ml-1 size-3.5" />
-              </Link>
-            </Button>
+            <Link
+              href="/docs/blocks"
+              className={buttonVariants({ variant: "outline", size: "sm", className: "h-8 text-xs font-medium" })}
+            >
+              Ver los 8 bloques
+              <ChevronRight className="ml-1 size-3.5" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -591,17 +595,19 @@ export default function LandingPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button asChild size="lg" className="h-10 px-6 text-sm font-medium">
-              <Link href="/docs">
-                Ver Documentación
-                <ArrowRight className="ml-2 size-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="h-10 px-6 text-sm font-medium">
-              <Link href="/docs/components">
-                Explorar los 30 componentes
-              </Link>
-            </Button>
+            <Link
+              href="/docs"
+              className={buttonVariants({ size: "lg", className: "h-10 px-6 text-sm font-medium" })}
+            >
+              Ver Documentación
+              <ArrowRight className="ml-2 size-4" />
+            </Link>
+            <Link
+              href="/docs/components"
+              className={buttonVariants({ variant: "outline", size: "lg", className: "h-10 px-6 text-sm font-medium" })}
+            >
+              Explorar los 30 componentes
+            </Link>
           </div>
         </div>
       </section>
