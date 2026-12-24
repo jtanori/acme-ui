@@ -422,8 +422,8 @@ ${sections.join("\n")}`;
   }
 
   // ── Catálogo canónico de navegación (Stitch Group A) ────────────────────
-  const uiTitleByName = new Map(uiItems.map((item) => [item.name, item.title ?? item.name]));
-  const blockTitleByName = new Map(blockItems.map((item) => [item.name, item.title ?? item.name]));
+  const uiMetaByName = new Map(uiItems.map((item) => [item.name, item]));
+  const blockMetaByName = new Map(blockItems.map((item) => [item.name, item]));
   const componentSectionMeta: Record<string, { id: string; group: string }> = {
     "Forms & Actions": { id: "forms-actions", group: "components" },
     "Overlays & Feedback": { id: "overlays-feedback", group: "components" },
@@ -469,22 +469,32 @@ ${sections.join("\n")}`;
         id: meta.id,
         label: group.label,
         group: meta.group,
-        items: group.names.map((name) => ({
-          name,
-          title: uiTitleByName.get(name) ?? name,
-          href: `/docs/components/${name}`,
-        })),
+        items: group.names.map((name) => {
+          const item = uiMetaByName.get(name);
+          return {
+            name,
+            title: item?.title ?? name,
+            description: item?.description ?? "",
+            href: `/docs/components/${name}`,
+            registryDependencies: item?.registryDependencies ?? [],
+          };
+        }),
       };
     }),
     {
       id: "blocks",
       label: "Bloques SaaS",
       group: "blocks",
-      items: blockOrder.map((name) => ({
-        name,
-        title: blockTitleByName.get(name) ?? name,
-        href: `/docs/blocks/${name}`,
-      })),
+      items: blockOrder.map((name) => {
+        const item = blockMetaByName.get(name);
+        return {
+          name,
+          title: item?.title ?? name,
+          description: item?.description ?? "",
+          href: `/docs/blocks/${name}`,
+          registryDependencies: item?.registryDependencies ?? [],
+        };
+      }),
     },
     {
       id: "kitchen-sinks",
