@@ -43,7 +43,6 @@
     "lib/utils.ts",
     "app/tokens.generated.css",
     "components/docs/",
-    "components/demos/",
     "mdx-components.tsx",
     "scripts/"
   ]
