@@ -38,6 +38,8 @@
 
 - [ ] `pnpm verify` sale 0 (`scripts/verify.sh`).
 - [ ] `pnpm check:types` sin errores.
+- [ ] `pnpm check:blocks-types` typechequea todos los archivos de
+      `packages/registry/blocks` sin errores.
 - [ ] `pnpm check:registry` sin errores (40 items, sin ciclos).
 - [ ] `pnpm check:contrast` sin errores.
 - [ ] `pnpm --filter docs build` genera las 56 páginas sin errores.

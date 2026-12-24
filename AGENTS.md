@@ -28,7 +28,8 @@ pnpm dev              # docs dev server (:3000), registry at /r/*.json
 pnpm build            # registry build + docs build
 pnpm docs:sync        # consumer-zero: build registry and copy ui components/utils/tokens
 pnpm --filter docs sync:all       # docs:sync + generated json + contracts/MDX
-pnpm check:types      # tsc (docs, after sync)
+pnpm check:types      # tsc (docs + blocks, after sync)
+pnpm check:blocks-types # typecheck dedicado de packages/registry/blocks
 pnpm check:registry   # validate registry.json graph (no cycles, deps exist)
 pnpm check:contrast   # R5 WCAG 2.1 contrast check, light + dark
 pnpm check:all        # check:types + check:registry + check:contrast

@@ -11,13 +11,20 @@ import {
 import { DataState } from "@/components/ui/data-state";
 import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FolderPlus, BookOpen } from "lucide-react";
 
 type EmptyFirstPageProps = {
-  projects?: any[];
+  projects?: Array<{
+    id: string;
+    name: string;
+    meta?: string;
+    description?: string;
+  }>;
   status?: "pending" | "error" | "success";
   onRetry?: () => void;
   onCreate?: () => void;
+  documentationHref?: string;
 };
 
 export function EmptyFirstPage({
@@ -25,6 +32,7 @@ export function EmptyFirstPage({
   status = "success",
   onRetry,
   onCreate,
+  documentationHref = "/docs",
 }: EmptyFirstPageProps) {
   return (
     <PageContainer>
@@ -34,7 +42,7 @@ export function EmptyFirstPage({
           <PageDescription>Gestiona los proyectos de tu equipo.</PageDescription>
         </div>
         <PageActions>
-          <Button><FolderPlus className="mr-2 size-4" />Nuevo proyecto</Button>
+          <Button onClick={onCreate}><FolderPlus className="mr-2 size-4" />Nuevo proyecto</Button>
         </PageActions>
       </PageHeader>
 
@@ -43,7 +51,7 @@ export function EmptyFirstPage({
         data={projects}
         onRetry={onRetry}
         empty={
-          <EmptyPage onCreate={onCreate} />
+          <EmptyPage onCreate={onCreate} documentationHref={documentationHref} />
         }
         loading={<SkeletonPage />}
       >
@@ -67,7 +75,13 @@ export function EmptyFirstPage({
   );
 }
 
-function EmptyPage({ onCreate }: { onCreate?: () => void }) {
+function EmptyPage({
+  onCreate,
+  documentationHref,
+}: {
+  onCreate?: () => void;
+  documentationHref: string;
+}) {
   return (
     <div className="grid flex-1 place-items-center p-6">
       <Empty className="max-w-md">
@@ -78,7 +92,7 @@ function EmptyPage({ onCreate }: { onCreate?: () => void }) {
         </EmptyDescription>
         <EmptyContent>
           <Button onClick={onCreate}><FolderPlus className="mr-2 size-4" />Nuevo proyecto</Button>
-          <Button variant="ghost" asChild><a href="/docs">{<BookOpen className="mr-2 size-4" />}Ver documentación</a></Button>
+          <Button variant="ghost" asChild><a href={documentationHref}><BookOpen className="mr-2 size-4" />Ver documentación</a></Button>
         </EmptyContent>
       </Empty>
     </div>
@@ -97,23 +111,4 @@ function SkeletonPage() {
   );
 }
 
-function Card({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <div className={["rounded-xl border bg-card text-card-foreground shadow-sm p-6", className].filter(Boolean).join(" ")}>
-      {children}
-    </div>
-  );
-}
-
-function CardHeader({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={["flex items-start gap-2 mb-3", className].filter(Boolean).join(" ")}>{children}</div>;
-}
-function CardTitle({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={["font-semibold leading-none", className].filter(Boolean).join(" ")}>{children}</div>;
-}
-function CardDescription({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={["text-sm text-muted-foreground", className].filter(Boolean).join(" ")}>{children}</div>;
-}
-function CardContent({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={className}>{children}</div>;
-}
+export default EmptyFirstPage;

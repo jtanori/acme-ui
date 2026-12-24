@@ -25,6 +25,9 @@ bash scripts/check-workflow.sh
 step "typecheck"
 pnpm check:types
 
+step "blocks typecheck"
+pnpm check:blocks-types
+
 step "build registry"
 pnpm build:registry
 

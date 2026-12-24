@@ -383,7 +383,7 @@
         "empty",
         "badge",
         "checkbox",
-        "separator"
+        "skeleton"
       ],
       "files": [
         { "path": "blocks/crud/page.tsx", "type": "registry:page", "target": "app/(app)/users/page.tsx" },
@@ -396,7 +396,7 @@
       "title": "Empty-First Page",
       "description": "Arquetipo de primer uso con DataState a nivel página y Empty centrado con CTAs primaria y secundaria.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["page", "data-state", "empty", "button"],
+      "registryDependencies": ["page", "data-state", "empty", "button", "card"],
       "files": [
         { "path": "blocks/empty-first/page.tsx", "type": "registry:page", "target": "app/(app)/projects/page.tsx" }
       ]

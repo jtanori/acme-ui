@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { usePathname } from "next/navigation";
 import {
   Sidebar,
@@ -14,12 +13,10 @@ import {
   SidebarMenuButton,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { User, Settings, LogOut, LayoutDashboard, Users, FileText } from "lucide-react";
+import { LayoutDashboard, Users, FileText } from "lucide-react";
 
 const navItems = [
   { url: "/dashboard", title: "Panel", icon: LayoutDashboard },
@@ -74,15 +71,11 @@ function UserMenu() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
-        <DropdownMenuGroupLabel>Cuenta</DropdownMenuGroupLabel>
+        <DropdownMenuLabel>Cuenta</DropdownMenuLabel>
         <DropdownMenuItem>Ajustes</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>Cerrar sesión</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
-}
-
-function DropdownMenuGroupLabel({ children }: { children: React.ReactNode }) {
-  return <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>;
 }
