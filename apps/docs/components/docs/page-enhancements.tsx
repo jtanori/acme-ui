@@ -14,7 +14,6 @@ import { DataSlotTable } from "./data-slot-table";
 import { InstallCommand } from "./install-command";
 import { DoDont } from "./do-dont";
 import { BlockDemo } from "./block-demo";
-import { BlockInstallCommand } from "./block-install-command";
 import { ComponentDemo } from "@/components/demos";
 
 export function PageEnhancements({ slug }: { slug: string }) {
@@ -121,10 +120,6 @@ export function PageEnhancements({ slug }: { slug: string }) {
         <div>
           <h2 className="mb-2 text-xl font-semibold tracking-tight">Demo interactiva</h2>
           <BlockDemo name={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Instalación y estructura</h2>
-          <BlockInstallCommand block={name} />
         </div>
         <div>
           <h2 className="mb-2 text-xl font-semibold tracking-tight">Contrato</h2>
