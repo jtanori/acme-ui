@@ -2,12 +2,12 @@
   "title": "Bloques",
   "pages": [
     "shell",
-    "crud",
-    "empty-first",
     "dashboard",
+    "crud",
     "master-detail",
     "three-column",
     "settings",
-    "auth"
+    "auth",
+    "empty-first"
   ]
 }

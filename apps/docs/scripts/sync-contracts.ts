@@ -320,11 +320,33 @@ function main() {
   const blockItems = items.filter((i) => i.type === "registry:block");
 
   const componentGroups: Array<{ label: string; names: string[] }> = [
-    { label: "Primitivas", names: ["spinner", "button", "badge", "kbd", "separator", "skeleton", "avatar"] },
-    { label: "Formularios", names: ["input", "textarea", "label", "checkbox", "switch", "select", "form-field"] },
-    { label: "Superficies", names: ["card", "popover", "tooltip", "dialog", "alert-dialog", "sheet", "dropdown-menu", "tabs"] },
-    { label: "Estados & Feedback", names: ["empty", "error-state", "data-state", "sonner"] },
-    { label: "Navegación & Layout", names: ["table", "breadcrumb", "page", "sidebar"] },
+    {
+      label: "Forms & Actions",
+      names: [
+        "button",
+        "spinner",
+        "input",
+        "textarea",
+        "label",
+        "badge",
+        "avatar",
+        "skeleton",
+        "separator",
+        "checkbox",
+        "switch",
+        "kbd",
+        "form-field",
+        "select",
+      ],
+    },
+    {
+      label: "Overlays & Feedback",
+      names: ["popover", "tooltip", "dialog", "alert-dialog", "dropdown-menu", "sheet", "sonner"],
+    },
+    {
+      label: "Data & Navigation",
+      names: ["breadcrumb", "card", "empty", "error-state", "data-state", "table", "tabs", "page", "sidebar"],
+    },
   ];
   assertPageCoverage("components", componentGroups, uiItems.map((item) => item.name));
 
@@ -363,7 +385,7 @@ ${sections.join("\n")}`;
   }
 
   // ── Bloques ──────────────────────────────────────────────────────────────
-  const blockOrder = ["shell", "crud", "empty-first", "dashboard", "master-detail", "three-column", "settings", "auth"];
+  const blockOrder = ["shell", "dashboard", "crud", "master-detail", "three-column", "settings", "auth", "empty-first"];
   assertPageCoverage(
     "blocks",
     [{ names: blockOrder }],
@@ -398,6 +420,94 @@ ${sections.join("\n")}`;
     assertCoverage(name, mdx, contract);
     writeFileSync(join(DOCS_DIR, "content", "docs", "blocks", `${name}.mdx`), mdx);
   }
+
+  // ── Catálogo canónico de navegación (Stitch Group A) ────────────────────
+  const uiTitleByName = new Map(uiItems.map((item) => [item.name, item.title ?? item.name]));
+  const blockTitleByName = new Map(blockItems.map((item) => [item.name, item.title ?? item.name]));
+  const componentSectionMeta: Record<string, { id: string; group: string }> = {
+    "Forms & Actions": { id: "forms-actions", group: "components" },
+    "Overlays & Feedback": { id: "overlays-feedback", group: "components" },
+    "Data & Navigation": { id: "data-navigation", group: "components" },
+  };
+
+  const kitchenSinks = [
+    { name: "foundations", title: "Foundations" },
+    { name: "forms-actions", title: "Forms & Actions" },
+    { name: "overlays", title: "Overlays & Feedback" },
+    { name: "data-navigation", title: "Data & Navigation" },
+  ];
+
+  const catalogSections = [
+    {
+      id: "getting-started",
+      label: "Getting Started",
+      group: "foundations",
+      items: [
+        { name: "getting-started", title: "Getting started", href: "/docs/getting-started" },
+        { name: "installation", title: "Instalación", href: "/docs/installation" },
+        { name: "architecture", title: "Arquitectura", href: "/docs/architecture" },
+      ],
+    },
+    {
+      id: "foundations",
+      label: "Foundations & Tokens",
+      group: "foundations",
+      items: [
+        { name: "tokens", title: "Tokens", href: "/docs/tokens" },
+        { name: "theming", title: "Theming", href: "/docs/theming" },
+        { name: "surfaces", title: "Superficies", href: "/docs/surfaces" },
+        { name: "states", title: "Estados", href: "/docs/states" },
+        { name: "rules", title: "Reglas", href: "/docs/rules" },
+      ],
+    },
+    ...componentGroups.map((group) => {
+      const meta = componentSectionMeta[group.label];
+      if (!meta) {
+        throw new Error(`Missing catalog metadata for component group "${group.label}"`);
+      }
+      return {
+        id: meta.id,
+        label: group.label,
+        group: meta.group,
+        items: group.names.map((name) => ({
+          name,
+          title: uiTitleByName.get(name) ?? name,
+          href: `/docs/components/${name}`,
+        })),
+      };
+    }),
+    {
+      id: "blocks",
+      label: "Bloques SaaS",
+      group: "blocks",
+      items: blockOrder.map((name) => ({
+        name,
+        title: blockTitleByName.get(name) ?? name,
+        href: `/docs/blocks/${name}`,
+      })),
+    },
+    {
+      id: "kitchen-sinks",
+      label: "Kitchen Sinks",
+      group: "kitchen-sink",
+      items: kitchenSinks.map(({ name, title }) => ({
+        name,
+        title,
+        href: `/docs/kitchen-sink/${name}`,
+      })),
+    },
+  ].map((section) => ({ ...section, count: section.items.length }));
+
+  const catalog = {
+    version: 1,
+    sections: catalogSections,
+  };
+  writeFileSync(join(GENERATED_DIR, "catalog.json"), JSON.stringify(catalog, null, 2));
+  console.log(
+    `   catalog.json: ${catalogSections.length} secciones (${catalogSections
+      .map((s) => `${s.label}: ${s.count}`)
+      .join(", ")})`
+  );
 
   console.log(`   MDX: ${uiItems.length} componentes + ${blockOrder.length} bloques`);
   console.log("\n✓ sync-contracts completado");
