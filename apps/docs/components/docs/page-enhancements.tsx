@@ -6,22 +6,15 @@ import { ContrastChecker } from "./contrast-checker";
 import { ZIndexStack } from "./z-index-stack";
 import { SurfaceVisualizer } from "./surface-visualizer";
 import { RuleCatalog } from "./rule-catalog";
-import { ComponentPreview } from "./component-preview";
-import { VariantMatrix } from "./variant-matrix";
-import { StateMatrix } from "./state-matrix";
-import { ContractTable } from "./contract-table";
-import { DataSlotTable } from "./data-slot-table";
-import { DoDont } from "./do-dont";
-import { BlockDemo } from "./block-demo";
 import { ComponentCatalog } from "./component-catalog";
 import { BlockCatalog } from "./block-catalog";
+import { ComponentDetailTabs } from "./detail-tabs";
 import {
   DataNavigationKitchenSink,
   FormsActionsKitchenSink,
   FoundationsKitchenSink,
   OverlaysKitchenSink,
 } from "./kitchen-sink-views";
-import { ComponentDemo } from "@/components/demos";
 
 export function PageEnhancements({ slug }: { slug: string }) {
   if (slug === "tokens") {
@@ -95,62 +88,13 @@ export function PageEnhancements({ slug }: { slug: string }) {
   if (slug.startsWith("components/")) {
     const name = slug.split("/")[1];
     if (!name) return null;
-    return (
-      <section className="mt-8 grid gap-6">
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Vista previa en vivo</h2>
-          <ComponentPreview name={name}>
-            <ComponentDemo name={name} />
-          </ComponentPreview>
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Variantes y tamaños</h2>
-          <VariantMatrix component={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Estados</h2>
-          <StateMatrix component={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Anatomía y slots</h2>
-          <DataSlotTable component={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Contrato de API</h2>
-          <ContractTable component={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Guía de uso</h2>
-          <DoDont
-            do={{
-              title: "Correcto",
-              description: "Usa tokens semánticos y deja que el consumidor pase className (R1, R7).",
-            }}
-            dont={{
-              title: "Incorrecto",
-              description: "No uses hex, colores fijos ni z-index mágicos dentro de componentes.",
-            }}
-          />
-        </div>
-      </section>
-    );
+    return <ComponentDetailTabs name={name} kind="component" />;
   }
 
   if (slug.startsWith("blocks/")) {
     const name = slug.split("/")[1];
     if (!name) return null;
-    return (
-      <section className="mt-8 grid gap-6">
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Demo interactiva</h2>
-          <BlockDemo name={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Contrato</h2>
-          <ContractTable component={name} />
-        </div>
-      </section>
-    );
+    return <ComponentDetailTabs name={name} kind="block" />;
   }
 
   return null;

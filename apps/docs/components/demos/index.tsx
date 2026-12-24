@@ -136,31 +136,101 @@ import {
 
 function SpinnerDemo() {
   return (
-    <div className="flex items-center gap-3 text-sm text-muted-foreground">
-      <Spinner />
-      <span>Cargando datos…</span>
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card p-6">
+        <Spinner className="size-12" />
+        <p className="text-xs text-muted-foreground">Full-page · 48px</p>
+      </div>
+      <div className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-card p-6">
+        <p className="text-sm font-medium">Button loading</p>
+        <div className="flex flex-wrap gap-2">
+          <Button loading>Guardando cambios</Button>
+          <Button variant="outline" loading>
+            Enviando
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          El spinner sustituye al icono y bloquea clicks.
+        </p>
+      </div>
+      <div className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-card p-6">
+        <p className="text-sm font-medium">Inline loading</p>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Spinner className="size-4" />
+          <span>Sincronizando datos…</span>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Acompaña texto sin bloquear la interfaz.
+        </p>
+      </div>
+      <div className="relative flex min-h-32 items-center justify-center overflow-hidden rounded-xl border border-border bg-card p-6">
+        <div className="grid gap-2 text-center">
+          <p className="text-sm font-medium">Overlay loading</p>
+          <p className="text-xs text-muted-foreground">Cargando detalle…</p>
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center bg-background/70 backdrop-blur-sm">
+          <Spinner className="size-6" />
+        </div>
+      </div>
+      <div className="rounded-xl border border-border bg-card p-6 sm:col-span-2">
+        <p className="text-sm font-medium">Table shimmer</p>
+        <div className="mt-3 grid gap-2">
+          {[0, 1, 2, 3].map((row) => (
+            <div key={row} className="grid grid-cols-4 items-center gap-3">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-4 w-16 justify-self-end" />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
 
 function ButtonDemo() {
   const [loading, setLoading] = React.useState(false);
+  const variants = ["default", "destructive", "outline", "secondary", "ghost", "link"] as const;
+  const sizes = ["sm", "default", "lg"] as const;
+
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Button>Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
-      <Button
-        loading={loading}
-        onClick={() => {
-          setLoading(true);
-          setTimeout(() => setLoading(false), 1500);
-        }}
-      >
-        Probar loading
-      </Button>
+    <div className="grid w-full gap-4">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+        <div className="grid min-w-[560px] grid-cols-[7rem_repeat(3,minmax(0,1fr))] items-center gap-2 border-b border-border bg-muted/40 px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <span>Variante</span>
+          <span>sm</span>
+          <span>default</span>
+          <span>lg</span>
+        </div>
+        {variants.map((variant) => (
+          <div
+            key={variant}
+            className="grid min-w-[560px] grid-cols-[7rem_repeat(3,minmax(0,1fr))] items-center gap-2 border-b border-border px-3 py-2 last:border-0"
+          >
+            <span className="font-mono text-xs text-muted-foreground">{variant}</span>
+            {sizes.map((size) => (
+              <Button key={size} variant={variant} size={size} className="w-full">
+                Button
+              </Button>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          loading={loading}
+          onClick={() => {
+            setLoading(true);
+            setTimeout(() => setLoading(false), 1500);
+          }}
+        >
+          Probar loading
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Abrir ajustes">
+          <Settings aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   );
 }
