@@ -15,8 +15,27 @@ npx shadcn@latest add @acme/three-column
 
 ## Estructura
 
+composición de `master-detail` + resources sidebar.
 
+## API
+
+**API adicional:** `renderResources(item | undefined)`.
 
 ## Reglas
 
+reutiliza la selección, búsqueda y estados de `master-detail`.
 
+## Desktop
+
+lista + contenido + resources sidebar en `xl`.
+
+## Mobile/tablet
+
+resources sidebar oculto; el consumidor puede presentarlo mediante `Sheet`.
+
+## Checklist
+
+- [ ] No duplica la lógica de lista/detalle.
+- [ ] Resources recibe el item seleccionado o `undefined`.
+- [ ] No introduce scroll anidado accidental.
+- [ ] En móvil el contenido principal permanece accesible.

@@ -13,6 +13,10 @@ Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en
 npx shadcn@latest add @acme/alert-dialog
 ```
 
+## Superficie
+
+**Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`).
+
 ## API
 
 `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`.
@@ -21,6 +25,12 @@ npx shadcn@latest add @acme/alert-dialog
 
 `data-slot="alert-dialog-*"`. `AlertDialogAction` reutiliza `buttonVariants()` (soporta `variant="destructive"`); `AlertDialogCancel` reutiliza `buttonVariants({ variant: "outline" })` (R12).
 
-## Estados
+## A11y
 
+Emite `role="alertdialog"`. **No** cierra al hacer click fuera (exige decisión explícita). Foco inicial va a `AlertDialogCancel` para acciones destructivas.
 
+## Checklist
+
+- [ ] Click en overlay NO cierra.
+- [ ] `Esc` dispara cancel.
+- [ ] Foco inicial seguro en Cancelar.

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "fs";
 import { join } from "path";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
@@ -16,42 +16,276 @@ export interface ContractInfo {
   surface: string;
   api: string;
   anatomy: string;
-  slots: string[];
+  structure: string;
+  rules: string;
   states: string;
+  a11y: string;
   checklist: string[];
+  slots: string[];
   raw: string;
+  fields: Record<string, string>;
+}
+
+const FIELD_MARKER = /\*\*([^*\n]+?):\*\*/g;
+const METADATA_FIELDS = new Set([
+  "Tipo",
+  "Archivo",
+  "Archivos",
+  "Deps",
+  "RegDeps",
+  "Target",
+]);
+
+function parseFields(raw: string): Record<string, string> {
+  const fields: Record<string, string> = {};
+  let currentKey: string | null = null;
+
+  for (const line of raw.split(/\r?\n/)) {
+    if (/^#{1,6}\s/.test(line.trim())) {
+      currentKey = null;
+      continue;
+    }
+
+    const markers = Array.from(line.matchAll(FIELD_MARKER));
+    if (markers.length > 0 && line.trimStart().startsWith("- ")) {
+      for (let i = 0; i < markers.length; i++) {
+        const marker = markers[i];
+        const key = marker[1].trim();
+        const start = (marker.index ?? 0) + marker[0].length;
+        const end = i + 1 < markers.length ? markers[i + 1].index ?? line.length : line.length;
+        const value = line
+          .slice(start, end)
+          .trim()
+          .replace(/\s*·\s*$/, "")
+          .trim();
+        fields[key] = value;
+        currentKey = key;
+      }
+      continue;
+    }
+
+    if (currentKey && line.trim()) {
+      const continuation = line.replace(/^\s{0,4}/, "");
+      fields[currentKey] = fields[currentKey]
+        ? `${fields[currentKey]}\n${continuation}`
+        : continuation;
+    }
+  }
+
+  return fields;
+}
+
+function extractBacktickValues(value: string): string[] {
+  return Array.from(value.matchAll(/`([^`]+)`/g)).map((match) => match[1]);
+}
+
+function expandBraces(token: string): string[] {
+  const match = /\{([^{}]+)\}/.exec(token);
+  if (!match) return [token];
+  const prefix = token.slice(0, match.index);
+  const suffix = token.slice(match.index + match[0].length);
+  return match[1]
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .flatMap((part) => expandBraces(`${prefix}${part}${suffix}`));
 }
 
 function parseContract(name: string, raw: string): ContractInfo {
-  const get = (regex: RegExp) => raw.match(regex)?.[1]?.trim() ?? "";
-  const type = get(/\*\*Tipo:\*\*\s*`([^`]+)`/) || "registry:ui";
-  const filesRaw = get(/\*\*Archivos?:\*\*\s*(.+)/);
-  const files = Array.from(filesRaw.matchAll(/`([^`]+)`/g)).map((m) => m[1]);
-  const depsRaw = raw.match(/\*\*Deps:\*\*\s*([^\n]+)/)?.[1] ?? "";
-  const deps = Array.from(depsRaw.matchAll(/`([^`]+)`/g)).map((m) => m[1]);
-  const regDepsRaw = raw.match(/\*\*RegDeps:\*\*\s*([^\n]+)/)?.[1] ?? "";
-  const registryDependencies = Array.from(regDepsRaw.matchAll(/`([^`]+)`/g)).map((m) => m[1]);
-  const surface = get(/\*\*Superficie:\*\*\s*(.+)/);
-  const api = get(/\*\*API:\*\*\s*(.+)/);
-  const anatomy = get(/\*\*Anatomía:\*\*\s*(.+)/);
-  const states = get(/\*\*Estados[^:]*:\*\*\s*(.+)/);
-  const slots = Array.from(new Set(Array.from(raw.matchAll(/data-slot="([^"]+)"/g)).map((m) => m[1])));
-  const checklist = Array.from(raw.matchAll(/- \[ \] (.+)/g)).map((m) => m[1].trim());
+  const fields = parseFields(raw);
+  const type = extractBacktickValues(fields["Tipo"] ?? "")[0] ?? "registry:ui";
+  const filesRaw = fields["Archivos"] ?? fields["Archivo"] ?? "";
+  const files = extractBacktickValues(filesRaw).flatMap(expandBraces);
+  const dependencies = extractBacktickValues(fields["Deps"] ?? "");
+  const registryDependencies = extractBacktickValues(fields["RegDeps"] ?? "");
+  const apiEntries = Object.entries(fields).filter(([key]) => /^API(?:\s|$)/.test(key));
+  const api = apiEntries
+    .map(([key, value]) => (key === "API" ? value : `**${key}:** ${value}`))
+    .join("\n\n");
+  const stateEntries = Object.entries(fields).filter(([key]) => /^Estados(?:\s|$)/.test(key));
+  const states = stateEntries.length > 0
+    ? stateEntries
+        .map(([key, value]) => (key === "Estados" ? value : `**${key}:** ${value}`))
+        .join("\n\n")
+    : fields["A11y"] ?? "";
+  const a11y = fields["A11y"] ?? fields["Estados & A11y"] ?? "";
+  const slots = Array.from(
+    new Set(Array.from(raw.matchAll(/data-slot="([^"]+)"/g)).map((match) => match[1]))
+  );
+  const checklist = Array.from(raw.matchAll(/^\s*-\s*\[\s*\]\s+(.+)$/gm)).map((match) =>
+    match[1].trim()
+  );
 
   return {
     name,
     type,
     files,
-    dependencies: deps,
+    dependencies,
     registryDependencies,
-    surface,
+    surface: fields["Superficie"] ?? "",
     api,
-    anatomy,
-    slots,
+    anatomy: fields["Anatomía"] ?? "",
+    structure: fields["Estructura"] ?? "",
+    rules: fields["Reglas"] ?? "",
     states,
+    a11y,
     checklist,
+    slots,
     raw,
+    fields,
   };
+}
+
+interface RequiredContent {
+  label: string;
+  value: string;
+}
+
+function normalizeMarkdown(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+function hasRawHtml(markdown: string): boolean {
+  const withoutCode = markdown
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`[^`\n]*`/g, "");
+  return /<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/.test(withoutCode)
+    || /<!--[\s\S]*?-->/.test(withoutCode);
+}
+
+function renderSection(heading: string, value: string): string {
+  const content = value.trim();
+  if (!content) return "";
+  return `## ${heading}\n\n${content}\n`;
+}
+
+function collectRenderedSections(
+  contract: ContractInfo,
+  kind: "component" | "block",
+  checklist: string[]
+): string[] {
+  const sections: string[] = [];
+
+  const push = (heading: string, value: string) => {
+    const content = value.trim();
+    if (!content) return;
+    sections.push(renderSection(heading, content));
+  };
+
+  if (kind === "component") {
+    if (contract.fields["Superficie"]) push("Superficie", contract.fields["Superficie"]);
+    if (contract.api) push("API", contract.api);
+    if (contract.anatomy) push("Anatomía", contract.anatomy);
+    if (contract.fields["Estados & A11y"]) {
+      push("Estados & A11y", contract.fields["Estados & A11y"]);
+    } else if (contract.fields["A11y"]) {
+      push("A11y", contract.fields["A11y"]);
+    } else if (contract.fields["Estados"]) {
+      push("Estados", contract.fields["Estados"]);
+    }
+    if (contract.rules) push("Reglas", contract.rules);
+  } else {
+    if (contract.structure) push("Estructura", contract.structure);
+    if (contract.api) push("API", contract.api);
+    if (contract.rules) push("Reglas", contract.rules);
+    if (contract.fields["Estados & A11y"]) {
+      push("Estados & A11y", contract.fields["Estados & A11y"]);
+    } else if (contract.fields["A11y"]) {
+      push("A11y", contract.fields["A11y"]);
+    } else if (contract.fields["Estados"]) {
+      push("Estados", contract.fields["Estados"]);
+    }
+  }
+
+  const canonicalKeys = new Set([
+    ...METADATA_FIELDS,
+    "Superficie",
+    "API",
+    "Anatomía",
+    "Estados & A11y",
+    "A11y",
+    "Estados",
+    "Reglas",
+    "Estructura",
+    "Checklist",
+  ]);
+
+  for (const [key, value] of Object.entries(contract.fields)) {
+    if (canonicalKeys.has(key) || /^API(?:\s|$)/.test(key)) continue;
+    push(key, value);
+  }
+
+  if (checklist.length > 0) {
+    push("Checklist", checklist.map((item) => `- [ ] ${item}`).join("\n"));
+  }
+
+  return sections;
+}
+
+function assertCoverage(name: string, mdx: string, contract: ContractInfo) {
+  const lines = mdx.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const headingMatch = /^##\s+(.+)$/.exec(lines[i]);
+    if (!headingMatch) continue;
+    let hasContent = false;
+    for (let j = i + 1; j < lines.length; j++) {
+      const next = lines[j].trim();
+      if (!next) continue;
+      if (/^#{1,6}\s/.test(next)) break;
+      hasContent = true;
+      break;
+    }
+    if (!hasContent) {
+      throw new Error(`Empty section "## ${headingMatch[1]}" in generated MDX for ${name}`);
+    }
+  }
+
+  const expected: RequiredContent[] = [];
+  for (const [key, value] of Object.entries(contract.fields)) {
+    if (METADATA_FIELDS.has(key) || key === "Checklist") continue;
+    if (value.trim()) expected.push({ label: key, value });
+  }
+  if (contract.checklist.length > 0) {
+    expected.push({
+      label: "Checklist",
+      value: contract.checklist.map((item) => `- [ ] ${item}`).join("\n"),
+    });
+  }
+
+  const normalizedMdx = normalizeMarkdown(mdx);
+  for (const { label, value } of expected) {
+    const normalizedValue = normalizeMarkdown(value);
+    if (normalizedValue && !normalizedMdx.includes(normalizedValue)) {
+      throw new Error(`Contract field "${label}" was not rendered in MDX for ${name}`);
+    }
+  }
+
+  if (/^\s*import\s/m.test(mdx) || /<Tabs\b/.test(mdx) || mdx.includes("registry.acme.dev")) {
+    throw new Error(`Generated MDX for ${name} is not pure marked-compatible Markdown`);
+  }
+  if (hasRawHtml(mdx)) {
+    throw new Error(`Generated MDX for ${name} contains raw HTML outside code spans/blocks`);
+  }
+}
+
+function assertPageCoverage(
+  kind: "components" | "blocks",
+  groups: Array<{ label?: string; names: string[] }>,
+  registryNames: string[]
+) {
+  const groupedNames = groups.flatMap((group) => group.names);
+  const counts = new Map<string, number>();
+  for (const name of groupedNames) counts.set(name, (counts.get(name) ?? 0) + 1);
+  const duplicates = [...counts.entries()].filter(([, count]) => count > 1).map(([name]) => name);
+  const missing = registryNames.filter((name) => !counts.has(name));
+  const unknown = groupedNames.filter((name) => !registryNames.includes(name));
+  if (duplicates.length || missing.length || unknown.length) {
+    throw new Error(
+      `${kind} meta coverage mismatch — missing: [${missing.join(", ")}], unknown: [${unknown.join(
+        ", "
+      )}], duplicates: [${duplicates.join(", ")}]`
+    );
+  }
 }
 
 function main() {
@@ -67,15 +301,20 @@ function main() {
     contracts[name] = parseContract(name, raw);
   }
 
-  writeFileSync(
-    join(GENERATED_DIR, "contracts.json"),
-    JSON.stringify(contracts, null, 2)
-  );
+  writeFileSync(join(GENERATED_DIR, "contracts.json"), JSON.stringify(contracts, null, 2));
   console.log(`   contracts.json: ${Object.keys(contracts).length} contratos`);
 
   // ── Generar meta.json de componentes y bloques ──────────────────────────
   const regJson = JSON.parse(readFileSync(join(REGISTRY_DIR, "registry.json"), "utf-8"));
-  const items = regJson.items as Array<{ name: string; type: string; title?: string; description?: string; registryDependencies?: string[]; dependencies?: string[]; files: Array<{ path: string; target?: string; type: string }> }>;
+  const items = regJson.items as Array<{
+    name: string;
+    type: string;
+    title?: string;
+    description?: string;
+    registryDependencies?: string[];
+    dependencies?: string[];
+    files: Array<{ path: string; target?: string; type: string }>;
+  }>;
 
   const uiItems = items.filter((i) => i.type === "registry:ui");
   const blockItems = items.filter((i) => i.type === "registry:block");
@@ -87,8 +326,9 @@ function main() {
     { label: "Estados & Feedback", names: ["empty", "error-state", "data-state", "sonner"] },
     { label: "Navegación & Layout", names: ["table", "breadcrumb", "page", "sidebar"] },
   ];
+  assertPageCoverage("components", componentGroups, uiItems.map((item) => item.name));
 
-  const compPages: string[] = ["---Primitivas---"];
+  const compPages: string[] = [];
   for (const group of componentGroups) {
     compPages.push(`---${group.label}---`, ...group.names);
   }
@@ -101,6 +341,7 @@ function main() {
   // Generar las 30 páginas MDX de componentes
   for (const item of uiItems) {
     const contract = contracts[item.name];
+    const sections = collectRenderedSections(contract, "component", contract?.checklist ?? []);
     const mdx = `---
 title: ${item.name}
 description: ${item.description ?? ""}
@@ -116,26 +357,18 @@ ${item.description ?? ""}
 npx shadcn@latest add @acme/${item.name}
 \`\`\`
 
-## API
-
-${contract?.api ?? "Ver contrato en `packages/registry/contracts/" + item.name + ".md`."}
-
-## Anatomía
-
-${contract?.anatomy ?? "Consulta el contrato y los data-slots listados abajo."}
-
-## Estados
-
-${contract?.states ?? "Estados declarativos vía atributos ARIA y data-*."}
-`;
-    writeFileSync(
-      join(DOCS_DIR, "content", "docs", "components", `${item.name}.mdx`),
-      mdx
-    );
+${sections.join("\n")}`;
+    assertCoverage(item.name, mdx, contract);
+    writeFileSync(join(DOCS_DIR, "content", "docs", "components", `${item.name}.mdx`), mdx);
   }
 
   // ── Bloques ──────────────────────────────────────────────────────────────
   const blockOrder = ["shell", "crud", "empty-first", "dashboard", "master-detail", "three-column", "settings", "auth"];
+  assertPageCoverage(
+    "blocks",
+    [{ names: blockOrder }],
+    blockItems.map((item) => item.name)
+  );
   mkdirSync(join(DOCS_DIR, "content", "docs", "blocks"), { recursive: true });
   writeFileSync(
     join(DOCS_DIR, "content", "docs", "blocks", "meta.json"),
@@ -145,6 +378,7 @@ ${contract?.states ?? "Estados declarativos vía atributos ARIA y data-*."}
   for (const name of blockOrder) {
     const item = blockItems.find((i) => i.name === name);
     const contract = contracts[name];
+    const sections = collectRenderedSections(contract, "block", contract?.checklist ?? []);
     const mdx = `---
 title: ${name}
 description: ${item?.description ?? ""}
@@ -160,14 +394,8 @@ ${item?.description ?? ""}
 npx shadcn@latest add @acme/${name}
 \`\`\`
 
-## Estructura
-
-${contract?.anatomy ?? ""}
-
-## Reglas
-
-${contract?.states ?? ""}
-`;
+${sections.join("\n")}`;
+    assertCoverage(name, mdx, contract);
     writeFileSync(join(DOCS_DIR, "content", "docs", "blocks", `${name}.mdx`), mdx);
   }
 

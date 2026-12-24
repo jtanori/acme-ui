@@ -13,14 +13,21 @@ Superficie de contenido Nivel 1 con variante interactive y slot de acción en he
 npx shadcn@latest add @acme/card
 ```
 
+## Superficie
+
+**Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).
+
 ## API
 
 `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).
+- `variant`: `default` | `interactive` (hover: `border-foreground/15 shadow-md`, `focus-visible:ring-[3px]`).
 
 ## Anatomía
 
 `data-slot="card"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.
 
-## Estados
+## Checklist
 
-
+- [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).
+- [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.
+- [ ] Radio exterior `rounded-xl` > contenido `rounded-md`.

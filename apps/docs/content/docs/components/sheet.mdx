@@ -13,6 +13,10 @@ Panel lateral/inferior Nivel 3 para filtros, detalles en móvil y formularios se
 npx shadcn@latest add @acme/sheet
 ```
 
+## Superficie
+
+**Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` + Panel `z-(--z-modal) bg-card border shadow-lg`.
+
 ## API
 
 `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: "right" | "left" | "top" | "bottom"`, default `"right"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.
@@ -20,7 +24,16 @@ npx shadcn@latest add @acme/sheet
 ## Anatomía
 
 `data-slot="sheet-overlay"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.
+- `side="right"`: `inset-y-0 right-0 h-full w-3/4 max-w-sm border-l [--slide-x:100%]`
+- `side="left"`: `inset-y-0 left-0 h-full w-3/4 max-w-sm border-r [--slide-x:-100%]`
+- `side="top"` / `"bottom"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`
 
-## Estados
+## Estados & A11y
 
 Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.
+
+## Checklist
+
+- [ ] Los 4 `side` animan desde su borde.
+- [ ] Scroll interno limpio cuando el contenido excede el viewport.
+- [ ] Funciona en móvil sin overflow horizontal.
