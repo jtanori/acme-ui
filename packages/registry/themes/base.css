@@ -1,127 +1,185 @@
 /* ============================================================
-   CAPA 1 · PRIMITIVOS (copia de referencia)
-   ⚠️ Los componentes nunca usan estos valores directamente.
+   CAPA 1 · PRIMITIVOS — Stitch Grupo A (Light + Dark)
+   Escala neutra + acentos cromáticos en OKLCH.
+   ⚠️ PROHIBIDO usar estos tokens directamente en componentes.
    ============================================================ */
 :root {
-  --neutral-0: oklch(1 0 0);
-  --neutral-50: oklch(0.985 0 0);
-  --neutral-100: oklch(0.970 0 0);
-  --neutral-200: oklch(0.922 0 0);
-  --neutral-300: oklch(0.870 0 0);
-  --neutral-400: oklch(0.708 0 0);
-  --neutral-500: oklch(0.556 0 0);
-  --neutral-600: oklch(0.439 0 0);
-  --neutral-700: oklch(0.371 0 0);
-  --neutral-800: oklch(0.269 0 0);
-  --neutral-900: oklch(0.205 0 0);
-  --neutral-950: oklch(0.145 0 0);
+  /* Neutros (ordenados por luminosidad) */
+  --neutral-0:   oklch(1.0000 0.0000 89.88);   /* #FFFFFF */
+  --neutral-50:  oklch(0.9906 0.0017 247.84);  /* #FBFCFD */
+  --neutral-100: oklch(0.9605 0.0046 258.32);  /* #F0F2F5 */
+  --neutral-200: oklch(0.9488 0.0099 267.36);  /* #EBEEF5 */
+  --neutral-300: oklch(0.9003 0.0101 267.35);  /* #DBDEE5 */
+  --neutral-400: oklch(0.6494 0.0206 265.91);  /* #898F9C */
+  --neutral-500: oklch(0.4996 0.0201 267.61);  /* #5E636F */
+  --neutral-600: oklch(0.2690 0.0155 269.10);  /* #23262E */
+  --neutral-700: oklch(0.2391 0.0248 263.93);  /* #191F2B */
+  --neutral-800: oklch(0.2213 0.0192 262.09);  /* #161B24 */
+  --neutral-850: oklch(0.2003 0.0148 266.83);  /* #13161D */
+  --neutral-900: oklch(0.1786 0.0217 267.38);  /* #0D111B */
+  --neutral-925: oklch(0.1590 0.0183 263.71);  /* #090D15 */
+  --neutral-950: oklch(0.1218 0.0139 262.51);  /* #04060B */
 
-  --red-500: oklch(0.637 0.237 25.331);
-  --red-600: oklch(0.577 0.245 27.325);
-  --amber-400: oklch(0.828 0.189 84.429);
-  --amber-500: oklch(0.769 0.188 70.08);
-  --green-500: oklch(0.723 0.219 149.579);
-  --green-600: oklch(0.627 0.194 149.214);
-  --blue-500: oklch(0.623 0.214 259.815);
-  --blue-600: oklch(0.546 0.245 262.881);
-  --indigo-500: oklch(0.585 0.233 277.117);
-  --indigo-600: oklch(0.511 0.262 276.966);
+  /* Acentos Stitch Grupo A */
+  --blue-50:    oklch(0.9396 0.0200 267.29);   /* #E5EBF9 */
+  --blue-500:   oklch(0.6351 0.1951 263.85);   /* #4B82FF */
+  --blue-600:   oklch(0.5490 0.2202 265.11);   /* #3061EF */
+  --red-500:    oklch(0.5494 0.1993 25.12);    /* #CC272E */
+  --red-600:    oklch(0.5800 0.2202 24.96);    /* #DF202E */
+  --amber-400:  oklch(0.7000 0.1482 74.14);    /* #D48E00 */
+  --amber-500:  oklch(0.7211 0.1536 73.01);    /* #DE9300 */
+  --green-500:  oklch(0.5810 0.1608 144.97);   /* #299236 */
+  --green-600:  oklch(0.5295 0.1598 145.00);   /* #118226 */
+  --info-500:   oklch(0.6074 0.1504 244.22);   /* #0089D5 */
+  --info-600:   oklch(0.5380 0.1375 245.71);   /* #0073B8 */
+  --indigo-500: oklch(0.6801 0.1583 276.93);   /* #818CF8 */
+  --indigo-600: oklch(0.5854 0.2041 277.12);   /* #6366F1 */
+  --violet-500: oklch(0.6980 0.1759 293.70);   /* #A584FF */
+  --violet-600: oklch(0.5507 0.2198 292.95);   /* #7C49E3 */
 
-  --radius: 0.625rem;
+  /* Radio base — TODO el sistema deriva de este número */
+  --radius: 0.625rem; /* 10px → sm 6 / md 8 / lg 10 / xl 14 */
 }
 
 /* ============================================================
-   CAPA 2 · TOKENS SEMÁNTICOS — Light
+   CAPA 2 · TOKENS SEMÁNTICOS — Tema Light (default)
+   Contrato: todo token de superficie lleva su par -foreground.
    ============================================================ */
 :root {
-  --background: var(--neutral-0);
-  --foreground: var(--neutral-950);
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
+
   --card: var(--neutral-0);
-  --card-foreground: var(--neutral-950);
+  --card-foreground: var(--neutral-900);
+
   --popover: var(--neutral-0);
-  --popover-foreground: var(--neutral-950);
-  --primary: var(--neutral-900);
-  --primary-foreground: var(--neutral-50);
-  --secondary: var(--neutral-100);
+  --popover-foreground: var(--neutral-900);
+
+  --primary: var(--blue-600);
+  --primary-foreground: var(--neutral-0);
+
+  --secondary: var(--neutral-200);
   --secondary-foreground: var(--neutral-900);
+
   --muted: var(--neutral-100);
-  --muted-foreground: var(--neutral-600);
+  --muted-foreground: var(--neutral-500);
+
   --accent: var(--neutral-100);
   --accent-foreground: var(--neutral-900);
+
+  /* Estado destructivo */
   --destructive: var(--red-600);
-  --destructive-foreground: var(--neutral-50);
+  --destructive-foreground: var(--neutral-0);
+
+  /* Extensión: semántica de estado completa */
   --success: var(--green-600);
-  --success-foreground: var(--neutral-950);
+  --success-foreground: var(--neutral-0);
+
   --warning: var(--amber-500);
-  --warning-foreground: var(--neutral-950);
-  --info: var(--blue-600);
+  --warning-foreground: var(--neutral-900);
+
+  --info: var(--info-600);
   --info-foreground: var(--neutral-0);
-  --border: var(--neutral-200);
-  --input: var(--neutral-200);
-  --ring: var(--neutral-400);
+
+  /* Estructurales */
+  --border: var(--neutral-300);
+  --input: var(--neutral-300);
+  --ring: var(--blue-600);
+  --hover: var(--blue-50);
+
+  /* Gradiente de marca Stitch Grupo A (usado por la landing) */
+  --gradient-brand-from: var(--blue-600);
+  --gradient-brand-via: var(--indigo-600);
+  --gradient-brand-to: var(--violet-600);
+
+  /* Gráficas (5 categóricos, separados en la rueda de tono) */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.600 0.118 184.704);
   --chart-3: oklch(0.398 0.070 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: var(--neutral-50);
-  --sidebar-foreground: var(--neutral-950);
-  --sidebar-primary: var(--neutral-900);
-  --sidebar-primary-foreground: var(--neutral-50);
+
+  /* Shell / Sidebar */
+  --sidebar: var(--neutral-0);
+  --sidebar-foreground: var(--neutral-900);
+  --sidebar-primary: var(--blue-600);
+  --sidebar-primary-foreground: var(--neutral-0);
   --sidebar-accent: var(--neutral-100);
   --sidebar-accent-foreground: var(--neutral-900);
-  --sidebar-border: var(--neutral-200);
-  --sidebar-ring: var(--neutral-400);
+  --sidebar-border: var(--neutral-300);
+  --sidebar-ring: var(--blue-600);
+
+  /* Layout del shell */
   --sidebar-width: 16rem;
   --sidebar-width-icon: 3.5rem;
 }
 
 /* ============================================================
-   CAPA 2 · Tema Dark
+   CAPA 2 · Tema Dark — mismos nombres, nuevos valores
    ============================================================ */
 .dark {
   --background: var(--neutral-950);
-  --foreground: var(--neutral-50);
-  --card: var(--neutral-900);
-  --card-foreground: var(--neutral-50);
-  --popover: var(--neutral-900);
-  --popover-foreground: var(--neutral-50);
-  --primary: var(--neutral-50);
-  --primary-foreground: var(--neutral-900);
+  --foreground: var(--neutral-100);
+
+  --card: var(--neutral-925);
+  --card-foreground: var(--neutral-100);
+
+  --popover: var(--neutral-925);
+  --popover-foreground: var(--neutral-100);
+
+  /* R5: #4B82FF sobre foreground oscuro (#04060B) = ~5.96:1 (no blanco) */
+  --primary: var(--blue-500);
+  --primary-foreground: var(--neutral-950);
+
   --secondary: var(--neutral-800);
-  --secondary-foreground: var(--neutral-50);
-  --muted: var(--neutral-800);
+  --secondary-foreground: var(--neutral-100);
+
+  --muted: var(--neutral-850);
   --muted-foreground: var(--neutral-400);
-  --accent: var(--neutral-800);
-  --accent-foreground: var(--neutral-50);
+
+  --accent: var(--neutral-850);
+  --accent-foreground: var(--neutral-100);
+
   --destructive: var(--red-500);
-  --destructive-foreground: var(--neutral-950);
+  --destructive-foreground: var(--neutral-0);
+
   --success: var(--green-500);
   --success-foreground: var(--neutral-950);
+
   --warning: var(--amber-400);
   --warning-foreground: var(--neutral-950);
-  --info: var(--blue-500);
+
+  --info: var(--info-500);
   --info-foreground: var(--neutral-950);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: var(--neutral-500);
+
+  /* Bordes con ALPHA en dark (R14): alpha calibrado ~#23262E sobre #04060B */
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.12);
+  --ring: var(--blue-500);
+  --hover: var(--neutral-700);
+
+  --gradient-brand-from: var(--blue-500);
+  --gradient-brand-via: var(--indigo-500);
+  --gradient-brand-to: var(--violet-500);
+
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.170 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: var(--neutral-900);
-  --sidebar-foreground: var(--neutral-50);
-  --sidebar-primary: var(--neutral-50);
-  --sidebar-primary-foreground: var(--neutral-900);
-  --sidebar-accent: var(--neutral-800);
-  --sidebar-accent-foreground: var(--neutral-50);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: var(--neutral-500);
+
+  --sidebar: var(--neutral-925);
+  --sidebar-foreground: var(--neutral-100);
+  --sidebar-primary: var(--blue-500);
+  --sidebar-primary-foreground: var(--neutral-950);
+  --sidebar-accent: var(--neutral-850);
+  --sidebar-accent-foreground: var(--neutral-100);
+  --sidebar-border: oklch(1 0 0 / 0.12);
+  --sidebar-ring: var(--blue-500);
 }
 
 /* ============================================================
-   ELEVACIÓN
+   ELEVACIÓN — sombras por tema
    ============================================================ */
 :root {
   --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.05), 0 1px 3px 0 oklch(0 0 0 / 0.04);
@@ -130,6 +188,7 @@
   --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.12), 0 8px 10px -6px oklch(0 0 0 / 0.06);
 }
 .dark {
+  /* En dark las sombras se vuelven negras y densas (GitHub style) */
   --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.4);
   --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.5), 0 2px 4px -2px oklch(0 0 0 / 0.4);
   --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.6), 0 4px 6px -4px oklch(0 0 0 / 0.5);
@@ -138,6 +197,7 @@
 
 /* ============================================================
    GLUE · Mapeo a utilidades Tailwind v4
+   `inline` permite modificadores de opacidad: bg-primary/10
    ============================================================ */
 @theme inline {
   --color-background: var(--background);
@@ -165,6 +225,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-hover: var(--hover);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -179,22 +240,27 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Radios derivados del base — escala coherente automática */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  /* Tipografía */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular,
     Menlo, Consolas, monospace;
 
+  /* Motion */
   --duration-fast: 100ms;
   --duration-base: 150ms;
   --duration-slow: 250ms;
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /* Z-index — tiers para el sistema de Surfaces.
+     Regla: dropdown/popover SIEMPRE por encima de modal. */
   --z-sticky: 10;
   --z-header: 20;
   --z-overlay: 40;
@@ -203,23 +269,26 @@
   --z-toast: 70;
   --z-tooltip: 80;
 
+  /* Sombras */
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
 }
 
-/* MOTION */
+/* MOTION — keyframes para data-state */
 @theme {
   --animate-fade-in: fade-in var(--duration-base) var(--ease-default);
   --animate-fade-out: fade-out var(--duration-base) var(--ease-default);
   --animate-scale-in: scale-in var(--duration-slow) var(--ease-out-expo);
   --animate-scale-out: scale-out var(--duration-base) var(--ease-default);
+
+  /* Slide parametrizado para Sheet (4 direcciones, var() resuelta en uso) */
   --animate-slide-in: slide-in var(--duration-slow) var(--ease-out-expo);
   --animate-slide-out: slide-out var(--duration-base) var(--ease-default);
 
-  @keyframes fade-in { from { opacity: 0; } }
-  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes fade-in  { from { opacity: 0; } }
+  @keyframes fade-out { to   { opacity: 0; } }
   @keyframes scale-in {
     from { opacity: 0; transform: scale(0.95); }
   }
@@ -241,9 +310,12 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  /* Focus visible consistente en todo el sistema */
   :focus-visible {
     @apply outline-[3px] outline-ring/50 outline-offset-2;
   }
+
+  /* Accesibilidad de motion — aplica a todo el sistema */
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
       animation-duration: 0.01ms !important;
