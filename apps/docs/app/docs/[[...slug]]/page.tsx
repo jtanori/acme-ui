@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 import { marked } from "marked";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
+import { InstallCommand } from "@/components/docs/install-command";
+import { BlockInstallCommand } from "@/components/docs/block-install-command";
 import { canonicalizeRegistryUrls } from "@/lib/config";
 
 const CONTENT_DIR = join(process.cwd(), "content/docs");
@@ -30,6 +32,25 @@ function parseFrontmatter(raw: string): { frontMatter: Record<string, unknown>; 
   return { frontMatter, content };
 }
 
+function stripLeadingHeadingAndDescription(content: string, description?: string): string {
+  let body = content.trimStart();
+
+  // The page header is the single canonical H1; drop the duplicated leading H1
+  // from the Markdown body.
+  body = body.replace(/^#\s+[^\n]*\n+/, "");
+
+  // Drop a leading paragraph that merely repeats the frontmatter description.
+  if (description) {
+    const normalizedDescription = description.replace(/\s+/g, " ").trim();
+    const paragraphMatch = body.match(/^([^\n]+)\n*/);
+    if (paragraphMatch && paragraphMatch[1].replace(/\s+/g, " ").trim() === normalizedDescription) {
+      body = body.slice(paragraphMatch[0].length);
+    }
+  }
+
+  return body;
+}
+
 export default async function DocPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const resolvedParams = await params;
   const slug = resolvedParams?.slug ?? [];
@@ -49,18 +70,45 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   }
 
   const { frontMatter, content } = parseFrontmatter(raw);
-  const html = marked(canonicalizeRegistryUrls(content as string));
-
   const title =
     frontMatter && typeof frontMatter.title === "string"
       ? frontMatter.title
       : "Untitled";
+  const description =
+    frontMatter && typeof frontMatter.description === "string"
+      ? frontMatter.description
+      : undefined;
+
+  const isComponent = slug[0] === "components" && slug.length > 1;
+  const isBlock = slug[0] === "blocks" && slug.length > 1;
+  const body = isComponent || isBlock
+    ? null
+    : marked(canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description)));
 
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
-      <h1 className="text-2xl font-bold tracking-tight mb-4">{title}</h1>
-      <div className="markdown-body" dangerouslySetInnerHTML={{ __html: html }} />
-      <PageEnhancements slug={slugPath} />
+      <header className="mb-6 border-b border-border pb-4">
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+        {description && (
+          <p className="mt-2 text-muted-foreground">{description}</p>
+        )}
+      </header>
+      {isComponent ? (
+        <>
+          <InstallCommand item={slug[1]} />
+          <PageEnhancements slug={slugPath} />
+        </>
+      ) : isBlock ? (
+        <>
+          <BlockInstallCommand block={slug[1]} />
+          <PageEnhancements slug={slugPath} />
+        </>
+      ) : (
+        <>
+          <div className="markdown-body" dangerouslySetInnerHTML={{ __html: body ?? "" }} />
+          <PageEnhancements slug={slugPath} />
+        </>
+      )}
     </article>
   );
 }

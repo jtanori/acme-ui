@@ -117,6 +117,8 @@ try {
     const html = await res.text();
     check(`GET ${route} -> 200`, res.status === 200, `got ${res.status}`);
     check(`GET ${route} contains "${needle}"`, html.includes(needle));
+    const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+    check(`GET ${route} renders exactly one <h1>`, h1Count === 1, `got ${h1Count}`);
   }
 
   const healthRes = await fetch(`${base}/api/health`);
