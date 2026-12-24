@@ -3,25 +3,12 @@ title: Bloques
 description: Catálogo de los 8 arquetipos de página.
 ---
 
-# Bloques / Arquetipos
+Explora el catálogo interactivo de los 8 bloques de aplicación SaaS. Cada tarjeta enlaza a la página real del bloque (`/docs/blocks/<nombre>`), con demo interactiva, instalación, estructura y contrato.
 
-Composición completa de componentes con estados y routing incluidos.
+Los bloques reales del registry son `shell`, `dashboard`, `crud`, `master-detail`, `three-column`, `settings`, `auth` y `empty-first`. Componen componentes con su máquina de estados completa (`pending > error > empty > success`, R28).
 
-| Block | Descripción |
-|---|---|
-| `shell` | Sidebar colapsable + header sticky + breadcrumbs |
-| `dashboard` | Grid de KPIs, gráficos y actividad |
-| `crud` | Tabla con filtros, selección, bulk bar y AlertDialog |
-| `master-detail` | Lista con búsqueda y panel de detalle |
-| `three-column` | Master-detail con sidebar de recursos |
-| `settings` | Configuración con SaveBar y zona de peligro |
-| `auth` | Login, registro y onboarding multi-paso |
-| `empty-first` | Primer uso con CTA de creación |
-
-Instala un block con:
+Instala un bloque con:
 
 ```bash
-npx shadcn@latest add @acme/<block>
+npx shadcn@latest add @acme/<bloque>
 ```
-
-Los blocks arrastran toda su máquina de estados (R28).

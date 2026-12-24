@@ -11,9 +11,10 @@ import { VariantMatrix } from "./variant-matrix";
 import { StateMatrix } from "./state-matrix";
 import { ContractTable } from "./contract-table";
 import { DataSlotTable } from "./data-slot-table";
-import { InstallCommand } from "./install-command";
 import { DoDont } from "./do-dont";
 import { BlockDemo } from "./block-demo";
+import { ComponentCatalog } from "./component-catalog";
+import { BlockCatalog } from "./block-catalog";
 import { ComponentDemo } from "@/components/demos";
 
 export function PageEnhancements({ slug }: { slug: string }) {
@@ -57,6 +58,14 @@ export function PageEnhancements({ slug }: { slug: string }) {
         </div>
       </section>
     );
+  }
+
+  if (slug === "components") {
+    return <ComponentCatalog />;
+  }
+
+  if (slug === "blocks") {
+    return <BlockCatalog />;
   }
 
   if (slug === "rules") {

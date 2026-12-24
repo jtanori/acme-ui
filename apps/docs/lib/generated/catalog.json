@@ -65,72 +65,130 @@
         {
           "name": "button",
           "title": "Button",
-          "href": "/docs/components/button"
+          "description": "Botón con 6 variantes, 4 tamaños, polimorfismo asChild y estado loading integrado.",
+          "href": "/docs/components/button",
+          "registryDependencies": [
+            "utils",
+            "spinner"
+          ]
         },
         {
           "name": "spinner",
           "title": "Spinner",
-          "href": "/docs/components/spinner"
+          "description": "Indicador de carga animado en SVG.",
+          "href": "/docs/components/spinner",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "input",
           "title": "Input",
-          "href": "/docs/components/input"
+          "description": "Campo de texto de una línea con validación declarativa vía aria-invalid.",
+          "href": "/docs/components/input",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "textarea",
           "title": "Textarea",
-          "href": "/docs/components/textarea"
+          "description": "Campo de texto multilínea con auto-sizing opcional y validación vía aria-invalid.",
+          "href": "/docs/components/textarea",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "label",
           "title": "Label",
-          "href": "/docs/components/label"
+          "description": "Etiqueta accesible basada en Radix Label.",
+          "href": "/docs/components/label",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "badge",
           "title": "Badge",
-          "href": "/docs/components/badge"
+          "description": "Etiqueta de estado con semántica completa (default, secondary, outline, destructive, success, warning, info).",
+          "href": "/docs/components/badge",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "avatar",
           "title": "Avatar",
-          "href": "/docs/components/avatar"
+          "description": "Imagen de perfil circular con fallback automático.",
+          "href": "/docs/components/avatar",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "skeleton",
           "title": "Skeleton",
-          "href": "/docs/components/skeleton"
+          "description": "Placeholder geométrico para estados pending (R24).",
+          "href": "/docs/components/skeleton",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "separator",
           "title": "Separator",
-          "href": "/docs/components/separator"
+          "description": "Divisor horizontal o vertical accesible.",
+          "href": "/docs/components/separator",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "checkbox",
           "title": "Checkbox",
-          "href": "/docs/components/checkbox"
+          "description": "Casilla de verificación con estado indeterminate y aria-invalid.",
+          "href": "/docs/components/checkbox",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "switch",
           "title": "Switch",
-          "href": "/docs/components/switch"
+          "description": "Interruptor booleano accesible.",
+          "href": "/docs/components/switch",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "kbd",
           "title": "Kbd",
-          "href": "/docs/components/kbd"
+          "description": "Indicador tipográfico de atajos de teclado.",
+          "href": "/docs/components/kbd",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "form-field",
           "title": "FormField",
-          "href": "/docs/components/form-field"
+          "description": "Molécula Label + Control + Message con wiring ARIA automático.",
+          "href": "/docs/components/form-field",
+          "registryDependencies": [
+            "utils",
+            "label"
+          ]
         },
         {
           "name": "select",
           "title": "Select",
-          "href": "/docs/components/select"
+          "description": "Selector desplegable accesible con superficie Nivel 2.",
+          "href": "/docs/components/select",
+          "registryDependencies": [
+            "utils"
+          ]
         }
       ],
       "count": 14
@@ -143,37 +201,66 @@
         {
           "name": "popover",
           "title": "Popover",
-          "href": "/docs/components/popover"
+          "description": "Superficie flotante Nivel 2 con animación scale por data-state.",
+          "href": "/docs/components/popover",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "tooltip",
           "title": "Tooltip",
-          "href": "/docs/components/tooltip"
+          "description": "Superficie flotante Nivel 2 invertida en z-tooltip (80).",
+          "href": "/docs/components/tooltip",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "dialog",
           "title": "Dialog",
-          "href": "/docs/components/dialog"
+          "description": "Modal Nivel 3 con scrim adaptativo desde tokens y centrado vía translate.",
+          "href": "/docs/components/dialog",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "alert-dialog",
           "title": "AlertDialog",
-          "href": "/docs/components/alert-dialog"
+          "description": "Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en cancelar.",
+          "href": "/docs/components/alert-dialog",
+          "registryDependencies": [
+            "utils",
+            "button"
+          ]
         },
         {
           "name": "dropdown-menu",
           "title": "DropdownMenu",
-          "href": "/docs/components/dropdown-menu"
+          "description": "Menú contextual Nivel 2 con items, checkboxes, radios, submenús y variante destructive.",
+          "href": "/docs/components/dropdown-menu",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "sheet",
           "title": "Sheet",
-          "href": "/docs/components/sheet"
+          "description": "Panel lateral/inferior Nivel 3 para filtros, detalles en móvil y formularios secundarios.",
+          "href": "/docs/components/sheet",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "sonner",
           "title": "Toaster (Sonner)",
-          "href": "/docs/components/sonner"
+          "description": "Sistema de notificaciones transitorias tematizado con tokens Nivel 2 en z-toast.",
+          "href": "/docs/components/sonner",
+          "registryDependencies": [
+            "utils"
+          ]
         }
       ],
       "count": 7
@@ -186,47 +273,89 @@
         {
           "name": "breadcrumb",
           "title": "Breadcrumb",
-          "href": "/docs/components/breadcrumb"
+          "description": "Ruta de navegación jerárquica con ellipsis y soporte asChild.",
+          "href": "/docs/components/breadcrumb",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "card",
           "title": "Card",
-          "href": "/docs/components/card"
+          "description": "Superficie de contenido Nivel 1 con variante interactive y slot de acción en header.",
+          "href": "/docs/components/card",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "empty",
           "title": "Empty",
-          "href": "/docs/components/empty"
+          "description": "Familia componible base para todo estado no-content (Empty, ErrorState, NotFound).",
+          "href": "/docs/components/empty",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "error-state",
           "title": "ErrorState",
-          "href": "/docs/components/error-state"
+          "description": "Estado de error compuesto sobre Empty con role=alert y retry obligatorio (R22).",
+          "href": "/docs/components/error-state",
+          "registryDependencies": [
+            "empty",
+            "button"
+          ]
         },
         {
           "name": "data-state",
           "title": "DataState",
-          "href": "/docs/components/data-state"
+          "description": "Orquestador de la máquina de estados pending > error > empty > success (R19).",
+          "href": "/docs/components/data-state",
+          "registryDependencies": [
+            "skeleton",
+            "empty",
+            "error-state"
+          ]
         },
         {
           "name": "table",
           "title": "Table",
-          "href": "/docs/components/table"
+          "description": "Tabla Nivel 1 preparada para las 4 recetas de estado en tbody.",
+          "href": "/docs/components/table",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "tabs",
           "title": "Tabs",
-          "href": "/docs/components/tabs"
+          "description": "Pestañas accesibles con micro-superficie activa.",
+          "href": "/docs/components/tabs",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "page",
           "title": "Page Primitives",
-          "href": "/docs/components/page"
+          "description": "Contenedor y cabecera estandarizada para todos los arquetipos de página.",
+          "href": "/docs/components/page",
+          "registryDependencies": [
+            "utils"
+          ]
         },
         {
           "name": "sidebar",
           "title": "Sidebar",
-          "href": "/docs/components/sidebar"
+          "description": "Navegación lateral colapsable a riel de iconos, persistencia cookie, ⌘B y offcanvas móvil.",
+          "href": "/docs/components/sidebar",
+          "registryDependencies": [
+            "utils",
+            "button",
+            "tooltip",
+            "separator"
+          ]
         }
       ],
       "count": 9
@@ -239,42 +368,113 @@
         {
           "name": "shell",
           "title": "App Shell",
-          "href": "/docs/blocks/shell"
+          "description": "Arquetipo Dashboard/Shell con sidebar colapsable, header sticky con breadcrumbs y regiones de scroll explícitas.",
+          "href": "/docs/blocks/shell",
+          "registryDependencies": [
+            "sidebar",
+            "breadcrumb",
+            "button",
+            "separator",
+            "avatar",
+            "dropdown-menu",
+            "page",
+            "kbd"
+          ]
         },
         {
           "name": "dashboard",
           "title": "Dashboard",
-          "href": "/docs/blocks/dashboard"
+          "description": "Grid de KPIs, gráfico placeholder y actividad reciente con estados sistémicos.",
+          "href": "/docs/blocks/dashboard",
+          "registryDependencies": [
+            "page",
+            "card",
+            "badge",
+            "data-state",
+            "skeleton"
+          ]
         },
         {
           "name": "crud",
           "title": "CRUD Data Grid",
-          "href": "/docs/blocks/crud"
+          "description": "Arquetipo CRUD con filtros en URL, tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
+          "href": "/docs/blocks/crud",
+          "registryDependencies": [
+            "page",
+            "table",
+            "data-state",
+            "button",
+            "input",
+            "dropdown-menu",
+            "alert-dialog",
+            "empty",
+            "badge",
+            "checkbox",
+            "skeleton"
+          ]
         },
         {
           "name": "master-detail",
           "title": "Master Detail",
-          "href": "/docs/blocks/master-detail"
+          "description": "Lista con búsqueda y panel de detalle, con selección controlada y estados completos.",
+          "href": "/docs/blocks/master-detail",
+          "registryDependencies": [
+            "data-state",
+            "skeleton",
+            "empty",
+            "input",
+            "button"
+          ]
         },
         {
           "name": "three-column",
           "title": "Three Column",
-          "href": "/docs/blocks/three-column"
+          "description": "Master-detail con resources sidebar para email, chat, clientes o facturas.",
+          "href": "/docs/blocks/three-column",
+          "registryDependencies": [
+            "master-detail"
+          ]
         },
         {
           "name": "settings",
           "title": "Settings",
-          "href": "/docs/blocks/settings"
+          "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
+          "href": "/docs/blocks/settings",
+          "registryDependencies": [
+            "page",
+            "card",
+            "form-field",
+            "input",
+            "textarea",
+            "button",
+            "alert-dialog"
+          ]
         },
         {
           "name": "auth",
           "title": "Auth and Onboarding",
-          "href": "/docs/blocks/auth"
+          "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
+          "href": "/docs/blocks/auth",
+          "registryDependencies": [
+            "card",
+            "form-field",
+            "input",
+            "button",
+            "separator"
+          ]
         },
         {
           "name": "empty-first",
           "title": "Empty-First Page",
-          "href": "/docs/blocks/empty-first"
+          "description": "Arquetipo de primer uso con DataState a nivel página y Empty centrado con CTAs primaria y secundaria.",
+          "href": "/docs/blocks/empty-first",
+          "registryDependencies": [
+            "page",
+            "data-state",
+            "empty",
+            "button",
+            "card"
+          ]
         }
       ],
       "count": 8
