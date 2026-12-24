@@ -108,7 +108,7 @@ try {
     ["/docs/tokens", "Tabla de tokens semánticos"],
     ["/docs/rules", "Catálogo interactivo"],
     ["/docs/surfaces", "Visualizador de superficies"],
-    ["/docs/components", "Forms & Actions"],
+    ["/docs/components", "Forms &amp; Actions"],
     ["/docs/components/button", "Vista previa en vivo"],
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Demo interactiva"],
