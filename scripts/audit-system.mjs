@@ -16,6 +16,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,7 +31,8 @@ Options:
 }
 
 function parseArgs(argv) {
-  let outArg = process.env.AUDIT_REPORT_PATH || null;
+  const envOut = process.env.AUDIT_REPORT_PATH;
+  let outArg = envOut && envOut.trim() ? envOut : null;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
@@ -38,9 +40,13 @@ function parseArgs(argv) {
       process.exit(0);
     } else if (arg === '--out') {
       if (i + 1 >= argv.length) throw new Error('--out requires a path (or -)');
-      outArg = argv[++i];
+      const value = argv[++i];
+      if (!value) throw new Error('--out requires a non-empty path (or -)');
+      outArg = value;
     } else if (arg.startsWith('--out=')) {
-      outArg = arg.slice('--out='.length);
+      const value = arg.slice('--out='.length);
+      if (!value) throw new Error('--out requires a non-empty path (or -)');
+      outArg = value;
     } else {
       throw new Error(`Unknown argument: ${arg}`);
     }
@@ -56,14 +62,42 @@ function absPath(rel) {
   return path.join(ROOT, rel);
 }
 
+function isRegularFile(rel) {
+  try {
+    return fs.statSync(absPath(rel)).isFile();
+  } catch {
+    return false;
+  }
+}
+
 function readText(rel) {
-  const file = absPath(rel);
-  if (!fs.existsSync(file)) return null;
-  return fs.readFileSync(file, 'utf-8');
+  if (!isRegularFile(rel)) return null;
+  try {
+    return fs.readFileSync(absPath(rel), 'utf-8');
+  } catch {
+    return null;
+  }
 }
 
 function fileExists(rel) {
-  return fs.existsSync(absPath(rel));
+  return isRegularFile(rel);
+}
+
+function stripJsComments(content) {
+  return content
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[^:])\/\/.*$/gm, '$1');
+}
+
+function isTrackedByGit(abs) {
+  const rel = path.relative(ROOT, abs);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return false;
+  try {
+    execFileSync('git', ['ls-files', '--error-unmatch', '--', rel], { cwd: ROOT, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 const checks = [];
@@ -99,20 +133,14 @@ function checkSourceFile(rel, kind, contractContent = '') {
   if (content === null) return { ok: false, reason: 'missing' };
   if (!content.trim()) return { ok: false, reason: 'empty file' };
 
-  const withoutComments = content
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .trim();
+  const withoutComments = stripJsComments(content).trim();
   if (!withoutComments) return { ok: false, reason: 'only comments' };
 
   const hasExport = /\bexport\b/.test(withoutComments);
   if (!hasExport) return { ok: false, reason: 'missing export' };
 
-  const hasPlaceholder = /\b(TODO|FIXME)\b/.test(withoutComments);
-  const hasImplementation = /\breturn\b|=>/.test(withoutComments);
-  if (hasPlaceholder && !hasImplementation) {
-    return { ok: false, reason: 'TODO/FIXME placeholder without implementation' };
+  if (/\b(TODO|FIXME)\b/.test(withoutComments)) {
+    return { ok: false, reason: 'TODO/FIXME placeholder in implementation' };
   }
 
   if ((kind === 'ui' || kind === 'block') && /\bdata-slot\b/.test(contractContent) && !/data-slot=/.test(content)) {
@@ -124,8 +152,9 @@ function checkSourceFile(rel, kind, contractContent = '') {
 
 function parseDemoMap(content, constName) {
   if (!content) return null;
+  const clean = stripJsComments(content);
   const re = new RegExp(`const\\s+${constName}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`);
-  const match = re.exec(content);
+  const match = re.exec(clean);
   if (!match) return null;
   const keys = new Set();
   const keyRe = /(?:^|\n)\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_-]+))\s*:/g;
@@ -134,6 +163,22 @@ function parseDemoMap(content, constName) {
     keys.add(m[1] || m[2] || m[3]);
   }
   return keys;
+}
+
+function collectFiles(dirRel, extensions) {
+  const rootAbs = absPath(dirRel);
+  if (!fs.existsSync(rootAbs) || !fs.statSync(rootAbs).isDirectory()) return [];
+  const out = [];
+  const walk = (dirAbs, prefix) => {
+    for (const entry of fs.readdirSync(dirAbs, { withFileTypes: true })) {
+      const entryAbs = path.join(dirAbs, entry.name);
+      const entryRel = prefix ? `${prefix}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(entryAbs, entryRel);
+      else if (entry.isFile() && extensions.some((ext) => entry.name.endsWith(ext))) out.push(relPath(dirRel, entryRel));
+    }
+  };
+  walk(rootAbs, '');
+  return out;
 }
 
 function registryItemFiles(item) {
@@ -161,12 +206,30 @@ function main() {
     process.exit(1);
   }
 
+  let reportPath = null;
+  if (outArg !== '-') {
+    reportPath = outArg ? path.resolve(process.cwd(), outArg) : path.join(ROOT, 'scripts/audit-report.json');
+    if (fs.existsSync(reportPath)) {
+      const stat = fs.statSync(reportPath);
+      if (!stat.isFile()) {
+        console.error(`Error: report path is not a regular file: ${reportPath}`);
+        process.exit(1);
+      }
+      if (isTrackedByGit(reportPath)) {
+        console.error(`Error: refusing to overwrite a git-tracked file with the audit report: ${path.relative(ROOT, reportPath)}`);
+        process.exit(1);
+      }
+    }
+  }
+
   const report = {
     ui: {},
     blocks: {},
     other: {},
     docsPages: {},
     cssTokens: {},
+    consumerZero: {},
+    deploy: {},
   };
 
   console.log('\n🔍 ACME-UI SYSTEM AUDIT — real repository architecture');
@@ -230,7 +293,8 @@ function main() {
       addCheck('ui', `${name} source:${fileRel}`, result.ok, result.reason);
       return result;
     });
-    const sourceOk = files.length > 0 && sourceResults.every((r) => r.ok);
+    const declaredFilesOk = addCheck('ui', `${name} declared files`, files.length > 0, `${files.length} path(s)`);
+    const sourceOk = declaredFilesOk && files.length > 0 && sourceResults.every((r) => r.ok);
 
     const contractOk = addCheck('ui', `${name} contract`, Boolean(contractContent), contractRel);
     const mdxResult = checkMdx(mdxRel);
@@ -239,6 +303,7 @@ function main() {
     const syncedOk = addCheck('ui', `${name} synced`, fileExists(syncedRel), syncedRel);
 
     report.ui[name] = {
+      declaredFiles: declaredFilesOk,
       files: files.map((f, i) => ({ path: f, ok: sourceResults[i].ok, reason: sourceResults[i].reason })),
       contract: contractOk,
       mdx: mdxOk,
@@ -277,13 +342,15 @@ function main() {
       addCheck('blocks', `${name} file:${fileRel}`, result.ok, result.reason);
       return { path: fileRel, ...result };
     });
-    const filesOk = files.length > 0 && fileResults.every((r) => r.ok);
+    const declaredFilesOk = addCheck('blocks', `${name} declared files`, files.length > 0, `${files.length} path(s)`);
+    const filesOk = declaredFilesOk && files.length > 0 && fileResults.every((r) => r.ok);
     const contractOk = addCheck('blocks', `${name} contract`, Boolean(contractContent), contractRel);
     const mdxResult = checkMdx(mdxRel);
     const mdxOk = addCheck('blocks', `${name} mdx`, mdxResult.ok, mdxResult.reason);
     const demoOk = addCheck('blocks', `${name} demo`, Boolean(blockDemoKeys && blockDemoKeys.has(name)), blockDemosPath);
 
     report.blocks[name] = {
+      declaredFiles: declaredFilesOk,
       files: fileResults,
       contract: contractOk,
       mdx: mdxOk,
@@ -362,6 +429,52 @@ function main() {
   }
 
   // ---------------------------------------------------------------------------
+  // Consumer-zero import boundary
+  // ---------------------------------------------------------------------------
+  printSection('🔒 Consumer-zero import hygiene (docs components/app)');
+  const consumerFiles = [
+    ...collectFiles('apps/docs/components', ['.ts', '.tsx', '.js', '.jsx']),
+    ...collectFiles('apps/docs/app', ['.ts', '.tsx', '.js', '.jsx']),
+  ];
+  const illegalRegistryImports = [];
+  for (const rel of consumerFiles) {
+    const content = readText(rel) || '';
+    if (content.includes('packages/registry')) illegalRegistryImports.push(rel);
+  }
+  const consumerZeroOk = addCheck(
+    'consumer-zero',
+    'docs components/app do not reference packages/registry',
+    illegalRegistryImports.length === 0,
+    illegalRegistryImports.length > 0 ? illegalRegistryImports.join(', ') : `${consumerFiles.length} files scanned`,
+  );
+  report.consumerZero = { scanned: consumerFiles.length, illegalImports: illegalRegistryImports, ok: consumerZeroOk };
+  console.log(`  ${consumerZeroOk ? '✓' : '✗'} ${consumerFiles.length} files scanned; illegal registry references: ${illegalRegistryImports.length}`);
+  for (const rel of illegalRegistryImports) console.log(`    - ${rel}`);
+
+  // ---------------------------------------------------------------------------
+  // Deployment / health prerequisites
+  // ---------------------------------------------------------------------------
+  printSection('🚀 Deployment / health prerequisites');
+  const railwayRaw = readText('railway.json');
+  let railwayParses = false;
+  try {
+    railwayParses = Boolean(railwayRaw && JSON.parse(railwayRaw));
+  } catch {
+    railwayParses = false;
+  }
+  const deployChecks = [
+    ['Dockerfile present', fileExists('Dockerfile')],
+    ['railway.json present and valid JSON', Boolean(railwayRaw) && railwayParses],
+    ['/api/health route present', fileExists('apps/docs/app/api/health/route.ts')],
+    ['docs-sync script present', fileExists('apps/docs/scripts/docs-sync.ts')],
+  ];
+  for (const [label, ok] of deployChecks) {
+    addCheck('deploy', label, ok);
+    report.deploy[label] = Boolean(ok);
+    console.log(`  ${ok ? '✓' : '✗'} ${label}`);
+  }
+
+  // ---------------------------------------------------------------------------
   // Summary + report
   // ---------------------------------------------------------------------------
   const passedChecks = checks.filter((c) => c.ok).length;
@@ -379,8 +492,7 @@ function main() {
   }
   console.log('================================================================\n');
 
-  if (outArg !== '-') {
-    const reportPath = outArg ? path.resolve(process.cwd(), outArg) : path.join(ROOT, 'scripts/audit-report.json');
+  if (reportPath) {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     const payload = {
       generatedAt: new Date().toISOString(),

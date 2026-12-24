@@ -53,7 +53,7 @@ step "dependency audit (documented allow-list)"
 node scripts/audit-gate.mjs
 
 step "system audit"
-node scripts/audit-system.mjs
+node scripts/audit-system.mjs --out -
 
 echo ""
 echo "✓ all checks passed"
