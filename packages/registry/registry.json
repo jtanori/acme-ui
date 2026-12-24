@@ -383,7 +383,7 @@
         "empty",
         "badge",
         "checkbox",
-        "separator"
+        "skeleton"
       ],
       "files": [
         { "path": "blocks/crud/page.tsx", "type": "registry:page", "target": "app/(app)/users/page.tsx" },

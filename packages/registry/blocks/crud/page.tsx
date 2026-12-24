@@ -358,7 +358,7 @@ function EmptyBlock({
         </EmptyMedia>
         <EmptyTitle>{title}</EmptyTitle>
         <EmptyDescription>{description}</EmptyDescription>
-        {actionLabel && onAction ? (
+        {actionLabel ? (
           <EmptyContent>
             <Button size="sm" onClick={onAction}>
               {actionLabel}

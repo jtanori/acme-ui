@@ -343,7 +343,7 @@
       "empty",
       "badge",
       "checkbox",
-      "separator"
+      "skeleton"
     ],
     "surface": "",
     "api": "",
@@ -358,11 +358,11 @@
       "Borrar exige confirmación en `AlertDialog`."
     ],
     "slots": [],
-    "raw": "# Contrato: crud\n- **Tipo:** `registry:block` · **Archivos:** `blocks/crud/{page,users-table}.tsx` · **RegDeps:** `page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `separator`\n- **Estructura:** `PageContainer > PageHeader + Toolbar(búsqueda + filtros en URL) + Table(con DataState + paginación) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`.\n- **Reglas:** R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (filtros/búsqueda/página en URL), R28, R30 (toolbar overflow y adaptación móvil).\n- **Checklist:**\n  - [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla.\n  - [ ] Bulk bar flota sin provocar layout shift.\n  - [ ] Borrar exige confirmación en `AlertDialog`.\n",
+    "raw": "# Contrato: crud\n- **Tipo:** `registry:block` · **Archivos:** `blocks/crud/{page,users-table}.tsx` · **RegDeps:** `page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`\n- **Estructura:** `PageContainer > PageHeader + Toolbar(búsqueda + filtros en URL) + Table(con DataState + paginación) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`.\n- **Reglas:** R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (filtros/búsqueda/página en URL), R28, R30 (toolbar overflow y adaptación móvil).\n- **Checklist:**\n  - [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla.\n  - [ ] Bulk bar flota sin provocar layout shift.\n  - [ ] Borrar exige confirmación en `AlertDialog`.\n",
     "fields": {
       "Tipo": "`registry:block`",
       "Archivos": "`blocks/crud/{page,users-table}.tsx`",
-      "RegDeps": "`page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `separator`",
+      "RegDeps": "`page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`",
       "Estructura": "`PageContainer > PageHeader + Toolbar(búsqueda + filtros en URL) + Table(con DataState + paginación) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`.",
       "Reglas": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (filtros/búsqueda/página en URL), R28, R30 (toolbar overflow y adaptación móvil).",
       "Checklist": "- [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla.\n- [ ] Bulk bar flota sin provocar layout shift.\n- [ ] Borrar exige confirmación en `AlertDialog`."
