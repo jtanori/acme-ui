@@ -102,8 +102,12 @@ function parseContract(name: string, raw: string): ContractInfo {
   const api = apiEntries
     .map(([key, value]) => (key === "API" ? value : `**${key}:** ${value}`))
     .join("\n\n");
-  const states =
-    fields["Estados & A11y"] ?? fields["Estados"] ?? fields["A11y"] ?? "";
+  const stateEntries = Object.entries(fields).filter(([key]) => /^Estados(?:\s|$)/.test(key));
+  const states = stateEntries.length > 0
+    ? stateEntries
+        .map(([key, value]) => (key === "Estados" ? value : `**${key}:** ${value}`))
+        .join("\n\n")
+    : fields["A11y"] ?? "";
   const a11y = fields["A11y"] ?? fields["Estados & A11y"] ?? "";
   const slots = Array.from(
     new Set(Array.from(raw.matchAll(/data-slot="([^"]+)"/g)).map((match) => match[1]))
@@ -139,6 +143,14 @@ interface RequiredContent {
 
 function normalizeMarkdown(text: string): string {
   return text.replace(/\s+/g, " ").trim();
+}
+
+function hasRawHtml(markdown: string): boolean {
+  const withoutCode = markdown
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`[^`\n]*`/g, "");
+  return /<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/.test(withoutCode)
+    || /<!--[\s\S]*?-->/.test(withoutCode);
 }
 
 function renderSection(heading: string, value: string): string {
@@ -250,6 +262,9 @@ function assertCoverage(name: string, mdx: string, contract: ContractInfo) {
 
   if (/^\s*import\s/m.test(mdx) || /<Tabs\b/.test(mdx) || mdx.includes("registry.acme.dev")) {
     throw new Error(`Generated MDX for ${name} is not pure marked-compatible Markdown`);
+  }
+  if (hasRawHtml(mdx)) {
+    throw new Error(`Generated MDX for ${name} contains raw HTML outside code spans/blocks`);
   }
 }
 

@@ -59,7 +59,7 @@
     "anatomy": "",
     "structure": "",
     "rules": "",
-    "states": "",
+    "states": "**Estados de formulario:** errores mediante `FormField` + `aria-invalid`.",
     "a11y": "",
     "checklist": [
       "Login y registro share el mismo marco visual.",
@@ -99,7 +99,7 @@
     "anatomy": "`data-slot=\"avatar\"` (`size-8 rounded-full overflow-hidden`) > `data-slot=\"avatar-image\"` (`aspect-square size-full object-cover`) + `data-slot=\"avatar-fallback\"` (`bg-muted text-xs font-medium`).",
     "structure": "",
     "rules": "",
-    "states": "`AvatarImage` requiere `alt`. Si la imagen falla o carga, Radix muestra `AvatarFallback` sin parpadeo.",
+    "states": "**Estados & A11y:** `AvatarImage` requiere `alt`. Si la imagen falla o carga, Radix muestra `AvatarFallback` sin parpadeo.",
     "a11y": "`AvatarImage` requiere `alt`. Si la imagen falla o carga, Radix muestra `AvatarFallback` sin parpadeo.",
     "checklist": [
       "Fallback renderiza iniciales centradas cuando `src` falla.",
@@ -220,7 +220,7 @@
     "anatomy": "`data-slot=\"button\"`, `data-loading` cuando `loading=true`.",
     "structure": "",
     "rules": "`size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).",
-    "states": "`focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+    "states": "**Estados & A11y:** `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
     "a11y": "`focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
     "checklist": [
       "Matriz 6×4 renderiza.",
@@ -301,7 +301,7 @@
     "anatomy": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-[4px] border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
     "structure": "",
     "rules": "",
-    "states": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
+    "states": "**Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
     "a11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
     "checklist": [
       "Soporta `indeterminate` (vital para selección en lote de CRUD).",
@@ -660,7 +660,7 @@
     "anatomy": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + `<p data-slot=\"form-message\" data-state=\"error|hint\">`.",
     "structure": "",
     "rules": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.",
-    "states": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.",
+    "states": "**Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.",
     "a11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.",
     "checklist": [
       "Click en label enfoca el control.",
@@ -698,7 +698,7 @@
     "anatomy": "`<input data-slot=\"input\">`.",
     "structure": "",
     "rules": "Sin prop `error` ni variantes de tamaño.",
-    "states": "`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
+    "states": "**Estados & A11y:** `focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
     "a11y": "`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
     "checklist": [
       "`aria-invalid=\"true\"` cambia borde y ring.",
@@ -772,7 +772,7 @@
     "anatomy": "`<LabelPrimitive.Root data-slot=\"label\">` (`flex items-center gap-2 text-sm font-medium leading-none select-none`).",
     "structure": "",
     "rules": "",
-    "states": "Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).",
+    "states": "**Estados & A11y:** Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).",
     "a11y": "Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).",
     "checklist": [
       "Click en label enfoca el control `htmlFor`.",
@@ -887,7 +887,7 @@
     "anatomy": "`data-slot=\"popover-content\"` dentro de `Portal`.",
     "structure": "",
     "rules": "",
-    "states": "Anima vía `data-[state=open]:animate-scale-in` / `closed:animate-scale-out` (R16). `Esc` cierra y devuelve foco al trigger.",
+    "states": "**Estados & A11y:** Anima vía `data-[state=open]:animate-scale-in` / `closed:animate-scale-out` (R16). `Esc` cierra y devuelve foco al trigger.",
     "a11y": "Anima vía `data-[state=open]:animate-scale-in` / `closed:animate-scale-out` (R16). `Esc` cierra y devuelve foco al trigger.",
     "checklist": [
       "Flota sobre `Dialog` (z-60 > z-50, R15).",
@@ -927,7 +927,7 @@
     "anatomy": "`data-slot=\"select-trigger\"` (`h-9`, paridad exacta con `Input` + `ChevronDown`), `data-slot=\"select-content\"` (Portal + `animate-scale-in/out`), `data-slot=\"select-item\"` (`Check` a la derecha, `focus:bg-accent focus:text-accent-foreground`).",
     "structure": "",
     "rules": "",
-    "states": "Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.",
+    "states": "**Estados & A11y:** Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.",
     "a11y": "Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.",
     "checklist": [
       "Funciona dentro de `Dialog` sin clipping ni problema de z-index (R15).",
@@ -1053,7 +1053,7 @@
     "anatomy": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-3/4 max-w-sm border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-3/4 max-w-sm border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
     "structure": "",
     "rules": "",
-    "states": "Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.",
+    "states": "**Estados & A11y:** Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.",
     "a11y": "Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.",
     "checklist": [
       "Los 4 `side` animan desde su borde.",
@@ -1292,7 +1292,7 @@
     "anatomy": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent shadow-sm transition-colors`) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0`).",
     "structure": "",
     "rules": "",
-    "states": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
+    "states": "**Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
     "a11y": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
     "checklist": [
       "Contraste claro entre thumb y track en light y dark.",
@@ -1405,7 +1405,7 @@
     "anatomy": "`<textarea data-slot=\"textarea\">` (`min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors field-sizing-content`).",
     "structure": "",
     "rules": "Sin prop `error`; validación vía `aria-invalid` (R9). Compatible con `FormField`.",
-    "states": "Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).",
+    "states": "**Estados & A11y:** Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).",
     "a11y": "Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).",
     "checklist": [
       "Paridad visual de borde/padding/focus con `Input`.",
@@ -1514,7 +1514,7 @@
     "anatomy": "`data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`.",
     "structure": "",
     "rules": "",
-    "states": "`data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).",
+    "states": "**Estados & A11y:** `data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).",
     "a11y": "`data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).",
     "checklist": [
       "Visible sobre `Dialog` y `Popover` (z-80).",
