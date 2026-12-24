@@ -41,7 +41,23 @@ npx shadcn@latest add @acme/button
 # Arrastra utils + spinner automáticamente
 ```
 
+## Entornos y URL del registry
+
+La URL base del registry se configura con `NEXT_PUBLIC_REGISTRY_URL` (se inlinea en build time; no contiene secretos). Si no se define, se usa el fallback canónico `https://ui.acme.dev`.
+
+- **Local:** `http://localhost:3000` (el mismo puerto del dev server de docs).
+- **Railway temporal:** `https://<servicio>.up.railway.app`.
+- **Producción:** `https://ui.acme.dev` (dominio personalizado apuntando a Railway).
+
+```bash
+# Ejemplo de comando con la URL configurada en el registry:
+npx shadcn@latest add https://ui.acme.dev/r/theme-base.json
+```
+
+En Railway, define `NEXT_PUBLIC_REGISTRY_URL` antes del build/redeploy para actualizar la landing y las docs sin cambios de código. Ver `apps/docs/.env.example`; nunca guardes tokens en esta variable.
+
 ## Solución de problemas
 
 - **Contraste:** si cambias un token, ejecuta `pnpm check:contrast` (R5).
 - **Registry privado:** nunca hardcodees el token; usa `${ACME_REGISTRY_TOKEN}`.
+- **URL del registry:** si un comando apunta a un dominio incorrecto, revisa `NEXT_PUBLIC_REGISTRY_URL` en el entorno de build/deploy.

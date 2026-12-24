@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 import { marked } from "marked";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
+import { canonicalizeRegistryUrls } from "@/lib/config";
 
 const CONTENT_DIR = join(process.cwd(), "content/docs");
 
@@ -48,7 +49,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   }
 
   const { frontMatter, content } = parseFrontmatter(raw);
-  const html = marked(content as string);
+  const html = marked(canonicalizeRegistryUrls(content as string));
 
   const title =
     frontMatter && typeof frontMatter.title === "string"
