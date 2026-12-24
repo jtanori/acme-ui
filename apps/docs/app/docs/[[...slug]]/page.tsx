@@ -81,7 +81,8 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
 
   const isComponent = slug[0] === "components" && slug.length > 1;
   const isBlock = slug[0] === "blocks" && slug.length > 1;
-  const body = isComponent || isBlock
+  const isKitchenSink = slug[0] === "kitchen-sink" && slug.length > 1;
+  const body = isComponent || isBlock || isKitchenSink
     ? null
     : marked(canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description)));
 
@@ -103,6 +104,8 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
           <BlockInstallCommand block={slug[1]} />
           <PageEnhancements slug={slugPath} />
         </>
+      ) : isKitchenSink ? (
+        <PageEnhancements slug={slugPath} />
       ) : (
         <>
           <div className="markdown-body" dangerouslySetInnerHTML={{ __html: body ?? "" }} />
