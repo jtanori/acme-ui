@@ -7,7 +7,8 @@
     "build": "tsx scripts/build-registry.ts",
     "check": "tsx scripts/validate-registry.ts",
     "contrast": "tsx scripts/contrast-check.ts",
-    "check:types": "echo 'Types checked via docs app after sync'"
+    "check:types": "pnpm --filter docs check:blocks-types",
+    "check:blocks-types": "pnpm --filter docs sync && pnpm --filter docs check:blocks-types"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.0",

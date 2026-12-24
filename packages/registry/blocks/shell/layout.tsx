@@ -18,3 +18,5 @@ export function ShellLayout({ children }: { children: React.ReactNode }) {
     </SidebarProvider>
   );
 }
+
+export default ShellLayout;

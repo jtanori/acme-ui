@@ -541,7 +541,8 @@
       "page",
       "data-state",
       "empty",
-      "button"
+      "button",
+      "card"
     ],
     "surface": "",
     "api": "",
@@ -556,11 +557,11 @@
       "Error muestra `ErrorState` con retry."
     ],
     "slots": [],
-    "raw": "# Contrato: empty-first\n- **Tipo:** `registry:block` · **Archivos:** `blocks/empty-first/page.tsx` · **RegDeps:** `page`, `data-state`, `empty`, `button`\n- **Estructura:** `DataState` a nivel página completa. En `empty`: `grid flex-1 place-items-center p-6` > `Empty(max-w-md)` con CTA primaria (crear) + CTA secundaria (`variant=\"ghost\"`, documentación/ejemplo).\n- **Reglas:** R19, R20, R28. Nunca confundir con 404 (`not-found.tsx`).\n- **Checklist:**\n  - [ ] Centrado vertical/horizontal dentro de `main` del shell.\n  - [ ] Pending muestra skeleton de página.\n  - [ ] Error muestra `ErrorState` con retry.\n",
+    "raw": "# Contrato: empty-first\n- **Tipo:** `registry:block` · **Archivos:** `blocks/empty-first/page.tsx` · **RegDeps:** `page`, `data-state`, `empty`, `button`, `card`\n- **Estructura:** `DataState` a nivel página completa. En `empty`: `grid flex-1 place-items-center p-6` > `Empty(max-w-md)` con CTA primaria (crear) + CTA secundaria (`variant=\"ghost\"`, documentación/ejemplo).\n- **Reglas:** R19, R20, R28. Nunca confundir con 404 (`not-found.tsx`).\n- **Checklist:**\n  - [ ] Centrado vertical/horizontal dentro de `main` del shell.\n  - [ ] Pending muestra skeleton de página.\n  - [ ] Error muestra `ErrorState` con retry.\n",
     "fields": {
       "Tipo": "`registry:block`",
       "Archivos": "`blocks/empty-first/page.tsx`",
-      "RegDeps": "`page`, `data-state`, `empty`, `button`",
+      "RegDeps": "`page`, `data-state`, `empty`, `button`, `card`",
       "Estructura": "`DataState` a nivel página completa. En `empty`: `grid flex-1 place-items-center p-6` > `Empty(max-w-md)` con CTA primaria (crear) + CTA secundaria (`variant=\"ghost\"`, documentación/ejemplo).",
       "Reglas": "R19, R20, R28. Nunca confundir con 404 (`not-found.tsx`).",
       "Checklist": "- [ ] Centrado vertical/horizontal dentro de `main` del shell.\n- [ ] Pending muestra skeleton de página.\n- [ ] Error muestra `ErrorState` con retry."

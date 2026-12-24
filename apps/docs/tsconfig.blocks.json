@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@/components/master-detail-block": ["../../packages/registry/blocks/master-detail/page.tsx"],
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "lucide-react": ["./node_modules/lucide-react/dist/lucide-react.d.ts"],
+      "next/navigation": ["./node_modules/next/navigation.d.ts"]
+    },
+    "noEmit": true
+  },
+  "include": [
+    "../../packages/registry/blocks/**/*.tsx",
+    "next-env.d.ts"
+  ],
+  "exclude": []
+}

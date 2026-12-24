@@ -7,6 +7,7 @@ import {
   Empty,
   EmptyContent,
   EmptyDescription,
+  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
@@ -41,7 +42,7 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
 
   const filtered = React.useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return items?.filter((item) =>
+    return (items ?? []).filter((item) =>
       `${item.title} ${item.meta ?? ""}`.toLowerCase().includes(normalizedQuery)
     );
   }, [items, query]);
@@ -128,8 +129,4 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
       </section>
     </div>
   );
-}
-
-function EmptyMedia({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={["flex shrink-0 items-center justify-center size-10 rounded-lg bg-muted text-muted-foreground [&_svg]:size-5", className].filter(Boolean).join(" ")}>{children}</div>;
 }
