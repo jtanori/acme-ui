@@ -123,6 +123,14 @@ try {
     check(`GET ${route} renders exactly one <h1>`, h1Count === 1, `got ${h1Count}`);
   }
 
+  const docsNavHtml = await (await fetch(`${base}/docs`)).text();
+  check(
+    "GET /docs includes TopNav tabs and sidebar nav",
+    docsNavHtml.includes("Kitchen Sink") &&
+      docsNavHtml.includes("Foundations") &&
+      docsNavHtml.includes("Navegación de documentación")
+  );
+
   const healthRes = await fetch(`${base}/api/health`);
   const health = await healthRes.json().catch(() => null);
   check("GET /api/health -> 200 JSON", healthRes.status === 200 && health?.status === "ok");
