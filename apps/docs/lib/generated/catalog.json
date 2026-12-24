@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "getting-started",
+      "label": "Getting Started",
+      "group": "foundations",
+      "items": [
+        {
+          "name": "getting-started",
+          "title": "Getting started",
+          "href": "/docs/getting-started"
+        },
+        {
+          "name": "installation",
+          "title": "Instalación",
+          "href": "/docs/installation"
+        },
+        {
+          "name": "architecture",
+          "title": "Arquitectura",
+          "href": "/docs/architecture"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "id": "foundations",
+      "label": "Foundations & Tokens",
+      "group": "foundations",
+      "items": [
+        {
+          "name": "tokens",
+          "title": "Tokens",
+          "href": "/docs/tokens"
+        },
+        {
+          "name": "theming",
+          "title": "Theming",
+          "href": "/docs/theming"
+        },
+        {
+          "name": "surfaces",
+          "title": "Superficies",
+          "href": "/docs/surfaces"
+        },
+        {
+          "name": "states",
+          "title": "Estados",
+          "href": "/docs/states"
+        },
+        {
+          "name": "rules",
+          "title": "Reglas",
+          "href": "/docs/rules"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "id": "forms-actions",
+      "label": "Forms & Actions",
+      "group": "components",
+      "items": [
+        {
+          "name": "button",
+          "title": "Button",
+          "href": "/docs/components/button"
+        },
+        {
+          "name": "spinner",
+          "title": "Spinner",
+          "href": "/docs/components/spinner"
+        },
+        {
+          "name": "input",
+          "title": "Input",
+          "href": "/docs/components/input"
+        },
+        {
+          "name": "textarea",
+          "title": "Textarea",
+          "href": "/docs/components/textarea"
+        },
+        {
+          "name": "label",
+          "title": "Label",
+          "href": "/docs/components/label"
+        },
+        {
+          "name": "badge",
+          "title": "Badge",
+          "href": "/docs/components/badge"
+        },
+        {
+          "name": "avatar",
+          "title": "Avatar",
+          "href": "/docs/components/avatar"
+        },
+        {
+          "name": "skeleton",
+          "title": "Skeleton",
+          "href": "/docs/components/skeleton"
+        },
+        {
+          "name": "separator",
+          "title": "Separator",
+          "href": "/docs/components/separator"
+        },
+        {
+          "name": "checkbox",
+          "title": "Checkbox",
+          "href": "/docs/components/checkbox"
+        },
+        {
+          "name": "switch",
+          "title": "Switch",
+          "href": "/docs/components/switch"
+        },
+        {
+          "name": "kbd",
+          "title": "Kbd",
+          "href": "/docs/components/kbd"
+        },
+        {
+          "name": "form-field",
+          "title": "FormField",
+          "href": "/docs/components/form-field"
+        },
+        {
+          "name": "select",
+          "title": "Select",
+          "href": "/docs/components/select"
+        }
+      ],
+      "count": 14
+    },
+    {
+      "id": "overlays-feedback",
+      "label": "Overlays & Feedback",
+      "group": "components",
+      "items": [
+        {
+          "name": "popover",
+          "title": "Popover",
+          "href": "/docs/components/popover"
+        },
+        {
+          "name": "tooltip",
+          "title": "Tooltip",
+          "href": "/docs/components/tooltip"
+        },
+        {
+          "name": "dialog",
+          "title": "Dialog",
+          "href": "/docs/components/dialog"
+        },
+        {
+          "name": "alert-dialog",
+          "title": "AlertDialog",
+          "href": "/docs/components/alert-dialog"
+        },
+        {
+          "name": "dropdown-menu",
+          "title": "DropdownMenu",
+          "href": "/docs/components/dropdown-menu"
+        },
+        {
+          "name": "sheet",
+          "title": "Sheet",
+          "href": "/docs/components/sheet"
+        },
+        {
+          "name": "sonner",
+          "title": "Toaster (Sonner)",
+          "href": "/docs/components/sonner"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "id": "data-navigation",
+      "label": "Data & Navigation",
+      "group": "components",
+      "items": [
+        {
+          "name": "breadcrumb",
+          "title": "Breadcrumb",
+          "href": "/docs/components/breadcrumb"
+        },
+        {
+          "name": "card",
+          "title": "Card",
+          "href": "/docs/components/card"
+        },
+        {
+          "name": "empty",
+          "title": "Empty",
+          "href": "/docs/components/empty"
+        },
+        {
+          "name": "error-state",
+          "title": "ErrorState",
+          "href": "/docs/components/error-state"
+        },
+        {
+          "name": "data-state",
+          "title": "DataState",
+          "href": "/docs/components/data-state"
+        },
+        {
+          "name": "table",
+          "title": "Table",
+          "href": "/docs/components/table"
+        },
+        {
+          "name": "tabs",
+          "title": "Tabs",
+          "href": "/docs/components/tabs"
+        },
+        {
+          "name": "page",
+          "title": "Page Primitives",
+          "href": "/docs/components/page"
+        },
+        {
+          "name": "sidebar",
+          "title": "Sidebar",
+          "href": "/docs/components/sidebar"
+        }
+      ],
+      "count": 9
+    },
+    {
+      "id": "blocks",
+      "label": "Bloques SaaS",
+      "group": "blocks",
+      "items": [
+        {
+          "name": "shell",
+          "title": "App Shell",
+          "href": "/docs/blocks/shell"
+        },
+        {
+          "name": "dashboard",
+          "title": "Dashboard",
+          "href": "/docs/blocks/dashboard"
+        },
+        {
+          "name": "crud",
+          "title": "CRUD Data Grid",
+          "href": "/docs/blocks/crud"
+        },
+        {
+          "name": "master-detail",
+          "title": "Master Detail",
+          "href": "/docs/blocks/master-detail"
+        },
+        {
+          "name": "three-column",
+          "title": "Three Column",
+          "href": "/docs/blocks/three-column"
+        },
+        {
+          "name": "settings",
+          "title": "Settings",
+          "href": "/docs/blocks/settings"
+        },
+        {
+          "name": "auth",
+          "title": "Auth and Onboarding",
+          "href": "/docs/blocks/auth"
+        },
+        {
+          "name": "empty-first",
+          "title": "Empty-First Page",
+          "href": "/docs/blocks/empty-first"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "id": "kitchen-sinks",
+      "label": "Kitchen Sinks",
+      "group": "kitchen-sink",
+      "items": [
+        {
+          "name": "foundations",
+          "title": "Foundations",
+          "href": "/docs/kitchen-sink/foundations"
+        },
+        {
+          "name": "forms-actions",
+          "title": "Forms & Actions",
+          "href": "/docs/kitchen-sink/forms-actions"
+        },
+        {
+          "name": "overlays",
+          "title": "Overlays & Feedback",
+          "href": "/docs/kitchen-sink/overlays"
+        },
+        {
+          "name": "data-navigation",
+          "title": "Data & Navigation",
+          "href": "/docs/kitchen-sink/data-navigation"
+        }
+      ],
+      "count": 4
+    }
+  ]
+}
