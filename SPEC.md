@@ -179,8 +179,8 @@ not-found / forbidden → nivel de RUTA, nunca en componente
 
 ```bash
 npx shadcn@latest init
-npx shadcn@latest add https://registry.acme.dev/theme-base.json
-npx shadcn@latest add https://registry.acme.dev/form-field.json   # arrastra utils→input→form-field
+npx shadcn@latest add https://ui.acme.dev/r/theme-base.json
+npx shadcn@latest add https://ui.acme.dev/r/form-field.json   # arrastra utils→input→form-field
 ```
 
 ### 8.2 A la medida
@@ -188,7 +188,7 @@ npx shadcn@latest add https://registry.acme.dev/form-field.json   # arrastra uti
 ```jsonc
 // components.json del consumidor
 { "registries": { "@acme": {
-  "url": "https://registry.acme.dev/{name}.json",
+  "url": "https://ui.acme.dev/r/{name}.json",
   "headers": { "Authorization": "Bearer ${ACME_REGISTRY_TOKEN}" } } } }
 ```
 
