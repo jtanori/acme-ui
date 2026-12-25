@@ -25,7 +25,7 @@ npx shadcn@latest add @acme/button
 
 ## Estados & A11y
 
-`hover:bg-primary-hover` (R5 ≥4.5:1 en light y dark); `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy="true"` e inyecta `<Spinner aria-hidden="true" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).
+`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy="true"` e inyecta `<Spinner aria-hidden="true" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).
 
 ## Reglas
 
