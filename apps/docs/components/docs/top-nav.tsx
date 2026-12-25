@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, Menu, Search } from "lucide-react";
+import { ChevronRight, ExternalLink, Menu, Search } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -42,13 +42,6 @@ interface CatalogSection {
 
 const catalog = catalogData as { sections: CatalogSection[]; ecosystem?: CatalogItem[] };
 
-const TABS = [
-  { id: "foundations", label: "Foundations", href: "/docs" },
-  { id: "components", label: "Components", href: "/docs/components" },
-  { id: "blocks", label: "Blocks", href: "/docs/blocks" },
-  { id: "kitchen-sink", label: "Kitchen Sink", href: "/docs/kitchen-sink/foundations" },
-] as const;
-
 const SEARCH_ITEMS = [
   ...catalog.sections.flatMap((section) =>
     section.items.map((item) => ({
@@ -64,11 +57,53 @@ const SEARCH_ITEMS = [
   })),
 ];
 
-function activeTab(pathname: string): (typeof TABS)[number]["id"] {
-  if (pathname.startsWith("/docs/components")) return "components";
-  if (pathname.startsWith("/docs/blocks")) return "blocks";
-  if (pathname.startsWith("/docs/kitchen-sink")) return "kitchen-sink";
-  return "foundations";
+interface Breadcrumb {
+  label: string;
+  href?: string;
+}
+
+function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.replace(/\/+$/, "");
+  }
+  return pathname;
+}
+
+function getBreadcrumbs(pathname: string): Breadcrumb[] {
+  const normalized = normalizePath(pathname);
+
+  if (normalized === "/docs") {
+    return [{ label: "Getting started" }];
+  }
+
+  const item = SEARCH_ITEMS.find((candidate) => candidate.href === normalized);
+  if (item) {
+    if (item.group === "components") {
+      return [
+        { label: "Componentes", href: "/docs/components" },
+        { label: item.title },
+      ];
+    }
+    if (item.group === "blocks") {
+      return [
+        { label: "Bloques", href: "/docs/blocks" },
+        { label: item.name },
+      ];
+    }
+    if (item.group === "kitchen-sink") {
+      return [
+        { label: "Kitchen Sink", href: "/docs/kitchen-sink/foundations" },
+        { label: item.title },
+      ];
+    }
+    return [{ label: "Docs", href: "/docs" }, { label: item.title }];
+  }
+
+  if (normalized === "/docs/components") return [{ label: "Componentes" }];
+  if (normalized === "/docs/blocks") return [{ label: "Bloques" }];
+  if (normalized === "/docs/kitchen-sink") return [{ label: "Kitchen Sink" }];
+
+  return [{ label: "Docs", href: "/docs" }];
 }
 
 export function TopNavBar() {
@@ -79,7 +114,7 @@ export function TopNavBar() {
   const [query, setQuery] = React.useState("");
   const [activeIndex, setActiveIndex] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const currentTab = activeTab(pathname);
+  const breadcrumbs = getBreadcrumbs(pathname);
 
   const normalizedQuery = query.trim().toLowerCase();
   const results = SEARCH_ITEMS.filter((item) => {
@@ -171,24 +206,37 @@ export function TopNavBar() {
           <span className="hidden sm:inline">ACME-UI</span>
         </Link>
 
-        <nav aria-label="Secciones de documentación" className="ml-2 hidden items-center gap-1 md:flex">
-          {TABS.map((tab) => {
-            const active = currentTab === tab.id;
-            return (
-              <Link
-                key={tab.id}
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className={
-                  active
-                    ? "rounded-md bg-primary/10 px-3 py-2 text-sm font-semibold text-primary"
-                    : "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                }
-              >
-                {tab.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Ubicación actual" className="ml-2 hidden min-w-0 items-center md:flex">
+          <ol className="flex min-w-0 items-center gap-2">
+            {breadcrumbs.map((crumb, index) => {
+              const isLast = index === breadcrumbs.length - 1;
+              return (
+                <li key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-2">
+                  {index > 0 && (
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted-foreground"
+                    />
+                  )}
+                  {crumb.href && !isLast ? (
+                    <Link
+                      href={crumb.href}
+                      className="truncate text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                    >
+                      {crumb.label}
+                    </Link>
+                  ) : (
+                    <span
+                      aria-current={isLast ? "page" : undefined}
+                      className="truncate text-sm font-medium text-foreground"
+                    >
+                      {crumb.label}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -208,7 +256,7 @@ export function TopNavBar() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub de ACME-UI"
-            className="hidden size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:inline-flex"
+            className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <ExternalLink aria-hidden="true" className="size-4" />
           </a>

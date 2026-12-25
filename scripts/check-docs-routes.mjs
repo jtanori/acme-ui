@@ -128,31 +128,37 @@ try {
   }
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
-  const topNavMatch = docsNavHtml.match(
-    /<nav[^>]*aria-label="Secciones de documentación"[^>]*>[\s\S]*?<\/nav>/
+  check(
+    "GET /docs includes slim utility bar",
+    docsNavHtml.includes('aria-label="Ubicación actual"') &&
+      docsNavHtml.includes('aria-label="Buscar en la documentación"') &&
+      docsNavHtml.includes('aria-label="Alternar tema"') &&
+      docsNavHtml.includes('aria-label="GitHub de ACME-UI"') &&
+      !docsNavHtml.includes('aria-label="Secciones de documentación"')
   );
   check(
-    "GET /docs includes TopNav tabs",
-    Boolean(
-      topNavMatch &&
-        ["Foundations", "Components", "Blocks", "Kitchen Sink"].every((label) =>
-          topNavMatch[0].includes(label)
-        )
-    )
-  );
-  check(
-    "GET /docs includes sidebar nav",
-    docsNavHtml.includes('aria-label="Navegación de documentación"')
+    "GET /docs includes collapsible sidebar nav",
+    docsNavHtml.includes('aria-label="Navegación de documentación"') &&
+      docsNavHtml.includes('aria-expanded="true"') &&
+      docsNavHtml.includes('aria-expanded="false"')
   );
 
   const componentDetailHtml = await (await fetch(`${base}/docs/components/button`)).text();
+  const topBarBreadcrumb = componentDetailHtml.match(
+    /<nav[^>]*aria-label="Ubicación actual"[^>]*>[\s\S]*?<\/nav>/
+  );
   check(
-    "GET /docs/components/button has detail tabs and breadcrumb",
+    "GET /docs/components/button has detail tabs, page breadcrumb and slim bar breadcrumb",
     componentDetailHtml.includes('role="tablist"') &&
       componentDetailHtml.includes("Ejemplos &amp; Estados") &&
       componentDetailHtml.includes("API Props") &&
       componentDetailHtml.includes("A11y") &&
-      componentDetailHtml.includes('aria-label="breadcrumb"')
+      componentDetailHtml.includes('aria-label="breadcrumb"') &&
+      Boolean(
+        topBarBreadcrumb &&
+          topBarBreadcrumb[0].includes("Componentes") &&
+          topBarBreadcrumb[0].includes("Button")
+      )
   );
 
   const healthRes = await fetch(`${base}/api/health`);
