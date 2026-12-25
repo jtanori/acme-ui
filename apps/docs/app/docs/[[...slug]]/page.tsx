@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
 import { BlockDemoContent } from "@/components/block-demos";
+import { EmbedThemeSync } from "@/components/docs/block-shell";
 import { canonicalizeRegistryUrls } from "@/lib/config";
 import {
   CONTENT_DIR,
@@ -36,6 +37,20 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const resolvedParams = await params;
   const slug = resolvedParams?.slug ?? [];
   const slugPath = slug.length > 0 ? slug.join("/") : "index";
+
+  const isBlockEmbed = slug[0] === "blocks" && slug.length === 3 && slug[2] === "embed";
+  if (isBlockEmbed) {
+    const blockName = slug[1];
+    const blockSection = catalog.sections.find((section) => section.group === "blocks");
+    const blockItem = blockSection?.items.find((item) => item.name === blockName);
+    if (!blockName || !blockItem) return notFound();
+    return (
+      <>
+        <EmbedThemeSync />
+        <BlockDemoContent name={blockName} />
+      </>
+    );
+  }
 
   const isBlockFullScreen = slug[0] === "blocks" && slug.length === 2;
   if (isBlockFullScreen) {

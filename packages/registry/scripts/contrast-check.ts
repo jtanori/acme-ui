@@ -114,6 +114,7 @@ function checkContrast() {
     ["primary-hover", "primary-foreground", 4.5],
     ["secondary", "secondary-foreground", 4.5],
     ["accent", "accent-foreground", 4.5],
+    ["sidebar-accent", "sidebar-accent-foreground", 4.5],
     ["destructive", "destructive-foreground", 4.5],
     ["success", "success-foreground", 4.5],
     ["warning", "warning-foreground", 4.5],

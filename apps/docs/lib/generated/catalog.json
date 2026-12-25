@@ -376,6 +376,7 @@
             "button",
             "separator",
             "avatar",
+            "badge",
             "dropdown-menu",
             "page",
             "kbd"

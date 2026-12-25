@@ -161,7 +161,7 @@ not-found / forbidden → nivel de RUTA, nunca en componente
 
 | Block | Estructura | Reglas clave |
 |---|---|---|
-| **shell** | `SidebarProvider > flex h-svh overflow-hidden > Sidebar + Inset > Header(sticky) + main(overflow-auto)` | R27 scroll · colapso icon-rail · cookie `sidebar_state` · ⌘B · nav activo `sidebar-accent` |
+| **shell** | `SidebarProvider > flex h-svh overflow-hidden > Sidebar + Inset > Header(sticky) + main(overflow-auto)` | R27 scroll · colapso icon-rail · cookie `sidebar_state` · ⌘B · nav activo `sidebar-accent` · group labels uppercase tracking-wide |
 | **master-detail** | grid `[20rem_1fr]` · selección en `?id=` · "sin selección" = Empty | R26 URL · móvil: detalle→ruta/Drawer |
 | **crud** | PageHeader + toolbar(URL) + Table(estados) + paginación + bulk-bar flotante N2 | Empty dual · destructivo→AlertDialog |
 | **settings** | nav anclas sticky + secciones Card · `max-w-4xl` | SaveBar sticky solo `isDirty` · zona peligro `border-destructive/40` |

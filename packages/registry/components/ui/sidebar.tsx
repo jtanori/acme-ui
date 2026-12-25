@@ -136,7 +136,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 function SidebarGroupLabel({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="sidebar-group-label" className={cn("px-2 text-xs font-medium text-muted-foreground group-data-[state=collapsed]:hidden", className)} {...props} />
+    <div data-slot="sidebar-group-label" className={cn("px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase group-data-[state=collapsed]:hidden", className)} {...props} />
   );
 }
 function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
