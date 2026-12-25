@@ -32,7 +32,7 @@ Valores de color fijos que describen la paleta sin significado de uso. **Prohibi
 
 ### Acentos
 
-Paleta Stitch Grupo A: azul cobalto (`--blue-600 #3061EF`, `--blue-500 #4B82FF`), rojo (`--red-600 #DF202E`, `--red-500 #CC272E`), ámbar (`--amber-500 #DE9300`, `--amber-400 #D48E00`), verde (`--green-600 #118226`, `--green-500 #299236`), info (`--info-600 #0073B8`, `--info-500 #0089D5`), índigo (`--indigo-600 #6366F1`, `--indigo-500 #818CF8`) y violeta (`--violet-600 #7C49E3`, `--violet-500 #A584FF`).
+Paleta Stitch Grupo A con las cinco familias completas en pasos `400/500/600` monótonos en luminosidad: azul cobalto (`--blue-400 #6198FF`, `--blue-500 #4B82FF`, `--blue-600 #3061EF`), índigo (`--indigo-400 #9BA8F3`, `--indigo-500 #818CF8`, `--indigo-600 #6366F1`), rojo (`--red-400 #F14D4C`, `--red-500 #DF202E`, `--red-600 #CC272E`), verde (`--green-400 #3FAC4A`, `--green-500 #299236`, `--green-600 #118226`) y ámbar (`--amber-400 #DE9300`, `--amber-500 #D48E00`, `--amber-600 #BC7400`). Extensiones fuera de la escala Stitch, reservadas a su semántica: info (`--info-600 #0073B8`, `--info-500 #0089D5`) y violeta de marca (`--violet-600 #7C49E3`, `--violet-500 #A584FF`, solo gradiente).
 
 ## Capa 2 · Tokens semánticos (el contrato)
 
@@ -47,8 +47,9 @@ Todo token de superficie lleva su **par `-foreground` obligatorio (R2)** para ga
 | Acción hover | `primary-hover` / `primary-foreground` | `oklch(0.50 0.2202 265.11)` | `oklch(0.68 0.19 263.85)` |
 | Apoyo | `secondary` / `secondary-foreground` | `neutral-200` / `neutral-900` | `neutral-800` / `neutral-100` |
 | Atenuado | `muted` / `muted-foreground` | `neutral-100` / `neutral-500` | `neutral-850` / `neutral-400` |
-| Acento | `accent` / `accent-foreground` | `neutral-100` / `neutral-900` | `neutral-850` / `neutral-100` |
-| Hover | `hover` | `blue-50` (`#E5EBF9`) | `neutral-700` (`#191F2B`) |
+| Acento | `accent` / `accent-foreground` | `blue-50` / `neutral-900` | `oklch(0.27 0.028 262)` / `neutral-100` |
+| Hover | `hover` | alias de `accent` (`blue-50`) | alias de `accent` (superficie azulada) |
+| Scrim Nivel 3 | `scrim` | `neutral-950` al 60% | negro al 70% |
 
 > **R5 en Dark:** `primary #4B82FF` usa `primary-foreground #04060B` (~5.73:1) en lugar de blanco (3.54:1), preservando el azul de marca Stitch sin romper el contraste mínimo.
 
@@ -56,8 +57,8 @@ Todo token de superficie lleva su **par `-foreground` obligatorio (R2)** para ga
 
 Además de `destructive`, ACME-UI añade tres tokens de estado con su par `-foreground`:
 
-- `--success` / `--success-foreground` (`green-600` light / `green-500` dark; foreground blanco light y `#04060B` dark)
-- `--warning` / `--warning-foreground` (`amber-500` light / `amber-400` dark; foreground `#0D111B` light y `#04060B` dark)
+- `--success` / `--success-foreground` (`green-600` light / `green-500` dark; foreground blanco light y `#04060B` dark) + `--success-soft-foreground` (`oklch(0.45 0.15 145)` light / `oklch(0.72 0.17 145)` dark) para el texto de `Badge variant="successSoft"` sobre `bg-success/10`
+- `--warning` / `--warning-foreground` (`amber-500` light / `amber-400` dark; foreground `#0D111B` light y `#04060B` dark) + `--warning-soft-foreground` (`oklch(0.52 0.12 74)` light / `oklch(0.78 0.14 75)` dark) para `Badge variant="warningSoft"`
 - `--info` / `--info-foreground` (`info-600` light / `info-500` dark; foreground blanco light y `#04060B` dark)
 - `--destructive` / `--destructive-foreground` (`red-600` light / `red-500` dark; foreground blanco en ambos)
 
@@ -65,7 +66,7 @@ Estos tokens son la base de las variantes semánticas de `Badge` y de los estado
 
 ### Estructurales
 
-`--border`, `--input`, `--ring`. En light usan `neutral-300` (`#DBDEE5`) y `blue-600` (`#3061EF`). En dark, `border` e `input` usan **alpha** (`oklch(1 0 0 / 0.12)`) calibrado para verse como `#23262E` sobre `#04060B` (R14), y `ring` usa `blue-500` (`#4B82FF`).
+`--border`, `--input`, `--ring` y `--scrim`. En light usan `neutral-300` (`#DBDEE5`) y `blue-600` (`#3061EF`); `--scrim` es el velo oscuro del Nivel 3 (60% en light, 70% en dark, vía `bg-scrim`). En dark, `border` e `input` usan **alpha** (`oklch(1 0 0 / 0.12)`) calibrado para verse como `#23262E` sobre `#04060B` (R14), y `ring` usa `blue-500` (`#4B82FF`).
 
 ## Z-Index — jerarquía inviolable (R15)
 

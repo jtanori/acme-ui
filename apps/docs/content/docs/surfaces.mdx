@@ -14,7 +14,7 @@ La profundidad de ACME-UI no se define solo con sombras: es una **jerarquía de 
 | **0** | Canvas | `bg-background` | — | — | — | — | `body` |
 | **1** | Contenido | `bg-card` | `border` | `shadow-sm` | — | base | Card, Table, Empty |
 | **2** | Flotante | `bg-popover` | `border` | `shadow-md` | opcional | `--z-popover` (60) | Popover, DropdownMenu, Select, Tooltip*, Command |
-| **3** | Overlay | `bg-card` + scrim | `border` | `shadow-lg` | scrim `backdrop-blur-sm` | `--z-overlay` (40) / `--z-modal` (50) | Dialog, AlertDialog, Sheet, Sidebar móvil |
+| **3** | Overlay | `bg-card` + scrim | `border` | `shadow-lg` | scrim `bg-scrim backdrop-blur-sm` | `--z-overlay` (40) / `--z-modal` (50) | Dialog, AlertDialog, Sheet, Sidebar móvil |
 
 \* Tooltip es la **excepción deliberada**: superficie invertida (`bg-foreground text-background`) para máxima notoriedad en una píldora pequeña.
 
@@ -49,7 +49,7 @@ Popovers, dropdowns, selects. Se renderizan en un Portal con `z-(--z-popover)` y
 
 Dialog, AlertDialog y Sheet. Tienen dos piezas:
 
-1. **Scrim / Overlay** — `fixed inset-0 z-(--z-overlay) bg-background/80 backdrop-blur-sm`. Derivado de tokens, nunca `bg-black` fijo (R17). Se adapta al tema: en light da un overlay claro estilo Vercel.
+1. **Scrim / Overlay** — `fixed inset-0 z-(--z-overlay) bg-scrim backdrop-blur-sm`. Derivado del token `--scrim` (velo oscuro: 60% en light, 70% en dark), nunca `bg-black` fijo (R17). En ambos temas el velo atenúa el fondo sobre el que flota el panel Nivel 3.
 2. **Panel** — `z-(--z-modal) rounded-xl border bg-card shadow-lg` con animación `scale-in/out`.
 
 ## La regla de centrado del Dialog

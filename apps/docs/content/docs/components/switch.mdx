@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/switch
 
 ## Anatomía
 
-`data-slot="switch"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent shadow-sm transition-colors`) > `data-slot="switch-thumb"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0`).
+`data-slot="switch"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot="switch-thumb"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).
 
 ## Estados & A11y
 

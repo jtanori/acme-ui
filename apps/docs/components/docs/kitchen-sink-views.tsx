@@ -598,10 +598,10 @@ const INVOICES: Invoice[] = [
   { id: "INV-0039", client: "Initech", status: "Pagada", amount: "€3.450" },
 ];
 
-const STATUS_VARIANT: Record<InvoiceStatus, "success" | "warning" | "destructive"> = {
-  Pagada: "success",
-  Pendiente: "warning",
-  Vencida: "destructive",
+const STATUS_VARIANT: Record<InvoiceStatus, "successSoft" | "warningSoft" | "destructiveSoft"> = {
+  Pagada: "successSoft",
+  Pendiente: "warningSoft",
+  Vencida: "destructiveSoft",
 };
 
 export function DataNavigationKitchenSink() {
