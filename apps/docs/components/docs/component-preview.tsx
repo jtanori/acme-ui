@@ -37,13 +37,13 @@ export function ComponentPreview({
 
   return (
     <div className="my-4 overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex items-center justify-between border-b border-border bg-muted/50 px-3 py-1.5">
-        <span className="font-mono text-[11px] text-muted-foreground">{name}</span>
+      <div className="flex items-center justify-between border-b border-border bg-muted/50 px-3 py-2">
+        <span className="font-mono text-xs text-muted-foreground">{name}</span>
         {code && (
           <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted"
             aria-label="Copiar código"
           >
             {copied ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}

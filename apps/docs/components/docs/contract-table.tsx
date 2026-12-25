@@ -67,7 +67,7 @@ export function ContractTable({ component }: { component: string }) {
           <ul className="grid gap-1 text-xs">
             {contract.checklist.map((item, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="mt-0.5 inline-block size-3 shrink-0 rounded-[3px] border border-border" />
+                <span className="mt-1 inline-block size-3 shrink-0 rounded-xs border border-border" />
                 <span className="text-muted-foreground">{item}</span>
               </li>
             ))}

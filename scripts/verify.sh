@@ -43,6 +43,9 @@ node scripts/check-docs-drift.mjs
 step "style audit (tokens / layout / markdown)"
 node scripts/audit-styles.mjs
 
+step "token leakage audit (strict: arbitrary classes + docs/landing grid)"
+node scripts/audit-token-leakage.mjs --strict
+
 step "build docs (consumer-zero + registry-to-public)"
 pnpm --filter docs build
 

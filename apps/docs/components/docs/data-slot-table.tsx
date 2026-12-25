@@ -21,10 +21,10 @@ export function DataSlotTable({ component }: { component: string }) {
           key={slot}
           className="flex items-center gap-2 rounded-md border border-border bg-muted/30 px-3 py-2"
         >
-          <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-xs text-primary">
+          <code className="rounded bg-primary/10 px-2 py-1 font-mono text-xs text-primary">
             data-slot=&quot;{slot}&quot;
           </code>
-          <span className="text-[11px] text-muted-foreground">hook estable (R11)</span>
+          <span className="text-xs text-muted-foreground">hook estable (R11)</span>
         </div>
       ))}
     </div>

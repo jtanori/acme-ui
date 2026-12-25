@@ -298,7 +298,7 @@
     ],
     "surface": "",
     "api": "`Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.",
-    "anatomy": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-[4px] border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
+    "anatomy": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
     "structure": "",
     "rules": "",
     "states": "**Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
@@ -312,14 +312,14 @@
       "checkbox",
       "checkbox-indicator"
     ],
-    "raw": "# Contrato: checkbox\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/checkbox.tsx` · **Deps:** `@radix-ui/react-checkbox`, `lucide-react` · **RegDeps:** `utils`\n- **API:** `Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.\n- **Anatomía:** `data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-[4px] border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).\n- **Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.\n- **Checklist:**\n  - [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n  - [ ] `aria-invalid` funciona.\n  - [ ] `Space` alterna con foco visible.\n",
+    "raw": "# Contrato: checkbox\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/checkbox.tsx` · **Deps:** `@radix-ui/react-checkbox`, `lucide-react` · **RegDeps:** `utils`\n- **API:** `Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.\n- **Anatomía:** `data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).\n- **Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.\n- **Checklist:**\n  - [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n  - [ ] `aria-invalid` funciona.\n  - [ ] `Space` alterna con foco visible.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/checkbox.tsx`",
       "Deps": "`@radix-ui/react-checkbox`, `lucide-react`",
       "RegDeps": "`utils`",
       "API": "`Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.",
-      "Anatomía": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-[4px] border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
+      "Anatomía": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
       "Estados & A11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
       "Checklist": "- [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n- [ ] `aria-invalid` funciona.\n- [ ] `Space` alterna con foco visible."
     }
@@ -733,7 +733,7 @@
     ],
     "surface": "",
     "api": "`Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).",
-    "anatomy": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[11px] font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).",
+    "anatomy": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).",
     "structure": "",
     "rules": "Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).",
     "states": "",
@@ -745,13 +745,13 @@
     "slots": [
       "kbd"
     ],
-    "raw": "# Contrato: kbd\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/kbd.tsx` · **RegDeps:** `utils`\n- **API:** `Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).\n- **Anatomía:** `<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[11px] font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).\n- **Reglas:** Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).\n- **Checklist:**\n  - [ ] Usa `font-mono`.\n  - [ ] Se lee bien dentro de `Button` y `DropdownMenuShortcut`.\n",
+    "raw": "# Contrato: kbd\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/kbd.tsx` · **RegDeps:** `utils`\n- **API:** `Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).\n- **Anatomía:** `<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).\n- **Reglas:** Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).\n- **Checklist:**\n  - [ ] Usa `font-mono`.\n  - [ ] Se lee bien dentro de `Button` y `DropdownMenuShortcut`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/kbd.tsx`",
       "RegDeps": "`utils`",
       "API": "`Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).",
-      "Anatomía": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[11px] font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).",
+      "Anatomía": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).",
       "Reglas": "Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).",
       "Checklist": "- [ ] Usa `font-mono`.\n- [ ] Se lee bien dentro de `Button` y `DropdownMenuShortcut`."
     }
@@ -1450,12 +1450,12 @@
       "`prefers-reduced-motion` anula duraciones."
     ],
     "slots": [],
-    "raw": "# Contrato: theme-base\n- **Tipo:** `registry:theme` · **Archivo:** `themes/base.css` · **Target:** `app/globals.css`\n- **Contenido:** Capa 1 (primitivos OKLCH Stitch Grupo A + acentos + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5 y bordes alpha R14), `@theme inline`, elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).\n- **Reglas:** R1–R6, R14, R15, R18, R33.\n- **Checklist:**\n  - [ ] Toggle `.dark` remapea todo sin tocar componentes.\n  - [ ] `bg-primary/10` funciona vía `@theme inline`.\n  - [ ] `pnpm check:contrast` pasa (R5); dark primary usa foreground oscuro `#04060B`; `primary-hover` ≥4.5:1 en ambos temas.\n  - [ ] `prefers-reduced-motion` anula duraciones.\n",
+    "raw": "# Contrato: theme-base\n- **Tipo:** `registry:theme` · **Archivo:** `themes/base.css` · **Target:** `app/globals.css`\n- **Contenido:** Capa 1 (primitivos OKLCH Stitch Grupo A + acentos + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5 y bordes alpha R14), `@theme inline` (incluye `--radius-xs` 4px), elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).\n- **Reglas:** R1–R6, R14, R15, R18, R33.\n- **Checklist:**\n  - [ ] Toggle `.dark` remapea todo sin tocar componentes.\n  - [ ] `bg-primary/10` funciona vía `@theme inline`.\n  - [ ] `pnpm check:contrast` pasa (R5); dark primary usa foreground oscuro `#04060B`; `primary-hover` ≥4.5:1 en ambos temas.\n  - [ ] `prefers-reduced-motion` anula duraciones.\n",
     "fields": {
       "Tipo": "`registry:theme`",
       "Archivo": "`themes/base.css`",
       "Target": "`app/globals.css`",
-      "Contenido": "Capa 1 (primitivos OKLCH Stitch Grupo A + acentos + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5 y bordes alpha R14), `@theme inline`, elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).",
+      "Contenido": "Capa 1 (primitivos OKLCH Stitch Grupo A + acentos + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5 y bordes alpha R14), `@theme inline` (incluye `--radius-xs` 4px), elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).",
       "Reglas": "R1–R6, R14, R15, R18, R33.",
       "Checklist": "- [ ] Toggle `.dark` remapea todo sin tocar componentes.\n- [ ] `bg-primary/10` funciona vía `@theme inline`.\n- [ ] `pnpm check:contrast` pasa (R5); dark primary usa foreground oscuro `#04060B`; `primary-hover` ≥4.5:1 en ambos temas.\n- [ ] `prefers-reduced-motion` anula duraciones."
     }

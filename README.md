@@ -20,6 +20,7 @@ pnpm dev
 pnpm dev              # docs + hot reload
 pnpm dev:registry     # registry en :3001 (para test cross-proyecto)
 pnpm check:blocks-types # typecheck dedicado de packages/registry/blocks
+pnpm check:tokens     # guardrail estricto de clases arbitrarias / grid 4px
 pnpm verify           # gate único de aceptación (mismos pasos que CI)
 pnpm build            # build registry + docs
 ```

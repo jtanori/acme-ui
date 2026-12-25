@@ -15,7 +15,7 @@ export function DoDont({ do: doItem, dont }: { do: DoDontItem; dont: DoDontItem 
       <div className="rounded-xl border border-success/40 bg-success/5 p-4">
         <div className="flex items-center gap-2 text-success">
           <span className="flex size-6 items-center justify-center rounded-full bg-success/15">
-            <Check className="size-3.5" />
+            <Check className="size-4" />
           </span>
           <span className="text-sm font-semibold">{doItem.title}</span>
         </div>
@@ -29,7 +29,7 @@ export function DoDont({ do: doItem, dont }: { do: DoDontItem; dont: DoDontItem 
       <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-4">
         <div className="flex items-center gap-2 text-destructive">
           <span className="flex size-6 items-center justify-center rounded-full bg-destructive/15">
-            <X className="size-3.5" />
+            <X className="size-4" />
           </span>
           <span className="text-sm font-semibold">{dont.title}</span>
         </div>

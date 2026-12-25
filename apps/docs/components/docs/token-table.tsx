@@ -92,7 +92,7 @@ export function TokenGrid() {
             key={g.id}
             type="button"
             onClick={() => setActiveGroup(g.id)}
-            className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-md border px-3 py-1 text-xs font-medium transition-colors ${
               g.id === group?.id
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:bg-accent"
@@ -122,7 +122,7 @@ export function TokenGrid() {
                   <span className="block truncate font-mono text-xs font-medium">
                     --{token.name}
                   </span>
-                  <span className="block truncate font-mono text-[10px] text-muted-foreground">
+                  <span className="block truncate font-mono text-xs text-muted-foreground">
                     {copied === token.name ? "Copiado" : token.light}
                   </span>
                 </span>

@@ -9,8 +9,8 @@ import { Switch } from "@/components/ui/switch";
 
 function Cell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-border bg-card p-3">
-      <span className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-3">
+      <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
       {children}

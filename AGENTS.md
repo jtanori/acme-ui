@@ -35,6 +35,7 @@ pnpm check:contrast   # R5 WCAG 2.1 contrast check, light + dark
 pnpm check:all        # check:types + check:registry + check:contrast
 pnpm check:workflow   # workflow docs/templates/ruleset/parity checks
 pnpm check:styles     # style/token integration audit (docs)
+pnpm check:tokens     # strict arbitrary-class / 4px-grid guardrail
 pnpm check:drift      # consumer-zero / tokens / contracts drift guard
 pnpm check:routes     # HTTP smoke of the production docs build (next start)
 node scripts/screenshots.mjs  # optional: light/dark screenshots (needs Playwright Chromium)
