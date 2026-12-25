@@ -118,6 +118,7 @@ function writeStoredGroup(groupKey: string, open: boolean): void {
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const currentPath = normalizePath(pathname);
   const hydrated = React.useRef(false);
   const instanceId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() => {
@@ -211,7 +212,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               className={open ? "mt-1 flex flex-col gap-1" : "hidden"}
             >
               {group.items.map((item) => {
-                const active = normalizePath(pathname) === item.href;
+                const active =
+                  currentPath === item.href || currentPath.startsWith(`${item.href}/`);
                 return (
                   <li key={item.href}>
                     <Link
