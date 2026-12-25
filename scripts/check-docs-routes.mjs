@@ -112,7 +112,7 @@ try {
     ["/docs/components/button", "Vista previa en vivo"],
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Desktop"],
-    ["/docs/blocks/dashboard/docs", "Vista previa en vivo"],
+    ["/docs/blocks/dashboard/docs", "Demo interactiva"],
     ["/docs/kitchen-sink/foundations", "Escala de color primitiva"],
     ["/docs/kitchen-sink/forms-actions", "Matriz de botones"],
     ["/docs/kitchen-sink/overlays", "Popover de filtros"],
