@@ -36,7 +36,7 @@ const excludedPaths = [
 const arbitraryPatterns = [
   {
     category: "Colores HEX hardcodeados",
-    regex: /(?:bg|text|border|fill|stroke|ring|from|to|via)-\[#[0-9a-fA-F]{3,8}\]/g,
+    regex: /(?:bg|text|border(?:-[trblxyse])?|ring(?:-offset)?|fill|stroke|from|to|via)-\[#[0-9a-fA-F]{3,8}\]/g,
     hint: "Usar tokens semánticos (bg-primary, text-muted-foreground, border-border, etc.)",
   },
   {
@@ -51,14 +51,14 @@ const arbitraryPatterns = [
   },
   {
     category: "Dimensiones / padding / margen arbitrarios",
-    regex: /(?:h|w|min-h|min-w|max-h|max-w|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap)-\[\d+px\]/g,
+    regex: /(?:min-h|min-w|max-h|max-w|gap-x|gap-y|size|h|w|px|py|pt|pb|pl|pr|mx|my|mt|mb|ml|mr|p|m|gap)-\[\d+px\]/g,
     hint: "Alinear al grid base de 4px de Tailwind (ej. h-14 en vez de h-[56px], min-h-56 en vez de min-h-[220px])",
   },
 ];
 
 const fractionPattern = {
   category: "Fracciones fuera de Grid en docs/landing",
-  regex: /(?:size|gap|p|m|px|py|w|h|pt|pb|pl|pr|mt|mb|ml|mr|space-y|space-x)-(?:0\.5|1\.5|2\.5|3\.5)\b/g,
+  regex: /(?:size|gap-x|gap-y|gap|space-y|space-x|px|py|pt|pb|pl|pr|mx|my|mt|mb|ml|mr|p|m|w|h)-(?:0\.5|1\.5|2\.5|3\.5)\b/g,
   hint: "Evitar medios pasos en docs/landing; usar enteros del grid 4px (gap-2, size-4, py-1, etc.)",
 };
 
