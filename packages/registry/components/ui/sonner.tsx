@@ -8,6 +8,7 @@ function Toaster(props: ToasterProps) {
     <SonnerToaster
       data-slot="sonner"
       position="bottom-right"
+      closeButton
       icons={{
         success: <CircleCheck className="size-4 text-success" />,
         error: <CircleAlert className="size-4 text-destructive" />,
@@ -22,6 +23,8 @@ function Toaster(props: ToasterProps) {
           "--normal-border": "var(--border)",
           "--success-bg": "var(--popover)",
           "--error-bg": "var(--popover)",
+          "--warning-bg": "var(--popover)",
+          "--info-bg": "var(--popover)",
           "--border-radius": "var(--radius-lg)",
         } as React.CSSProperties
       }

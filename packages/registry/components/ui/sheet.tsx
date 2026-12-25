@@ -16,7 +16,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-(--z-overlay) bg-background/80 backdrop-blur-sm",
+        "fixed inset-0 z-(--z-overlay) bg-scrim backdrop-blur-sm",
         "data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out",
         className
       )}
@@ -32,8 +32,8 @@ const sheetVariants = cva(
       side: {
         top: "inset-x-0 top-0 max-h-[85svh] border-b [--slide-y:-100%]",
         bottom: "inset-x-0 bottom-0 max-h-[85svh] border-t [--slide-y:100%]",
-        left: "inset-y-0 left-0 h-full w-3/4 max-w-sm border-r [--slide-x:-100%]",
-        right: "inset-y-0 right-0 h-full w-3/4 max-w-sm border-l [--slide-x:100%]",
+        left: "inset-y-0 left-0 h-full w-full max-w-100 border-r [--slide-x:-100%]",
+        right: "inset-y-0 right-0 h-full w-full max-w-100 border-l [--slide-x:100%]",
       },
     },
     defaultVariants: { side: "right" },
@@ -77,7 +77,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      className={cn("sticky bottom-0 mt-auto flex flex-col-reverse gap-2 border-t bg-card pt-4 sm:flex-row sm:justify-end", className)}
       {...props}
     />
   );

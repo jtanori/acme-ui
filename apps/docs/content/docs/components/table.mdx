@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/table
 
 ## Anatomía
 
-`data-slot="table-container"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (`bg-muted/50`) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`).
+`data-slot="table-container"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (sin fondo; `border-b` y sin hover en filas) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`), `table-footer` (sin fondo, `border-t`). `table-head`: `text-sm font-medium text-muted-foreground` sentence-case (sin uppercase/tracking); badges de estado en celdas con variantes `*Soft` de `Badge`.
 
 ## Estados
 

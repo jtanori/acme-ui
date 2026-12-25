@@ -76,7 +76,7 @@
 | Base | `background` `foreground` |
 | Superficies (R2: par `-foreground`) | `card` `popover` `primary` `secondary` `muted` `accent` |
 | Estado | `destructive` `success` `warning` `info` (+ `-foreground`) |
-| Estructurales | `border` `input` `ring` |
+| Estructurales | `border` `input` `ring` `scrim` (velo oscuro Nivel 3: 60% light · 70% dark) |
 | Datos | `chart-1…5` |
 | Shell | `sidebar(-foreground, -primary, -accent, -border, -ring…)` |
 | Elevación (R18) | `shadow-sm/md/lg/xl` (valores por tema; dark = negro denso) |
@@ -91,7 +91,8 @@
 - **R4:** estados sutiles vía opacidad: `bg-primary/10`, `text-destructive/80`.
 - **R5:** contraste mínimo: `fg/bg ≥ 15:1` · `muted ≥ 4.5:1` · `primary ≥ 4.5:1`. Verificable.
 - **R6:** tema de marca = rotar HUE manteniendo L y C. No inventar valores.
-- **Dark:** `--card` se eleva (`950→900`), bordes con alpha (`white/10%`), scrim adaptativo.
+- **Dark:** `--card` se eleva (`950→900`), bordes con alpha (`white/10%`), scrim adaptativo (`--scrim` 70% en dark).
+- **`accent` ≠ `muted`:** `accent` = tinte azulado para hover/selección (`blue-50` light); `muted` = neutro para superficies atenuadas. Tokenizar el soft de estado: `--success-soft-foreground`/`--warning-soft-foreground` para badges `*Soft` sobre tint `/10`.
 
 ### 4.4 Escala tipográfica (semántica asignada)
 
@@ -106,7 +107,7 @@
 | 0 | Canvas | `background` | — | — | — | — | `body` |
 | 1 | Contenido | `card` | `border` | `shadow-sm` | `rounded-xl` | base | Card, Table, Alert |
 | 2 | Flotante | `popover` | `border` | `shadow-md` | anima `scale` | popover(60) | Popover, Dropdown, Select, Tooltip*, Command |
-| 3 | Overlay | `card` + scrim | `border` | `shadow-lg` | scrim `blur-sm` | overlay(40)/modal(50) | Dialog, Drawer, Sidebar móvil |
+| 3 | Overlay | `card` + scrim | `border` | `shadow-lg` | scrim `bg-scrim` (60% light · 70% dark) + `blur-sm` | overlay(40)/modal(50) | Dialog, Drawer, Sidebar móvil |
 
 \* Tooltip = excepción: superficie invertida `bg-foreground text-background`.
 

@@ -14,7 +14,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-(--z-overlay) bg-background/80 backdrop-blur-sm",
+        "fixed inset-0 z-(--z-overlay) bg-scrim backdrop-blur-sm",
         "data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out",
         className
       )}
@@ -26,8 +26,9 @@ function DialogOverlay({
 function DialogContent({
   className,
   children,
+  showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content>) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
@@ -35,13 +36,14 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "fixed left-1/2 top-1/2 z-(--z-modal) [translate:-50%_-50%]",
-          "grid w-[calc(100%-2rem)] max-w-lg gap-4 rounded-xl border bg-card p-6 shadow-lg",
+          "grid w-[calc(100%-2rem)] max-w-120 gap-4 rounded-xl border bg-card p-6 shadow-lg",
           "data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out",
           className
         )}
         {...props}
       >
         {children}
+        {showCloseButton && (
         <DialogPrimitive.Close
           data-slot="dialog-close"
           className="absolute right-4 top-4 rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4"
@@ -51,6 +53,7 @@ function DialogContent({
           </svg>
           <span className="sr-only">Cerrar</span>
         </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );

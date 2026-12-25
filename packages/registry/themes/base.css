@@ -22,16 +22,21 @@
 
   /* Acentos Stitch Grupo A */
   --blue-50:    oklch(0.9396 0.0200 267.29);   /* #E5EBF9 */
+  --blue-400:   oklch(0.6950 0.1750 263.00);   /* #6198FF */
   --blue-500:   oklch(0.6351 0.1951 263.85);   /* #4B82FF */
   --blue-600:   oklch(0.5490 0.2202 265.11);   /* #3061EF */
-  --red-500:    oklch(0.5494 0.1993 25.12);    /* #CC272E */
-  --red-600:    oklch(0.5800 0.2202 24.96);    /* #DF202E */
-  --amber-400:  oklch(0.7000 0.1482 74.14);    /* #D48E00 */
-  --amber-500:  oklch(0.7211 0.1536 73.01);    /* #DE9300 */
+  --red-400:    oklch(0.6500 0.2000 25.00);    /* #F14D4C */
+  --red-500:    oklch(0.5800 0.2202 24.96);    /* #DF202E */
+  --red-600:    oklch(0.5494 0.1993 25.12);    /* #CC272E */
+  --amber-400:  oklch(0.7211 0.1536 73.01);    /* #DE9300 */
+  --amber-500:  oklch(0.7000 0.1482 74.14);    /* #D48E00 */
+  --amber-600:  oklch(0.6200 0.1500 72.00);    /* #BC7400 */
+  --green-400:  oklch(0.6600 0.1700 145.00);   /* #3FAC4A */
   --green-500:  oklch(0.5810 0.1608 144.97);   /* #299236 */
   --green-600:  oklch(0.5295 0.1598 145.00);   /* #118226 */
   --info-500:   oklch(0.6074 0.1504 244.22);   /* #0089D5 */
   --info-600:   oklch(0.5380 0.1375 245.71);   /* #0073B8 */
+  --indigo-400: oklch(0.7500 0.1100 276.00);   /* #9BA8F3 */
   --indigo-500: oklch(0.6801 0.1583 276.93);   /* #818CF8 */
   --indigo-600: oklch(0.5854 0.2041 277.12);   /* #6366F1 */
   --violet-500: oklch(0.6980 0.1759 293.70);   /* #A584FF */
@@ -58,6 +63,7 @@
   --primary: var(--blue-600);
   --primary-foreground: var(--neutral-0);
   --primary-hover: oklch(0.5000 0.2202 265.11); /* hover opaco R5 ~6.38:1 */
+  --primary-soft-foreground: oklch(0.5000 0.2202 265.11);
 
   --secondary: var(--neutral-200);
   --secondary-foreground: var(--neutral-900);
@@ -65,28 +71,33 @@
   --muted: var(--neutral-100);
   --muted-foreground: var(--neutral-500);
 
-  --accent: var(--neutral-100);
+  --accent: var(--blue-50);
   --accent-foreground: var(--neutral-900);
 
   /* Estado destructivo */
   --destructive: var(--red-600);
   --destructive-foreground: var(--neutral-0);
+  --destructive-soft-foreground: oklch(0.4800 0.2000 25.12);
 
   /* Extensión: semántica de estado completa */
   --success: var(--green-600);
   --success-foreground: var(--neutral-0);
+  --success-soft-foreground: oklch(0.4500 0.1500 145.00);
 
   --warning: var(--amber-500);
   --warning-foreground: var(--neutral-900);
+  --warning-soft-foreground: oklch(0.5200 0.1200 74.00);
 
   --info: var(--info-600);
   --info-foreground: var(--neutral-0);
+  --info-soft-foreground: oklch(0.4800 0.1375 245.71);
 
   /* Estructurales */
   --border: var(--neutral-300);
   --input: var(--neutral-300);
   --ring: var(--blue-600);
-  --hover: var(--blue-50);
+  --hover: var(--accent);
+  --scrim: oklch(0.1218 0.0139 262.51 / 0.6); /* neutral-950 al 60% (Stitch Nivel 3) */
 
   /* Gradiente de marca Stitch Grupo A (usado por la landing) */
   --gradient-brand-from: var(--blue-600);
@@ -132,6 +143,7 @@
   --primary: var(--blue-500);
   --primary-foreground: var(--neutral-950);
   --primary-hover: oklch(0.6800 0.1900 263.85); /* hover opaco R5 ~6.85:1 */
+  --primary-soft-foreground: var(--blue-400);
 
   --secondary: var(--neutral-800);
   --secondary-foreground: var(--neutral-100);
@@ -139,26 +151,31 @@
   --muted: var(--neutral-850);
   --muted-foreground: var(--neutral-400);
 
-  --accent: var(--neutral-850);
+  --accent: oklch(0.2700 0.0280 262.00);
   --accent-foreground: var(--neutral-100);
 
   --destructive: var(--red-500);
   --destructive-foreground: var(--neutral-0);
+  --destructive-soft-foreground: oklch(0.7000 0.2000 25.12);
 
   --success: var(--green-500);
   --success-foreground: var(--neutral-950);
+  --success-soft-foreground: oklch(0.7200 0.1700 145.00);
 
   --warning: var(--amber-400);
   --warning-foreground: var(--neutral-950);
+  --warning-soft-foreground: oklch(0.7800 0.1400 75.00);
 
   --info: var(--info-500);
   --info-foreground: var(--neutral-950);
+  --info-soft-foreground: oklch(0.7000 0.1500 244.22);
 
   /* Bordes con ALPHA en dark (R14): alpha calibrado ~#23262E sobre #04060B */
   --border: oklch(1 0 0 / 0.12);
   --input: oklch(1 0 0 / 0.12);
   --ring: var(--blue-500);
-  --hover: var(--neutral-700);
+  --hover: var(--accent);
+  --scrim: oklch(0 0 0 / 0.7); /* negro al 70% en dark (R14) */
 
   --gradient-brand-from: var(--blue-500);
   --gradient-brand-via: var(--indigo-500);
@@ -229,6 +246,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-hover: var(--hover);
+  --color-scrim: var(--scrim);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-info-soft-foreground: var(--info-soft-foreground);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

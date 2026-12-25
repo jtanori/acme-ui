@@ -15,7 +15,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 z-(--z-overlay) bg-background/80 backdrop-blur-sm",
+        "fixed inset-0 z-(--z-overlay) bg-scrim backdrop-blur-sm",
         "data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out",
         className
       )}
@@ -35,13 +35,26 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         className={cn(
           "fixed left-1/2 top-1/2 z-(--z-modal) [translate:-50%_-50%]",
-          "grid w-[calc(100%-2rem)] max-w-lg gap-4 rounded-xl border bg-card p-6 shadow-lg",
+          "grid w-[calc(100%-2rem)] max-w-120 gap-4 rounded-xl border bg-card p-6 shadow-lg",
           "data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out",
           className
         )}
         {...props}
       />
     </AlertDialogPrimitive.Portal>
+  );
+}
+
+function AlertDialogMedia({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-media"
+      className={cn(
+        "flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive [&_svg]:size-5",
+        className
+      )}
+      {...props}
+    />
   );
 }
 
@@ -119,6 +132,7 @@ export {
   AlertDialog,
   AlertDialogTrigger,
   AlertDialogContent,
+  AlertDialogMedia,
   AlertDialogHeader,
   AlertDialogFooter,
   AlertDialogTitle,
