@@ -1,16 +1,20 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 
-import { readFileSync } from "fs";
-import { join } from "path";
-
 // Proper OKLCH → relative luminance conversion for WCAG contrast
 // Based on the OKLAB color space specification
 
-function parseOklch(oklchStr: string): { l: number; c: number; h: number } | null {
-  const match = oklchStr.match(/oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)\)/);
+function parseOklch(oklchStr: string): { l: number; c: number; h: number; alpha: number } | null {
+  const match = oklchStr.match(
+    /oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)/
+  );
   if (!match) return null;
-  return { l: parseFloat(match[1]), c: parseFloat(match[2]), h: parseFloat(match[3]) };
+  return {
+    l: parseFloat(match[1]),
+    c: parseFloat(match[2]),
+    h: parseFloat(match[3]),
+    alpha: match[4] ? parseFloat(match[4]) : 1,
+  };
 }
 
 // OKLCH → OKLab
@@ -44,6 +48,8 @@ function linearRgbToLuminance([r, g, b]: [number, number, number]): number {
 function oklchToLuminance(oklchStr: string): number | null {
   const oklch = parseOklch(oklchStr);
   if (!oklch) return null;
+  // Alpha must be fully opaque for an exact WCAG pair ratio.
+  if (oklch.alpha !== 1) return null;
   const oklab = oklchToOklab(oklch);
   const rgb = oklabToLinearRgb(oklab);
   return linearRgbToLuminance(rgb);
@@ -57,10 +63,27 @@ function contrastRatio(l1: number, l2: number): number {
 
 function checkContrast() {
   const tokensPath = join(import.meta.dirname, "../../tokens/globals.css");
+  const baseThemePath = join(import.meta.dirname, "../themes/base.css");
   const css = readFileSync(tokensPath, "utf-8");
+  const baseCss = readFileSync(baseThemePath, "utf-8");
 
   const errors: string[] = [];
   const warnings: string[] = [];
+
+  const normalizedTokens = css
+    .replace(/^\s*@import\s+"tailwindcss";\s*$/m, "")
+    .replace(/^\s*\/\*\s*Dark mode por clase[^*]*\*\/\s*$/m, "")
+    .replace(/^\s*@custom-variant\s+dark\s*\(&:is\(\.dark \*\)\);\s*$/m, "")
+    .trimStart();
+  if (normalizedTokens !== baseCss.trimStart()) {
+    errors.push("themes/base.css drifted from packages/tokens/globals.css");
+  }
+  if (!css.includes("--color-primary-hover: var(--primary-hover);")) {
+    errors.push("globals.css missing @theme inline mapping --color-primary-hover");
+  }
+  if (!baseCss.includes("--color-primary-hover: var(--primary-hover);")) {
+    errors.push("themes/base.css missing @theme inline mapping --color-primary-hover");
+  }
 
   // Extract all :root and .dark blocks and merge their variables
   const rootMatches = css.matchAll(/:root\s*\{([^}]+)\}/gs);
@@ -88,6 +111,7 @@ function checkContrast() {
     ["background", "foreground", 15],
     ["muted", "muted-foreground", 4.5],
     ["primary", "primary-foreground", 4.5],
+    ["primary-hover", "primary-foreground", 4.5],
     ["secondary", "secondary-foreground", 4.5],
     ["accent", "accent-foreground", 4.5],
     ["destructive", "destructive-foreground", 4.5],
@@ -102,7 +126,7 @@ function checkContrast() {
       const fgVal = resolveVar(vars[fg], vars);
 
       if (!bgVal || !fgVal) {
-        warnings.push(`${theme}: could not resolve ${bg} or ${fg}`);
+        errors.push(`${theme}: could not resolve ${bg} or ${fg}`);
         continue;
       }
 
@@ -110,7 +134,7 @@ function checkContrast() {
       const fgLum = extractLuminance(fgVal);
 
       if (bgLum === null || fgLum === null) {
-        warnings.push(`${theme}: could not extract luminance from ${bg} or ${fg}`);
+        errors.push(`${theme}: could not evaluate contrast for ${bg} or ${fg}`);
         continue;
       }
 

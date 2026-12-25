@@ -15,16 +15,18 @@ En ACME-UI, el theming consiste en **remapear los mismos nombres de tokens** en 
 
 Para crear un tema de marca, **rota el matiz (H) manteniendo L y C** de los primitivos. No inventes valores nuevos. Como L y C se conservan, el contraste mínimo (R5) se mantiene automáticamente.
 
-Ejemplo: un tema esmeralda y un tema violeta, cambiando solo `--primary` y `--ring`:
+Ejemplo: un tema esmeralda y un tema violeta, cambiando solo `--primary`, `--primary-hover` y `--ring`:
 
 ```css
 /* theme-emerald.css */
 :root {
-  --primary: oklch(0.60 0.22 160);   /* L=0.60, C=0.22, H=160° (esmeralda) */
+  --primary: oklch(0.60 0.22 160);        /* L=0.60, C=0.22, H=160° (esmeralda) */
+  --primary-hover: oklch(0.50 0.22 160);  /* hover opaco ≥4.5:1 con foreground */
   --ring: oklch(0.60 0.22 160);
 }
 .dark {
   --primary: oklch(0.60 0.22 160);
+  --primary-hover: oklch(0.68 0.22 160);
   --primary-foreground: var(--neutral-950); /* colores brillantes en dark usan foreground oscuro (R5) */
 }
 ```
@@ -32,12 +34,13 @@ Ejemplo: un tema esmeralda y un tema violeta, cambiando solo `--primary` y `--ri
 ```css
 /* theme-violet.css */
 :root {
-  --primary: oklch(0.60 0.22 290);   /* mismo L y C, H=290° (violeta) */
+  --primary: oklch(0.60 0.22 290);        /* mismo L y C, H=290° (violeta) */
+  --primary-hover: oklch(0.50 0.22 290);
   --ring: oklch(0.60 0.22 290);
 }
 ```
 
-> **Importante:** mantén L (0.60) y C (0.22) constantes. Solo cambia el número final de tono (H). Eso es R6 en acción. La paleta base de ACME-UI sigue Stitch Grupo A: `#3061EF` en light y `#4B82FF` en dark con `primary-foreground` oscuro (`#04060B`) para cumplir R5.
+> **Importante:** mantén L (0.60) y C (0.22) constantes. Solo cambia el número final de tono (H). Eso es R6 en acción. Define también `--primary-hover` con L calibrado (más oscuro en light, más claro en dark) para que el hover de `Button` cumpla R5; si no se define, `Button` cae a `--primary` (comportamiento anterior). La paleta base de ACME-UI sigue Stitch Grupo A: `#3061EF` en light y `#4B82FF` en dark con `primary-foreground` oscuro (`#04060B`) para cumplir R5.
 
 ### Los temas son items instalables
 

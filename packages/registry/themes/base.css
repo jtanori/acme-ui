@@ -57,6 +57,7 @@
 
   --primary: var(--blue-600);
   --primary-foreground: var(--neutral-0);
+  --primary-hover: oklch(0.5000 0.2202 265.11); /* hover opaco R5 ~6.38:1 */
 
   --secondary: var(--neutral-200);
   --secondary-foreground: var(--neutral-900);
@@ -130,6 +131,7 @@
   /* R5: #4B82FF sobre foreground oscuro (#04060B) = ~5.96:1 (no blanco) */
   --primary: var(--blue-500);
   --primary-foreground: var(--neutral-950);
+  --primary-hover: oklch(0.6800 0.1900 263.85); /* hover opaco R5 ~6.85:1 */
 
   --secondary: var(--neutral-800);
   --secondary-foreground: var(--neutral-100);
@@ -208,6 +210,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
