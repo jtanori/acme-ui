@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronRight } from "lucide-react";
 import catalogData from "@/lib/generated/catalog.json";
 
 interface CatalogItem {
@@ -19,81 +20,188 @@ interface CatalogSection {
   items: CatalogItem[];
 }
 
+interface NavGroup {
+  key: string;
+  label: string;
+  items: CatalogItem[];
+}
+
 const catalog = catalogData as { sections: CatalogSection[]; ecosystem?: CatalogItem[] };
 const ecosystemItems = catalog.ecosystem ?? [];
+const groups: NavGroup[] = [
+  ...catalog.sections.map((section) => ({
+    key: section.id,
+    label: section.label,
+    items: section.items,
+  })),
+  ...(ecosystemItems.length > 0
+    ? [{ key: "ecosystem", label: "Ecosistema", items: ecosystemItems }]
+    : []),
+];
 
-function NavGroup({
-  label,
-  count,
-  items,
-  pathname,
-  onNavigate,
-}: {
-  label: string;
-  count: number;
-  items: CatalogItem[];
-  pathname: string;
-  onNavigate?: () => void;
-}) {
-  return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between gap-2 px-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {label}
-        </span>
-        <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
-          {count}
-        </span>
-      </div>
-      <ul className="flex flex-col gap-1">
-        {items.map((item) => {
-          const active = pathname === item.href;
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={active ? "page" : undefined}
-                className={
-                  active
-                    ? "flex items-center rounded-md bg-primary/10 px-2 py-2 text-sm font-semibold text-primary"
-                    : "flex items-center rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                }
-              >
-                {item.title}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
+function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.replace(/\/+$/, "");
+  }
+  return pathname;
+}
+
+function activeGroupKeys(pathname: string): Set<string> {
+  const normalized = normalizePath(pathname);
+  const active = new Set<string>();
+
+  for (const group of groups) {
+    if (
+      group.items.some(
+        (item) => normalized === item.href || normalized.startsWith(`${item.href}/`)
+      )
+    ) {
+      active.add(group.key);
+    }
+  }
+
+  if (normalized === "/docs") active.add("getting-started");
+  if (normalized === "/docs/components") {
+    for (const group of groups) {
+      if (group.items.some((item) => item.href.startsWith("/docs/components/"))) {
+        active.add(group.key);
+      }
+    }
+  }
+  if (normalized === "/docs/blocks") active.add("blocks");
+  if (normalized === "/docs/kitchen-sink") active.add("kitchen-sinks");
+
+  return active;
+}
+
+function storageKey(groupKey: string): string {
+  return `acme-sidebar-${groupKey}`;
+}
+
+function readStoredGroup(groupKey: string): boolean | null {
+  try {
+    const value = window.localStorage.getItem(storageKey(groupKey));
+    if (value === "true") return true;
+    if (value === "false") return false;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredGroup(groupKey: string, open: boolean): void {
+  try {
+    window.localStorage.setItem(storageKey(groupKey), String(open));
+  } catch {
+    /* localStorage unavailable (private mode / SSR) */
+  }
 }
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const hydrated = React.useRef(false);
+  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() => {
+    const active = activeGroupKeys(pathname);
+    const initial: Record<string, boolean> = {};
+    for (const group of groups) {
+      initial[group.key] = active.has(group.key);
+    }
+    return initial;
+  });
+
+  React.useEffect(() => {
+    const active = activeGroupKeys(pathname);
+    const next: Record<string, boolean> = {};
+    for (const group of groups) {
+      const stored = readStoredGroup(group.key);
+      next[group.key] = active.has(group.key) ? true : (stored ?? false);
+    }
+    setOpenGroups(next);
+    hydrated.current = true;
+    // Only hydrate from localStorage once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  React.useEffect(() => {
+    if (!hydrated.current) return;
+    const active = activeGroupKeys(pathname);
+    if (active.size === 0) return;
+    setOpenGroups((previous) => {
+      let changed = false;
+      const next = { ...previous };
+      for (const key of active) {
+        if (!next[key]) {
+          next[key] = true;
+          changed = true;
+        }
+      }
+      return changed ? next : previous;
+    });
+  }, [pathname]);
+
+  const toggleGroup = (groupKey: string) => {
+    setOpenGroups((previous) => {
+      const nextOpen = !previous[groupKey];
+      writeStoredGroup(groupKey, nextOpen);
+      return { ...previous, [groupKey]: nextOpen };
+    });
+  };
 
   return (
-    <nav aria-label="Navegación de documentación" className="flex flex-col gap-5">
-      {catalog.sections.map((section) => (
-        <NavGroup
-          key={section.id}
-          label={section.label}
-          count={section.count}
-          items={section.items}
-          pathname={pathname}
-          onNavigate={onNavigate}
-        />
-      ))}
-      {ecosystemItems.length > 0 && (
-        <NavGroup
-          label="Ecosistema"
-          count={ecosystemItems.length}
-          items={ecosystemItems}
-          pathname={pathname}
-          onNavigate={onNavigate}
-        />
-      )}
+    <nav aria-label="Navegación de documentación" className="flex flex-col gap-3">
+      {groups.map((group) => {
+        const open = Boolean(openGroups[group.key]);
+        const listId = `sidebar-group-${group.key}`;
+        return (
+          <div key={group.key} className="flex flex-col">
+            <button
+              type="button"
+              onClick={() => toggleGroup(group.key)}
+              aria-expanded={open}
+              aria-controls={listId}
+              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              <ChevronRight
+                aria-hidden="true"
+                className={`size-4 shrink-0 text-muted-foreground transition-transform ${
+                  open ? "rotate-90" : ""
+                }`}
+              />
+              <span className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {group.label}
+              </span>
+              <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
+                {group.items.length}
+              </span>
+            </button>
+            <ul
+              id={listId}
+              hidden={!open}
+              className={open ? "mt-1 flex flex-col gap-1" : "hidden"}
+            >
+              {group.items.map((item) => {
+                const active = normalizePath(pathname) === item.href;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={active ? "page" : undefined}
+                      className={
+                        active
+                          ? "flex items-center rounded-md bg-primary/10 px-2 py-2 text-sm font-semibold text-primary"
+                          : "flex items-center rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      }
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
 }
