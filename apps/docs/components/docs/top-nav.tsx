@@ -76,6 +76,19 @@ function getBreadcrumbs(pathname: string): Breadcrumb[] {
     return [{ label: "Getting started" }];
   }
 
+  const blockContractMatch = normalized.match(/^\/docs\/blocks\/([^/]+)\/docs$/);
+  if (blockContractMatch) {
+    const blockName = blockContractMatch[1];
+    const blockItem = SEARCH_ITEMS.find(
+      (candidate) => candidate.group === "blocks" && candidate.name === blockName
+    );
+    return [
+      { label: "Bloques", href: "/docs/blocks" },
+      { label: blockItem?.name ?? blockName, href: `/docs/blocks/${blockName}` },
+      { label: "Docs" },
+    ];
+  }
+
   const item = SEARCH_ITEMS.find((candidate) => candidate.href === normalized);
   if (item) {
     if (item.group === "components") {

@@ -12,6 +12,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
+import { BlockDemoContent } from "@/components/block-demos";
 import { canonicalizeRegistryUrls } from "@/lib/config";
 import catalogData from "@/lib/generated/catalog.json";
 
@@ -72,14 +73,27 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const resolvedParams = await params;
   const slug = resolvedParams?.slug ?? [];
   const slugPath = slug.length > 0 ? slug.join("/") : "index";
-  const filePath = join(CONTENT_DIR, `${slugPath}.mdx`);
+
+  const isBlockFullScreen = slug[0] === "blocks" && slug.length === 2;
+  if (isBlockFullScreen) {
+    const blockName = slug[1];
+    const blockSection = catalog.sections.find((section) => section.group === "blocks");
+    const blockItem = blockSection?.items.find((item) => item.name === blockName);
+    if (!blockName || !blockItem) return notFound();
+    return <BlockDemoContent name={blockName} />;
+  }
+
+  const isBlockContract =
+    slug[0] === "blocks" && slug.length === 3 && slug[2] === "docs";
+  const contentSlugPath = isBlockContract ? `blocks/${slug[1]}` : slugPath;
+  const filePath = join(CONTENT_DIR, `${contentSlugPath}.mdx`);
 
   let raw: string;
   try {
     raw = readFileSync(filePath, "utf-8");
   } catch {
     try {
-      const altPath = join(CONTENT_DIR, `${slugPath}.md`);
+      const altPath = join(CONTENT_DIR, `${contentSlugPath}.md`);
       raw = readFileSync(altPath, "utf-8");
     } catch {
       return notFound();
@@ -97,7 +111,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
       : undefined;
 
   const isComponent = slug[0] === "components" && slug.length > 1;
-  const isBlock = slug[0] === "blocks" && slug.length > 1;
+  const isBlock = isBlockContract;
   const isKitchenSink = slug[0] === "kitchen-sink" && slug.length > 1;
   const body = isComponent || isBlock || isKitchenSink
     ? null
@@ -142,7 +156,13 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{title}</BreadcrumbPage>
+                  <BreadcrumbLink asChild>
+                    <Link href={`/docs/blocks/${slug[1]}`}>{title}</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Docs</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
             )}
@@ -156,7 +176,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
         )}
       </header>
       {isComponent || isBlock ? (
-        <PageEnhancements slug={slugPath} />
+        <PageEnhancements slug={contentSlugPath} />
       ) : isKitchenSink ? (
         <PageEnhancements slug={slugPath} />
       ) : (
@@ -194,10 +214,14 @@ export async function generateStaticParams() {
     }
   }
   walk(CONTENT_DIR);
+  const blockDocRoutes = files
+    .filter((s) => s.startsWith("blocks/") && s.split("/").length === 2)
+    .map((s) => ({ slug: [...s.split("/"), "docs"] }));
   return [
     { slug: [] as string[] },
     ...files
       .filter((s) => s !== "index")
       .map((slug) => ({ slug: slug.split("/") })),
+    ...blockDocRoutes,
   ];
 }

@@ -111,7 +111,8 @@ try {
     ["/docs/components", "Forms &amp; Actions"],
     ["/docs/components/button", "Vista previa en vivo"],
     ["/docs/blocks", "Dashboard"],
-    ["/docs/blocks/dashboard", "Demo interactiva"],
+    ["/docs/blocks/dashboard", "Desktop"],
+    ["/docs/blocks/dashboard/docs", "Vista previa en vivo"],
     ["/docs/kitchen-sink/foundations", "Escala de color primitiva"],
     ["/docs/kitchen-sink/forms-actions", "Matriz de botones"],
     ["/docs/kitchen-sink/overlays", "Popover de filtros"],
@@ -159,6 +160,27 @@ try {
           topBarBreadcrumb[0].includes("Componentes") &&
           topBarBreadcrumb[0].includes("Button")
       )
+  );
+
+  const blockFullHtml = await (await fetch(`${base}/docs/blocks/dashboard`)).text();
+  check(
+    "GET /docs/blocks/dashboard renders full-screen BlockShell",
+    blockFullHtml.includes('aria-label="Viewport"') &&
+      blockFullHtml.includes("Desktop") &&
+      blockFullHtml.includes("Móvil") &&
+      blockFullHtml.includes("registry:block") &&
+      blockFullHtml.includes("/r/dashboard.json") &&
+      !blockFullHtml.includes('aria-label="Navegación de documentación"')
+  );
+
+  const blockContractHtml = await (await fetch(`${base}/docs/blocks/dashboard/docs`)).text();
+  check(
+    "GET /docs/blocks/dashboard/docs renders contract in docs shell",
+    blockContractHtml.includes('aria-label="Navegación de documentación"') &&
+      blockContractHtml.includes('aria-label="Ubicación actual"') &&
+      blockContractHtml.includes("Bloques") &&
+      blockContractHtml.includes("Docs") &&
+      blockContractHtml.includes("Ejemplos &amp; Estados")
   );
 
   const healthRes = await fetch(`${base}/api/health`);
