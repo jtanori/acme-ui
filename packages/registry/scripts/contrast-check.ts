@@ -88,6 +88,7 @@ function checkContrast() {
     ["background", "foreground", 15],
     ["muted", "muted-foreground", 4.5],
     ["primary", "primary-foreground", 4.5],
+    ["primary-hover", "primary-foreground", 4.5],
     ["secondary", "secondary-foreground", 4.5],
     ["accent", "accent-foreground", 4.5],
     ["destructive", "destructive-foreground", 4.5],
