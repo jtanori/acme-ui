@@ -142,7 +142,10 @@ try {
     "GET /docs includes collapsible sidebar nav",
     docsNavHtml.includes('aria-label="Navegación de documentación"') &&
       docsNavHtml.includes('aria-expanded="true"') &&
-      docsNavHtml.includes('aria-expanded="false"')
+      docsNavHtml.includes('aria-expanded="false"') &&
+      docsNavHtml.includes("data-sidebar-group-toggle=") &&
+      docsNavHtml.includes("data-sidebar-chevron=") &&
+      docsNavHtml.includes('aria-controls="sidebar-group-')
   );
 
   const componentDetailHtml = await (await fetch(`${base}/docs/components/button`)).text();
@@ -178,6 +181,7 @@ try {
     tokensHtml.includes('id="capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
       tokensHtml.includes('href="#capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
       tokensHtml.includes('aria-label="En esta página"') &&
+      tokensHtml.includes("data-toc-link=") &&
       tokensHtml.includes("data-heading-copy=")
   );
   check(

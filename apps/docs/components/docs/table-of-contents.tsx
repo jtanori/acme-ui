@@ -16,8 +16,9 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
           >
             <a
               href={`#${heading.id}`}
+              data-toc-link="true"
               title={heading.text}
-              className="line-clamp-2 block rounded-sm py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="line-clamp-2 block w-full rounded-sm py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {heading.text}
             </a>
