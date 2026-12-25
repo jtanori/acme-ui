@@ -31,23 +31,43 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
 function BreadcrumbSeparator({ children, className, ...props }: React.ComponentProps<"li">) {
   return <li role="presentation" aria-hidden="true" data-slot="breadcrumb-separator" className={cn("[&_svg]:size-3.5", className)} {...props}>{children ?? <ChevronRight />}</li>;
 }
-const BreadcrumbEllipsis = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button">>(
-  ({ className, children, ...props }, ref) => (
-    <button
+const BreadcrumbEllipsis = React.forwardRef<
+  HTMLSpanElement,
+  React.ComponentProps<"span"> & { asChild?: boolean }
+>(({ className, children, asChild = false, ...props }, ref) => {
+  if (asChild) {
+    // Operable mode: the consumer supplies the single element (typically a
+    // <button type="button">) and wraps this in a trigger's asChild.
+    return (
+      <Slot
+        ref={ref}
+        data-slot="breadcrumb-ellipsis"
+        aria-label="Mostrar ruta oculta"
+        className={cn(
+          "flex items-center rounded-md px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </Slot>
+    );
+  }
+  // Decorative default (legacy contract preserved): a presentational span,
+  // hidden from assistive tech, with the same ref/props surface as before.
+  return (
+    <span
       ref={ref}
-      type="button"
-      aria-label="Mostrar ruta oculta"
+      role="presentation"
+      aria-hidden="true"
       data-slot="breadcrumb-ellipsis"
-      className={cn(
-        "flex items-center rounded-md px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4",
-        className
-      )}
+      className={cn("flex items-center [&_svg]:size-4", className)}
       {...props}
     >
       {children ?? <MoreHorizontal aria-hidden="true" />}
       <span className="sr-only">Más</span>
-    </button>
-  )
-);
+    </span>
+  );
+});
 BreadcrumbEllipsis.displayName = "BreadcrumbEllipsis";
 export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis };

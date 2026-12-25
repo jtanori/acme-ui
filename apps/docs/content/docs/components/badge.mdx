@@ -16,7 +16,7 @@ npx shadcn@latest add @acme/badge
 ## API
 
 `Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<"span">`.
-- `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`) + variantes soft pill `defaultSoft` | `secondarySoft` | `destructiveSoft` | `successSoft` | `warningSoft` | `infoSoft` (tint `/10` + texto semántico; el texto usa el par `--{primary,destructive,success,warning,info}-soft-foreground`, calibrado ≥4.5:1 sobre el tint en ambos temas) para estados en tablas y listas
+- `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`) + variantes soft pill `defaultSoft` | `secondarySoft` | `destructiveSoft` | `successSoft` | `warningSoft` | `infoSoft` (tint `/10` + texto semántico; el texto usa el par `--{primary,destructive,success,warning,info}-soft-foreground`, calibrado ≥4.5:1 sobre el tint en ambos temas) para estados en tablas y listas. Excepción: `secondarySoft` usa el par sólido `bg-secondary`/`text-secondary-foreground` (sin tint `/10`); el resto usa tint + `--*-soft-foreground`
 
 ## Anatomía
 

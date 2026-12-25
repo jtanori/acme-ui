@@ -10,6 +10,7 @@ function TooltipContent({
   className,
   sideOffset = 4,
   children,
+  asChild = false,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
   return (
@@ -25,11 +26,15 @@ function TooltipContent({
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow
-          data-slot="tooltip-arrow"
-          className="fill-foreground"
-          aria-hidden="true"
-        />
+        {/* Radix Slot requires a single child with asChild; the arrow cannot
+            be a sibling then, so it is skipped in asChild mode. */}
+        {!asChild && (
+          <TooltipPrimitive.Arrow
+            data-slot="tooltip-arrow"
+            className="fill-foreground"
+            aria-hidden="true"
+          />
+        )}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   );

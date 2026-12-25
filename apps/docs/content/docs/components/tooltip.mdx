@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/tooltip
 
 ## Anatomía
 
-`data-slot="tooltip-content"` en `Portal`, `max-w-64`, con `data-slot="tooltip-arrow"` (`fill-foreground`) apuntando al trigger en las cuatro direcciones. Un `Kbd variant="inverted"` dentro del contenido hereda el contraste sobre la superficie invertida.
+`data-slot="tooltip-content"` en `Portal`, `max-w-64`, con `data-slot="tooltip-arrow"` (`fill-foreground`) apuntando al trigger en las cuatro direcciones. Con `asChild` no se renderiza la flecha (Radix Slot exige un único hijo; la flecha sería un segundo hijo). Un `Kbd variant="inverted"` dentro del contenido hereda el contraste sobre la superficie invertida.
 
 ## Estados & A11y
 

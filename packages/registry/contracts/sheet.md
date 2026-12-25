@@ -1,6 +1,6 @@
 # Contrato: sheet
 - **Tipo:** `registry:ui` · **Archivo:** `components/ui/sheet.tsx` · **Deps:** `@radix-ui/react-dialog`, `class-variance-authority`, `lucide-react` · **RegDeps:** `utils`
-- **Superficie:** **Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` (pie fijo separado del contenido).
+- **Superficie:** **Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.
 - **API:** `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: "right" | "left" | "top" | "bottom"`, default `"right"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.
 - **Anatomía:** `data-slot="sheet-overlay"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.
   - `side="right"`: `inset-y-0 right-0 h-full w-full max-w-100 (400px) border-l [--slide-x:100%]`

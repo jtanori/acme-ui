@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/sheet
 
 ## Superficie
 
-**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` (pie fijo separado del contenido).
+**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.
 
 ## API
 

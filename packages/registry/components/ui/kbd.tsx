@@ -8,7 +8,7 @@ const kbdVariants = cva(
     variants: {
       variant: {
         default: "border-border bg-muted text-muted-foreground",
-        inverted: "border-transparent bg-background/20 text-background",
+        inverted: "border-transparent bg-foreground/20 text-background",
       },
     },
     defaultVariants: { variant: "default" },

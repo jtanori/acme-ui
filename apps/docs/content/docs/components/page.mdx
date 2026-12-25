@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/page
 
 ## Reglas
 
-Un único `PageTitle` (`<h1>`) por ruta. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).
+Un único `PageTitle` (`<h1>`) por ruta. En `PageActions`, la acción primaria debe ser el último hijo en el DOM: en móvil `flex-col-reverse` la coloca arriba a ancho completo; si va primero, quedará debajo de la secundaria. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).
 
 ## Checklist
 
