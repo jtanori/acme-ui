@@ -9,6 +9,8 @@ import { RuleCatalog } from "./rule-catalog";
 import { ComponentCatalog } from "./component-catalog";
 import { BlockCatalog } from "./block-catalog";
 import { ComponentDetailTabs } from "./detail-tabs";
+import { SectionHeading } from "./section-heading";
+import { ENHANCEMENT_SECTIONS, type EnhancementSection } from "@/lib/docs-sections";
 import {
   DataNavigationKitchenSink,
   FormsActionsKitchenSink,
@@ -16,28 +18,34 @@ import {
   OverlaysKitchenSink,
 } from "./kitchen-sink-views";
 
+function headingProps(sections: readonly EnhancementSection[] | undefined, index: number) {
+  const section = sections?.[index];
+  return section ?? { id: `section-${index}`, title: "Sección" };
+}
+
 export function PageEnhancements({ slug }: { slug: string }) {
   if (slug === "tokens") {
+    const sections = ENHANCEMENT_SECTIONS.tokens;
     return (
       <section className="mt-8 grid gap-8">
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Tabla de tokens semánticos</h2>
+          <SectionHeading {...headingProps(sections, 0)} />
           <TokenTable />
         </div>
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Explora las 3 capas</h2>
+          <SectionHeading {...headingProps(sections, 1)} />
           <TokenGrid />
         </div>
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Verificador de contraste (R5)</h2>
+          <SectionHeading {...headingProps(sections, 2)} />
           <ContrastChecker />
         </div>
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Jerarquía z-index (R15)</h2>
+          <SectionHeading {...headingProps(sections, 3)} />
           <ZIndexStack />
         </div>
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Radio y motion</h2>
+          <SectionHeading {...headingProps(sections, 4)} />
           <TokenRadiiAndMotion />
         </div>
       </section>
@@ -45,14 +53,15 @@ export function PageEnhancements({ slug }: { slug: string }) {
   }
 
   if (slug === "surfaces") {
+    const sections = ENHANCEMENT_SECTIONS.surfaces;
     return (
       <section className="mt-8 grid gap-8">
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Visualizador de superficies</h2>
+          <SectionHeading {...headingProps(sections, 0)} />
           <SurfaceVisualizer />
         </div>
         <div>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">Jerarquía z-index</h2>
+          <SectionHeading {...headingProps(sections, 1)} />
           <ZIndexStack />
         </div>
       </section>
@@ -70,7 +79,7 @@ export function PageEnhancements({ slug }: { slug: string }) {
   if (slug === "rules") {
     return (
       <section className="mt-8">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight">Catálogo interactivo</h2>
+        <SectionHeading {...headingProps(ENHANCEMENT_SECTIONS.rules, 0)} />
         <RuleCatalog />
       </section>
     );

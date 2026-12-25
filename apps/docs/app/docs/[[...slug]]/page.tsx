@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { readFileSync, readdirSync, statSync } from "fs";
+import { readdirSync, statSync } from "fs";
 import { join } from "path";
-import { marked } from "marked";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,9 +13,13 @@ import {
 import { PageEnhancements } from "@/components/docs/page-enhancements";
 import { BlockDemoContent } from "@/components/block-demos";
 import { canonicalizeRegistryUrls } from "@/lib/config";
+import {
+  CONTENT_DIR,
+  readDocFile,
+  renderMarkdownWithAnchors,
+  stripLeadingHeadingAndDescription,
+} from "@/lib/docs-content";
 import catalogData from "@/lib/generated/catalog.json";
-
-const CONTENT_DIR = join(process.cwd(), "content/docs");
 
 interface CatalogSection {
   id: string;
@@ -28,46 +31,6 @@ interface CatalogSection {
 const catalog = catalogData as { sections: CatalogSection[] };
 
 export const dynamicParams = true;
-
-function parseFrontmatter(raw: string): { frontMatter: Record<string, unknown>; content: string } {
-  const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n/);
-  if (!fmMatch) {
-    return { frontMatter: {}, content: raw };
-  }
-
-  const fmBlock = fmMatch[1];
-  const frontMatter: Record<string, unknown> = {};
-  for (const line of fmBlock.split("\n")) {
-    const colonIdx = line.indexOf(":");
-    if (colonIdx > 0) {
-      const key = line.slice(0, colonIdx).trim();
-      const value = line.slice(colonIdx + 1).trim();
-      frontMatter[key] = value;
-    }
-  }
-
-  const content = raw.slice(fmMatch[0].length);
-  return { frontMatter, content };
-}
-
-function stripLeadingHeadingAndDescription(content: string, description?: string): string {
-  let body = content.trimStart();
-
-  // The page header is the single canonical H1; drop the duplicated leading H1
-  // from the Markdown body.
-  body = body.replace(/^#\s+[^\n]*\n+/, "");
-
-  // Drop a leading paragraph that merely repeats the frontmatter description.
-  if (description) {
-    const normalizedDescription = description.replace(/\s+/g, " ").trim();
-    const paragraphMatch = body.match(/^([^\n]+)\n*/);
-    if (paragraphMatch && paragraphMatch[1].replace(/\s+/g, " ").trim() === normalizedDescription) {
-      body = body.slice(paragraphMatch[0].length);
-    }
-  }
-
-  return body;
-}
 
 export default async function DocPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const resolvedParams = await params;
@@ -86,21 +49,10 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const isBlockContract =
     slug[0] === "blocks" && slug.length === 3 && slug[2] === "docs";
   const contentSlugPath = isBlockContract ? `blocks/${slug[1]}` : slugPath;
-  const filePath = join(CONTENT_DIR, `${contentSlugPath}.mdx`);
+  const doc = readDocFile(contentSlugPath);
+  if (!doc) return notFound();
 
-  let raw: string;
-  try {
-    raw = readFileSync(filePath, "utf-8");
-  } catch {
-    try {
-      const altPath = join(CONTENT_DIR, `${contentSlugPath}.md`);
-      raw = readFileSync(altPath, "utf-8");
-    } catch {
-      return notFound();
-    }
-  }
-
-  const { frontMatter, content } = parseFrontmatter(raw);
+  const { frontMatter, content } = doc;
   const title =
     frontMatter && typeof frontMatter.title === "string"
       ? frontMatter.title
@@ -115,7 +67,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const isKitchenSink = slug[0] === "kitchen-sink" && slug.length > 1;
   const body = isComponent || isBlock || isKitchenSink
     ? null
-    : marked(canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description)));
+    : renderMarkdownWithAnchors(
+        canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description))
+      );
   const componentSection = isComponent
     ? catalog.sections.find((section) =>
         section.items.some((item) => item.name === slug[1])
