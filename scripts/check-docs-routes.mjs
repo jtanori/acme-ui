@@ -144,6 +144,9 @@ try {
   );
 
   const componentDetailHtml = await (await fetch(`${base}/docs/components/button`)).text();
+  const topBarBreadcrumb = componentDetailHtml.match(
+    /<nav[^>]*aria-label="Ubicación actual"[^>]*>[\s\S]*?<\/nav>/
+  );
   check(
     "GET /docs/components/button has detail tabs, page breadcrumb and slim bar breadcrumb",
     componentDetailHtml.includes('role="tablist"') &&
@@ -151,9 +154,11 @@ try {
       componentDetailHtml.includes("API Props") &&
       componentDetailHtml.includes("A11y") &&
       componentDetailHtml.includes('aria-label="breadcrumb"') &&
-      componentDetailHtml.includes('aria-label="Ubicación actual"') &&
-      componentDetailHtml.includes("Componentes") &&
-      componentDetailHtml.includes("Button")
+      Boolean(
+        topBarBreadcrumb &&
+          topBarBreadcrumb[0].includes("Componentes") &&
+          topBarBreadcrumb[0].includes("Button")
+      )
   );
 
   const healthRes = await fetch(`${base}/api/health`);

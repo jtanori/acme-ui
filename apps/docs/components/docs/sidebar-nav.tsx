@@ -78,6 +78,25 @@ function storageKey(groupKey: string): string {
   return `acme-sidebar-${groupKey}`;
 }
 
+const SIDEBAR_CHANGE_EVENT = "acme-sidebar-change";
+
+interface SidebarChangeDetail {
+  key: string;
+  open: boolean;
+}
+
+function broadcastGroupChange(key: string, open: boolean): void {
+  try {
+    window.dispatchEvent(
+      new CustomEvent<SidebarChangeDetail>(SIDEBAR_CHANGE_EVENT, {
+        detail: { key, open },
+      })
+    );
+  } catch {
+    /* CustomEvent unavailable */
+  }
+}
+
 function readStoredGroup(groupKey: string): boolean | null {
   try {
     const value = window.localStorage.getItem(storageKey(groupKey));
@@ -100,6 +119,7 @@ function writeStoredGroup(groupKey: string, open: boolean): void {
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const hydrated = React.useRef(false);
+  const instanceId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() => {
     const active = activeGroupKeys(pathname);
     const initial: Record<string, boolean> = {};
@@ -139,10 +159,21 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     });
   }, [pathname]);
 
+  React.useEffect(() => {
+    const onSidebarChange = (event: Event) => {
+      const detail = (event as CustomEvent<SidebarChangeDetail>).detail;
+      if (!detail) return;
+      setOpenGroups((previous) => ({ ...previous, [detail.key]: detail.open }));
+    };
+    window.addEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
+    return () => window.removeEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
+  }, []);
+
   const toggleGroup = (groupKey: string) => {
     setOpenGroups((previous) => {
       const nextOpen = !previous[groupKey];
       writeStoredGroup(groupKey, nextOpen);
+      broadcastGroupChange(groupKey, nextOpen);
       return { ...previous, [groupKey]: nextOpen };
     });
   };
@@ -151,7 +182,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="Navegación de documentación" className="flex flex-col gap-3">
       {groups.map((group) => {
         const open = Boolean(openGroups[group.key]);
-        const listId = `sidebar-group-${group.key}`;
+        const listId = `sidebar-group-${instanceId}-${group.key}`;
         return (
           <div key={group.key} className="flex flex-col">
             <button
