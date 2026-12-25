@@ -363,13 +363,14 @@ function main() {
   // Generar las 30 páginas MDX de componentes
   for (const item of uiItems) {
     const contract = contracts[item.name];
+    const displayTitle = item.title ?? item.name;
     const sections = collectRenderedSections(contract, "component", contract?.checklist ?? []);
     const mdx = `---
-title: ${item.name}
+title: ${displayTitle}
 description: ${item.description ?? ""}
 ---
 
-# ${item.name}
+# ${displayTitle}
 
 ${item.description ?? ""}
 
