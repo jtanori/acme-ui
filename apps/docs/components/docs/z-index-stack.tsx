@@ -31,14 +31,14 @@ export function ZIndexStack() {
               <span className="hidden text-xs text-muted-foreground sm:inline">
                 {tier.components}
               </span>
-              <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-semibold">
+              <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs font-semibold">
                 {tier.value}
               </span>
             </span>
           </div>
         );
       })}
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         R15: popover (60) &gt; modal (50) — un dropdown dentro de un modal siempre queda encima.
       </p>
     </div>

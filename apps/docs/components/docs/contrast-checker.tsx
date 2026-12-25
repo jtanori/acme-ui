@@ -21,7 +21,7 @@ export function ContrastChecker() {
   return (
     <div className="grid gap-4 rounded-xl border border-border bg-card p-4 md:grid-cols-2">
       <div className="grid gap-3">
-        <div className="grid gap-1.5">
+        <div className="grid gap-2">
           <label htmlFor="contrast-pair" className="text-xs font-medium text-muted-foreground">
             Par semántico
           </label>
@@ -71,7 +71,7 @@ export function ContrastChecker() {
           <p className="text-lg font-bold">Texto grande 18px bold</p>
           <div className="h-8 rounded border" style={{ borderColor: fg }} />
         </div>
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           R5: contraste mínimo — texto normal ≥ 4.5:1 · texto grande ≥ 3:1 · AAA ≥ 7:1.
         </p>
       </div>

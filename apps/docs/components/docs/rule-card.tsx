@@ -13,7 +13,7 @@ export function RuleCard({ rule }: { rule: Rule }) {
       <div className="flex flex-wrap items-center gap-2">
         <a
           href={`#${rule.id.toLowerCase()}`}
-          className="rounded-md bg-primary px-2 py-0.5 font-mono text-xs font-bold text-primary-foreground"
+          className="rounded-md bg-primary px-2 py-1 font-mono text-xs font-bold text-primary-foreground"
         >
           {rule.id}
         </a>

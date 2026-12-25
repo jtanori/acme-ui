@@ -41,11 +41,11 @@ function NavGroup({
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {label}
         </span>
-        <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
+        <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
           {count}
         </span>
       </div>
-      <ul className="flex flex-col gap-0.5">
+      <ul className="flex flex-col gap-1">
         {items.map((item) => {
           const active = pathname === item.href;
           return (
@@ -56,8 +56,8 @@ function NavGroup({
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "flex items-center rounded-md bg-primary/10 px-2 py-1.5 text-sm font-semibold text-primary"
-                    : "flex items-center rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                    ? "flex items-center rounded-md bg-primary/10 px-2 py-2 text-sm font-semibold text-primary"
+                    : "flex items-center rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 }
               >
                 {item.title}

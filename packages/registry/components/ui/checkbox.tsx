@@ -11,7 +11,7 @@ const Checkbox = React.forwardRef<
     ref={ref}
     data-slot="checkbox"
     className={cn(
-      "peer size-4 shrink-0 rounded-[4px] border border-input shadow-sm outline-none transition-colors",
+      "peer size-4 shrink-0 rounded-xs border border-input shadow-sm outline-none transition-colors",
       "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",

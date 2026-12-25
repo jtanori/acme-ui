@@ -181,8 +181,8 @@ export function TopNavBar() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "rounded-md bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary"
-                    : "rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                    ? "rounded-md bg-primary/10 px-3 py-2 text-sm font-semibold text-primary"
+                    : "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 }
               >
                 {tab.label}
@@ -191,7 +191,7 @@ export function TopNavBar() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

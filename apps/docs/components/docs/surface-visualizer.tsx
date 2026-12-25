@@ -50,7 +50,7 @@ export function SurfaceVisualizer() {
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-muted-foreground">Nivel {lvl.level}</span>
-              <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <span className="rounded bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
                 z {lvl.z}
               </span>
             </div>

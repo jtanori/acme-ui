@@ -85,24 +85,24 @@ const FEATURED_BLOCKS = [
 function BlockPreview({ name }: { name: string }) {
   if (name === "dashboard") {
     return (
-      <div className="rounded-[8px] border border-border bg-muted/40 p-4 space-y-3">
+      <div className="rounded-md border border-border bg-muted/40 p-4 space-y-3">
         <div className="grid grid-cols-2 gap-2">
-          <div className="p-2.5 rounded-[6px] bg-card border border-border/80">
-            <div className="text-[10px] text-muted-foreground">Ingresos</div>
-            <div className="text-sm font-bold font-mono text-foreground mt-0.5">€48.230</div>
-            <div className="text-[10px] text-success font-medium mt-0.5">+12% este mes</div>
+          <div className="p-3 rounded-sm bg-card border border-border/80">
+            <div className="text-xs text-muted-foreground">Ingresos</div>
+            <div className="text-sm font-bold font-mono text-foreground mt-1">€48.230</div>
+            <div className="text-xs text-success font-medium mt-1">+12% este mes</div>
           </div>
-          <div className="p-2.5 rounded-[6px] bg-card border border-border/80">
-            <div className="text-[10px] text-muted-foreground">Facturas</div>
-            <div className="text-sm font-bold font-mono text-foreground mt-0.5">128</div>
-            <div className="text-[10px] text-muted-foreground mt-0.5">14 pendientes</div>
+          <div className="p-3 rounded-sm bg-card border border-border/80">
+            <div className="text-xs text-muted-foreground">Facturas</div>
+            <div className="text-sm font-bold font-mono text-foreground mt-1">128</div>
+            <div className="text-xs text-muted-foreground mt-1">14 pendientes</div>
           </div>
         </div>
-        <div className="h-16 rounded-[6px] bg-card border border-border/80 p-2 flex items-end gap-1.5 justify-between">
+        <div className="h-16 rounded-sm bg-card border border-border/80 p-2 flex items-end gap-2 justify-between">
           {[40, 65, 30, 85, 55, 95, 75, 100].map((height, index) => (
             <div
               key={index}
-              className="flex-1 bg-primary/20 hover:bg-primary rounded-t-[2px] transition-all"
+              className="flex-1 bg-primary/20 hover:bg-primary rounded-t-xs transition-all"
               style={{ height: `${height}%` }}
             />
           ))}
@@ -113,29 +113,29 @@ function BlockPreview({ name }: { name: string }) {
 
   if (name === "crud") {
     return (
-      <div className="rounded-[8px] border border-border bg-muted/40 p-4 space-y-2">
+      <div className="rounded-md border border-border bg-muted/40 p-4 space-y-2">
         <div className="flex items-center justify-between text-xs pb-1">
           <span className="font-medium text-foreground">Clientes (86)</span>
-          <span className="text-[10px] font-mono text-primary font-medium">+ Nuevo cliente</span>
+          <span className="text-xs font-mono text-primary font-medium">+ Nuevo cliente</span>
         </div>
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between p-2 rounded-sm bg-card border border-border/80 text-xs">
             <div>
               <div className="font-medium text-foreground">Acme Corp</div>
-              <div className="text-[10px] text-muted-foreground">contact@acme.com</div>
+              <div className="text-xs text-muted-foreground">contact@acme.com</div>
             </div>
             <div className="flex items-center gap-3">
-              <Badge variant="success" className="text-[10px] py-0 px-1.5">Pagada</Badge>
+              <Badge variant="success" className="text-xs py-0 px-2">Pagada</Badge>
               <span className="font-mono text-xs font-semibold">€1.420</span>
             </div>
           </div>
-          <div className="flex items-center justify-between p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+          <div className="flex items-center justify-between p-2 rounded-sm bg-card border border-border/80 text-xs">
             <div>
               <div className="font-medium text-foreground">Vercel Inc</div>
-              <div className="text-[10px] text-muted-foreground">billing@vercel.com</div>
+              <div className="text-xs text-muted-foreground">billing@vercel.com</div>
             </div>
             <div className="flex items-center gap-3">
-              <Badge variant="warning" className="text-[10px] py-0 px-1.5">Pendiente</Badge>
+              <Badge variant="warning" className="text-xs py-0 px-2">Pendiente</Badge>
               <span className="font-mono text-xs font-semibold">€890</span>
             </div>
           </div>
@@ -146,24 +146,24 @@ function BlockPreview({ name }: { name: string }) {
 
   if (name === "master-detail") {
     return (
-      <div className="rounded-[8px] border border-border bg-muted/40 p-4 grid grid-cols-12 gap-3">
-        <div className="col-span-5 space-y-1.5">
-          <div className="p-2 rounded-[6px] bg-primary/10 border border-primary/30 text-xs">
+      <div className="rounded-md border border-border bg-muted/40 p-4 grid grid-cols-12 gap-3">
+        <div className="col-span-5 space-y-2">
+          <div className="p-2 rounded-sm bg-primary/10 border border-primary/30 text-xs">
             <div className="font-mono font-bold text-primary">INV-0042</div>
-            <div className="text-[10px] text-foreground font-medium">€2.340</div>
+            <div className="text-xs text-foreground font-medium">€2.340</div>
           </div>
-          <div className="p-2 rounded-[6px] bg-card border border-border/80 text-xs">
+          <div className="p-2 rounded-sm bg-card border border-border/80 text-xs">
             <div className="font-mono font-medium text-muted-foreground">INV-0041</div>
-            <div className="text-[10px] text-muted-foreground">€1.100</div>
+            <div className="text-xs text-muted-foreground">€1.100</div>
           </div>
         </div>
-        <div className="col-span-7 rounded-[6px] bg-card border border-border/80 p-2.5 text-xs flex flex-col justify-between">
+        <div className="col-span-7 rounded-sm bg-card border border-border/80 p-3 text-xs flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center mb-1">
               <span className="font-bold text-foreground">INV-0042</span>
-              <Badge variant="success" className="text-[9px] py-0">Pagada</Badge>
+              <Badge variant="success" className="text-xs py-0">Pagada</Badge>
             </div>
-            <div className="text-[10px] text-muted-foreground">Cliente: Acme Technologies</div>
+            <div className="text-xs text-muted-foreground">Cliente: Acme Technologies</div>
           </div>
           <div className="pt-2 border-t border-border/60 flex justify-between font-mono font-bold text-xs">
             <span>Total</span>
@@ -175,22 +175,22 @@ function BlockPreview({ name }: { name: string }) {
   }
 
   return (
-    <div className="rounded-[8px] border border-border bg-muted/40 p-4 space-y-2">
-      <div className="p-2.5 rounded-[6px] bg-card border border-border/80 flex items-center justify-between text-xs">
+    <div className="rounded-md border border-border bg-muted/40 p-4 space-y-2">
+      <div className="p-3 rounded-sm bg-card border border-border/80 flex items-center justify-between text-xs">
         <div>
           <div className="font-medium text-foreground">Notificaciones por email</div>
-          <div className="text-[10px] text-muted-foreground">Resumen semanal de actividad</div>
+          <div className="text-xs text-muted-foreground">Resumen semanal de actividad</div>
         </div>
         <span aria-hidden="true" className="inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary shadow-sm">
-          <span className="ml-auto mr-0.5 block size-4 rounded-full bg-background shadow-sm" />
+          <span className="ml-auto mr-1 block size-4 rounded-full bg-background shadow-sm" />
         </span>
       </div>
-      <div className="p-2.5 rounded-[6px] bg-card border border-border/80 flex items-center justify-between text-xs">
+      <div className="p-3 rounded-sm bg-card border border-border/80 flex items-center justify-between text-xs">
         <div>
           <div className="font-medium text-foreground">Tema de la interfaz</div>
-          <div className="text-[10px] text-muted-foreground">Claro / Oscuro / Sistema</div>
+          <div className="text-xs text-muted-foreground">Claro / Oscuro / Sistema</div>
         </div>
-        <Badge variant="outline" className="text-[10px]">Sistema</Badge>
+        <Badge variant="outline" className="text-xs">Sistema</Badge>
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ export default function LandingPage() {
         <div className="container max-w-7xl mx-auto flex h-14 items-center justify-between px-4 sm:px-8">
           <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-foreground">
-              <span className="h-6 w-6 rounded-[6px] bg-primary flex items-center justify-center text-primary-foreground font-mono text-xs font-bold shadow-sm">
+              <span className="h-6 w-6 rounded-sm bg-primary flex items-center justify-center text-primary-foreground font-mono text-xs font-bold shadow-sm">
                 A
               </span>
               <span>ACME-UI</span>
@@ -280,7 +280,7 @@ export default function LandingPage() {
               className={buttonVariants({ size: "sm", className: "h-8 px-3 text-xs font-medium" })}
             >
               Empezar
-              <ArrowRight className="ml-1.5 size-3.5" />
+              <ArrowRight className="ml-2 size-4" />
             </Link>
           </div>
         </div>
@@ -292,7 +292,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground mb-6">
-                <span className="flex size-1.5 rounded-full bg-primary" />
+                <span className="flex size-2 rounded-full bg-primary" />
                 <span className="font-medium text-foreground">Tokens OKLCH</span>
                 <span className="text-border">|</span>
                 <span>Radix UI Primitives</span>
@@ -325,7 +325,7 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              <div className="w-full max-w-md flex items-center justify-between gap-3 rounded-[8px] border border-border bg-muted/60 px-3.5 py-2.5 font-mono text-xs">
+              <div className="w-full max-w-md flex items-center justify-between gap-3 rounded-md border border-border bg-muted/60 px-4 py-3 font-mono text-xs">
                 <div className="flex items-center gap-2 text-muted-foreground overflow-x-auto">
                   <span className="text-primary font-bold">$</span>
                   <span className="text-foreground whitespace-nowrap">{installCommand}</span>
@@ -336,26 +336,26 @@ export default function LandingPage() {
                   className="text-muted-foreground hover:text-foreground transition-colors p-1"
                   aria-label="Copiar comando de instalación"
                 >
-                  {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
+                  {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
                 </button>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative mx-auto w-full max-w-md rounded-[14px] border border-border bg-card p-6 shadow-lg shadow-black/5">
+              <div className="relative mx-auto w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-lg shadow-black/5">
                 <div className="flex items-center justify-between pb-4 border-b border-border mb-5">
                   <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-[8px] bg-primary/10 text-primary flex items-center justify-center">
+                    <div className="size-9 rounded-md bg-primary/10 text-primary flex items-center justify-center">
                       <Server className="size-4" />
                     </div>
                     <div>
-                      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Despliegue en producción</div>
+                      <div className="text-xs uppercase tracking-wider text-muted-foreground">Despliegue en producción</div>
                       <div className="text-sm font-semibold text-foreground">acme-production-eu</div>
                       <div className="text-xs text-muted-foreground font-mono">edge-cluster-04</div>
                     </div>
                   </div>
-                  <Badge variant="success" className="gap-1.5 font-medium text-xs">
-                    <span className="size-1.5 rounded-full bg-current animate-pulse" />
+                  <Badge variant="success" className="gap-2 font-medium text-xs">
+                    <span className="size-2 rounded-full bg-current animate-pulse" />
                     Activo
                   </Badge>
                 </div>
@@ -365,18 +365,18 @@ export default function LandingPage() {
                     <span className="text-muted-foreground">Latencia P95</span>
                     <span className="font-mono font-medium text-foreground">18ms</span>
                   </div>
-                  <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
                     <div className="bg-primary h-full rounded-full w-[24%]" />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 pt-2">
-                    <div className="rounded-[8px] border border-border bg-muted/30 p-2.5">
-                      <div className="text-[11px] text-muted-foreground">Disponibilidad</div>
-                      <div className="text-sm font-semibold font-mono text-foreground mt-0.5">99.99%</div>
+                    <div className="rounded-md border border-border bg-muted/30 p-3">
+                      <div className="text-xs text-muted-foreground">Disponibilidad</div>
+                      <div className="text-sm font-semibold font-mono text-foreground mt-1">99.99%</div>
                     </div>
-                    <div className="rounded-[8px] border border-border bg-muted/30 p-2.5">
-                      <div className="text-[11px] text-muted-foreground">Peticiones / seg</div>
-                      <div className="text-sm font-semibold font-mono text-foreground mt-0.5">4.820 req/s</div>
+                    <div className="rounded-md border border-border bg-muted/30 p-3">
+                      <div className="text-xs text-muted-foreground">Peticiones / seg</div>
+                      <div className="text-sm font-semibold font-mono text-foreground mt-1">4.820 req/s</div>
                     </div>
                   </div>
                 </div>
@@ -413,17 +413,17 @@ export default function LandingPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-[14px] border border-border bg-card p-6 flex flex-col justify-between shadow-sm hover:border-primary/40 transition-colors"
+                  className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between shadow-sm hover:border-primary/40 transition-colors"
                 >
                   <div>
-                    <div className="size-10 rounded-[8px] bg-primary/10 text-primary flex items-center justify-center mb-4">
+                    <div className="size-10 rounded-md bg-primary/10 text-primary flex items-center justify-center mb-4">
                       <Icon className="size-5" />
                     </div>
                     <h3 className="text-base font-semibold text-foreground mb-2">{pillar.title}</h3>
                     <p className="text-xs leading-relaxed text-muted-foreground">{pillar.description}</p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-border/60 font-mono text-[11px] text-muted-foreground flex items-center gap-1.5">
-                    <CheckCircle2 className="size-3.5 text-success" />
+                  <div className="mt-6 pt-4 border-t border-border/60 font-mono text-xs text-muted-foreground flex items-center gap-2">
+                    <CheckCircle2 className="size-4 text-success" />
                     <span>{pillar.note}</span>
                   </div>
                 </div>
@@ -445,7 +445,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto rounded-[14px] border border-border bg-card shadow-sm overflow-hidden">
+          <div className="max-w-4xl mx-auto rounded-xl border border-border bg-card shadow-sm overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-border bg-muted/30">
               <div className="flex items-center gap-2">
                 <Sliders className="size-4 text-primary" />
@@ -469,12 +469,12 @@ export default function LandingPage() {
                   <TabsTrigger value="preview">Vista previa</TabsTrigger>
                   <TabsTrigger value="code">Código</TabsTrigger>
                 </TabsList>
-                <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-1.5">
-                  <RefreshCw className="size-3.5" />
+                <span className="text-xs text-muted-foreground font-mono flex items-center gap-2">
+                  <RefreshCw className="size-4" />
                   {sandboxLoading ? "pending" : sandboxDisabled ? "disabled" : "ready"}
                 </span>
               </div>
-              <div className="p-8 sm:p-12 flex flex-col items-center justify-center min-h-[220px] bg-background/50">
+              <div className="p-8 sm:p-12 flex flex-col items-center justify-center min-h-56 bg-background/50">
                 <TabsContent value="preview" className="w-full flex justify-center">
                   <Button
                     variant={sandboxVariant}
@@ -487,7 +487,7 @@ export default function LandingPage() {
                   </Button>
                 </TabsContent>
                 <TabsContent value="code" className="w-full max-w-xl">
-                  <pre className="rounded-[8px] border border-border bg-muted/50 p-4 font-mono text-xs text-foreground overflow-x-auto">
+                  <pre className="rounded-md border border-border bg-muted/50 p-4 font-mono text-xs text-foreground overflow-x-auto">
                     {codeSnippet}
                   </pre>
                 </TabsContent>
@@ -496,14 +496,14 @@ export default function LandingPage() {
               <div className="p-4 border-t border-border bg-muted/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="text-muted-foreground font-medium w-16">Variante:</span>
-                  <div className="flex gap-1.5 flex-wrap">
+                  <div className="flex gap-2 flex-wrap">
                     {(["default", "secondary", "destructive", "outline"] as const).map((variant) => (
                       <button
                         key={variant}
                         type="button"
                         onClick={() => setSandboxVariant(variant)}
                         aria-pressed={sandboxVariant === variant}
-                        className={`px-2.5 py-1 rounded-[6px] border text-xs capitalize transition-colors ${
+                        className={`px-3 py-1 rounded-sm border text-xs capitalize transition-colors ${
                           sandboxVariant === variant
                             ? "border-primary bg-primary/10 text-primary font-medium"
                             : "border-border text-muted-foreground hover:text-foreground"
@@ -517,14 +517,14 @@ export default function LandingPage() {
 
                 <div className="flex items-center gap-2">
                   <span className="text-muted-foreground font-medium w-16">Tamaño:</span>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-2">
                     {(["sm", "default", "lg"] as const).map((size) => (
                       <button
                         key={size}
                         type="button"
                         onClick={() => setSandboxSize(size)}
                         aria-pressed={sandboxSize === size}
-                        className={`px-2.5 py-1 rounded-[6px] border text-xs capitalize transition-colors ${
+                        className={`px-3 py-1 rounded-sm border text-xs capitalize transition-colors ${
                           sandboxSize === size
                             ? "border-primary bg-primary/10 text-primary font-medium"
                             : "border-border text-muted-foreground hover:text-foreground"
@@ -547,7 +547,7 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-primary mb-2">
-                <Package className="size-3.5" />
+                <Package className="size-4" />
                 <span>PLANTILLAS COMPLETAS</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -559,14 +559,14 @@ export default function LandingPage() {
               className={buttonVariants({ variant: "outline", size: "sm", className: "h-8 text-xs font-medium" })}
             >
               Ver los 8 bloques
-              <ChevronRight className="ml-1 size-3.5" />
+              <ChevronRight className="ml-1 size-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {FEATURED_BLOCKS.map((block) => (
               <Link key={block.name} href={`/docs/blocks/${block.name}`} className="group block">
-                <div className="rounded-[14px] border border-border bg-card p-5 shadow-sm transition-all group-hover:border-primary/50 group-hover:shadow-md h-full">
+                <div className="rounded-xl border border-border bg-card p-5 shadow-sm transition-all group-hover:border-primary/50 group-hover:shadow-md h-full">
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
                     <div>
                       <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
@@ -574,7 +574,7 @@ export default function LandingPage() {
                       </h3>
                       <p className="text-xs text-muted-foreground">{block.description}</p>
                     </div>
-                    <Badge variant="secondary" className="font-mono text-[10px]">
+                    <Badge variant="secondary" className="font-mono text-xs">
                       {block.name}
                     </Badge>
                   </div>
@@ -596,7 +596,7 @@ export default function LandingPage() {
             Añade componentes individuales mediante el CLI o clona los bloques completos listos para producción.
           </p>
 
-          <div className="max-w-md mx-auto flex items-center justify-between gap-3 rounded-[8px] border border-border bg-muted/60 px-3.5 py-2.5 font-mono text-xs mb-6">
+          <div className="max-w-md mx-auto flex items-center justify-between gap-3 rounded-md border border-border bg-muted/60 px-4 py-3 font-mono text-xs mb-6">
             <div className="flex items-center gap-2 text-muted-foreground overflow-x-auto">
               <span className="text-primary font-bold">$</span>
               <span className="text-foreground whitespace-nowrap">{installCommand}</span>
@@ -607,7 +607,7 @@ export default function LandingPage() {
               className="text-muted-foreground hover:text-foreground transition-colors p-1"
               aria-label="Copiar comando de instalación"
             >
-              {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
+              {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
             </button>
           </div>
 
@@ -633,7 +633,7 @@ export default function LandingPage() {
       <footer className="mt-auto border-t border-border/80 bg-background py-8 text-xs text-muted-foreground">
         <div className="container max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="size-5 rounded-[4px] bg-primary flex items-center justify-center text-primary-foreground font-mono text-[10px] font-bold">
+            <span className="size-5 rounded-xs bg-primary flex items-center justify-center text-primary-foreground font-mono text-xs font-bold">
               A
             </span>
             <span className="font-semibold text-foreground">ACME-UI</span>

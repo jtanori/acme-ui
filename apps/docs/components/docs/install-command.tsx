@@ -30,13 +30,13 @@ export function InstallCommand({ item }: { item: string }) {
 
   return (
     <div className="my-4 overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex items-center gap-1 border-b border-border bg-muted/40 px-2 py-1.5">
+      <div className="flex items-center gap-1 border-b border-border bg-muted/40 px-2 py-2">
         {MANAGERS.map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => setManager(m)}
-            className={`rounded-md px-2 py-0.5 text-xs font-medium transition-colors ${
+            className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
               manager === m
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -48,7 +48,7 @@ export function InstallCommand({ item }: { item: string }) {
         <button
           type="button"
           onClick={copy}
-          className="ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted"
+          className="ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted"
           aria-label="Copiar comando"
         >
           {copied ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}

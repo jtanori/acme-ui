@@ -35,7 +35,7 @@ export function BlockDemo({ name, title, description }: { name: string; title?: 
       </div>
       <div className="bg-background p-4">
         {known ? (
-          <div className={viewport === "mobile" ? "mx-auto max-w-[375px]" : "w-full"}>
+          <div className={viewport === "mobile" ? "mx-auto max-w-sm" : "w-full"}>
             <BlockDemoContent name={name} />
           </div>
         ) : (

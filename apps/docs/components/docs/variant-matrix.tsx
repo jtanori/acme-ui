@@ -48,7 +48,7 @@ export function VariantMatrix({ component }: { component: string }) {
             ))}
           </tbody>
         </table>
-        <p className="border-t border-border bg-muted/20 px-3 py-2 text-[11px] text-muted-foreground">
+        <p className="border-t border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
           Exporta <code>buttonVariants</code> (R12) para reutilizar los estilos CVA en enlaces.
         </p>
       </div>

@@ -18,6 +18,10 @@ description: Cómo migrar desde shadcn/ui estándar o CSS plano.
 2. Mapea a tokens semánticos Capa 2.
 3. Reescribe componentes consumiendo solo tokens semánticos (R1).
 
+## Actualización de componentes
+
+- **Checkbox (`rounded-xs`):** si actualizas solo `checkbox`, actualiza también `theme-base`/`globals.css` para incluir `--radius-xs: 0.25rem`. Sin ese token, Tailwind 4.0/4.1 usa su valor por defecto `0.125rem` (2px) en lugar de 4px.
+
 ## Cambios clave
 
 | shadcn estándar | ACME-UI |

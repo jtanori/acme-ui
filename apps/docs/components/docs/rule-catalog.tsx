@@ -34,7 +34,7 @@ export function RuleCatalog() {
               key={c}
               type="button"
               onClick={() => setCategory(c as RuleCategory | "Todas")}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-md border px-3 py-1 text-xs font-medium transition-colors ${
                 category === c
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-muted-foreground hover:bg-accent"

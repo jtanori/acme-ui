@@ -21,6 +21,7 @@
     "check:contrast": "pnpm --filter registry contrast",
     "check:workflow": "bash scripts/check-workflow.sh",
     "check:styles": "node scripts/audit-styles.mjs",
+    "check:tokens": "node scripts/audit-token-leakage.mjs --strict",
     "check:drift": "node scripts/check-docs-drift.mjs",
     "check:routes": "node scripts/check-docs-routes.mjs",
     "secrets": "node scripts/secret-scan.mjs",

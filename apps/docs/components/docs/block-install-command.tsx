@@ -54,7 +54,7 @@ export function BlockInstallCommand({ block }: { block: string }) {
               </p>
               <div className="flex flex-wrap gap-1">
                 {contract.registryDependencies.map((d) => (
-                  <span key={d} className="rounded-md border border-border px-1.5 py-0.5 font-mono text-[11px]">
+                  <span key={d} className="rounded-md border border-border px-2 py-1 font-mono text-xs">
                     {d}
                   </span>
                 ))}

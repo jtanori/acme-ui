@@ -197,7 +197,7 @@ function ButtonDemo() {
   return (
     <div className="grid w-full gap-4">
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
-        <div className="grid min-w-[560px] grid-cols-[7rem_repeat(3,minmax(0,1fr))] items-center gap-2 border-b border-border bg-muted/40 px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <div className="grid min-w-xl grid-cols-[7rem_repeat(3,minmax(0,1fr))] items-center gap-2 border-b border-border bg-muted/40 px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
           <span>Variante</span>
           <span>sm</span>
           <span>default</span>
@@ -206,7 +206,7 @@ function ButtonDemo() {
         {variants.map((variant) => (
           <div
             key={variant}
-            className="grid min-w-[560px] grid-cols-[7rem_repeat(3,minmax(0,1fr))] items-center gap-2 border-b border-border px-3 py-2 last:border-0"
+            className="grid min-w-xl grid-cols-[7rem_repeat(3,minmax(0,1fr))] items-center gap-2 border-b border-border px-3 py-2 last:border-0"
           >
             <span className="font-mono text-xs text-muted-foreground">{variant}</span>
             {sizes.map((size) => (
@@ -601,7 +601,7 @@ function DataStateDemo() {
           {(items) => (
             <ul className="grid gap-2 text-sm">
               {items.map((item) => (
-                <li key={item} className="rounded-md border border-border px-3 py-1.5">{item}</li>
+                <li key={item} className="rounded-md border border-border px-3 py-2">{item}</li>
               ))}
             </ul>
           )}

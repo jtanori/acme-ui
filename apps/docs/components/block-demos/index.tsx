@@ -88,7 +88,7 @@ type Status = "pending" | "error" | "success";
 
 function StatusControls({ status, setStatus }: { status: Status; setStatus: (s: Status) => void }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-2">
       {(["success", "pending", "error"] as const).map((s) => (
         <Button
           key={s}
