@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/breadcrumb
 
 ## API
 
-`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`.
+`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (decorativo por defecto — `<span>` presentacional, contrato previo preservado; modo operable con `asChild` sobre un `<button type="button">` propio, a envolver en `DropdownMenuTrigger asChild`/`PopoverTrigger asChild` para el menú de ruta colapsada).
 
 ## Anatomía
 
@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/breadcrumb
 
 ## A11y
 
-`BreadcrumbPage` usa `aria-current="page"` y `aria-disabled="true"`. `Separator` y `Ellipsis` son `role="presentation" aria-hidden="true"`.
+`BreadcrumbPage` usa `aria-current="page"`, `aria-disabled="true"` y `font-medium text-foreground`. `Separator` es `role="presentation" aria-hidden="true"`. `Ellipsis` decorativo es `<span role="presentation" aria-hidden="true">` sin foco (uso bare legacy compatible); en modo `asChild` el botón del consumidor recibe `aria-label="Mostrar ruta oculta"`, la pill de hover y la receta de foco — nunca un botón focalizable sin acción. `BreadcrumbLink` lleva pill de hover (`rounded-md px-1.5 py-0.5 -mx-1.5 hover:bg-accent hover:text-accent-foreground`).
 
 ## Checklist
 

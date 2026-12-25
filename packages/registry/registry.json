@@ -144,6 +144,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Indicador tipográfico de atajos de teclado.",
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": ["utils"],
       "files": [
         { "path": "components/ui/kbd.tsx", "type": "registry:ui" }
@@ -230,7 +231,7 @@
       "type": "registry:ui",
       "title": "AlertDialog",
       "description": "Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en cancelar.",
-      "dependencies": ["@radix-ui/react-alert-dialog"],
+      "dependencies": ["@radix-ui/react-alert-dialog", "class-variance-authority"],
       "registryDependencies": ["utils", "button"],
       "files": [
         { "path": "components/ui/alert-dialog.tsx", "type": "registry:ui" }
@@ -306,7 +307,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Pestañas accesibles con micro-superficie activa.",
-      "dependencies": ["@radix-ui/react-tabs"],
+      "dependencies": ["@radix-ui/react-tabs", "class-variance-authority"],
       "registryDependencies": ["utils"],
       "files": [
         { "path": "components/ui/tabs.tsx", "type": "registry:ui" }

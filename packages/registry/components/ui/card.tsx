@@ -7,7 +7,7 @@ const cardVariants = cva("rounded-xl border bg-card text-card-foreground", {
     variant: {
       default: "shadow-sm",
       interactive:
-        "cursor-pointer shadow-sm transition-all hover:border-foreground/15 hover:shadow-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "cursor-pointer shadow-sm transition-all hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
     },
   },
   defaultVariants: { variant: "default" },

@@ -15,11 +15,11 @@ npx shadcn@latest add @acme/empty
 
 ## API
 
-`Empty`, `EmptyMedia` (`variant?: "default" | "icon"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12).
+`Empty` (`variant?: "default" | "compact"`, default `"default"`; expone `emptyVariants` R12), `EmptyMedia` (`variant?: "default" | "icon"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12). `compact`: fila horizontal con borde sólido `p-4` y texto a la izquierda (CTA a la derecha vía `EmptyContent className="ml-auto"`) para soft-empty (búsqueda sin resultados, filtros) en tablas y cards.
 
 ## Anatomía
 
-`data-slot="empty"` (`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media`, `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.
+`data-slot="empty"` (`data-variant`; default: `flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media` (variante `icon`: disco circular `size-10 rounded-full bg-muted`), `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.
 
 ## Reglas
 

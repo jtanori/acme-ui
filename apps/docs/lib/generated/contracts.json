@@ -12,8 +12,8 @@
       "utils",
       "button"
     ],
-    "surface": "**Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`).",
-    "api": "`AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`.",
+    "surface": "**Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`). Requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
+    "api": "`AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent` (`max-w-120` = 480px, scrim `--scrim`), `AlertDialogMedia`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`. `AlertDialogMedia` = disco destructivo (`size-10 rounded-full bg-destructive/10 text-destructive`) junto al header (componer en fila `flex gap-3`). Sin botón de cierre por defecto.",
     "anatomy": "`data-slot=\"alert-dialog-*\"`. `AlertDialogAction` reutiliza `buttonVariants()` (soporta `variant=\"destructive\"`); `AlertDialogCancel` reutiliza `buttonVariants({ variant: \"outline\" })` (R12).",
     "structure": "",
     "rules": "",
@@ -27,14 +27,14 @@
     "slots": [
       "alert-dialog-*"
     ],
-    "raw": "# Contrato: alert-dialog\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/alert-dialog.tsx` · **Deps:** `@radix-ui/react-alert-dialog` · **RegDeps:** `utils`, `button`\n- **Superficie:** **Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`).\n- **API:** `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`.\n- **Anatomía:** `data-slot=\"alert-dialog-*\"`. `AlertDialogAction` reutiliza `buttonVariants()` (soporta `variant=\"destructive\"`); `AlertDialogCancel` reutiliza `buttonVariants({ variant: \"outline\" })` (R12).\n- **A11y:** Emite `role=\"alertdialog\"`. **No** cierra al hacer click fuera (exige decisión explícita). Foco inicial va a `AlertDialogCancel` para acciones destructivas.\n- **Checklist:**\n  - [ ] Click en overlay NO cierra.\n  - [ ] `Esc` dispara cancel.\n  - [ ] Foco inicial seguro en Cancelar.\n",
+    "raw": "# Contrato: alert-dialog\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/alert-dialog.tsx` · **Deps:** `@radix-ui/react-alert-dialog` · **RegDeps:** `utils`, `button`\n- **Superficie:** **Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`). Requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.\n- **API:** `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent` (`max-w-120` = 480px, scrim `--scrim`), `AlertDialogMedia`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`. `AlertDialogMedia` = disco destructivo (`size-10 rounded-full bg-destructive/10 text-destructive`) junto al header (componer en fila `flex gap-3`). Sin botón de cierre por defecto.\n- **Anatomía:** `data-slot=\"alert-dialog-*\"`. `AlertDialogAction` reutiliza `buttonVariants()` (soporta `variant=\"destructive\"`); `AlertDialogCancel` reutiliza `buttonVariants({ variant: \"outline\" })` (R12).\n- **A11y:** Emite `role=\"alertdialog\"`. **No** cierra al hacer click fuera (exige decisión explícita). Foco inicial va a `AlertDialogCancel` para acciones destructivas.\n- **Checklist:**\n  - [ ] Click en overlay NO cierra.\n  - [ ] `Esc` dispara cancel.\n  - [ ] Foco inicial seguro en Cancelar.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/alert-dialog.tsx`",
       "Deps": "`@radix-ui/react-alert-dialog`",
       "RegDeps": "`utils`, `button`",
-      "Superficie": "**Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`).",
-      "API": "`AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`.",
+      "Superficie": "**Nivel 3** — idéntica a `Dialog` (`z-(--z-overlay)` + `z-(--z-modal)` + scrim adaptativo + `animate-scale-in/out`). Requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
+      "API": "`AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent` (`max-w-120` = 480px, scrim `--scrim`), `AlertDialogMedia`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`. `AlertDialogMedia` = disco destructivo (`size-10 rounded-full bg-destructive/10 text-destructive`) junto al header (componer en fila `flex gap-3`). Sin botón de cierre por defecto.",
       "Anatomía": "`data-slot=\"alert-dialog-*\"`. `AlertDialogAction` reutiliza `buttonVariants()` (soporta `variant=\"destructive\"`); `AlertDialogCancel` reutiliza `buttonVariants({ variant: \"outline\" })` (R12).",
       "A11y": "Emite `role=\"alertdialog\"`. **No** cierra al hacer click fuera (exige decisión explícita). Foco inicial va a `AlertDialogCancel` para acciones destructivas.",
       "Checklist": "- [ ] Click en overlay NO cierra.\n- [ ] `Esc` dispara cancel.\n- [ ] Foco inicial seguro en Cancelar."
@@ -95,7 +95,7 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Avatar`, `AvatarImage`, `AvatarFallback`.",
+    "api": "`Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` (punto de estado `size-2.5 rounded-full bg-success ring-2 ring-background` en la esquina inferior derecha; color sobreescribible vía `className`).",
     "anatomy": "`data-slot=\"avatar\"` (`size-8 rounded-full overflow-hidden`) > `data-slot=\"avatar-image\"` (`aspect-square size-full object-cover`) + `data-slot=\"avatar-fallback\"` (`bg-muted text-xs font-medium`).",
     "structure": "",
     "rules": "",
@@ -110,13 +110,13 @@
       "avatar-image",
       "avatar-fallback"
     ],
-    "raw": "# Contrato: avatar\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/avatar.tsx` · **Deps:** `@radix-ui/react-avatar` · **RegDeps:** `utils`\n- **API:** `Avatar`, `AvatarImage`, `AvatarFallback`.\n- **Anatomía:** `data-slot=\"avatar\"` (`size-8 rounded-full overflow-hidden`) > `data-slot=\"avatar-image\"` (`aspect-square size-full object-cover`) + `data-slot=\"avatar-fallback\"` (`bg-muted text-xs font-medium`).\n- **Estados & A11y:** `AvatarImage` requiere `alt`. Si la imagen falla o carga, Radix muestra `AvatarFallback` sin parpadeo.\n- **Checklist:**\n  - [ ] Fallback renderiza iniciales centradas cuando `src` falla.\n  - [ ] Tamaño sobreescribible vía `className` en `Avatar`.\n",
+    "raw": "# Contrato: avatar\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/avatar.tsx` · **Deps:** `@radix-ui/react-avatar` · **RegDeps:** `utils`\n- **API:** `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` (punto de estado `size-2.5 rounded-full bg-success ring-2 ring-background` en la esquina inferior derecha; color sobreescribible vía `className`).\n- **Anatomía:** `data-slot=\"avatar\"` (`size-8 rounded-full overflow-hidden`) > `data-slot=\"avatar-image\"` (`aspect-square size-full object-cover`) + `data-slot=\"avatar-fallback\"` (`bg-muted text-xs font-medium`).\n- **Estados & A11y:** `AvatarImage` requiere `alt`. Si la imagen falla o carga, Radix muestra `AvatarFallback` sin parpadeo.\n- **Checklist:**\n  - [ ] Fallback renderiza iniciales centradas cuando `src` falla.\n  - [ ] Tamaño sobreescribible vía `className` en `Avatar`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/avatar.tsx`",
       "Deps": "`@radix-ui/react-avatar`",
       "RegDeps": "`utils`",
-      "API": "`Avatar`, `AvatarImage`, `AvatarFallback`.",
+      "API": "`Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` (punto de estado `size-2.5 rounded-full bg-success ring-2 ring-background` en la esquina inferior derecha; color sobreescribible vía `className`).",
       "Anatomía": "`data-slot=\"avatar\"` (`size-8 rounded-full overflow-hidden`) > `data-slot=\"avatar-image\"` (`aspect-square size-full object-cover`) + `data-slot=\"avatar-fallback\"` (`bg-muted text-xs font-medium`).",
       "Estados & A11y": "`AvatarImage` requiere `alt`. Si la imagen falla o carga, Radix muestra `AvatarFallback` sin parpadeo.",
       "Checklist": "- [ ] Fallback renderiza iniciales centradas cuando `src` falla.\n- [ ] Tamaño sobreescribible vía `className` en `Avatar`."
@@ -135,7 +135,7 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<\"span\">`.\n- `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`)",
+    "api": "`Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<\"span\">`.\n- `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`) + variantes soft pill `defaultSoft` | `secondarySoft` | `destructiveSoft` | `successSoft` | `warningSoft` | `infoSoft` (tint `/10` + texto semántico; el texto usa el par `--{primary,destructive,success,warning,info}-soft-foreground`, calibrado ≥4.5:1 sobre el tint en ambos temas) para estados en tablas y listas. Excepción: `secondarySoft` usa el par sólido `bg-secondary`/`text-secondary-foreground` (sin tint `/10`); el resto usa tint + `--*-soft-foreground`",
     "anatomy": "`<span data-slot=\"badge\">` (`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3 [&_svg]:shrink-0`).",
     "structure": "",
     "rules": "Variantes de estado son sólidas usando pares token/`-foreground` (R2, R5). No es interactivo; si debe ser clicable, usar `Button` o envolver en link.",
@@ -148,13 +148,13 @@
     "slots": [
       "badge"
     ],
-    "raw": "# Contrato: badge\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/badge.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **API:** `Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<\"span\">`.\n  - `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`)\n- **Anatomía:** `<span data-slot=\"badge\">` (`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3 [&_svg]:shrink-0`).\n- **Reglas:** Variantes de estado son sólidas usando pares token/`-foreground` (R2, R5). No es interactivo; si debe ser clicable, usar `Button` o envolver en link.\n- **Checklist:**\n  - [ ] Las 7 variantes pasan contraste R5 en light y dark.\n  - [ ] Iconos internos fijados a `size-3`.\n",
+    "raw": "# Contrato: badge\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/badge.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **API:** `Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<\"span\">`.\n  - `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`) + variantes soft pill `defaultSoft` | `secondarySoft` | `destructiveSoft` | `successSoft` | `warningSoft` | `infoSoft` (tint `/10` + texto semántico; el texto usa el par `--{primary,destructive,success,warning,info}-soft-foreground`, calibrado ≥4.5:1 sobre el tint en ambos temas) para estados en tablas y listas. Excepción: `secondarySoft` usa el par sólido `bg-secondary`/`text-secondary-foreground` (sin tint `/10`); el resto usa tint + `--*-soft-foreground`\n- **Anatomía:** `<span data-slot=\"badge\">` (`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3 [&_svg]:shrink-0`).\n- **Reglas:** Variantes de estado son sólidas usando pares token/`-foreground` (R2, R5). No es interactivo; si debe ser clicable, usar `Button` o envolver en link.\n- **Checklist:**\n  - [ ] Las 7 variantes pasan contraste R5 en light y dark.\n  - [ ] Iconos internos fijados a `size-3`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/badge.tsx`",
       "Deps": "`class-variance-authority`",
       "RegDeps": "`utils`",
-      "API": "`Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<\"span\">`.\n- `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`)",
+      "API": "`Badge`, `badgeVariants` (R12). Props: `variant` + `React.ComponentProps<\"span\">`.\n- `variant`: `default` | `secondary` | `outline` | `destructive` | `success` | `warning` | `info` (default: `default`) + variantes soft pill `defaultSoft` | `secondarySoft` | `destructiveSoft` | `successSoft` | `warningSoft` | `infoSoft` (tint `/10` + texto semántico; el texto usa el par `--{primary,destructive,success,warning,info}-soft-foreground`, calibrado ≥4.5:1 sobre el tint en ambos temas) para estados en tablas y listas. Excepción: `secondarySoft` usa el par sólido `bg-secondary`/`text-secondary-foreground` (sin tint `/10`); el resto usa tint + `--*-soft-foreground`",
       "Anatomía": "`<span data-slot=\"badge\">` (`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3 [&_svg]:shrink-0`).",
       "Reglas": "Variantes de estado son sólidas usando pares token/`-foreground` (R2, R5). No es interactivo; si debe ser clicable, usar `Button` o envolver en link.",
       "Checklist": "- [ ] Las 7 variantes pasan contraste R5 en light y dark.\n- [ ] Iconos internos fijados a `size-3`."
@@ -174,12 +174,12 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`.",
+    "api": "`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (decorativo por defecto — `<span>` presentacional, contrato previo preservado; modo operable con `asChild` sobre un `<button type=\"button\">` propio, a envolver en `DropdownMenuTrigger asChild`/`PopoverTrigger asChild` para el menú de ruta colapsada).",
     "anatomy": "`<nav aria-label=\"breadcrumb\" data-slot=\"breadcrumb\">` > `<ol data-slot=\"breadcrumb-list\">` > `<li data-slot=\"breadcrumb-item\">`.",
     "structure": "",
     "rules": "",
-    "states": "`BreadcrumbPage` usa `aria-current=\"page\"` y `aria-disabled=\"true\"`. `Separator` y `Ellipsis` son `role=\"presentation\" aria-hidden=\"true\"`.",
-    "a11y": "`BreadcrumbPage` usa `aria-current=\"page\"` y `aria-disabled=\"true\"`. `Separator` y `Ellipsis` son `role=\"presentation\" aria-hidden=\"true\"`.",
+    "states": "`BreadcrumbPage` usa `aria-current=\"page\"`, `aria-disabled=\"true\"` y `font-medium text-foreground`. `Separator` es `role=\"presentation\" aria-hidden=\"true\"`. `Ellipsis` decorativo es `<span role=\"presentation\" aria-hidden=\"true\">` sin foco (uso bare legacy compatible); en modo `asChild` el botón del consumidor recibe `aria-label=\"Mostrar ruta oculta\"`, la pill de hover y la receta de foco — nunca un botón focalizable sin acción. `BreadcrumbLink` lleva pill de hover (`rounded-md px-1.5 py-0.5 -mx-1.5 hover:bg-accent hover:text-accent-foreground`).",
+    "a11y": "`BreadcrumbPage` usa `aria-current=\"page\"`, `aria-disabled=\"true\"` y `font-medium text-foreground`. `Separator` es `role=\"presentation\" aria-hidden=\"true\"`. `Ellipsis` decorativo es `<span role=\"presentation\" aria-hidden=\"true\">` sin foco (uso bare legacy compatible); en modo `asChild` el botón del consumidor recibe `aria-label=\"Mostrar ruta oculta\"`, la pill de hover y la receta de foco — nunca un botón focalizable sin acción. `BreadcrumbLink` lleva pill de hover (`rounded-md px-1.5 py-0.5 -mx-1.5 hover:bg-accent hover:text-accent-foreground`).",
     "checklist": [
       "Compatible con `next/link` vía `asChild`.",
       "Último elemento en `text-foreground`, ancestros en `text-muted-foreground`."
@@ -189,15 +189,15 @@
       "breadcrumb-list",
       "breadcrumb-item"
     ],
-    "raw": "# Contrato: breadcrumb\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/breadcrumb.tsx` · **Deps:** `@radix-ui/react-slot`, `lucide-react` · **RegDeps:** `utils`\n- **API:** `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`.\n- **Anatomía:** `<nav aria-label=\"breadcrumb\" data-slot=\"breadcrumb\">` > `<ol data-slot=\"breadcrumb-list\">` > `<li data-slot=\"breadcrumb-item\">`.\n- **A11y:** `BreadcrumbPage` usa `aria-current=\"page\"` y `aria-disabled=\"true\"`. `Separator` y `Ellipsis` son `role=\"presentation\" aria-hidden=\"true\"`.\n- **Checklist:**\n  - [ ] Compatible con `next/link` vía `asChild`.\n  - [ ] Último elemento en `text-foreground`, ancestros en `text-muted-foreground`.\n",
+    "raw": "# Contrato: breadcrumb\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/breadcrumb.tsx` · **Deps:** `@radix-ui/react-slot`, `lucide-react` · **RegDeps:** `utils`\n- **API:** `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (decorativo por defecto — `<span>` presentacional, contrato previo preservado; modo operable con `asChild` sobre un `<button type=\"button\">` propio, a envolver en `DropdownMenuTrigger asChild`/`PopoverTrigger asChild` para el menú de ruta colapsada).\n- **Anatomía:** `<nav aria-label=\"breadcrumb\" data-slot=\"breadcrumb\">` > `<ol data-slot=\"breadcrumb-list\">` > `<li data-slot=\"breadcrumb-item\">`.\n- **A11y:** `BreadcrumbPage` usa `aria-current=\"page\"`, `aria-disabled=\"true\"` y `font-medium text-foreground`. `Separator` es `role=\"presentation\" aria-hidden=\"true\"`. `Ellipsis` decorativo es `<span role=\"presentation\" aria-hidden=\"true\">` sin foco (uso bare legacy compatible); en modo `asChild` el botón del consumidor recibe `aria-label=\"Mostrar ruta oculta\"`, la pill de hover y la receta de foco — nunca un botón focalizable sin acción. `BreadcrumbLink` lleva pill de hover (`rounded-md px-1.5 py-0.5 -mx-1.5 hover:bg-accent hover:text-accent-foreground`).\n- **Checklist:**\n  - [ ] Compatible con `next/link` vía `asChild`.\n  - [ ] Último elemento en `text-foreground`, ancestros en `text-muted-foreground`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/breadcrumb.tsx`",
       "Deps": "`@radix-ui/react-slot`, `lucide-react`",
       "RegDeps": "`utils`",
-      "API": "`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`.",
+      "API": "`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (decorativo por defecto — `<span>` presentacional, contrato previo preservado; modo operable con `asChild` sobre un `<button type=\"button\">` propio, a envolver en `DropdownMenuTrigger asChild`/`PopoverTrigger asChild` para el menú de ruta colapsada).",
       "Anatomía": "`<nav aria-label=\"breadcrumb\" data-slot=\"breadcrumb\">` > `<ol data-slot=\"breadcrumb-list\">` > `<li data-slot=\"breadcrumb-item\">`.",
-      "A11y": "`BreadcrumbPage` usa `aria-current=\"page\"` y `aria-disabled=\"true\"`. `Separator` y `Ellipsis` son `role=\"presentation\" aria-hidden=\"true\"`.",
+      "A11y": "`BreadcrumbPage` usa `aria-current=\"page\"`, `aria-disabled=\"true\"` y `font-medium text-foreground`. `Separator` es `role=\"presentation\" aria-hidden=\"true\"`. `Ellipsis` decorativo es `<span role=\"presentation\" aria-hidden=\"true\">` sin foco (uso bare legacy compatible); en modo `asChild` el botón del consumidor recibe `aria-label=\"Mostrar ruta oculta\"`, la pill de hover y la receta de foco — nunca un botón focalizable sin acción. `BreadcrumbLink` lleva pill de hover (`rounded-md px-1.5 py-0.5 -mx-1.5 hover:bg-accent hover:text-accent-foreground`).",
       "Checklist": "- [ ] Compatible con `next/link` vía `asChild`.\n- [ ] Último elemento en `text-foreground`, ancestros en `text-muted-foreground`."
     }
   },
@@ -257,7 +257,7 @@
       "utils"
     ],
     "surface": "**Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).",
-    "api": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-foreground/15 shadow-md`, `focus-visible:ring-[3px]`).",
+    "api": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-[3px]`).",
     "anatomy": "`data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.",
     "structure": "",
     "rules": "",
@@ -271,14 +271,14 @@
     "slots": [
       "card"
     ],
-    "raw": "# Contrato: card\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/card.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).\n- **API:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n  - `variant`: `default` | `interactive` (hover: `border-foreground/15 shadow-md`, `focus-visible:ring-[3px]`).\n- **Anatomía:** `data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.\n- **Checklist:**\n  - [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).\n  - [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.\n  - [ ] Radio exterior `rounded-xl` > contenido `rounded-md`.\n",
+    "raw": "# Contrato: card\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/card.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).\n- **API:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n  - `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-[3px]`).\n- **Anatomía:** `data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.\n- **Checklist:**\n  - [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).\n  - [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.\n  - [ ] Radio exterior `rounded-xl` > contenido `rounded-md`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/card.tsx`",
       "Deps": "`class-variance-authority`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).",
-      "API": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-foreground/15 shadow-md`, `focus-visible:ring-[3px]`).",
+      "API": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-[3px]`).",
       "Anatomía": "`data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.",
       "Checklist": "- [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).\n- [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.\n- [ ] Radio exterior `rounded-xl` > contenido `rounded-md`."
     }
@@ -461,7 +461,7 @@
     "registryDependencies": [
       "utils"
     ],
-    "surface": "**Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` (R17) + Content `z-(--z-modal) rounded-xl border bg-card p-6 shadow-lg`.",
+    "surface": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (R17; `--scrim` velo oscuro 60% light / 70% dark) + Content `z-(--z-modal) w-[calc(100%-2rem)] max-w-120 (480px) rounded-xl border bg-card p-6 shadow-lg`. El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
     "api": "`Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.",
     "anatomy": "`data-slot=\"dialog-overlay\"`, `dialog-content`, `dialog-close`, `dialog-header`, `dialog-footer`, `dialog-title`, `dialog-description`.",
     "structure": "",
@@ -476,13 +476,13 @@
     "slots": [
       "dialog-overlay"
     ],
-    "raw": "# Contrato: dialog\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/dialog.tsx` · **Deps:** `@radix-ui/react-dialog`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` (R17) + Content `z-(--z-modal) rounded-xl border bg-card p-6 shadow-lg`.\n- **API:** `Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.\n- **Anatomía:** `data-slot=\"dialog-overlay\"`, `dialog-content`, `dialog-close`, `dialog-header`, `dialog-footer`, `dialog-title`, `dialog-description`.\n- **Reglas:** Centrado exclusivamente con `[translate:-50%_-50%]` para no colisionar con keyframes `scale`. `DialogTitle` obligatorio por a11y (puede ser `sr-only`).\n- **Checklist:**\n  - [ ] Focus trap activo y restauración de foco al cerrar.\n  - [ ] `Popover`/`Select` dentro del `Dialog` queda encima.\n  - [ ] Scrim cambia al alternar `.dark`.\n",
+    "raw": "# Contrato: dialog\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/dialog.tsx` · **Deps:** `@radix-ui/react-dialog`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (R17; `--scrim` velo oscuro 60% light / 70% dark) + Content `z-(--z-modal) w-[calc(100%-2rem)] max-w-120 (480px) rounded-xl border bg-card p-6 shadow-lg`. El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.\n- **API:** `Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.\n- **Anatomía:** `data-slot=\"dialog-overlay\"`, `dialog-content`, `dialog-close`, `dialog-header`, `dialog-footer`, `dialog-title`, `dialog-description`.\n- **Reglas:** Centrado exclusivamente con `[translate:-50%_-50%]` para no colisionar con keyframes `scale`. `DialogTitle` obligatorio por a11y (puede ser `sr-only`).\n- **Checklist:**\n  - [ ] Focus trap activo y restauración de foco al cerrar.\n  - [ ] `Popover`/`Select` dentro del `Dialog` queda encima.\n  - [ ] Scrim cambia al alternar `.dark`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/dialog.tsx`",
       "Deps": "`@radix-ui/react-dialog`, `lucide-react`",
       "RegDeps": "`utils`",
-      "Superficie": "**Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` (R17) + Content `z-(--z-modal) rounded-xl border bg-card p-6 shadow-lg`.",
+      "Superficie": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (R17; `--scrim` velo oscuro 60% light / 70% dark) + Content `z-(--z-modal) w-[calc(100%-2rem)] max-w-120 (480px) rounded-xl border bg-card p-6 shadow-lg`. El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
       "API": "`Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.",
       "Anatomía": "`data-slot=\"dialog-overlay\"`, `dialog-content`, `dialog-close`, `dialog-header`, `dialog-footer`, `dialog-title`, `dialog-description`.",
       "Reglas": "Centrado exclusivamente con `[translate:-50%_-50%]` para no colisionar con keyframes `scale`. `DialogTitle` obligatorio por a11y (puede ser `sr-only`).",
@@ -580,8 +580,8 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Empty`, `EmptyMedia` (`variant?: \"default\" | \"icon\"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12).",
-    "anatomy": "`data-slot=\"empty\"` (`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media`, `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.",
+    "api": "`Empty` (`variant?: \"default\" | \"compact\"`, default `\"default\"`; expone `emptyVariants` R12), `EmptyMedia` (`variant?: \"default\" | \"icon\"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12). `compact`: fila horizontal con borde sólido `p-4` y texto a la izquierda (CTA a la derecha vía `EmptyContent className=\"ml-auto\"`) para soft-empty (búsqueda sin resultados, filtros) en tablas y cards.",
+    "anatomy": "`data-slot=\"empty\"` (`data-variant`; default: `flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media` (variante `icon`: disco circular `size-10 rounded-full bg-muted`), `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.",
     "structure": "",
     "rules": "Base de todo estado no-content. Cuando se embebe en `Table` o `Card`, pasar `className=\"border-0\"` (R7). Diferenciar CTA de creación vs limpieza de filtros vs navegación (R20).",
     "states": "",
@@ -593,14 +593,14 @@
     "slots": [
       "empty"
     ],
-    "raw": "# Contrato: empty\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/empty.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **API:** `Empty`, `EmptyMedia` (`variant?: \"default\" | \"icon\"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12).\n- **Anatomía:** `data-slot=\"empty\"` (`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media`, `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.\n- **Reglas:** Base de todo estado no-content. Cuando se embebe en `Table` o `Card`, pasar `className=\"border-0\"` (R7). Diferenciar CTA de creación vs limpieza de filtros vs navegación (R20).\n- **Checklist:**\n  - [ ] `className=\"border-0\"` elimina el borde punteado.\n  - [ ] `EmptyMedia variant=\"icon\"` mantiene `size-10` con SVG `size-5`.\n",
+    "raw": "# Contrato: empty\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/empty.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **API:** `Empty` (`variant?: \"default\" | \"compact\"`, default `\"default\"`; expone `emptyVariants` R12), `EmptyMedia` (`variant?: \"default\" | \"icon\"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12). `compact`: fila horizontal con borde sólido `p-4` y texto a la izquierda (CTA a la derecha vía `EmptyContent className=\"ml-auto\"`) para soft-empty (búsqueda sin resultados, filtros) en tablas y cards.\n- **Anatomía:** `data-slot=\"empty\"` (`data-variant`; default: `flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media` (variante `icon`: disco circular `size-10 rounded-full bg-muted`), `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.\n- **Reglas:** Base de todo estado no-content. Cuando se embebe en `Table` o `Card`, pasar `className=\"border-0\"` (R7). Diferenciar CTA de creación vs limpieza de filtros vs navegación (R20).\n- **Checklist:**\n  - [ ] `className=\"border-0\"` elimina el borde punteado.\n  - [ ] `EmptyMedia variant=\"icon\"` mantiene `size-10` con SVG `size-5`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/empty.tsx`",
       "Deps": "`class-variance-authority`",
       "RegDeps": "`utils`",
-      "API": "`Empty`, `EmptyMedia` (`variant?: \"default\" | \"icon\"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12).",
-      "Anatomía": "`data-slot=\"empty\"` (`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media`, `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.",
+      "API": "`Empty` (`variant?: \"default\" | \"compact\"`, default `\"default\"`; expone `emptyVariants` R12), `EmptyMedia` (`variant?: \"default\" | \"icon\"`), `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyMediaVariants` (R12). `compact`: fila horizontal con borde sólido `p-4` y texto a la izquierda (CTA a la derecha vía `EmptyContent className=\"ml-auto\"`) para soft-empty (búsqueda sin resultados, filtros) en tablas y cards.",
+      "Anatomía": "`data-slot=\"empty\"` (`data-variant`; default: `flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-8 text-center`) > `empty-media` (variante `icon`: disco circular `size-10 rounded-full bg-muted`), `empty-title` (`h3`), `empty-description` (`max-w-md text-balance text-sm text-muted-foreground`), `empty-content`.",
       "Reglas": "Base de todo estado no-content. Cuando se embebe en `Table` o `Card`, pasar `className=\"border-0\"` (R7). Diferenciar CTA de creación vs limpieza de filtros vs navegación (R20).",
       "Checklist": "- [ ] `className=\"border-0\"` elimina el borde punteado.\n- [ ] `EmptyMedia variant=\"icon\"` mantiene `size-10` con SVG `size-5`."
     }
@@ -619,8 +619,8 @@
       "button"
     ],
     "surface": "",
-    "api": "`ErrorState` (`title?`, `description?`, `onRetry?: () => void`, `retryLabel?` + props de `Empty`).",
-    "anatomy": "Compone `Empty` con `data-slot=\"error-state\"`, `role=\"alert\"`, `EmptyMedia` en `bg-destructive/10 text-destructive` + `TriangleAlert`, y botón `outline sm` con `RotateCcw`.",
+    "api": "`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"` + props de `<div>`).",
+    "anatomy": "",
     "structure": "",
     "rules": "`onRetry` es obligatorio en todo error recuperable (R22). Se anuncia automáticamente vía `role=\"alert\"` (R25).",
     "states": "",
@@ -633,14 +633,15 @@
     "slots": [
       "error-state"
     ],
-    "raw": "# Contrato: error-state\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/error-state.tsx` · **Deps:** `lucide-react` · **RegDeps:** `empty`, `button`\n- **API:** `ErrorState` (`title?`, `description?`, `onRetry?: () => void`, `retryLabel?` + props de `Empty`).\n- **Anatomía:** Compone `Empty` con `data-slot=\"error-state\"`, `role=\"alert\"`, `EmptyMedia` en `bg-destructive/10 text-destructive` + `TriangleAlert`, y botón `outline sm` con `RotateCcw`.\n- **Reglas:** `onRetry` es obligatorio en todo error recuperable (R22). Se anuncia automáticamente vía `role=\"alert\"` (R25).\n- **Checklist:**\n  - [ ] `role=\"alert\"` presente.\n  - [ ] Contraste de icono destructive sobre `bg-destructive/10` válido en ambos temas.\n  - [ ] Botón retry dispara `onRetry`.\n",
+    "raw": "# Contrato: error-state\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/error-state.tsx` · **Deps:** `lucide-react` · **RegDeps:** `empty`, `button`\n- **API:** `ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"` + props de `<div>`).\n- **Anatomía (default):** Compone `Empty` con `data-slot=\"error-state\"`, `role=\"alert\"`, `EmptyMedia variant=\"icon\"` disco `rounded-full bg-destructive/10 text-destructive` + `CircleAlert`, `EmptyTitle`, `EmptyDescription`, chip mono `error-state-code` (`border bg-muted font-mono text-xs`, p. ej. `ERR_TIMEOUT · req_8f2c`) si hay `code`, y botón `outline sm` con `RotateCcw` (con `retrying`: `loading` + `retryingLabel` \"Reintentando…\"). **Compacta (`variant=\"compact\"`):** fila `role=\"alert\"` con `TriangleAlert` size-4 destructivo, título `text-sm font-medium`, `code` mono `text-xs text-muted-foreground` bajo el título y reintento a la derecha — para áreas parciales/tablas.\n- **Reglas:** `onRetry` es obligatorio en todo error recuperable (R22). Se anuncia automáticamente vía `role=\"alert\"` (R25).\n- **Checklist:**\n  - [ ] `role=\"alert\"` presente.\n  - [ ] Contraste de icono destructive sobre `bg-destructive/10` válido en ambos temas.\n  - [ ] Botón retry dispara `onRetry`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/error-state.tsx`",
       "Deps": "`lucide-react`",
       "RegDeps": "`empty`, `button`",
-      "API": "`ErrorState` (`title?`, `description?`, `onRetry?: () => void`, `retryLabel?` + props de `Empty`).",
-      "Anatomía": "Compone `Empty` con `data-slot=\"error-state\"`, `role=\"alert\"`, `EmptyMedia` en `bg-destructive/10 text-destructive` + `TriangleAlert`, y botón `outline sm` con `RotateCcw`.",
+      "API": "`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"` + props de `<div>`).",
+      "Anatomía (default)": "Compone `Empty` con `data-slot=\"error-state\"`, `role=\"alert\"`, `EmptyMedia variant=\"icon\"` disco `rounded-full bg-destructive/10 text-destructive` + `CircleAlert`, `EmptyTitle`, `EmptyDescription`, chip mono `error-state-code` (`border bg-muted font-mono text-xs`, p. ej. `ERR_TIMEOUT · req_8f2c`) si hay `code`, y botón `outline sm` con `RotateCcw` (con `retrying`: `loading` + `retryingLabel` \"Reintentando…\").",
+      "Compacta (`variant=\"compact\"`)": "fila `role=\"alert\"` con `TriangleAlert` size-4 destructivo, título `text-sm font-medium`, `code` mono `text-xs text-muted-foreground` bajo el título y reintento a la derecha — para áreas parciales/tablas.",
       "Reglas": "`onRetry` es obligatorio en todo error recuperable (R22). Se anuncia automáticamente vía `role=\"alert\"` (R25).",
       "Checklist": "- [ ] `role=\"alert\"` presente.\n- [ ] Contraste de icono destructive sobre `bg-destructive/10` válido en ambos temas.\n- [ ] Botón retry dispara `onRetry`."
     }
@@ -658,30 +659,30 @@
     ],
     "surface": "",
     "api": "`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).",
-    "anatomy": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + `<p data-slot=\"form-message\" data-state=\"error|hint\">`.",
+    "anatomy": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot=\"form-message\" data-state=\"error|hint\">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).",
     "structure": "",
     "rules": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.",
-    "states": "**Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.",
-    "a11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.",
+    "states": "**Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.",
+    "a11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.",
     "checklist": [
       "Click en label enfoca el control.",
       "Screen reader lee el error vía `aria-describedby`.",
-      "`error` oculta `hint` y pinta el control en destructive."
+      "Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids."
     ],
     "slots": [
       "form-field",
       "form-message"
     ],
-    "raw": "# Contrato: form-field\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/form-field.tsx` · **RegDeps:** `utils`, `label`\n- **API:** `FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).\n- **Anatomía:** `data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + `<p data-slot=\"form-message\" data-state=\"error|hint\">`.\n- **Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.\n- **Reglas:** Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.\n- **Checklist:**\n  - [ ] Click en label enfoca el control.\n  - [ ] Screen reader lee el error vía `aria-describedby`.\n  - [ ] `error` oculta `hint` y pinta el control en destructive.\n",
+    "raw": "# Contrato: form-field\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/form-field.tsx` · **RegDeps:** `utils`, `label`\n- **API:** `FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).\n- **Anatomía:** `data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot=\"form-message\" data-state=\"error|hint\">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).\n- **Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.\n- **Reglas:** Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.\n- **Checklist:**\n  - [ ] Click en label enfoca el control.\n  - [ ] Screen reader lee el error vía `aria-describedby`.\n  - [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/form-field.tsx`",
       "RegDeps": "`utils`, `label`",
       "API": "`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).",
-      "Anatomía": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + `<p data-slot=\"form-message\" data-state=\"error|hint\">`.",
-      "Estados & A11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` siempre tiene precedencia sobre `hint`. Asterisco requerido es `aria-hidden=\"true\"`.",
+      "Anatomía": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot=\"form-message\" data-state=\"error|hint\">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).",
+      "Estados & A11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.",
       "Reglas": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.",
-      "Checklist": "- [ ] Click en label enfoca el control.\n- [ ] Screen reader lee el error vía `aria-describedby`.\n- [ ] `error` oculta `hint` y pinta el control en destructive."
+      "Checklist": "- [ ] Click en label enfoca el control.\n- [ ] Screen reader lee el error vía `aria-describedby`.\n- [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids."
     }
   },
   "input": {
@@ -699,8 +700,8 @@
     "anatomy": "`<input data-slot=\"input\">`.",
     "structure": "",
     "rules": "Sin prop `error` ni variantes de tamaño.",
-    "states": "**Estados & A11y:** `focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
-    "a11y": "`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
+    "states": "**Estados & A11y:** `focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground` (el botón `file:` se renderiza como chip `bg-secondary` con `border-input`); error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
+    "a11y": "`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground` (el botón `file:` se renderiza como chip `bg-secondary` con `border-input`); error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
     "checklist": [
       "`aria-invalid=\"true\"` cambia borde y ring.",
       "`type=\"file\"` se ve limpio en ambos temas.",
@@ -709,14 +710,14 @@
     "slots": [
       "input"
     ],
-    "raw": "# Contrato: input\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/input.tsx` · **RegDeps:** `utils`\n- **API:** `Input` (`React.ComponentProps<\"input\">`, `forwardRef`). Altura fija `h-9` (par con `Button default`).\n- **Anatomía:** `<input data-slot=\"input\">`.\n- **Estados & A11y:** `focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.\n- **Reglas:** Sin prop `error` ni variantes de tamaño.\n- **Checklist:**\n  - [ ] `aria-invalid=\"true\"` cambia borde y ring.\n  - [ ] `type=\"file\"` se ve limpio en ambos temas.\n  - [ ] `ref` llega al `<input>`.\n",
+    "raw": "# Contrato: input\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/input.tsx` · **RegDeps:** `utils`\n- **API:** `Input` (`React.ComponentProps<\"input\">`, `forwardRef`). Altura fija `h-9` (par con `Button default`).\n- **Anatomía:** `<input data-slot=\"input\">`.\n- **Estados & A11y:** `focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground` (el botón `file:` se renderiza como chip `bg-secondary` con `border-input`); error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.\n- **Reglas:** Sin prop `error` ni variantes de tamaño.\n- **Checklist:**\n  - [ ] `aria-invalid=\"true\"` cambia borde y ring.\n  - [ ] `type=\"file\"` se ve limpio en ambos temas.\n  - [ ] `ref` llega al `<input>`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/input.tsx`",
       "RegDeps": "`utils`",
       "API": "`Input` (`React.ComponentProps<\"input\">`, `forwardRef`). Altura fija `h-9` (par con `Button default`).",
       "Anatomía": "`<input data-slot=\"input\">`.",
-      "Estados & A11y": "`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:opacity-50`; error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
+      "Estados & A11y": "`focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground` (el botón `file:` se renderiza como chip `bg-secondary` con `border-input`); error declarativo vía `aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40` (R9). Estiliza `file:*` y `placeholder:text-muted-foreground`.",
       "Reglas": "Sin prop `error` ni variantes de tamaño.",
       "Checklist": "- [ ] `aria-invalid=\"true\"` cambia borde y ring.\n- [ ] `type=\"file\"` se ve limpio en ambos temas.\n- [ ] `ref` llega al `<input>`."
     }
@@ -732,8 +733,8 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).",
-    "anatomy": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).",
+    "api": "`Kbd` (`React.ComponentProps<\"kbd\">` + `variant: \"default\" | \"inverted\"`, default `default`; expone `kbdVariants` R12), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-2`). `inverted` = chip translúcido (`bg-foreground/20 text-background`) para vivir sobre superficies oscuras o de color (Tooltip invertido, botones `default`); el tinte usa `foreground` (polo opuesto al texto) para no perder contraste — verificado ≥6.8:1 sobre botón primary y ≥18:1 en tooltip, ambos temas.",
+    "anatomy": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border px-1.5 font-mono text-xs font-medium select-none [&_svg]:size-3 [&_svg]:shrink-0`; `default`: `border-border bg-muted text-muted-foreground`, `inverted`: `border-transparent bg-foreground/20 text-background`).",
     "structure": "",
     "rules": "Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).",
     "states": "",
@@ -745,13 +746,13 @@
     "slots": [
       "kbd"
     ],
-    "raw": "# Contrato: kbd\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/kbd.tsx` · **RegDeps:** `utils`\n- **API:** `Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).\n- **Anatomía:** `<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).\n- **Reglas:** Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).\n- **Checklist:**\n  - [ ] Usa `font-mono`.\n  - [ ] Se lee bien dentro de `Button` y `DropdownMenuShortcut`.\n",
+    "raw": "# Contrato: kbd\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/kbd.tsx` · **RegDeps:** `utils`\n- **API:** `Kbd` (`React.ComponentProps<\"kbd\">` + `variant: \"default\" | \"inverted\"`, default `default`; expone `kbdVariants` R12), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-2`). `inverted` = chip translúcido (`bg-foreground/20 text-background`) para vivir sobre superficies oscuras o de color (Tooltip invertido, botones `default`); el tinte usa `foreground` (polo opuesto al texto) para no perder contraste — verificado ≥6.8:1 sobre botón primary y ≥18:1 en tooltip, ambos temas.\n- **Anatomía:** `<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border px-1.5 font-mono text-xs font-medium select-none [&_svg]:size-3 [&_svg]:shrink-0`; `default`: `border-border bg-muted text-muted-foreground`, `inverted`: `border-transparent bg-foreground/20 text-background`).\n- **Reglas:** Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).\n- **Checklist:**\n  - [ ] Usa `font-mono`.\n  - [ ] Se lee bien dentro de `Button` y `DropdownMenuShortcut`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/kbd.tsx`",
       "RegDeps": "`utils`",
-      "API": "`Kbd` (`React.ComponentProps<\"kbd\">`), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-1`).",
-      "Anatomía": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground select-none [&_svg]:size-3 [&_svg]:shrink-0`).",
+      "API": "`Kbd` (`React.ComponentProps<\"kbd\">` + `variant: \"default\" | \"inverted\"`, default `default`; expone `kbdVariants` R12), `KbdGroup` (`React.ComponentProps<\"span\">`, `inline-flex items-center gap-2`). `inverted` = chip translúcido (`bg-foreground/20 text-background`) para vivir sobre superficies oscuras o de color (Tooltip invertido, botones `default`); el tinte usa `foreground` (polo opuesto al texto) para no perder contraste — verificado ≥6.8:1 sobre botón primary y ≥18:1 en tooltip, ambos temas.",
+      "Anatomía": "`<kbd data-slot=\"kbd\">` (`inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border px-1.5 font-mono text-xs font-medium select-none [&_svg]:size-3 [&_svg]:shrink-0`; `default`: `border-border bg-muted text-muted-foreground`, `inverted`: `border-transparent bg-foreground/20 text-background`).",
       "Reglas": "Solo para atajos de teclado reales (`⌘K`, `⌘B`, `Esc`). Nunca para etiquetas de estado (eso es `Badge`).",
       "Checklist": "- [ ] Usa `font-mono`.\n- [ ] Se lee bien dentro de `Button` y `DropdownMenuShortcut`."
     }
@@ -847,10 +848,10 @@
       "utils"
     ],
     "surface": "",
-    "api": "`PageContainer`, `PageHeader`, `PageTitle`, `PageDescription`, `PageActions`.",
-    "anatomy": "`data-slot=\"page-container\"` (`mx-auto flex w-full max-w-6xl flex-col gap-6 p-6`), `page-header` (`flex flex-wrap items-start justify-between gap-4`), `page-title` (`<h1>`, `text-2xl font-semibold tracking-tight`), `page-description` (`text-sm text-muted-foreground`), `page-actions`.",
+    "api": "`PageContainer`, `PageHeader`, `PageTitle`, `PageDescription`, `PageActions`, `PageToolbar`.",
+    "anatomy": "`data-slot=\"page-container\"` (`mx-auto flex w-full max-w-6xl flex-col gap-6 p-6`), `page-header` (`flex flex-wrap items-start justify-between gap-4`), `page-title` (`<h1>`, `text-xl font-semibold tracking-tight`), `page-description` (`text-sm text-muted-foreground`), `page-actions` (móvil: `flex-col-reverse [&>*]:w-full sm:flex-row sm:[&>*]:w-auto` — primaria arriba a ancho completo), `page-toolbar` (`flex flex-wrap items-center gap-2`).",
     "structure": "",
-    "rules": "Un único `PageTitle` (`<h1>`) por ruta. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).",
+    "rules": "Un único `PageTitle` (`<h1>`) por ruta. En `PageActions`, la acción primaria debe ser el último hijo en el DOM: en móvil `flex-col-reverse` la coloca arriba a ancho completo; si va primero, quedará debajo de la secundaria. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).",
     "states": "",
     "a11y": "",
     "checklist": [
@@ -860,14 +861,14 @@
     "slots": [
       "page-container"
     ],
-    "raw": "# Contrato: page\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/page.tsx` · **RegDeps:** `utils`\n- **API:** `PageContainer`, `PageHeader`, `PageTitle`, `PageDescription`, `PageActions`.\n- **Anatomía:** `data-slot=\"page-container\"` (`mx-auto flex w-full max-w-6xl flex-col gap-6 p-6`), `page-header` (`flex flex-wrap items-start justify-between gap-4`), `page-title` (`<h1>`, `text-2xl font-semibold tracking-tight`), `page-description` (`text-sm text-muted-foreground`), `page-actions`.\n- **Reglas:** Un único `PageTitle` (`<h1>`) por ruta. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).\n- **Checklist:**\n  - [ ] Header hace wrap limpio en móvil sin desbordar acciones.\n  - [ ] Tipografía cumple la escala de `SPEC.md` §4.4.\n",
+    "raw": "# Contrato: page\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/page.tsx` · **RegDeps:** `utils`\n- **API:** `PageContainer`, `PageHeader`, `PageTitle`, `PageDescription`, `PageActions`, `PageToolbar`.\n- **Anatomía:** `data-slot=\"page-container\"` (`mx-auto flex w-full max-w-6xl flex-col gap-6 p-6`), `page-header` (`flex flex-wrap items-start justify-between gap-4`), `page-title` (`<h1>`, `text-xl font-semibold tracking-tight`), `page-description` (`text-sm text-muted-foreground`), `page-actions` (móvil: `flex-col-reverse [&>*]:w-full sm:flex-row sm:[&>*]:w-auto` — primaria arriba a ancho completo), `page-toolbar` (`flex flex-wrap items-center gap-2`).\n- **Reglas:** Un único `PageTitle` (`<h1>`) por ruta. En `PageActions`, la acción primaria debe ser el último hijo en el DOM: en móvil `flex-col-reverse` la coloca arriba a ancho completo; si va primero, quedará debajo de la secundaria. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).\n- **Checklist:**\n  - [ ] Header hace wrap limpio en móvil sin desbordar acciones.\n  - [ ] Tipografía cumple la escala de `SPEC.md` §4.4.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/page.tsx`",
       "RegDeps": "`utils`",
-      "API": "`PageContainer`, `PageHeader`, `PageTitle`, `PageDescription`, `PageActions`.",
-      "Anatomía": "`data-slot=\"page-container\"` (`mx-auto flex w-full max-w-6xl flex-col gap-6 p-6`), `page-header` (`flex flex-wrap items-start justify-between gap-4`), `page-title` (`<h1>`, `text-2xl font-semibold tracking-tight`), `page-description` (`text-sm text-muted-foreground`), `page-actions`.",
-      "Reglas": "Un único `PageTitle` (`<h1>`) por ruta. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).",
+      "API": "`PageContainer`, `PageHeader`, `PageTitle`, `PageDescription`, `PageActions`, `PageToolbar`.",
+      "Anatomía": "`data-slot=\"page-container\"` (`mx-auto flex w-full max-w-6xl flex-col gap-6 p-6`), `page-header` (`flex flex-wrap items-start justify-between gap-4`), `page-title` (`<h1>`, `text-xl font-semibold tracking-tight`), `page-description` (`text-sm text-muted-foreground`), `page-actions` (móvil: `flex-col-reverse [&>*]:w-full sm:flex-row sm:[&>*]:w-auto` — primaria arriba a ancho completo), `page-toolbar` (`flex flex-wrap items-center gap-2`).",
+      "Reglas": "Un único `PageTitle` (`<h1>`) por ruta. En `PageActions`, la acción primaria debe ser el último hijo en el DOM: en móvil `flex-col-reverse` la coloca arriba a ancho completo; si va primero, quedará debajo de la secundaria. `max-w-*` sobreescribible vía `className` (ej. `max-w-4xl` en Settings).",
       "Checklist": "- [ ] Header hace wrap limpio en móvil sin desbordar acciones.\n- [ ] Tipografía cumple la escala de `SPEC.md` §4.4."
     }
   },
@@ -928,8 +929,8 @@
     "anatomy": "`data-slot=\"select-trigger\"` (`h-9`, paridad exacta con `Input` + `ChevronDown`), `data-slot=\"select-content\"` (Portal + `animate-scale-in/out`), `data-slot=\"select-item\"` (`Check` a la derecha, `focus:bg-accent focus:text-accent-foreground`).",
     "structure": "",
     "rules": "",
-    "states": "**Estados & A11y:** Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.",
-    "a11y": "Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.",
+    "states": "**Estados & A11y:** Trigger soporta `aria-invalid` y `disabled` igual que `Input` (`disabled:bg-muted disabled:text-muted-foreground`). El menú abierto usa `focus:bg-accent` (tinte azulado) y check a la derecha. Teclado: flechas, typeahead, `Enter`, `Esc`.",
+    "a11y": "Trigger soporta `aria-invalid` y `disabled` igual que `Input` (`disabled:bg-muted disabled:text-muted-foreground`). El menú abierto usa `focus:bg-accent` (tinte azulado) y check a la derecha. Teclado: flechas, typeahead, `Enter`, `Esc`.",
     "checklist": [
       "Funciona dentro de `Dialog` sin clipping ni problema de z-index (R15).",
       "`aria-invalid=\"true\"` pinta el trigger.",
@@ -940,7 +941,7 @@
       "select-content",
       "select-item"
     ],
-    "raw": "# Contrato: select\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/select.tsx` · **Deps:** `@radix-ui/react-select`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** Trigger = control `h-9`; Content = **Nivel 2** (`bg-popover border shadow-md z-(--z-popover)`).\n- **API:** `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton`.\n- **Anatomía:** `data-slot=\"select-trigger\"` (`h-9`, paridad exacta con `Input` + `ChevronDown`), `data-slot=\"select-content\"` (Portal + `animate-scale-in/out`), `data-slot=\"select-item\"` (`Check` a la derecha, `focus:bg-accent focus:text-accent-foreground`).\n- **Estados & A11y:** Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.\n- **Checklist:**\n  - [ ] Funciona dentro de `Dialog` sin clipping ni problema de z-index (R15).\n  - [ ] `aria-invalid=\"true\"` pinta el trigger.\n  - [ ] `placeholder` usa `text-muted-foreground`.\n",
+    "raw": "# Contrato: select\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/select.tsx` · **Deps:** `@radix-ui/react-select`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** Trigger = control `h-9`; Content = **Nivel 2** (`bg-popover border shadow-md z-(--z-popover)`).\n- **API:** `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton`.\n- **Anatomía:** `data-slot=\"select-trigger\"` (`h-9`, paridad exacta con `Input` + `ChevronDown`), `data-slot=\"select-content\"` (Portal + `animate-scale-in/out`), `data-slot=\"select-item\"` (`Check` a la derecha, `focus:bg-accent focus:text-accent-foreground`).\n- **Estados & A11y:** Trigger soporta `aria-invalid` y `disabled` igual que `Input` (`disabled:bg-muted disabled:text-muted-foreground`). El menú abierto usa `focus:bg-accent` (tinte azulado) y check a la derecha. Teclado: flechas, typeahead, `Enter`, `Esc`.\n- **Checklist:**\n  - [ ] Funciona dentro de `Dialog` sin clipping ni problema de z-index (R15).\n  - [ ] `aria-invalid=\"true\"` pinta el trigger.\n  - [ ] `placeholder` usa `text-muted-foreground`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/select.tsx`",
@@ -949,7 +950,7 @@
       "Superficie": "Trigger = control `h-9`; Content = **Nivel 2** (`bg-popover border shadow-md z-(--z-popover)`).",
       "API": "`Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton`.",
       "Anatomía": "`data-slot=\"select-trigger\"` (`h-9`, paridad exacta con `Input` + `ChevronDown`), `data-slot=\"select-content\"` (Portal + `animate-scale-in/out`), `data-slot=\"select-item\"` (`Check` a la derecha, `focus:bg-accent focus:text-accent-foreground`).",
-      "Estados & A11y": "Trigger soporta `aria-invalid` y `disabled` igual que `Input`. Teclado: flechas, typeahead, `Enter`, `Esc`.",
+      "Estados & A11y": "Trigger soporta `aria-invalid` y `disabled` igual que `Input` (`disabled:bg-muted disabled:text-muted-foreground`). El menú abierto usa `focus:bg-accent` (tinte azulado) y check a la derecha. Teclado: flechas, typeahead, `Enter`, `Esc`.",
       "Checklist": "- [ ] Funciona dentro de `Dialog` sin clipping ni problema de z-index (R15).\n- [ ] `aria-invalid=\"true\"` pinta el trigger.\n- [ ] `placeholder` usa `text-muted-foreground`."
     }
   },
@@ -1049,9 +1050,9 @@
     "registryDependencies": [
       "utils"
     ],
-    "surface": "**Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` + Panel `z-(--z-modal) bg-card border shadow-lg`.",
+    "surface": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
     "api": "`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.",
-    "anatomy": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-3/4 max-w-sm border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-3/4 max-w-sm border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
+    "anatomy": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-full max-w-100 (400px) border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-full max-w-100 (400px) border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
     "structure": "",
     "rules": "",
     "states": "**Estados & A11y:** Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.",
@@ -1064,15 +1065,15 @@
     "slots": [
       "sheet-overlay"
     ],
-    "raw": "# Contrato: sheet\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/sheet.tsx` · **Deps:** `@radix-ui/react-dialog`, `class-variance-authority`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` + Panel `z-(--z-modal) bg-card border shadow-lg`.\n- **API:** `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.\n- **Anatomía:** `data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n  - `side=\"right\"`: `inset-y-0 right-0 h-full w-3/4 max-w-sm border-l [--slide-x:100%]`\n  - `side=\"left\"`: `inset-y-0 left-0 h-full w-3/4 max-w-sm border-r [--slide-x:-100%]`\n  - `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`\n- **Estados & A11y:** Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.\n- **Checklist:**\n  - [ ] Los 4 `side` animan desde su borde.\n  - [ ] Scroll interno limpio cuando el contenido excede el viewport.\n  - [ ] Funciona en móvil sin overflow horizontal.\n",
+    "raw": "# Contrato: sheet\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/sheet.tsx` · **Deps:** `@radix-ui/react-dialog`, `class-variance-authority`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.\n- **API:** `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.\n- **Anatomía:** `data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n  - `side=\"right\"`: `inset-y-0 right-0 h-full w-full max-w-100 (400px) border-l [--slide-x:100%]`\n  - `side=\"left\"`: `inset-y-0 left-0 h-full w-full max-w-100 (400px) border-r [--slide-x:-100%]`\n  - `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`\n- **Estados & A11y:** Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.\n- **Checklist:**\n  - [ ] Los 4 `side` animan desde su borde.\n  - [ ] Scroll interno limpio cuando el contenido excede el viewport.\n  - [ ] Funciona en móvil sin overflow horizontal.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/sheet.tsx`",
       "Deps": "`@radix-ui/react-dialog`, `class-variance-authority`, `lucide-react`",
       "RegDeps": "`utils`",
-      "Superficie": "**Nivel 3** — Overlay `z-(--z-overlay) bg-background/80 backdrop-blur-sm` + Panel `z-(--z-modal) bg-card border shadow-lg`.",
+      "Superficie": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
       "API": "`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.",
-      "Anatomía": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-3/4 max-w-sm border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-3/4 max-w-sm border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
+      "Anatomía": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-full max-w-100 (400px) border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-full max-w-100 (400px) border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
       "Estados & A11y": "Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.",
       "Checklist": "- [ ] Los 4 `side` animan desde su borde.\n- [ ] Scroll interno limpio cuando el contenido excede el viewport.\n- [ ] Funciona en móvil sin overflow horizontal."
     }
@@ -1216,7 +1217,7 @@
     ],
     "surface": "**Nivel 2** en `z-(--z-toast)` (70) — encima de modales, debajo de tooltips (R15).",
     "api": "`Toaster` (props de Sonner) + re-export o uso directo de `toast` de `sonner`.",
-    "anatomy": "Mapea `--normal-bg/text/border` a `var(--popover)`, `var(--popover-foreground)`, `var(--border)`, `--border-radius` a `var(--radius-lg)`. Iconos coloreados con `text-success`, `text-destructive`, `text-warning`, `text-info`.",
+    "anatomy": "Mapea `--normal-bg/text/border` a `var(--popover)`, `var(--popover-foreground)`, `var(--border)`, `--border-radius` a `var(--radius-lg)`, `--warning-bg`/`--info-bg` también a `var(--popover)`. `closeButton` por defecto (desactivable vía props). Iconos coloreados con `text-success`, `text-destructive`, `text-warning`, `text-info`.",
     "structure": "",
     "rules": "Solo para feedback transitorio de acciones. Errores críticos persistentes usan `ErrorState` o feedback inline.",
     "states": "",
@@ -1227,7 +1228,7 @@
       "4 tipos semánticos muestran su icono y token."
     ],
     "slots": [],
-    "raw": "# Contrato: sonner\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/sonner.tsx` · **Deps:** `sonner`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 2** en `z-(--z-toast)` (70) — encima de modales, debajo de tooltips (R15).\n- **API:** `Toaster` (props de Sonner) + re-export o uso directo de `toast` de `sonner`.\n- **Anatomía:** Mapea `--normal-bg/text/border` a `var(--popover)`, `var(--popover-foreground)`, `var(--border)`, `--border-radius` a `var(--radius-lg)`. Iconos coloreados con `text-success`, `text-destructive`, `text-warning`, `text-info`.\n- **Reglas:** Solo para feedback transitorio de acciones. Errores críticos persistentes usan `ErrorState` o feedback inline.\n- **Checklist:**\n  - [ ] Cambia de tema instantáneamente con `.dark`.\n  - [ ] Visible sobre un `Dialog` abierto.\n  - [ ] 4 tipos semánticos muestran su icono y token.\n",
+    "raw": "# Contrato: sonner\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/sonner.tsx` · **Deps:** `sonner`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 2** en `z-(--z-toast)` (70) — encima de modales, debajo de tooltips (R15).\n- **API:** `Toaster` (props de Sonner) + re-export o uso directo de `toast` de `sonner`.\n- **Anatomía:** Mapea `--normal-bg/text/border` a `var(--popover)`, `var(--popover-foreground)`, `var(--border)`, `--border-radius` a `var(--radius-lg)`, `--warning-bg`/`--info-bg` también a `var(--popover)`. `closeButton` por defecto (desactivable vía props). Iconos coloreados con `text-success`, `text-destructive`, `text-warning`, `text-info`.\n- **Reglas:** Solo para feedback transitorio de acciones. Errores críticos persistentes usan `ErrorState` o feedback inline.\n- **Checklist:**\n  - [ ] Cambia de tema instantáneamente con `.dark`.\n  - [ ] Visible sobre un `Dialog` abierto.\n  - [ ] 4 tipos semánticos muestran su icono y token.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/sonner.tsx`",
@@ -1235,7 +1236,7 @@
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 2** en `z-(--z-toast)` (70) — encima de modales, debajo de tooltips (R15).",
       "API": "`Toaster` (props de Sonner) + re-export o uso directo de `toast` de `sonner`.",
-      "Anatomía": "Mapea `--normal-bg/text/border` a `var(--popover)`, `var(--popover-foreground)`, `var(--border)`, `--border-radius` a `var(--radius-lg)`. Iconos coloreados con `text-success`, `text-destructive`, `text-warning`, `text-info`.",
+      "Anatomía": "Mapea `--normal-bg/text/border` a `var(--popover)`, `var(--popover-foreground)`, `var(--border)`, `--border-radius` a `var(--radius-lg)`, `--warning-bg`/`--info-bg` también a `var(--popover)`. `closeButton` por defecto (desactivable vía props). Iconos coloreados con `text-success`, `text-destructive`, `text-warning`, `text-info`.",
       "Reglas": "Solo para feedback transitorio de acciones. Errores críticos persistentes usan `ErrorState` o feedback inline.",
       "Checklist": "- [ ] Cambia de tema instantáneamente con `.dark`.\n- [ ] Visible sobre un `Dialog` abierto.\n- [ ] 4 tipos semánticos muestran su icono y token."
     }
@@ -1252,7 +1253,7 @@
     ],
     "surface": "",
     "api": "`Spinner` (`React.ComponentProps<\"svg\">`)",
-    "anatomy": "`<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`).",
+    "anatomy": "`<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`, `strokeWidth=3`). Tamaños 12/16/24/32px vía `className` (`size-3|4|6|8`).",
     "structure": "",
     "rules": "",
     "states": "`role=\"status\"` + `aria-label=\"Cargando\"` por defecto. Cuando vive dentro de un elemento que ya anuncia `aria-busy` (ej. `Button`), el padre pasa `aria-hidden=\"true\"`.",
@@ -1265,13 +1266,13 @@
     "slots": [
       "spinner"
     ],
-    "raw": "# Contrato: spinner\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/spinner.tsx` · **RegDeps:** `utils`\n- **API:** `Spinner` (`React.ComponentProps<\"svg\">`)\n- **Anatomía:** `<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`).\n- **A11y:** `role=\"status\"` + `aria-label=\"Cargando\"` por defecto. Cuando vive dentro de un elemento que ya anuncia `aria-busy` (ej. `Button`), el padre pasa `aria-hidden=\"true\"`.\n- **Checklist:**\n  - [ ] Hereda color del padre.\n  - [ ] Respeta `prefers-reduced-motion`.\n  - [ ] `className` puede sobreescribir tamaño.\n",
+    "raw": "# Contrato: spinner\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/spinner.tsx` · **RegDeps:** `utils`\n- **API:** `Spinner` (`React.ComponentProps<\"svg\">`)\n- **Anatomía:** `<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`, `strokeWidth=3`). Tamaños 12/16/24/32px vía `className` (`size-3|4|6|8`).\n- **A11y:** `role=\"status\"` + `aria-label=\"Cargando\"` por defecto. Cuando vive dentro de un elemento que ya anuncia `aria-busy` (ej. `Button`), el padre pasa `aria-hidden=\"true\"`.\n- **Checklist:**\n  - [ ] Hereda color del padre.\n  - [ ] Respeta `prefers-reduced-motion`.\n  - [ ] `className` puede sobreescribir tamaño.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/spinner.tsx`",
       "RegDeps": "`utils`",
       "API": "`Spinner` (`React.ComponentProps<\"svg\">`)",
-      "Anatomía": "`<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`).",
+      "Anatomía": "`<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`, `strokeWidth=3`). Tamaños 12/16/24/32px vía `className` (`size-3|4|6|8`).",
       "A11y": "`role=\"status\"` + `aria-label=\"Cargando\"` por defecto. Cuando vive dentro de un elemento que ya anuncia `aria-busy` (ej. `Button`), el padre pasa `aria-hidden=\"true\"`.",
       "Checklist": "- [ ] Hereda color del padre.\n- [ ] Respeta `prefers-reduced-motion`.\n- [ ] `className` puede sobreescribir tamaño."
     }
@@ -1290,7 +1291,7 @@
     ],
     "surface": "",
     "api": "`Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).",
-    "anatomy": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent shadow-sm transition-colors`) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0`).",
+    "anatomy": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).",
     "structure": "",
     "rules": "",
     "states": "**Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
@@ -1303,14 +1304,14 @@
       "switch",
       "switch-thumb"
     ],
-    "raw": "# Contrato: switch\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/switch.tsx` · **Deps:** `@radix-ui/react-switch` · **RegDeps:** `utils`\n- **API:** `Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).\n- **Anatomía:** `data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent shadow-sm transition-colors`) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0`).\n- **Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.\n- **Checklist:**\n  - [ ] Contraste claro entre thumb y track en light y dark.\n  - [ ] Animación suave y respetuosa con `prefers-reduced-motion`.\n",
+    "raw": "# Contrato: switch\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/switch.tsx` · **Deps:** `@radix-ui/react-switch` · **RegDeps:** `utils`\n- **API:** `Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).\n- **Anatomía:** `data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).\n- **Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.\n- **Checklist:**\n  - [ ] Contraste claro entre thumb y track en light y dark.\n  - [ ] Animación suave y respetuosa con `prefers-reduced-motion`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/switch.tsx`",
       "Deps": "`@radix-ui/react-switch`",
       "RegDeps": "`utils`",
       "API": "`Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).",
-      "Anatomía": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent shadow-sm transition-colors`) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0`).",
+      "Anatomía": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).",
       "Estados & A11y": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
       "Checklist": "- [ ] Contraste claro entre thumb y track en light y dark.\n- [ ] Animación suave y respetuosa con `prefers-reduced-motion`."
     }
@@ -1327,7 +1328,7 @@
     ],
     "surface": "**Nivel 1** (`rounded-xl border` en el contenedor scroll `table-container`).",
     "api": "`Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.",
-    "anatomy": "`data-slot=\"table-container\"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (`bg-muted/50`) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`).",
+    "anatomy": "`data-slot=\"table-container\"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (sin fondo; `border-b` y sin hover en filas) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`), `table-footer` (sin fondo, `border-t`). `table-head`: `text-sm font-medium text-muted-foreground` sentence-case (sin uppercase/tracking); badges de estado en celdas con variantes `*Soft` de `Badge`.",
     "structure": "",
     "rules": "",
     "states": "Soporta las 4 recetas en `tbody`: skeleton rows con misma geometría (R24), `ErrorState` con `colSpan` total + `border-0`, `Empty` con `colSpan` total + `border-0`, filas llenas.",
@@ -1340,14 +1341,14 @@
     "slots": [
       "table-container"
     ],
-    "raw": "# Contrato: table\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/table.tsx` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1** (`rounded-xl border` en el contenedor scroll `table-container`).\n- **API:** `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.\n- **Anatomía:** `data-slot=\"table-container\"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (`bg-muted/50`) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`).\n- **Estados:** Soporta las 4 recetas en `tbody`: skeleton rows con misma geometría (R24), `ErrorState` con `colSpan` total + `border-0`, `Empty` con `colSpan` total + `border-0`, filas llenas.\n- **Checklist:**\n  - [ ] Scroll horizontal limpio en pantallas estrechas.\n  - [ ] `data-[state=selected]` resalta filas seleccionadas.\n  - [ ] Última fila sin doble borde inferior.\n",
+    "raw": "# Contrato: table\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/table.tsx` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1** (`rounded-xl border` en el contenedor scroll `table-container`).\n- **API:** `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.\n- **Anatomía:** `data-slot=\"table-container\"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (sin fondo; `border-b` y sin hover en filas) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`), `table-footer` (sin fondo, `border-t`). `table-head`: `text-sm font-medium text-muted-foreground` sentence-case (sin uppercase/tracking); badges de estado en celdas con variantes `*Soft` de `Badge`.\n- **Estados:** Soporta las 4 recetas en `tbody`: skeleton rows con misma geometría (R24), `ErrorState` con `colSpan` total + `border-0`, `Empty` con `colSpan` total + `border-0`, filas llenas.\n- **Checklist:**\n  - [ ] Scroll horizontal limpio en pantallas estrechas.\n  - [ ] `data-[state=selected]` resalta filas seleccionadas.\n  - [ ] Última fila sin doble borde inferior.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/table.tsx`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 1** (`rounded-xl border` en el contenedor scroll `table-container`).",
       "API": "`Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.",
-      "Anatomía": "`data-slot=\"table-container\"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (`bg-muted/50`) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`).",
+      "Anatomía": "`data-slot=\"table-container\"` (`overflow-auto rounded-xl border`) > `table` > `table-header` (sin fondo; `border-b` y sin hover en filas) + `table-body` > `table-row` (`hover:bg-muted/50 data-[state=selected]:bg-muted`), `table-footer` (sin fondo, `border-t`). `table-head`: `text-sm font-medium text-muted-foreground` sentence-case (sin uppercase/tracking); badges de estado en celdas con variantes `*Soft` de `Badge`.",
       "Estados": "Soporta las 4 recetas en `tbody`: skeleton rows con misma geometría (R24), `ErrorState` con `colSpan` total + `border-0`, `Empty` con `colSpan` total + `border-0`, filas llenas.",
       "Checklist": "- [ ] Scroll horizontal limpio en pantallas estrechas.\n- [ ] `data-[state=selected]` resalta filas seleccionadas.\n- [ ] Última fila sin doble borde inferior."
     }
@@ -1365,8 +1366,8 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`.",
-    "anatomy": "`data-slot=\"tabs-list\"` (`h-9 rounded-lg bg-muted p-1`) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`) + `tabs-content`.",
+    "api": "`Tabs`, `TabsList` (`variant: \"segmented\" | \"underline\"`, default `segmented`; expone `tabsListVariants` R12), `TabsTrigger`, `TabsContent`. `data-variant` en la lista activa los overrides `group-data-[variant=underline]:*` del trigger (texto primario + barra inferior de 2px en activo, sin fondo ni sombra).",
+    "anatomy": "`data-slot=\"tabs-list\"` segmentada (`h-9 rounded-lg bg-muted p-1`) o subrayada (`h-10 items-end gap-2 border-b border-border bg-transparent p-0`; el consumidor añade `w-full` si la baseline debe abarcar el contenedor) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`; en underline: `text-primary` + `border-primary` 2px abajo) + `tabs-content`. Contadores dentro del trigger: componer con `Badge` (p. ej. `defaultSoft`).",
     "structure": "",
     "rules": "",
     "states": "Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).",
@@ -1379,14 +1380,14 @@
     "slots": [
       "tabs-list"
     ],
-    "raw": "# Contrato: tabs\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tabs.tsx` · **Deps:** `@radix-ui/react-tabs` · **RegDeps:** `utils`\n- **API:** `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`.\n- **Anatomía:** `data-slot=\"tabs-list\"` (`h-9 rounded-lg bg-muted p-1`) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`) + `tabs-content`.\n- **A11y:** Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).\n- **Checklist:**\n  - [ ] Pill activo se distingue en ambos temas.\n  - [ ] `focus-visible` funciona con teclado.\n  - [ ] Iconos en triggers fijados a `size-4`.\n",
+    "raw": "# Contrato: tabs\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tabs.tsx` · **Deps:** `@radix-ui/react-tabs` · **RegDeps:** `utils`\n- **API:** `Tabs`, `TabsList` (`variant: \"segmented\" | \"underline\"`, default `segmented`; expone `tabsListVariants` R12), `TabsTrigger`, `TabsContent`. `data-variant` en la lista activa los overrides `group-data-[variant=underline]:*` del trigger (texto primario + barra inferior de 2px en activo, sin fondo ni sombra).\n- **Anatomía:** `data-slot=\"tabs-list\"` segmentada (`h-9 rounded-lg bg-muted p-1`) o subrayada (`h-10 items-end gap-2 border-b border-border bg-transparent p-0`; el consumidor añade `w-full` si la baseline debe abarcar el contenedor) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`; en underline: `text-primary` + `border-primary` 2px abajo) + `tabs-content`. Contadores dentro del trigger: componer con `Badge` (p. ej. `defaultSoft`).\n- **A11y:** Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).\n- **Checklist:**\n  - [ ] Pill activo se distingue en ambos temas.\n  - [ ] `focus-visible` funciona con teclado.\n  - [ ] Iconos en triggers fijados a `size-4`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/tabs.tsx`",
       "Deps": "`@radix-ui/react-tabs`",
       "RegDeps": "`utils`",
-      "API": "`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`.",
-      "Anatomía": "`data-slot=\"tabs-list\"` (`h-9 rounded-lg bg-muted p-1`) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`) + `tabs-content`.",
+      "API": "`Tabs`, `TabsList` (`variant: \"segmented\" | \"underline\"`, default `segmented`; expone `tabsListVariants` R12), `TabsTrigger`, `TabsContent`. `data-variant` en la lista activa los overrides `group-data-[variant=underline]:*` del trigger (texto primario + barra inferior de 2px en activo, sin fondo ni sombra).",
+      "Anatomía": "`data-slot=\"tabs-list\"` segmentada (`h-9 rounded-lg bg-muted p-1`) o subrayada (`h-10 items-end gap-2 border-b border-border bg-transparent p-0`; el consumidor añade `w-full` si la baseline debe abarcar el contenedor) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`; en underline: `text-primary` + `border-primary` 2px abajo) + `tabs-content`. Contadores dentro del trigger: componer con `Badge` (p. ej. `defaultSoft`).",
       "A11y": "Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).",
       "Checklist": "- [ ] Pill activo se distingue en ambos temas.\n- [ ] `focus-visible` funciona con teclado.\n- [ ] Iconos en triggers fijados a `size-4`."
     }
@@ -1406,8 +1407,8 @@
     "anatomy": "`<textarea data-slot=\"textarea\">` (`min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors field-sizing-content`).",
     "structure": "",
     "rules": "Sin prop `error`; validación vía `aria-invalid` (R9). Compatible con `FormField`.",
-    "states": "**Estados & A11y:** Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).",
-    "a11y": "Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).",
+    "states": "**Estados & A11y:** Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled` (`bg-muted` + `text-muted-foreground`), `aria-invalid` (`border-destructive` + ring destructive).",
+    "a11y": "Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled` (`bg-muted` + `text-muted-foreground`), `aria-invalid` (`border-destructive` + ring destructive).",
     "checklist": [
       "Paridad visual de borde/padding/focus con `Input`.",
       "`aria-invalid=\"true\"` aplica destructive.",
@@ -1416,14 +1417,14 @@
     "slots": [
       "textarea"
     ],
-    "raw": "# Contrato: textarea\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/textarea.tsx` · **RegDeps:** `utils`\n- **API:** `Textarea` (`React.ComponentProps<\"textarea\">`, `forwardRef`).\n- **Anatomía:** `<textarea data-slot=\"textarea\">` (`min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors field-sizing-content`).\n- **Estados & A11y:** Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).\n- **Reglas:** Sin prop `error`; validación vía `aria-invalid` (R9). Compatible con `FormField`.\n- **Checklist:**\n  - [ ] Paridad visual de borde/padding/focus con `Input`.\n  - [ ] `aria-invalid=\"true\"` aplica destructive.\n  - [ ] `disabled` bloquea resize/interacción.\n",
+    "raw": "# Contrato: textarea\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/textarea.tsx` · **RegDeps:** `utils`\n- **API:** `Textarea` (`React.ComponentProps<\"textarea\">`, `forwardRef`).\n- **Anatomía:** `<textarea data-slot=\"textarea\">` (`min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors field-sizing-content`).\n- **Estados & A11y:** Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled` (`bg-muted` + `text-muted-foreground`), `aria-invalid` (`border-destructive` + ring destructive).\n- **Reglas:** Sin prop `error`; validación vía `aria-invalid` (R9). Compatible con `FormField`.\n- **Checklist:**\n  - [ ] Paridad visual de borde/padding/focus con `Input`.\n  - [ ] `aria-invalid=\"true\"` aplica destructive.\n  - [ ] `disabled` bloquea resize/interacción.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/textarea.tsx`",
       "RegDeps": "`utils`",
       "API": "`Textarea` (`React.ComponentProps<\"textarea\">`, `forwardRef`).",
       "Anatomía": "`<textarea data-slot=\"textarea\">` (`min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors field-sizing-content`).",
-      "Estados & A11y": "Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled`, `aria-invalid` (`border-destructive` + ring destructive).",
+      "Estados & A11y": "Exacta paridad visual y de estados con `Input`: `focus-visible` (`border-ring` + `ring-[3px]`), `disabled` (`bg-muted` + `text-muted-foreground`), `aria-invalid` (`border-destructive` + ring destructive).",
       "Reglas": "Sin prop `error`; validación vía `aria-invalid` (R9). Compatible con `FormField`.",
       "Checklist": "- [ ] Paridad visual de borde/padding/focus con `Input`.\n- [ ] `aria-invalid=\"true\"` aplica destructive.\n- [ ] `disabled` bloquea resize/interacción."
     }
@@ -1450,12 +1451,12 @@
       "`prefers-reduced-motion` anula duraciones."
     ],
     "slots": [],
-    "raw": "# Contrato: theme-base\n- **Tipo:** `registry:theme` · **Archivo:** `themes/base.css` · **Target:** `app/globals.css`\n- **Contenido:** Capa 1 (primitivos OKLCH Stitch Grupo A + acentos + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5 y bordes alpha R14), `@theme inline` (incluye `--radius-xs` 4px), elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).\n- **Reglas:** R1–R6, R14, R15, R18, R33.\n- **Checklist:**\n  - [ ] Toggle `.dark` remapea todo sin tocar componentes.\n  - [ ] `bg-primary/10` funciona vía `@theme inline`.\n  - [ ] `pnpm check:contrast` pasa (R5); dark primary usa foreground oscuro `#04060B`; `primary-hover` ≥4.5:1 en ambos temas.\n  - [ ] `prefers-reduced-motion` anula duraciones.\n",
+    "raw": "# Contrato: theme-base\n- **Tipo:** `registry:theme` · **Archivo:** `themes/base.css` · **Target:** `app/globals.css`\n- **Contenido:** Capa 1 (primitivos OKLCH Stitch Grupo A: neutra `0…950` + acentos `--{blue,indigo,red,green,amber}-{400,500,600}` completos y monótonos en L + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5, bordes alpha R14, `accent` azulado (`blue-50` light / superficie azulada dark) distinto de `muted`, `{primary,destructive,success,warning,info}-soft-foreground` calibrados para badges soft y `--scrim` estructural: velo oscuro 60% light / 70% dark para Nivel 3), `@theme inline` (incluye `--radius-xs` 4px), elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).\n- **Reglas:** R1–R6, R14, R15, R18, R33.\n- **Checklist:**\n  - [ ] Toggle `.dark` remapea todo sin tocar componentes.\n  - [ ] `bg-primary/10` funciona vía `@theme inline`.\n  - [ ] `pnpm check:contrast` pasa (R5); dark primary usa foreground oscuro `#04060B`; `primary-hover` ≥4.5:1 en ambos temas.\n  - [ ] `prefers-reduced-motion` anula duraciones.\n",
     "fields": {
       "Tipo": "`registry:theme`",
       "Archivo": "`themes/base.css`",
       "Target": "`app/globals.css`",
-      "Contenido": "Capa 1 (primitivos OKLCH Stitch Grupo A + acentos + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5 y bordes alpha R14), `@theme inline` (incluye `--radius-xs` 4px), elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).",
+      "Contenido": "Capa 1 (primitivos OKLCH Stitch Grupo A: neutra `0…950` + acentos `--{blue,indigo,red,green,amber}-{400,500,600}` completos y monótonos en L + `--radius`), Capa 2 (semánticos light + `.dark` con `primary #4B82FF` / foreground `#04060B` por R5, `primary-hover` opaco calibrado R5, bordes alpha R14, `accent` azulado (`blue-50` light / superficie azulada dark) distinto de `muted`, `{primary,destructive,success,warning,info}-soft-foreground` calibrados para badges soft y `--scrim` estructural: velo oscuro 60% light / 70% dark para Nivel 3), `@theme inline` (incluye `--radius-xs` 4px), elevación (`--shadow-sm..xl`), motion (`fade`/`scale`/`slide-in/out`), z-tiers (`--z-sticky`…`--z-tooltip`), layout (`--sidebar-width*`), `@layer base` (defaults + `prefers-reduced-motion`).",
       "Reglas": "R1–R6, R14, R15, R18, R33.",
       "Checklist": "- [ ] Toggle `.dark` remapea todo sin tocar componentes.\n- [ ] `bg-primary/10` funciona vía `@theme inline`.\n- [ ] `pnpm check:contrast` pasa (R5); dark primary usa foreground oscuro `#04060B`; `primary-hover` ≥4.5:1 en ambos temas.\n- [ ] `prefers-reduced-motion` anula duraciones."
     }
@@ -1512,7 +1513,7 @@
     ],
     "surface": "**Nivel 2 — Excepción invertida** (`z-(--z-tooltip) rounded-md bg-foreground px-2.5 py-1.5 text-xs text-background shadow-md`).",
     "api": "`TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` (`sideOffset=4`).",
-    "anatomy": "`data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`.",
+    "anatomy": "`data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`, con `data-slot=\"tooltip-arrow\"` (`fill-foreground`) apuntando al trigger en las cuatro direcciones. Con `asChild` no se renderiza la flecha (Radix Slot exige un único hijo; la flecha sería un segundo hijo). Un `Kbd variant=\"inverted\"` dentro del contenido hereda el contraste sobre la superficie invertida.",
     "structure": "",
     "rules": "",
     "states": "**Estados & A11y:** `data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).",
@@ -1523,9 +1524,10 @@
       "Contraste invertido válido en ambos temas."
     ],
     "slots": [
-      "tooltip-content"
+      "tooltip-content",
+      "tooltip-arrow"
     ],
-    "raw": "# Contrato: tooltip\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tooltip.tsx` · **Deps:** `@radix-ui/react-tooltip` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 2 — Excepción invertida** (`z-(--z-tooltip) rounded-md bg-foreground px-2.5 py-1.5 text-xs text-background shadow-md`).\n- **API:** `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` (`sideOffset=4`).\n- **Anatomía:** `data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`.\n- **Estados & A11y:** `data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).\n- **Checklist:**\n  - [ ] Visible sobre `Dialog` y `Popover` (z-80).\n  - [ ] Funciona con foco de teclado además de hover.\n  - [ ] Contraste invertido válido en ambos temas.\n",
+    "raw": "# Contrato: tooltip\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tooltip.tsx` · **Deps:** `@radix-ui/react-tooltip` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 2 — Excepción invertida** (`z-(--z-tooltip) rounded-md bg-foreground px-2.5 py-1.5 text-xs text-background shadow-md`).\n- **API:** `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` (`sideOffset=4`).\n- **Anatomía:** `data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`, con `data-slot=\"tooltip-arrow\"` (`fill-foreground`) apuntando al trigger en las cuatro direcciones. Con `asChild` no se renderiza la flecha (Radix Slot exige un único hijo; la flecha sería un segundo hijo). Un `Kbd variant=\"inverted\"` dentro del contenido hereda el contraste sobre la superficie invertida.\n- **Estados & A11y:** `data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).\n- **Checklist:**\n  - [ ] Visible sobre `Dialog` y `Popover` (z-80).\n  - [ ] Funciona con foco de teclado además de hover.\n  - [ ] Contraste invertido válido en ambos temas.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/tooltip.tsx`",
@@ -1533,7 +1535,7 @@
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 2 — Excepción invertida** (`z-(--z-tooltip) rounded-md bg-foreground px-2.5 py-1.5 text-xs text-background shadow-md`).",
       "API": "`TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` (`sideOffset=4`).",
-      "Anatomía": "`data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`.",
+      "Anatomía": "`data-slot=\"tooltip-content\"` en `Portal`, `max-w-64`, con `data-slot=\"tooltip-arrow\"` (`fill-foreground`) apuntando al trigger en las cuatro direcciones. Con `asChild` no se renderiza la flecha (Radix Slot exige un único hijo; la flecha sería un segundo hijo). Un `Kbd variant=\"inverted\"` dentro del contenido hereda el contraste sobre la superficie invertida.",
       "Estados & A11y": "`data-[state=delayed-open]:animate-fade-in`, `closed:animate-fade-out`. Requiere `TooltipProvider` en root. Nunca contener elementos interactivos (usar `Popover`).",
       "Checklist": "- [ ] Visible sobre `Dialog` y `Popover` (z-80).\n- [ ] Funciona con foco de teclado además de hover.\n- [ ] Contraste invertido válido en ambos temas."
     }
