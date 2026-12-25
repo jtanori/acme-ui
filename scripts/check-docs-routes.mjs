@@ -162,6 +162,20 @@ try {
       )
   );
 
+  const tokensHtml = await (await fetch(`${base}/docs/tokens`)).text();
+  check(
+    "GET /docs/tokens has anchored headings and right TOC",
+    tokensHtml.includes('id="capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
+      tokensHtml.includes('href="#capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
+      tokensHtml.includes('aria-label="En esta página"') &&
+      tokensHtml.includes("data-heading-copy=")
+  );
+  check(
+    "GET /docs/tokens TOC includes interactive section anchors",
+    tokensHtml.includes('id="tabla-de-tokens-semanticos"') &&
+      tokensHtml.includes('id="radio-y-motion-interactivo"')
+  );
+
   const blockFullHtml = await (await fetch(`${base}/docs/blocks/dashboard`)).text();
   check(
     "GET /docs/blocks/dashboard renders full-screen BlockShell",

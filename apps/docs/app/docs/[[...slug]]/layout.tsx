@@ -1,6 +1,9 @@
 import { BlockShell } from "@/components/docs/block-shell";
+import { HeadingCopyEnhancer } from "@/components/docs/heading-copy-enhancer";
+import { MobileTableOfContents, TableOfContents } from "@/components/docs/table-of-contents";
 import { SidebarNav } from "@/components/docs/sidebar-nav";
 import { TopNavBar } from "@/components/docs/top-nav";
+import { getDocHeadings } from "@/lib/docs-content";
 
 export default async function DocsSlugLayout({
   children,
@@ -9,16 +12,22 @@ export default async function DocsSlugLayout({
   children: React.ReactNode;
   params: Promise<{ slug?: string[] }>;
 }) {
-  const { slug } = await params;
-  const blockName = slug?.[0] === "blocks" && slug.length === 2 ? slug[1] : undefined;
+  const { slug: resolvedSlug } = await params;
+  const slug = resolvedSlug ?? [];
+  const blockName = slug[0] === "blocks" && slug.length === 2 ? slug[1] : undefined;
 
   if (blockName) {
     return <BlockShell block={blockName}>{children}</BlockShell>;
   }
 
+  const isInteractivePage =
+    slug[0] === "components" || slug[0] === "blocks" || slug[0] === "kitchen-sink";
+  const headings = isInteractivePage ? [] : getDocHeadings(slug);
+
   return (
     <div className="flex h-svh w-full flex-col overflow-hidden bg-background text-foreground">
       <TopNavBar />
+      <HeadingCopyEnhancer />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
@@ -26,9 +35,21 @@ export default async function DocsSlugLayout({
           </div>
         </aside>
         <main className="min-w-0 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-3xl p-6 md:p-8">
-            {children}
-          </div>
+          {headings.length > 0 ? (
+            <div className="flex w-full items-start gap-8 p-6 md:p-8">
+              <div className="min-w-0 flex-1">
+                <MobileTableOfContents headings={headings} />
+                {children}
+              </div>
+              <aside className="sticky top-8 hidden w-56 shrink-0 self-start xl:block">
+                <div className="max-h-svh overflow-y-auto pb-8">
+                  <TableOfContents headings={headings} />
+                </div>
+              </aside>
+            </div>
+          ) : (
+            <div className="w-full p-6 md:p-8">{children}</div>
+          )}
         </main>
       </div>
     </div>
