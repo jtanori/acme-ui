@@ -1,5 +1,10 @@
 {
   "version": 1,
+  "totals": {
+    "items": 41,
+    "ui": 31,
+    "blocks": 8
+  },
   "sections": [
     {
       "id": "getting-started",
@@ -172,6 +177,15 @@
           ]
         },
         {
+          "name": "input-group",
+          "title": "InputGroup",
+          "description": "Campo compuesto con addons leading/trailing para iconos, Kbd y acciones como el toggle de contraseña.",
+          "href": "/docs/components/input-group",
+          "registryDependencies": [
+            "utils"
+          ]
+        },
+        {
           "name": "form-field",
           "title": "FormField",
           "description": "Molécula Label + Control + Message con wiring ARIA automático.",
@@ -191,7 +205,7 @@
           ]
         }
       ],
-      "count": 14
+      "count": 15
     },
     {
       "id": "overlays-feedback",

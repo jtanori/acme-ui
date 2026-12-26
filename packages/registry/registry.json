@@ -151,6 +151,17 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "Campo compuesto con addons leading/trailing para iconos, Kbd y acciones como el toggle de contraseña.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "components/ui/input-group.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "form-field",
       "type": "registry:ui",
       "title": "FormField",

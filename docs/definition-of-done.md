@@ -6,7 +6,7 @@
 > **Qué verifica el CI automáticamente:** `pnpm verify` (`scripts/verify.sh`)
 > corre `docs sync` consumer-zero, typecheck, build + validación del registry,
 > contrast check (R5), style audit, token leakage audit strict, build de docs
-> (56 páginas + registry público), route smoke y `scripts/audit-system.mjs`.
+> (57 páginas + registry público), route smoke y `scripts/audit-system.mjs`.
 > El resto de esta lista es checklist del PR
 > (ver `.github/PULL_REQUEST_TEMPLATE.md`, enforced por
 > `.github/workflows/pr-scope.yml` cuando esté activo).
@@ -41,11 +41,11 @@
 - [ ] `pnpm check:types` sin errores.
 - [ ] `pnpm check:blocks-types` typechequea todos los archivos de
       `packages/registry/blocks` sin errores.
-- [ ] `pnpm check:registry` sin errores (40 items, sin ciclos).
+- [ ] `pnpm check:registry` sin errores (41 items, sin ciclos).
 - [ ] `pnpm check:contrast` sin errores.
 - [ ] `pnpm check:tokens` (`node scripts/audit-token-leakage.mjs --strict`) sin
       clases arbitrarias `[...]` ni fracciones fuera del grid 4px en docs/landing.
-- [ ] `pnpm --filter docs build` genera las 56 páginas sin errores.
+- [ ] `pnpm --filter docs build` genera las 57 páginas sin errores.
 - [ ] `node scripts/audit-system.mjs` en 100% (inventario dinámico desde
       `packages/registry/registry.json`; el reporte por defecto
       `scripts/audit-report.json` está ignorado por git, usar `--out <path>` o

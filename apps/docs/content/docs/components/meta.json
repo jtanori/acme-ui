@@ -14,6 +14,7 @@
     "checkbox",
     "switch",
     "kbd",
+    "input-group",
     "form-field",
     "select",
     "---Overlays & Feedback---",

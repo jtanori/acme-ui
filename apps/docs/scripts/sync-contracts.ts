@@ -335,6 +335,7 @@ function main() {
         "checkbox",
         "switch",
         "kbd",
+        "input-group",
         "form-field",
         "select",
       ],
@@ -511,6 +512,11 @@ ${sections.join("\n")}`;
 
   const catalog = {
     version: 1,
+    totals: {
+      items: items.length,
+      ui: uiItems.length,
+      blocks: blockItems.length,
+    },
     sections: catalogSections,
     ecosystem: [
       { name: "distribution", title: "Distribución", href: "/docs/distribution" },

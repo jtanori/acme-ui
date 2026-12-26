@@ -6,6 +6,7 @@ import { DataState } from "@/components/ui/data-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -80,6 +81,28 @@ export function StateMatrix({ component }: { component: string }) {
           ) : (
             <Input disabled placeholder="Deshabilitado" />
           )}
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "input-group") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-3">
+        <Cell label="default">
+          <InputGroup>
+            <InputGroupInput placeholder="Escribe…" aria-label="Campo" />
+          </InputGroup>
+        </Cell>
+        <Cell label="aria-invalid">
+          <InputGroup>
+            <InputGroupInput aria-invalid="true" defaultValue="invalido@" aria-label="Campo inválido" />
+          </InputGroup>
+        </Cell>
+        <Cell label="disabled">
+          <InputGroup>
+            <InputGroupInput disabled placeholder="Deshabilitado" aria-label="Campo deshabilitado" />
+          </InputGroup>
         </Cell>
       </div>
     );
