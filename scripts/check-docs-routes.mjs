@@ -9,7 +9,7 @@
 import { spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const DOCS_DIR = path.resolve("apps/docs");
 const NEXT_BIN = path.join(DOCS_DIR, "node_modules", "next", "dist", "bin", "next");
@@ -140,6 +140,23 @@ try {
     check(`GET ${route} renders exactly one <h1>`, h1Count === 1, `got ${h1Count}`);
   }
 
+  const siteData = JSON.parse(
+    readFileSync(path.resolve("apps/docs/lib/generated/site.json"), "utf8")
+  );
+  const landingHtml = await (await fetch(`${base}/`)).text();
+  const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
+  check(
+    "GET / shows version without counters chip",
+    normalizedLandingHtml.includes(`v${siteData.version}`) &&
+      !normalizedLandingHtml.includes("30 UI · 8 Bloques")
+  );
+  check(
+    "GET / shows shared interactive sandbox selector",
+    normalizedLandingHtml.includes('id="sandbox-component"') &&
+      normalizedLandingHtml.includes('aria-label="Seleccionar componente"') &&
+      normalizedLandingHtml.includes("Controlador de Estado")
+  );
+
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
   check(
     "GET /docs includes slim utility bar",
@@ -169,6 +186,7 @@ try {
       componentDetailHtml.includes("Ejemplos &amp; Estados") &&
       componentDetailHtml.includes("API Props") &&
       componentDetailHtml.includes("A11y") &&
+      componentDetailHtml.includes("Sandbox") &&
       !componentDetailHtml.includes('aria-label="breadcrumb"') &&
       componentDetailHtml.includes("<h1") &&
       componentDetailHtml.includes(">Button</h1>") &&
@@ -184,6 +202,16 @@ try {
     "GET /docs/components/spinner uses canonical title",
     spinnerHtml.includes(">Spinner</h1>") &&
       spinnerHtml.includes('aria-label="Ubicación actual"')
+  );
+  check(
+    "GET /docs/components/spinner shows non-applicable section info",
+    spinnerHtml.includes("Spinner no tiene variantes ni tamaños predefinidos") &&
+      spinnerHtml.includes("Spinner no tiene estados visuales adicionales")
+  );
+  check(
+    "GET /docs/components/button keeps variant and state matrices",
+    componentDetailHtml.includes("variant \\ size") &&
+      componentDetailHtml.includes("loading (aria-busy)")
   );
 
   const componentPagination = componentDetailHtml.match(

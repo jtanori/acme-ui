@@ -11,8 +11,10 @@ import { ContractTable } from "./contract-table";
 import { InstallCommand } from "./install-command";
 import { BlockInstallCommand } from "./block-install-command";
 import { BlockDemo } from "./block-demo";
-import { DoDont } from "./do-dont";
+import { ComponentSectionInfo } from "./component-section-info";
+import { ComponentSandbox } from "@/components/sandbox/component-sandbox";
 import { ComponentDemo } from "@/components/demos";
+import { getComponentApplicability } from "@/lib/component-applicability";
 
 interface ContractA11y {
   a11y?: string;
@@ -66,11 +68,13 @@ export function ComponentDetailTabs({
   kind: "component" | "block";
 }) {
   const isComponent = kind === "component";
+  const applicability = isComponent ? getComponentApplicability(name) : undefined;
 
   return (
     <Tabs defaultValue="examples" className="mt-6">
       <TabsList className="w-full justify-start overflow-x-auto">
         <TabsTrigger value="examples">Ejemplos & Estados</TabsTrigger>
+        {isComponent && <TabsTrigger value="sandbox">Sandbox</TabsTrigger>}
         <TabsTrigger value="install">Instalación</TabsTrigger>
         <TabsTrigger value="api">API Props</TabsTrigger>
         <TabsTrigger value="a11y">A11y</TabsTrigger>
@@ -87,11 +91,29 @@ export function ComponentDetailTabs({
             </div>
             <div>
               <h2 className="mb-2 text-xl font-semibold tracking-tight">Variantes y tamaños</h2>
-              <VariantMatrix component={name} />
+              {applicability?.variantsMatrix ? (
+                <VariantMatrix component={name} />
+              ) : (
+                <ComponentSectionInfo
+                  message={
+                    applicability?.variantsAndSizesInfo ??
+                    `${name} no tiene variantes ni tamaños predefinidos; personaliza con className.`
+                  }
+                />
+              )}
             </div>
             <div>
               <h2 className="mb-2 text-xl font-semibold tracking-tight">Estados</h2>
-              <StateMatrix component={name} />
+              {applicability?.statesMatrix ? (
+                <StateMatrix component={name} />
+              ) : (
+                <ComponentSectionInfo
+                  message={
+                    applicability?.statesInfo ??
+                    `${name} no tiene estados visuales adicionales.`
+                  }
+                />
+              )}
             </div>
           </>
         ) : (
@@ -100,6 +122,10 @@ export function ComponentDetailTabs({
             <BlockDemo name={name} />
           </div>
         )}
+      </TabsContent>
+
+      <TabsContent value="sandbox" className="mt-6">
+        {isComponent && <ComponentSandbox component={name} />}
       </TabsContent>
 
       <TabsContent value="install" className="mt-6">
@@ -123,19 +149,6 @@ export function ComponentDetailTabs({
         <div>
           <h2 className="mb-2 text-xl font-semibold tracking-tight">Accesibilidad del contrato</h2>
           <A11yNotes name={name} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold tracking-tight">Guía de uso</h2>
-          <DoDont
-            do={{
-              title: "Correcto",
-              description: "Usa tokens semánticos y deja que el consumidor pase className (R1, R7).",
-            }}
-            dont={{
-              title: "Incorrecto",
-              description: "No uses hex, colores fijos ni z-index mágicos dentro de componentes.",
-            }}
-          />
         </div>
       </TabsContent>
     </Tabs>

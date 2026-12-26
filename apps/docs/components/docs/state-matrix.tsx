@@ -2,7 +2,11 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
+import { DataState } from "@/components/ui/data-state";
+import { ErrorState } from "@/components/ui/error-state";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
@@ -108,6 +112,76 @@ export function StateMatrix({ component }: { component: string }) {
         </Cell>
         <Cell label="disabled">
           <Switch aria-label="deshabilitado" disabled />
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "form-field") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-3">
+        <Cell label="default">
+          <FormField label="Correo electrónico">
+            <Input type="email" placeholder="tu@empresa.com" />
+          </FormField>
+        </Cell>
+        <Cell label="hint">
+          <FormField label="Correo electrónico" hint="Usaremos este correo para avisos.">
+            <Input type="email" placeholder="tu@empresa.com" />
+          </FormField>
+        </Cell>
+        <Cell label="error">
+          <FormField label="Correo electrónico" error="Introduce un correo válido.">
+            <Input type="email" aria-invalid="true" defaultValue="invalido@" />
+          </FormField>
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "error-state") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-2">
+        <Cell label="default">
+          <ErrorState title="Sin conexión" onRetry={() => undefined} />
+        </Cell>
+        <Cell label="retrying">
+          <ErrorState title="Sin conexión" onRetry={() => undefined} retrying />
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "data-state") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-2">
+        <Cell label="pending">
+          <DataState status="pending" data={null} loading={<Skeleton className="h-20 w-full" />}>
+            {() => null}
+          </DataState>
+        </Cell>
+        <Cell label="error">
+          <DataState status="error" data={null} onRetry={() => undefined}>
+            {() => null}
+          </DataState>
+        </Cell>
+        <Cell label="empty">
+          <DataState status="success" data={[]}>
+            {() => null}
+          </DataState>
+        </Cell>
+        <Cell label="success">
+          <DataState<string[]> status="success" data={["Factura #0042", "Factura #0041"]}>
+            {(rows) => (
+              <ul className="grid gap-1 text-sm">
+                {rows.map((row) => (
+                  <li key={row} className="rounded-md border border-border px-2 py-1">
+                    {row}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </DataState>
         </Cell>
       </div>
     );
