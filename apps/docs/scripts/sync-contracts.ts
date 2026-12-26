@@ -403,12 +403,13 @@ ${sections.join("\n")}`;
     const item = blockItems.find((i) => i.name === name);
     const contract = contracts[name];
     const sections = collectRenderedSections(contract, "block", contract?.checklist ?? []);
+    const blockTitle = item?.title ?? name;
     const mdx = `---
-title: ${name}
+title: ${blockTitle}
 description: ${item?.description ?? ""}
 ---
 
-# ${name}
+# ${blockTitle}
 
 ${item?.description ?? ""}
 
@@ -493,7 +494,7 @@ ${sections.join("\n")}`;
           name,
           title: item?.title ?? name,
           description: item?.description ?? "",
-          href: `/docs/blocks/${name}`,
+          href: `/docs/blocks/${name}/docs`,
           registryDependencies: item?.registryDependencies ?? [],
         };
       }),

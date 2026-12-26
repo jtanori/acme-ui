@@ -930,7 +930,13 @@ export function DataNavigationKitchenSink() {
       </KitchenSinkSection>
 
       <KitchenSinkSection {...meta("data-navigation", 8)}>
-        <div className="h-64 w-full max-w-md overflow-hidden rounded-xl border border-border">
+        {/* `contain: layout` makes this box the containing block for the sidebar's
+            fixed panel; without it the panel escapes the card, covers the docs rail
+            and takes the viewport height. overflow-hidden alone cannot clip fixed. */}
+        <div
+          className="h-64 w-full max-w-md overflow-hidden rounded-xl border border-border"
+          style={{ contain: "layout" }}
+        >
           <SidebarProvider>
             <Sidebar>
               <SidebarHeader>

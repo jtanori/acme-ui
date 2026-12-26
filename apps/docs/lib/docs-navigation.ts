@@ -68,8 +68,10 @@ export function getDocsSequence(): DocsNavEntry[] {
     }
 
     for (const item of section.items) {
-      const href = section.group === "blocks" ? `${item.href}/docs` : item.href;
-      push(href, item.title, section.label);
+      // The catalogue already points block entries at their documentation page
+      // (`/docs/blocks/<name>/docs`); appending "/docs" here produced
+      // `/docs/blocks/<name>/docs/docs` and broke prev/next.
+      push(item.href, item.title, section.label);
     }
   }
 

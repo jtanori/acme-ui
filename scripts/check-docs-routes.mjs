@@ -376,6 +376,20 @@ try {
       tokensHtml.includes('id="profundidad-z-index-interactivo"')
   );
 
+  // Sidebar rail: the group toggles must be real controls with an explicit
+  // state, and at least the active group must be open on load. (#120 follow-up)
+  const railHtml = await (await fetch(`${base}/docs/components/button`)).text();
+  const railToggles = (railHtml.match(/data-sidebar-group-toggle="/g) || []).length;
+  const railOpenGroups = (railHtml.match(/data-sidebar-group="[^"]+" data-state="open"/g) || []).length;
+  const railMissingExpanded = (railHtml.match(/data-sidebar-group-toggle="[^"]+"(?!\s+aria-expanded)/g) || []).length;
+  check("docs rail renders 8 group toggles", railToggles === 8, `got ${railToggles}`);
+  check("docs rail opens the active group on load", railOpenGroups >= 1, `got ${railOpenGroups}`);
+  check(
+    "docs rail toggles all expose aria-expanded",
+    railMissingExpanded === 0,
+    `${railMissingExpanded} without aria-expanded`
+  );
+
   const blockFullHtml = await (await fetch(`${base}/docs/blocks/dashboard`)).text();
   check(
     "GET /docs/blocks/dashboard renders full-screen BlockShell",

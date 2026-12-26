@@ -37,6 +37,7 @@ pnpm check:workflow   # workflow docs/templates/ruleset/parity checks
 pnpm check:styles     # style/token integration audit (docs)
 pnpm check:tokens     # strict arbitrary-class / 4px-grid guardrail
 pnpm check:drift      # consumer-zero / tokens / contracts drift guard
+pnpm check:counts     # every count stated in docs/artifacts must derive from registry.json / SPEC.md
 pnpm check:routes     # HTTP smoke of the production docs build (next start)
 node scripts/screenshots.mjs  # optional: light/dark screenshots (needs Playwright Chromium)
 ```
@@ -158,7 +159,7 @@ Every issue/PR follows the same flow:
 
 ## Workflow references
 
-- [`SPEC.md`](./SPEC.md) — 35 rules.
+- [`SPEC.md`](./SPEC.md) — 36 rules (R1–R36).
 - [`docs/definition-of-done.md`](./docs/definition-of-done.md) — closure checklist.
 - [`docs/workflow-plan.md`](./docs/workflow-plan.md) — audit of `jtanori/asistente`,
   adopted workflow, branch protection, issue plan.

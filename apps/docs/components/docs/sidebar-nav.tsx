@@ -39,6 +39,19 @@ const groups: NavGroup[] = [
     : []),
 ];
 
+/**
+ * Block docs live at `/docs/blocks/<name>/docs`, while `/docs/blocks/<name>` is
+ * the standalone preview of the same block. Both belong to the same sidebar
+ * entry, so the `/docs` suffix must not break active state or group expansion.
+ */
+function itemMatchesPath(currentPath: string, href: string): boolean {
+  if (currentPath === href || currentPath.startsWith(`${href}/`)) return true;
+  if (href.endsWith("/docs")) {
+    return currentPath === href.slice(0, -"/docs".length);
+  }
+  return false;
+}
+
 function normalizePath(pathname: string): string {
   if (pathname.length > 1 && pathname.endsWith("/")) {
     return pathname.replace(/\/+$/, "");
@@ -51,11 +64,7 @@ function activeGroupKeys(pathname: string): Set<string> {
   const active = new Set<string>();
 
   for (const group of groups) {
-    if (
-      group.items.some(
-        (item) => normalized === item.href || normalized.startsWith(`${item.href}/`)
-      )
-    ) {
+    if (group.items.some((item) => itemMatchesPath(normalized, item.href))) {
       active.add(group.key);
     }
   }
@@ -74,77 +83,38 @@ function activeGroupKeys(pathname: string): Set<string> {
   return active;
 }
 
-function storageKey(groupKey: string): string {
-  return `acme-sidebar-${groupKey}`;
-}
-
-const SIDEBAR_CHANGE_EVENT = "acme-sidebar-change";
-
-interface SidebarChangeDetail {
-  key: string;
-  open: boolean;
-}
-
-function broadcastGroupChange(key: string, open: boolean): void {
-  try {
-    window.dispatchEvent(
-      new CustomEvent<SidebarChangeDetail>(SIDEBAR_CHANGE_EVENT, {
-        detail: { key, open },
-      })
-    );
-  } catch {
-    /* CustomEvent unavailable */
+function initialOpenGroups(pathname: string): Record<string, boolean> {
+  const active = activeGroupKeys(pathname);
+  const initial: Record<string, boolean> = {};
+  for (const group of groups) {
+    initial[group.key] = active.has(group.key);
   }
+  return initial;
 }
 
-function readStoredGroup(groupKey: string): boolean | null {
-  try {
-    const value = window.localStorage.getItem(storageKey(groupKey));
-    if (value === "true") return true;
-    if (value === "false") return false;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredGroup(groupKey: string, open: boolean): void {
-  try {
-    window.localStorage.setItem(storageKey(groupKey), String(open));
-  } catch {
-    /* localStorage unavailable (private mode / SSR) */
-  }
-}
-
+/**
+ * Group expansion is deliberately dumb: each header toggles its own list and
+ * nothing else. Earlier revisions closed neighbouring groups to keep the rail
+ * short, and because that only ever closed the groups above the clicked one,
+ * opening a group above an open one left both open — so a few clicks filled the
+ * rail with open groups and looked like "everything expanded at once".
+ *
+ * There is no persistence either: no localStorage, no cross-instance event. The
+ * rail starts each page load with the group that owns the current route open,
+ * and keeps whatever the reader opened while navigating client-side (the layout
+ * stays mounted). No stored value from an older build can resurrect groups.
+ */
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const currentPath = normalizePath(pathname);
-  const hydrated = React.useRef(false);
   const instanceId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() => {
-    const active = activeGroupKeys(pathname);
-    const initial: Record<string, boolean> = {};
-    for (const group of groups) {
-      initial[group.key] = active.has(group.key);
-    }
-    return initial;
-  });
+  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() =>
+    initialOpenGroups(pathname)
+  );
 
+  // Follow the route: the group owning the page is revealed on arrival. Groups
+  // the reader opened by hand are left alone.
   React.useEffect(() => {
-    const active = activeGroupKeys(pathname);
-    const next: Record<string, boolean> = {};
-    for (const group of groups) {
-      const stored = readStoredGroup(group.key);
-      next[group.key] = active.has(group.key) ? true : (stored ?? false);
-    }
-    setOpenGroups(next);
-    hydrated.current = true;
-    // Only hydrate from localStorage once on mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  React.useEffect(() => {
-    if (!hydrated.current) return;
     const active = activeGroupKeys(pathname);
     if (active.size === 0) return;
     setOpenGroups((previous) => {
@@ -160,23 +130,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     });
   }, [pathname]);
 
-  React.useEffect(() => {
-    const onSidebarChange = (event: Event) => {
-      const detail = (event as CustomEvent<SidebarChangeDetail>).detail;
-      if (!detail) return;
-      setOpenGroups((previous) => ({ ...previous, [detail.key]: detail.open }));
-    };
-    window.addEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
-    return () => window.removeEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
-  }, []);
-
   const toggleGroup = (groupKey: string) => {
-    setOpenGroups((previous) => {
-      const nextOpen = !previous[groupKey];
-      writeStoredGroup(groupKey, nextOpen);
-      broadcastGroupChange(groupKey, nextOpen);
-      return { ...previous, [groupKey]: nextOpen };
-    });
+    setOpenGroups((previous) => ({ ...previous, [groupKey]: !previous[groupKey] }));
   };
 
   return (
@@ -185,14 +140,19 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         const open = Boolean(openGroups[group.key]);
         const listId = `sidebar-group-${instanceId}-${group.key}`;
         return (
-          <div key={group.key} className="flex flex-col">
+          <div
+            key={group.key}
+            data-sidebar-group={group.key}
+            data-state={open ? "open" : "closed"}
+            className="flex flex-col"
+          >
             <button
               type="button"
               data-sidebar-group-toggle={group.key}
               onClick={() => toggleGroup(group.key)}
               aria-expanded={open}
               aria-controls={listId}
-              className="flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <ChevronRight
                 aria-hidden="true"
@@ -214,8 +174,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               className={open ? "mt-1 flex flex-col gap-1" : "hidden"}
             >
               {group.items.map((item) => {
-                const active =
-                  currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+                const active = itemMatchesPath(currentPath, item.href);
                 return (
                   <li key={item.href}>
                     <Link
@@ -224,8 +183,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "flex items-center rounded-md bg-primary/10 px-2 py-2 text-sm font-semibold text-primary"
-                          : "flex items-center rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                          ? "flex min-h-8 items-center rounded-md bg-primary/10 px-2 py-1 text-sm font-semibold leading-5 text-primary"
+                          : "flex min-h-8 items-center rounded-md px-2 py-1 text-sm leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                       }
                     >
                       {item.title}
