@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { readdirSync, statSync } from "fs";
 import { join } from "path";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
+import { PrevNextNav } from "@/components/docs/prev-next-nav";
 import { BlockDemoContent } from "@/components/block-demos";
 import { canonicalizeRegistryUrls } from "@/lib/config";
 import {
@@ -10,6 +11,7 @@ import {
   renderMarkdownWithAnchors,
   stripLeadingHeadingAndDescription,
 } from "@/lib/docs-content";
+import { getPrevNext } from "@/lib/docs-navigation";
 import catalogData from "@/lib/generated/catalog.json";
 
 interface CatalogSection {
@@ -61,6 +63,12 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
     : renderMarkdownWithAnchors(
         canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description))
       );
+  const currentHref = isBlockContract
+    ? `/docs/blocks/${slug[1]}/docs`
+    : slug.length === 0
+      ? "/docs"
+      : `/docs/${slugPath}`;
+  const { prev, next } = getPrevNext(currentHref);
 
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
@@ -80,6 +88,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
           <PageEnhancements slug={slugPath} />
         </>
       )}
+      <PrevNextNav prev={prev} next={next} />
     </article>
   );
 }

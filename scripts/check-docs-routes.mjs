@@ -175,6 +175,43 @@ try {
       spinnerHtml.includes('aria-label="Ubicación actual"')
   );
 
+  const componentPagination = componentDetailHtml.match(
+    /<nav[^>]*aria-label="Paginación de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
+  check(
+    "GET /docs/components/button has prev/next pagination",
+    Boolean(
+      componentPagination &&
+        componentPagination[0].includes('href="/docs/components"') &&
+        componentPagination[0].includes('href="/docs/components/spinner"')
+    )
+  );
+
+  const docsPagination = docsNavHtml.match(
+    /<nav[^>]*aria-label="Paginación de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
+  check(
+    "GET /docs shows first-page pagination",
+    Boolean(
+      docsPagination &&
+        docsPagination[0].includes('href="/docs/getting-started"') &&
+        !docsPagination[0].includes("Anterior")
+    )
+  );
+
+  const lastDocsHtml = await (await fetch(`${base}/docs/changelog`)).text();
+  const lastDocsPagination = lastDocsHtml.match(
+    /<nav[^>]*aria-label="Paginación de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
+  check(
+    "GET /docs/changelog shows last-page pagination",
+    Boolean(
+      lastDocsPagination &&
+        lastDocsPagination[0].includes('href="/docs/migration"') &&
+        !lastDocsPagination[0].includes("Siguiente")
+    )
+  );
+
   const tokensHtml = await (await fetch(`${base}/docs/tokens`)).text();
   check(
     "GET /docs/tokens has anchored headings and right TOC",
@@ -183,6 +220,19 @@ try {
       tokensHtml.includes('aria-label="En esta página"') &&
       tokensHtml.includes("data-toc-link=") &&
       tokensHtml.includes("data-heading-copy=")
+  );
+  const tokensPagination = tokensHtml.match(
+    /<nav[^>]*aria-label="Paginación de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
+  check(
+    "GET /docs/tokens has prev/next pagination",
+    Boolean(
+      tokensPagination &&
+        tokensPagination[0].includes('href="/docs/architecture"') &&
+        tokensPagination[0].includes('href="/docs/theming"') &&
+        tokensPagination[0].includes("Anterior") &&
+        tokensPagination[0].includes("Siguiente")
+    )
   );
   check(
     "GET /docs/tokens TOC includes interactive section anchors",
@@ -198,7 +248,8 @@ try {
       blockFullHtml.includes("Móvil") &&
       blockFullHtml.includes("registry:block") &&
       blockFullHtml.includes("/r/dashboard.json") &&
-      !blockFullHtml.includes('aria-label="Navegación de documentación"')
+      !blockFullHtml.includes('aria-label="Navegación de documentación"') &&
+      !blockFullHtml.includes('aria-label="Paginación de documentación"')
   );
 
   const blockContractHtml = await (await fetch(`${base}/docs/blocks/dashboard/docs`)).text();
@@ -210,6 +261,18 @@ try {
       blockContractHtml.includes("Bloques") &&
       blockContractHtml.includes("Docs") &&
       blockContractHtml.includes("Ejemplos &amp; Estados")
+  );
+
+  const blockContractPagination = blockContractHtml.match(
+    /<nav[^>]*aria-label="Paginación de documentación"[^>]*>[\s\S]*?<\/nav>/
+  );
+  check(
+    "GET /docs/blocks/dashboard/docs has prev/next pagination",
+    Boolean(
+      blockContractPagination &&
+        blockContractPagination[0].includes('href="/docs/blocks/shell/docs"') &&
+        blockContractPagination[0].includes('href="/docs/blocks/crud/docs"')
+    )
   );
 
   const healthRes = await fetch(`${base}/api/health`);
