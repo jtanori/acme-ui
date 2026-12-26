@@ -19,6 +19,11 @@
     "---Componentes---",
     "components",
     "---Bloques---",
-    "blocks"
+    "blocks",
+    "---Kitchen Sinks---",
+    "kitchen-sink/foundations",
+    "kitchen-sink/forms-actions",
+    "kitchen-sink/overlays",
+    "kitchen-sink/data-navigation"
   ]
 }

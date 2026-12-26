@@ -6,6 +6,7 @@ import { PrevNextNav } from "@/components/docs/prev-next-nav";
 import { BlockDemoContent } from "@/components/block-demos";
 import { EmbedThemeSync } from "@/components/docs/block-shell";
 import { canonicalizeRegistryUrls } from "@/lib/config";
+import { KITCHEN_SINK_META } from "@/lib/kitchen-sink-meta";
 import {
   CONTENT_DIR,
   readDocFile,
@@ -84,15 +85,33 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
       ? "/docs"
       : `/docs/${slugPath}`;
   const { prev, next } = getPrevNext(currentHref);
+  const kitchenSinkMeta = isKitchenSink ? KITCHEN_SINK_META[slug[1] ?? ""] : undefined;
 
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
-      <header className="mb-6 border-b border-border pb-4">
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        {description && (
-          <p className="mt-2 text-muted-foreground">{description}</p>
-        )}
-      </header>
+      {kitchenSinkMeta ? (
+        <header className="mb-8 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
+          <div className="min-w-0">
+            <p className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {kitchenSinkMeta.eyebrow}
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight">{title}</h1>
+            {description && (
+              <p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
+            )}
+          </div>
+          <span className="inline-flex shrink-0 items-center rounded-full border border-border bg-muted/50 px-3 py-1 font-mono text-xs text-muted-foreground">
+            {kitchenSinkMeta.countLabel} · {kitchenSinkMeta.version}
+          </span>
+        </header>
+      ) : (
+        <header className="mb-6 border-b border-border pb-4">
+          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+          {description && (
+            <p className="mt-2 text-muted-foreground">{description}</p>
+          )}
+        </header>
+      )}
       {isComponent || isBlock ? (
         <PageEnhancements slug={contentSlugPath} />
       ) : isKitchenSink ? (
