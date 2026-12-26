@@ -32,15 +32,17 @@ export function EmbedThemeSync() {
 
 export function BlockShell({
   block,
+  registryUrl,
 }: {
   block: string;
+  registryUrl?: string;
   // Accepted for layout compatibility; the preview renders via iframe.
   children?: React.ReactNode;
 }) {
   const [viewport, setViewport] = React.useState<Viewport>("desktop");
   const [copied, setCopied] = React.useState(false);
   const { resolvedTheme } = useTheme();
-  const installCommand = `npx shadcn@latest add ${registryItemUrl(block)}`;
+  const installCommand = `npx shadcn@latest add ${registryItemUrl(block, registryUrl)}`;
 
   const copyCommand = async () => {
     if (typeof navigator === "undefined" || !navigator.clipboard) return;

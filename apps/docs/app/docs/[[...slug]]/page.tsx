@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { readdirSync, statSync } from "fs";
 import { join } from "path";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
 import { PrevNextNav } from "@/components/docs/prev-next-nav";
 import { BlockDemoContent } from "@/components/block-demos";
 import { EmbedThemeSync } from "@/components/docs/block-shell";
-import { canonicalizeRegistryUrls } from "@/lib/config";
+import { canonicalizeRegistryUrls, getServerRegistryUrl } from "@/lib/config";
 import { KITCHEN_SINK_META } from "@/lib/kitchen-sink-meta";
 import {
   CONTENT_DIR,
@@ -74,10 +75,17 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const isComponent = slug[0] === "components" && slug.length > 1;
   const isBlock = isBlockContract;
   const isKitchenSink = slug[0] === "kitchen-sink" && slug.length > 1;
+  if (!isComponent && !isBlock && !isKitchenSink) {
+    // Registry URL must resolve at request time (server secret), not build.
+    await connection();
+  }
   const body = isComponent || isBlock || isKitchenSink
     ? null
     : renderMarkdownWithAnchors(
-        canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description))
+        canonicalizeRegistryUrls(
+          stripLeadingHeadingAndDescription(content, description),
+          getServerRegistryUrl()
+        )
       );
   const currentHref = isBlockContract
     ? `/docs/blocks/${slug[1]}/docs`

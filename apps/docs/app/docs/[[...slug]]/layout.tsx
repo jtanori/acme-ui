@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import { BlockShell } from "@/components/docs/block-shell";
 import { HeadingCopyEnhancer } from "@/components/docs/heading-copy-enhancer";
 import { MobileTableOfContents, TableOfContents } from "@/components/docs/table-of-contents";
 import { SidebarNav } from "@/components/docs/sidebar-nav";
 import { TopNavBar } from "@/components/docs/top-nav";
+import { getServerRegistryUrl } from "@/lib/config";
 import { getDocHeadings } from "@/lib/docs-content";
 import { getComponentDetailHeadings, getKitchenSinkHeadings } from "@/lib/docs-sections";
 
@@ -24,7 +26,12 @@ export default async function DocsSlugLayout({
   const blockName = slug[0] === "blocks" && slug.length === 2 ? slug[1] : undefined;
 
   if (blockName) {
-    return <BlockShell block={blockName}>{children}</BlockShell>;
+    await connection();
+    return (
+      <BlockShell block={blockName} registryUrl={getServerRegistryUrl()}>
+        {children}
+      </BlockShell>
+    );
   }
 
   const componentName = slug[0] === "components" && slug.length === 2 ? slug[1] : undefined;
