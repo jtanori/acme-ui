@@ -1,0 +1,8 @@
+{
+  "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note saying what the new bytes buy.",
+  "default": {
+    "js": 320,
+    "css": 20
+  },
+  "routes": {}
+}

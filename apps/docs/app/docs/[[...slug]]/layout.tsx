@@ -59,7 +59,7 @@ export default async function DocsSlugLayout({
       <HeadingCopyEnhancer />
       <ScrollReset />
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
+        <aside aria-label="Navegación de la documentación" className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
             <SidebarNav />
           </div>
@@ -71,7 +71,7 @@ export default async function DocsSlugLayout({
                 <MobileTableOfContents headings={headings} />
                 {children}
               </div>
-              <aside className="sticky top-8 hidden w-56 shrink-0 self-start xl:block">
+              <aside aria-label="Índice de la página" className="sticky top-8 hidden w-56 shrink-0 self-start xl:block">
                 <div className="max-h-svh overflow-y-auto pb-8">
                   <TableOfContents headings={headings} />
                 </div>

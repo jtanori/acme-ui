@@ -130,6 +130,13 @@ export function renderMarkdownWithAnchors(content: string): string {
 
   const engine = new Marked({
     renderer: {
+      // GFM task lists (`- [ ] …`) would render a disabled, unlabelled <input>:
+      // one a11y violation per checklist item, and a control that does nothing.
+      // The checklists in the contracts are tick marks for a human reader, so
+      // render a presentational box and keep the text as the only content.
+      checkbox(token: Tokens.Checkbox) {
+        return `<span aria-hidden="true" class="mr-2 inline-block size-3 translate-y-0.5 rounded-xs border border-border align-middle"></span>`;
+      },
       heading(this: RendererThis, token: Tokens.Heading) {
         const textHtml = this.parser.parseInline(token.tokens);
         if (token.depth < 2 || token.depth > 4) {
@@ -145,5 +152,9 @@ export function renderMarkdownWithAnchors(content: string): string {
     },
   });
 
-  return engine.parse(content) as string;
+  // A code block wider than the column is a scrollable region: without a tab
+  // stop a keyboard user cannot reach the hidden half of the line (axe
+  // `scrollable-region-focusable`). tabindex on a non-overflowing <pre> costs one
+  // tab stop and keeps the behaviour uniform.
+  return (engine.parse(content) as string).replace(/<pre>/g, '<pre tabindex="0">');
 }

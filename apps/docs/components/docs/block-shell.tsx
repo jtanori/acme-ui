@@ -123,11 +123,11 @@ export function BlockShell({
           <ThemeToggle />
           <Link
             href={`/docs/blocks/${block}/docs`}
-            aria-label={`Ver contrato de ${block}`}
             className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <FileText aria-hidden="true" className="size-4" />
             <span className="hidden sm:inline">Docs</span>
+            <span className="sr-only">— contrato del bloque {block}</span>
           </Link>
         </div>
       </header>

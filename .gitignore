@@ -40,3 +40,7 @@ apps/docs/public/r/
 
 # OS
 Thumbs.db
+
+# Audit reports (scripts/audit-a11y.mjs, scripts/audit-bundle.mjs)
+a11y-report.json
+bundle-report.json
