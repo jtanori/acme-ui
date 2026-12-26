@@ -388,6 +388,65 @@ try {
       !blockFullHtml.includes('aria-label="Paginación de documentación"')
   );
 
+  // #105: the preview frame needs a *definite* height. With `min-h-svh` the
+  // flex-1 main could not resolve and the iframe collapsed to its intrinsic
+  // height, leaving the rest of the page blank.
+  const BLOCK_NAMES = [
+    "shell",
+    "crud",
+    "dashboard",
+    "empty-first",
+    "master-detail",
+    "three-column",
+    "settings",
+    "auth",
+  ];
+  const blockFrameFailures = [];
+  const blockEmbedHtml = {};
+  for (const name of BLOCK_NAMES) {
+    const html = await (await fetch(`${base}/docs/blocks/${name}`)).text();
+    const hasDefiniteFrame = html.includes(
+      "flex h-svh flex-col overflow-hidden bg-background"
+    );
+    const hasIndefiniteFrame = html.includes("min-h-svh flex-col bg-background");
+    const hasFullIframe = /<iframe[^>]*class="[^"]*h-full[^"]*w-full/.test(html);
+    if (!hasDefiniteFrame || hasIndefiniteFrame || !hasFullIframe) {
+      blockFrameFailures.push(
+        `${name}${hasDefiniteFrame ? "" : " sin h-svh"}${hasIndefiniteFrame ? " con min-h-svh" : ""}${hasFullIframe ? "" : " sin iframe h-full"}`
+      );
+    }
+    blockEmbedHtml[name] = await (await fetch(`${base}/docs/blocks/${name}/embed`)).text();
+  }
+  check(
+    "all 8 block previews use a definite-height frame + h-full iframe",
+    blockFrameFailures.length === 0,
+    blockFrameFailures.join("; ")
+  );
+
+  // #105: a demo bar must live inside the shell content column. Stacked above
+  // the shell it overflows the iframe by its own height *and* renders behind
+  // the block's fixed sidebar.
+  const SHELL_DEMO_BLOCKS = ["crud", "dashboard", "empty-first", "master-detail"];
+  const misplacedBars = SHELL_DEMO_BLOCKS.filter((name) => {
+    const html = blockEmbedHtml[name];
+    const barAt = html.indexOf('data-slot="demo-bar"');
+    const mainAt = html.indexOf("<main");
+    return barAt === -1 || mainAt === -1 || barAt < mainAt;
+  });
+  check(
+    "demo bars render inside the block content column, not above the shell",
+    misplacedBars.length === 0,
+    misplacedBars.length ? `fuera de <main>: ${misplacedBars.join(", ")}` : ""
+  );
+
+  // #105: the CRUD table must actually reach the preview (rows, not a blank pane).
+  const crudEmbedRows = (blockEmbedHtml.crud.match(/<tr/g) ?? []).length;
+  check(
+    "GET /docs/blocks/crud/embed renders the users table",
+    blockEmbedHtml.crud.includes("<table") && crudEmbedRows > 1,
+    `rows: ${crudEmbedRows}`
+  );
+
   const blockContractHtml = await (await fetch(`${base}/docs/blocks/dashboard/docs`)).text();
   check(
     "GET /docs/blocks/dashboard/docs renders contract in docs shell",

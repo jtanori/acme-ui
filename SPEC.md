@@ -9,7 +9,7 @@
 
 ## 0. Cómo leer este documento
 
-- **R1–R35** son reglas inviolables. Un componente que las viola es un bug.
+- **R1–R36** son reglas inviolables. Un componente que las viola es un bug.
 - **`contracts/<nombre>.md`** define cada componente (API, anatomía, estados, checklist).
 - **`tokens/globals.css`** es la fuente de verdad visual. Ningún valor visual vive en otro sitio.
 - Audiencia dual: humanos (decisiones) y agentes de código (generación/verificación).
@@ -111,7 +111,18 @@
 
 \* Tooltip = excepción: superficie invertida `bg-foreground text-background`.
 
-**Reglas:** elevación por nivel (R13) · dark profundiza por luminosidad+alpha (R14) · jerarquía z inviolable (R15) · nivel ≥2 anima por `data-state` (R16) · scrim desde tokens (R17) · sombras son tokens (R18) · radios anidados: contenedor un paso sobre contenido.
+**Reglas:** elevación por nivel (R13) · dark profundiza por luminosidad+alpha (R14) · jerarquía z inviolable (R15) · nivel ≥2 anima por `data-state` (R16) · scrim desde tokens (R17) · sombras son tokens (R18) · radios anidados: contenedor un paso sobre contenido · chrome de preview (R36).
+
+### 5.1 Chrome de preview (R36)
+
+Una superficie de preview muestra un artefacto (bloque full-screen, contrato, kitchen sink, sandbox, landing) rodeado de chrome de docs. La propiedad es única, para que cada superficie nueva no reinvente la regla:
+
+1. **El chrome de docs vive en el borde superior** del preview, fuera del área interactiva del artefacto. Nunca cubre mobiliario inferior del bloque: CRUD pinta acciones masivas en `fixed bottom-6` y Settings una barra de guardado `sticky bottom-0`. Un chrome flotante al pie compite con ambos y tapa justo los controles que importan.
+2. **El artefacto conserva su propio chrome** dentro del preview (sidebar, breadcrumb, buscador). Docs no lo duplica ni lo reemplaza.
+3. **Alturas explícitas, nunca indefinidas.** Preview full-screen: marco `h-svh` + iframe `h-full`. Preview de contrato: cabecera de card + iframe `h-128`. Nada de `min-h-svh` en el marco — el `flex-1` no resuelve y el `h-full` del iframe colapsa.
+4. **Profundidad desde tokens y sin comparar capas entre documentos.** Cada documento respeta su propia pila (`--z-sticky` barras, `--z-header` headers, `--z-popover` flotantes); el z del host y el del iframe no compiten porque no comparten contenedor de apilamiento.
+
+Verificado por `scripts/check-docs-routes.mjs`: marco definido, iframe `h-full` y posición de la barra de demo en los 8 bloques.
 
 ---
 
@@ -224,6 +235,8 @@ npx shadcn@latest add @acme/shell @acme/crud # blocks = arquetipos completos con
 **Arquetipos (R26–R30):** R26 estado en URL · R27 scroll explícito · R28 estados heredados · R29 sticky con z-tiers+blur · R30 adaptación móvil contractual.
 
 **Distribución (R31–R35):** R31 esquema válido · R32 grafo completo · R33 temas sin tocar código · R34 personalización fuera del componente · R35 semver en contratos.
+
+**Chrome de preview (R36):** R36 chrome de docs en el borde superior y nunca sobre el mobiliario del bloque · el artefacto conserva su chrome · alturas definidas, sin `min-h-svh` · z por tokens sin cruzar el iframe.
 
 ---
 

@@ -123,6 +123,13 @@ function DemoNote({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Demo controls bar. Render it as a child of the block's content column
+ * (`ShellLayout` children), never stacked *above* the shell: the block's
+ * sidebar is `fixed inset-y-0 h-svh`, so a bar outside the shell both
+ * overflows the iframe by its own height and ends up painted behind the
+ * sidebar (#105).
+ */
 function DemoBar({
   status,
   setStatus,
@@ -133,7 +140,10 @@ function DemoBar({
   note?: React.ReactNode;
 }) {
   return (
-    <div className="sticky top-0 z-(--z-sticky) flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/90 px-3 py-2 backdrop-blur-sm">
+    <div
+      data-slot="demo-bar"
+      className="sticky top-0 z-(--z-sticky) flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/90 px-3 py-2 backdrop-blur-sm"
+    >
       {status && setStatus ? (
         <StatusControls status={status} setStatus={setStatus} />
       ) : (
@@ -193,37 +203,33 @@ function DashboardDemo() {
   };
 
   return (
-    <div className="flex flex-col">
+    <ShellLayout
+      headerProps={{
+        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Panel" }],
+      }}
+    >
       <DemoBar status={status} setStatus={setStatus} />
-      <ShellLayout
-        headerProps={{
-          breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Panel" }],
-        }}
-      >
-        <DashboardBlock
-          data={data}
-          status={status}
-          onRetry={() => setStatus("success")}
-          onActivityViewAll={() => setStatus("success")}
-        />
-      </ShellLayout>
-    </div>
+      <DashboardBlock
+        data={data}
+        status={status}
+        onRetry={() => setStatus("success")}
+        onActivityViewAll={() => setStatus("success")}
+      />
+    </ShellLayout>
   );
 }
 
 /* ── CRUD ──────────────────────────────────────────────────────────────── */
 function CrudDemo() {
   return (
-    <div className="flex flex-col">
+    <ShellLayout
+      headerProps={{
+        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Usuarios" }],
+      }}
+    >
       <DemoBar note={<DemoNote>{searchIconNote}</DemoNote>} />
-      <ShellLayout
-        headerProps={{
-          breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Usuarios" }],
-        }}
-      >
-        <UsersTable />
-      </ShellLayout>
-    </div>
+      <UsersTable />
+    </ShellLayout>
   );
 }
 
@@ -330,7 +336,11 @@ function EmptyFirstDemo() {
   const [projects, setProjects] = React.useState<typeof MOCK_FIRST_PROJECT[]>([]);
 
   return (
-    <div className="flex flex-col">
+    <ShellLayout
+      headerProps={{
+        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Proyectos" }],
+      }}
+    >
       <DemoBar
         status={status}
         setStatus={setStatus}
@@ -346,22 +356,16 @@ function EmptyFirstDemo() {
           </DemoNote>
         }
       />
-      <ShellLayout
-        headerProps={{
-          breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Proyectos" }],
-        }}
-      >
-        <EmptyFirstPage
-          projects={projects}
-          status={status}
-          onRetry={() => setStatus("success")}
-          onCreate={() => setProjects([MOCK_FIRST_PROJECT])}
-        />
-        <div className="mx-auto w-full max-w-3xl px-6 pb-10">
-          <SetupChecklistComposition />
-        </div>
-      </ShellLayout>
-    </div>
+      <EmptyFirstPage
+        projects={projects}
+        status={status}
+        onRetry={() => setStatus("success")}
+        onCreate={() => setProjects([MOCK_FIRST_PROJECT])}
+      />
+      <div className="mx-auto w-full max-w-3xl px-6 pb-10">
+        <SetupChecklistComposition />
+      </div>
+    </ShellLayout>
   );
 }
 
@@ -533,39 +537,37 @@ function MasterDetailDemoInner() {
   };
 
   return (
-    <div className="flex flex-col">
+    <ShellLayout
+      headerProps={{
+        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Facturas" }],
+      }}
+    >
       <DemoBar status={status} setStatus={setStatus} note={<DemoNote>{searchIconNote}</DemoNote>} />
-      <ShellLayout
-        headerProps={{
-          breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Facturas" }],
-        }}
-      >
-        <MasterDetailBlock
-          items={MOCK_INVOICES}
-          status={status}
-          onRetry={() => setStatus("success")}
-          selectedId={selectedId}
-          onSelect={select}
-          listTitle="Facturas"
-          renderItem={(item) => (
-            <div className="flex w-full flex-col gap-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-sm">{item.code}</span>
-                <Badge variant={invoiceBadgeVariants[item.status]} className="rounded-full">
-                  {item.status}
-                </Badge>
-              </div>
-              <span className="font-medium">{item.client}</span>
-              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span className="truncate">{item.meta}</span>
-                <span className="font-mono tabular-nums">{item.amount}</span>
-              </div>
+      <MasterDetailBlock
+        items={MOCK_INVOICES}
+        status={status}
+        onRetry={() => setStatus("success")}
+        selectedId={selectedId}
+        onSelect={select}
+        listTitle="Facturas"
+        renderItem={(item) => (
+          <div className="flex w-full flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-sm">{item.code}</span>
+              <Badge variant={invoiceBadgeVariants[item.status]} className="rounded-full">
+                {item.status}
+              </Badge>
             </div>
-          )}
-          renderDetail={(item) => <InvoiceDetail invoice={item} />}
-        />
-      </ShellLayout>
-    </div>
+            <span className="font-medium">{item.client}</span>
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span className="truncate">{item.meta}</span>
+              <span className="font-mono tabular-nums">{item.amount}</span>
+            </div>
+          </div>
+        )}
+        renderDetail={(item) => <InvoiceDetail invoice={item} />}
+      />
+    </ShellLayout>
   );
 }
 
@@ -865,7 +867,7 @@ function AuthDemo() {
   const [remember, setRemember] = React.useState(false);
 
   return (
-    <div className="flex flex-col">
+    <div className="flex h-svh flex-col overflow-auto">
       <DemoBar
         note={
           <DemoNote>

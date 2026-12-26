@@ -35,7 +35,7 @@ CI ejecuta exactamente el mismo comando en el job `verify`.
 - `packages/registry/` — componentes, blocks, contracts, registry.json
 - `packages/tokens/` — globals.css (fuente de verdad visual)
 - `apps/docs/` — sitio de documentación + registry host
-- `SPEC.md` — especificación completa (reglas R1–R35)
+- `SPEC.md` — especificación completa (reglas R1–R36)
 
 ## Distribución
 
