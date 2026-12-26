@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { BlockShell } from "@/components/docs/block-shell";
 import { HeadingCopyEnhancer } from "@/components/docs/heading-copy-enhancer";
+import { ScrollReset } from "@/components/docs/scroll-reset";
 import { MobileTableOfContents, TableOfContents } from "@/components/docs/table-of-contents";
 import { SidebarNav } from "@/components/docs/sidebar-nav";
 import { TopNavBar } from "@/components/docs/top-nav";
@@ -50,13 +51,14 @@ export default async function DocsSlugLayout({
     <div className="flex h-svh w-full flex-col overflow-hidden bg-background text-foreground">
       <TopNavBar />
       <HeadingCopyEnhancer />
+      <ScrollReset />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
             <SidebarNav />
           </div>
         </aside>
-        <main className="min-w-0 flex-1 overflow-y-auto">
+        <main data-docs-scroll className="min-w-0 flex-1 overflow-y-auto">
           {headings.length > 0 ? (
             <div className="flex w-full items-start gap-8 p-6 md:p-8">
               <div className="min-w-0 flex-1">

@@ -369,7 +369,7 @@
           "name": "shell",
           "title": "App Shell",
           "description": "Arquetipo Dashboard/Shell con sidebar colapsable, header sticky con breadcrumbs y regiones de scroll explícitas.",
-          "href": "/docs/blocks/shell",
+          "href": "/docs/blocks/shell/docs",
           "registryDependencies": [
             "sidebar",
             "breadcrumb",
@@ -386,7 +386,7 @@
           "name": "dashboard",
           "title": "Dashboard",
           "description": "Grid de KPIs, gráfico secuencial y actividad reciente con estados sistémicos.",
-          "href": "/docs/blocks/dashboard",
+          "href": "/docs/blocks/dashboard/docs",
           "registryDependencies": [
             "page",
             "card",
@@ -401,7 +401,7 @@
           "name": "crud",
           "title": "CRUD Data Grid",
           "description": "Arquetipo CRUD con filtros en URL, tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
-          "href": "/docs/blocks/crud",
+          "href": "/docs/blocks/crud/docs",
           "registryDependencies": [
             "page",
             "table",
@@ -422,7 +422,7 @@
           "name": "master-detail",
           "title": "Master Detail",
           "description": "Lista con búsqueda y panel de detalle, con selección controlada y estados completos.",
-          "href": "/docs/blocks/master-detail",
+          "href": "/docs/blocks/master-detail/docs",
           "registryDependencies": [
             "data-state",
             "skeleton",
@@ -436,7 +436,7 @@
           "name": "three-column",
           "title": "Three Column",
           "description": "Master-detail con resources sidebar para email, chat, clientes o facturas.",
-          "href": "/docs/blocks/three-column",
+          "href": "/docs/blocks/three-column/docs",
           "registryDependencies": [
             "master-detail"
           ]
@@ -445,7 +445,7 @@
           "name": "settings",
           "title": "Settings",
           "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
-          "href": "/docs/blocks/settings",
+          "href": "/docs/blocks/settings/docs",
           "registryDependencies": [
             "page",
             "card",
@@ -463,7 +463,7 @@
           "name": "auth",
           "title": "Auth and Onboarding",
           "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
-          "href": "/docs/blocks/auth",
+          "href": "/docs/blocks/auth/docs",
           "registryDependencies": [
             "card",
             "form-field",
@@ -477,7 +477,7 @@
           "name": "empty-first",
           "title": "Empty-First Page",
           "description": "Arquetipo de primer uso con DataState a nivel página y Empty centrado con CTAs primaria y secundaria.",
-          "href": "/docs/blocks/empty-first",
+          "href": "/docs/blocks/empty-first/docs",
           "registryDependencies": [
             "page",
             "data-state",

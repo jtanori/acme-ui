@@ -39,6 +39,19 @@ const groups: NavGroup[] = [
     : []),
 ];
 
+/**
+ * Block docs live at `/docs/blocks/<name>/docs`, while `/docs/blocks/<name>` is
+ * the standalone preview of the same block. Both belong to the same sidebar
+ * entry, so the `/docs` suffix must not break active state or group expansion.
+ */
+function itemMatchesPath(currentPath: string, href: string): boolean {
+  if (currentPath === href || currentPath.startsWith(`${href}/`)) return true;
+  if (href.endsWith("/docs")) {
+    return currentPath === href.slice(0, -"/docs".length);
+  }
+  return false;
+}
+
 function normalizePath(pathname: string): string {
   if (pathname.length > 1 && pathname.endsWith("/")) {
     return pathname.replace(/\/+$/, "");
@@ -51,11 +64,7 @@ function activeGroupKeys(pathname: string): Set<string> {
   const active = new Set<string>();
 
   for (const group of groups) {
-    if (
-      group.items.some(
-        (item) => normalized === item.href || normalized.startsWith(`${item.href}/`)
-      )
-    ) {
+    if (group.items.some((item) => itemMatchesPath(normalized, item.href))) {
       active.add(group.key);
     }
   }
@@ -171,12 +180,38 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   }, []);
 
   const toggleGroup = (groupKey: string) => {
+    const index = groups.findIndex((group) => group.key === groupKey);
+    const willOpen = !openGroups[groupKey];
     setOpenGroups((previous) => {
       const nextOpen = !previous[groupKey];
+      const next = { ...previous };
+      if (nextOpen) {
+        // A long group opened near the bottom pushes its own items below the
+        // fold. Closing the groups above it keeps the opened list as close to
+        // the top edge of the rail as possible.
+        for (let i = 0; i < index; i += 1) {
+          const aboveKey = groups[i]?.key;
+          if (aboveKey && next[aboveKey]) {
+            next[aboveKey] = false;
+            writeStoredGroup(aboveKey, false);
+            broadcastGroupChange(aboveKey, false);
+          }
+        }
+      }
+      next[groupKey] = nextOpen;
       writeStoredGroup(groupKey, nextOpen);
       broadcastGroupChange(groupKey, nextOpen);
-      return { ...previous, [groupKey]: nextOpen };
+      return next;
     });
+    if (willOpen) {
+      // Pull the toggle itself into view when it sits below the current fold.
+      requestAnimationFrame(() => {
+        const target = document.querySelector(
+          `[data-sidebar-group-toggle="${groupKey}"]`
+        );
+        target?.scrollIntoView({ block: "nearest" });
+      });
+    }
   };
 
   return (
@@ -192,7 +227,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               onClick={() => toggleGroup(group.key)}
               aria-expanded={open}
               aria-controls={listId}
-              className="flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <ChevronRight
                 aria-hidden="true"
@@ -214,8 +249,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               className={open ? "mt-1 flex flex-col gap-1" : "hidden"}
             >
               {group.items.map((item) => {
-                const active =
-                  currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+                const active = itemMatchesPath(currentPath, item.href);
                 return (
                   <li key={item.href}>
                     <Link
@@ -224,8 +258,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "flex items-center rounded-md bg-primary/10 px-2 py-2 text-sm font-semibold text-primary"
-                          : "flex items-center rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                          ? "flex items-center rounded-md bg-primary/10 px-2 py-1.5 text-[13px] font-semibold leading-5 text-primary"
+                          : "flex items-center rounded-md px-2 py-1.5 text-[13px] leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                       }
                     >
                       {item.title}
