@@ -281,6 +281,7 @@ try {
       )
   );
 
+  const standaloneShellHtml = await (await fetch(`${base}/docs/blocks/crud`)).text();
   const blockDocHtml = await (await fetch(`${base}/docs/blocks/crud/docs`)).text();
   const blockSections = ["demo", "instalacion", "estructura", "reglas", "checklist", "api-props", "a11y"];
   const blockPositions = blockSections.map((id) => blockDocHtml.indexOf(`id="${id}"`));
@@ -295,7 +296,12 @@ try {
       blockDocHtml.split('id="instalacion"').length - 1 === 1 &&
       blockDocHtml.includes('href="#demo"') &&
       blockDocHtml.includes('href="#estructura"') &&
-      blockDocHtml.includes('href="#api-props"')
+      blockDocHtml.includes('href="#api-props"') &&
+      // The standalone shell links to the docs; the docs must link back, or the
+      // full-screen version is unreachable from the block's page.
+      blockDocHtml.includes('href="/docs/blocks/crud"') &&
+      blockDocHtml.includes('aria-label="Abrir crud en pantalla completa"') &&
+      standaloneShellHtml.includes('href="/docs/blocks/crud/docs"')
   );
 
   const spinnerHtml = await (await fetch(`${base}/docs/components/spinner`)).text();
