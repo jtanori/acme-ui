@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { RefreshCw, SlidersHorizontal } from "lucide-react";
+import { Check, Copy, Moon, RefreshCw, SlidersHorizontal, Sun } from "lucide-react";
 import catalogData from "@/lib/generated/catalog.json";
+import tokensData from "@/lib/generated/tokens.json";
 import { ComponentDemo } from "@/components/demos";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,6 +32,12 @@ const catalog = catalogData as { sections: CatalogSection[] };
 const componentOptions = catalog.sections
   .filter((section) => section.group === "components")
   .flatMap((section) => section.items);
+const tokenThemes = tokensData as {
+  light: Record<string, string>;
+  dark: Record<string, string>;
+};
+
+type SandboxTheme = "light" | "dark";
 
 function ControlField({
   control,
@@ -107,6 +114,8 @@ export function ComponentSandbox({
   const fallbackName = component ?? "button";
   const [selected, setSelected] = React.useState(fallbackName);
   const [view, setView] = React.useState<"preview" | "code">("preview");
+  const [sandboxTheme, setSandboxTheme] = React.useState<SandboxTheme>("light");
+  const [copiedCode, setCopiedCode] = React.useState(false);
   const [props, setProps] = React.useState<SandboxProps>(
     () => SANDBOX_DEFINITIONS[fallbackName]?.defaultProps ?? {}
   );
@@ -125,10 +134,32 @@ export function ComponentSandbox({
   const code = definition
     ? definition.generateCode(props)
     : `// Sin controles configurables en el sandbox\n<${title.replace(/[^A-Za-z0-9]/g, "") || "Component"} />`;
+  const codeLines = code.split("\n");
+
+  const sandboxStyle = React.useMemo(() => {
+    const source = sandboxTheme === "dark" ? tokenThemes.dark : tokenThemes.light;
+    const style: Record<string, string> = {};
+    for (const [key, value] of Object.entries(source)) {
+      style[`--${key}`] = value;
+    }
+    style.colorScheme = sandboxTheme;
+    return style as unknown as React.CSSProperties;
+  }, [sandboxTheme]);
 
   const updateProp = React.useCallback((key: string, value: SandboxPropValue) => {
     setProps((previous) => ({ ...previous, [key]: value }));
   }, []);
+
+  const copyCode = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1500);
+    } catch {
+      setCopiedCode(false);
+    }
+  };
 
   return (
     <div className="grid gap-4">
@@ -158,33 +189,67 @@ export function ComponentSandbox({
           </div>
         )}
 
-        <div
-          role="group"
-          aria-label="Vista del sandbox"
-          className="inline-flex rounded-lg bg-muted p-1"
-        >
-          {(["preview", "code"] as const).map((value) => {
-            const active = view === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setView(value)}
-                aria-pressed={active}
-                className={
-                  active
-                    ? "rounded-md bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                    : "rounded-md px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                }
-              >
-                {value === "preview" ? "Vista previa" : "Código"}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Tema del sandbox"
+            data-sandbox-theme-toggle="true"
+            className="inline-flex rounded-lg border border-border bg-background p-1"
+          >
+            {(["light", "dark"] as const).map((theme) => {
+              const active = sandboxTheme === theme;
+              return (
+                <button
+                  key={theme}
+                  type="button"
+                  onClick={() => setSandboxTheme(theme)}
+                  aria-pressed={active}
+                  aria-label={theme === "light" ? "Tema claro del sandbox" : "Tema oscuro del sandbox"}
+                  title={theme === "light" ? "Tema claro" : "Tema oscuro"}
+                  className={
+                    active
+                      ? "inline-flex size-7 items-center justify-center rounded-md bg-muted text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      : "inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  }
+                >
+                  {theme === "light" ? (
+                    <Sun aria-hidden="true" className="size-4" />
+                  ) : (
+                    <Moon aria-hidden="true" className="size-4" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Vista del sandbox"
+            className="inline-flex rounded-lg bg-muted p-1"
+          >
+            {(["preview", "code"] as const).map((value) => {
+              const active = view === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setView(value)}
+                  aria-pressed={active}
+                  className={
+                    active
+                      ? "rounded-md bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      : "rounded-md px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  }
+                >
+                  {value === "preview" ? "Vista previa" : "Código"}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+      <div className="flex min-h-96 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-muted/30 p-4">
           <div className="flex items-center gap-2">
             <SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />
@@ -210,23 +275,58 @@ export function ComponentSandbox({
           </div>
         </div>
 
-        <div
-          className={
-            view === "preview"
-              ? "flex min-h-56 items-center justify-center bg-background/50 p-8 sm:p-12"
-              : "min-h-56 bg-background/50 p-4"
-          }
-        >
+        <div className="flex min-h-0 flex-1 flex-col">
           {view === "preview" ? (
-            definition ? (
-              definition.render(props, updateProp)
-            ) : (
-              <ComponentDemo name={selected} />
-            )
+            <div
+              data-sandbox-theme={sandboxTheme}
+              style={sandboxStyle}
+              className={`flex min-h-80 flex-1 items-center justify-center bg-background p-8 text-foreground sm:p-12 ${
+                sandboxTheme === "dark" ? "dark" : ""
+              }`}
+            >
+              {definition ? (
+                definition.render(props, updateProp)
+              ) : (
+                <ComponentDemo name={selected} />
+              )}
+            </div>
           ) : (
-            <pre className="overflow-x-auto rounded-md border border-border bg-muted/50 p-4 font-mono text-xs text-foreground">
-              {code}
-            </pre>
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/30 px-4 py-2">
+                <span className="font-mono text-xs text-muted-foreground">Código generado</span>
+                <button
+                  type="button"
+                  onClick={copyCode}
+                  aria-label="Copiar código"
+                  className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-background px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  {copiedCode ? (
+                    <Check aria-hidden="true" className="size-4 text-success" />
+                  ) : (
+                    <Copy aria-hidden="true" className="size-4" />
+                  )}
+                  {copiedCode ? "Copiado" : "Copiar"}
+                </button>
+                <span role="status" aria-live="polite" className="sr-only">
+                  {copiedCode ? "Código copiado" : ""}
+                </span>
+              </div>
+              <div className="min-h-0 flex-1 overflow-auto bg-muted/40">
+                <div className="flex min-h-full">
+                  <div
+                    aria-hidden="true"
+                    className="select-none border-r border-border bg-muted/30 px-3 py-4 text-right font-mono text-xs leading-relaxed text-muted-foreground"
+                  >
+                    {codeLines.map((_, index) => (
+                      <div key={index}>{index + 1}</div>
+                    ))}
+                  </div>
+                  <pre className="min-w-0 flex-1 overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground">
+                    <code>{code}</code>
+                  </pre>
+                </div>
+              </div>
+            </div>
           )}
         </div>
 
