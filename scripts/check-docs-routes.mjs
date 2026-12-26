@@ -154,7 +154,11 @@ try {
     "GET / shows shared interactive sandbox selector",
     normalizedLandingHtml.includes('id="sandbox-component"') &&
       normalizedLandingHtml.includes('aria-label="Seleccionar componente"') &&
-      normalizedLandingHtml.includes("Controlador de Estado")
+      normalizedLandingHtml.includes("Controlador de Estado") &&
+      normalizedLandingHtml.includes("data-sandbox-theme-toggle=") &&
+      normalizedLandingHtml.includes('data-sandbox-theme="light"') &&
+      normalizedLandingHtml.includes("Tema claro del sandbox") &&
+      normalizedLandingHtml.includes("Tema oscuro del sandbox")
   );
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
