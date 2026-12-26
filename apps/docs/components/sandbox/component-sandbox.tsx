@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, Moon, RefreshCw, SlidersHorizontal, Sun } from "lucide-react";
+import { Check, Copy, Moon, SlidersHorizontal, Sun } from "lucide-react";
 import catalogData from "@/lib/generated/catalog.json";
 import tokensData from "@/lib/generated/tokens.json";
 import { ComponentDemo } from "@/components/demos";
@@ -161,12 +161,18 @@ export function ComponentSandbox({
     }
   };
 
+  const hasControls = Boolean(definition && definition.controls.length > 0);
+
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="grid gap-3">
+      {/* One toolbar for the whole card: identity on the left, view controls on
+          the right. The old build repeated a slider icon + title above the card
+          and again inside it ("Controlador de Estado"), next to a section heading
+          that already said Sandbox. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {selectable ? (
           <div className="flex items-center gap-2">
-            <Label htmlFor="sandbox-component" className="text-xs text-muted-foreground">
+            <Label htmlFor="sandbox-component" className="sr-only">
               Componente
             </Label>
             <Select value={selected} onValueChange={setSelected}>
@@ -183,10 +189,9 @@ export function ComponentSandbox({
             </Select>
           </div>
         ) : (
-          <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-            <SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />
-            <span>{title}</span>
-          </div>
+          <span className="rounded-md border border-border bg-muted/40 px-2 py-1 font-mono text-xs text-muted-foreground">
+            {selected}
+          </span>
         )}
 
         <div className="flex flex-wrap items-center gap-2">
@@ -249,38 +254,30 @@ export function ComponentSandbox({
         </div>
       </div>
 
-      <div className="flex min-h-96 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-muted/30 p-4">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />
-            <span className="font-mono text-xs font-semibold text-foreground">
-              Controlador de Estado
+      <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        {hasControls ? (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border bg-muted/30 px-4 py-3">
+            <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />
+              Controles
             </span>
+            {definition?.controls.map((control) => (
+              <ControlField
+                key={control.key}
+                control={control}
+                value={props[control.key]}
+                onChange={(value) => updateProp(control.key, value)}
+              />
+            ))}
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            {definition && definition.controls.length > 0 ? (
-              definition.controls.map((control) => (
-                <ControlField
-                  key={control.key}
-                  control={control}
-                  value={props[control.key]}
-                  onChange={(value) => updateProp(control.key, value)}
-                />
-              ))
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                Sin controles configurables para este componente; usa la vista previa.
-              </span>
-            )}
-          </div>
-        </div>
+        ) : null}
 
         <div className="flex min-h-0 flex-1 flex-col">
           {view === "preview" ? (
             <div
               data-sandbox-theme={sandboxTheme}
               style={sandboxStyle}
-              className={`flex min-h-80 flex-1 items-center justify-center bg-background p-8 text-foreground sm:p-12 ${
+              className={`flex min-h-64 flex-1 items-center justify-center bg-background p-8 text-foreground sm:p-10 ${
                 sandboxTheme === "dark" ? "dark" : ""
               }`}
             >
@@ -291,9 +288,11 @@ export function ComponentSandbox({
               )}
             </div>
           ) : (
-            <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-64 flex-1 flex-col">
               <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/30 px-4 py-2">
-                <span className="font-mono text-xs text-muted-foreground">Código generado</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  Código generado desde los controles
+                </span>
                 <button
                   type="button"
                   onClick={copyCode}
@@ -330,12 +329,24 @@ export function ComponentSandbox({
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
-          <span className="font-mono text-xs text-muted-foreground">{selected}</span>
-          <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-            <RefreshCw aria-hidden="true" className="size-4" />
-            {definition ? "ready" : "preview"}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2 text-xs text-muted-foreground">
+          {hasControls ? (
+            <span className="font-mono">
+              {definition?.controls.length} {definition?.controls.length === 1 ? "control" : "controles"} · el
+              código sigue a los controles
+            </span>
+          ) : (
+            <span>
+              Este componente no expone controles en el sandbox; sus props están documentadas en{" "}
+              <a
+                href="#api-props"
+                className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                API Props
+              </a>
+              .
+            </span>
+          )}
         </div>
       </div>
     </div>

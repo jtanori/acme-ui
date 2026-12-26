@@ -209,7 +209,7 @@ try {
     "GET / shows shared interactive sandbox selector",
     normalizedLandingHtml.includes('id="sandbox-component"') &&
       normalizedLandingHtml.includes('aria-label="Seleccionar componente"') &&
-      normalizedLandingHtml.includes("Controlador de Estado") &&
+      normalizedLandingHtml.includes("Controles") &&
       normalizedLandingHtml.includes("data-sandbox-theme-toggle=") &&
       normalizedLandingHtml.includes('data-sandbox-theme="light"') &&
       normalizedLandingHtml.includes("Tema claro del sandbox") &&
@@ -243,7 +243,6 @@ try {
     "descripcion",
     "vista-previa",
     "instalacion",
-    "sandbox",
     "variantes-y-tamanos",
     "estados",
     "api-props",
@@ -262,9 +261,11 @@ try {
       componentDetailHtml.includes('href="#descripcion"') &&
       componentDetailHtml.includes('data-heading-copy="descripcion"') &&
       componentDetailHtml.includes("Descripción") &&
-      componentDetailHtml.includes("Vista previa") &&
+      componentDetailHtml.includes("Vista previa interactiva") &&
       componentDetailHtml.includes("Instalación") &&
-      componentDetailHtml.includes("Sandbox") &&
+      // One preview surface: the sandbox *is* the preview, so there is no
+      // separate `#sandbox` section duplicating the demo.
+      !componentDetailHtml.includes('id="sandbox"') &&
       componentDetailHtml.includes("Variantes y tamaños") &&
       componentDetailHtml.includes("Estados") &&
       componentDetailHtml.includes("API Props") &&
@@ -278,6 +279,23 @@ try {
           topBarBreadcrumb[0].includes("Componentes") &&
           topBarBreadcrumb[0].includes("Button")
       )
+  );
+
+  const blockDocHtml = await (await fetch(`${base}/docs/blocks/crud/docs`)).text();
+  const blockSections = ["demo", "instalacion", "estructura", "reglas", "checklist", "api-props", "a11y"];
+  const blockPositions = blockSections.map((id) => blockDocHtml.indexOf(`id="${id}"`));
+  check(
+    "GET /docs/blocks/crud/docs is linear: demo, contract prose, then tables",
+    blockPositions.every(
+      (position, index) => position >= 0 && (index === 0 || position > blockPositions[index - 1])
+    ) &&
+      !blockDocHtml.includes('role="tablist"') &&
+      // The tab bar used to duplicate the prose: the Instalación heading comes
+      // from the MDX only, so it is rendered exactly once.
+      blockDocHtml.split('id="instalacion"').length - 1 === 1 &&
+      blockDocHtml.includes('href="#demo"') &&
+      blockDocHtml.includes('href="#estructura"') &&
+      blockDocHtml.includes('href="#api-props"')
   );
 
   const spinnerHtml = await (await fetch(`${base}/docs/components/spinner`)).text();

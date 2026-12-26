@@ -9,7 +9,6 @@ import { RuleCatalog } from "./rule-catalog";
 import { ComponentCatalog } from "./component-catalog";
 import { BlockCatalog } from "./block-catalog";
 import { ComponentDetail } from "./component-detail";
-import { ComponentDetailTabs } from "./detail-tabs";
 import { SectionHeading } from "./section-heading";
 import { ENHANCEMENT_SECTIONS, type EnhancementSection } from "@/lib/docs-sections";
 import {
@@ -99,12 +98,6 @@ export function PageEnhancements({ slug }: { slug: string }) {
     const name = slug.split("/")[1];
     if (!name) return null;
     return <ComponentDetail name={name} />;
-  }
-
-  if (slug.startsWith("blocks/")) {
-    const name = slug.split("/")[1];
-    if (!name) return null;
-    return <ComponentDetailTabs name={name} kind="block" />;
   }
 
   return null;
