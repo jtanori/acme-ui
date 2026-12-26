@@ -3,6 +3,7 @@ import { HeadingCopyEnhancer } from "@/components/docs/heading-copy-enhancer";
 import { MobileTableOfContents, TableOfContents } from "@/components/docs/table-of-contents";
 import { SidebarNav } from "@/components/docs/sidebar-nav";
 import { TopNavBar } from "@/components/docs/top-nav";
+import { getServerRegistryUrl } from "@/lib/config";
 import { getDocHeadings } from "@/lib/docs-content";
 
 export default async function DocsSlugLayout({
@@ -23,7 +24,11 @@ export default async function DocsSlugLayout({
   const blockName = slug[0] === "blocks" && slug.length === 2 ? slug[1] : undefined;
 
   if (blockName) {
-    return <BlockShell block={blockName}>{children}</BlockShell>;
+    return (
+      <BlockShell block={blockName} registryUrl={getServerRegistryUrl()}>
+        {children}
+      </BlockShell>
+    );
   }
 
   const isInteractivePage =

@@ -5,7 +5,7 @@ import { PageEnhancements } from "@/components/docs/page-enhancements";
 import { PrevNextNav } from "@/components/docs/prev-next-nav";
 import { BlockDemoContent } from "@/components/block-demos";
 import { EmbedThemeSync } from "@/components/docs/block-shell";
-import { canonicalizeRegistryUrls } from "@/lib/config";
+import { canonicalizeRegistryUrls, getServerRegistryUrl } from "@/lib/config";
 import {
   CONTENT_DIR,
   readDocFile,
@@ -76,7 +76,10 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const body = isComponent || isBlock || isKitchenSink
     ? null
     : renderMarkdownWithAnchors(
-        canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description))
+        canonicalizeRegistryUrls(
+          stripLeadingHeadingAndDescription(content, description),
+          getServerRegistryUrl()
+        )
       );
   const currentHref = isBlockContract
     ? `/docs/blocks/${slug[1]}/docs`

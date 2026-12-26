@@ -89,3 +89,50 @@ Decisions for the implementation segment:
 3. Home navbar: add ⌘K search reusing docs top-nav?
 4. Pillars: adopt Stitch titles with current proof notes? Keep "8 Bloques" pillar?
 5. Section headers: left-align (Stitch) vs centered (current)?
+
+## 10. Implementation plan (approved + registry-URL amendment)
+
+User-approved scope (audit decisions resolved as proposed), plus one addition:
+the registry base URL must come from an env secret with the public default as
+fallback when unset (local / CI / Arena sandbox).
+
+1. **Home navbar search (§1 rescue)**: extract the docs top-nav search
+   (⌘K trigger + Dialog + catalog filtering) verbatim into
+   `components/docs/docs-search.tsx` (`DocsSearch` + exported `SEARCH_ITEMS`);
+   `top-nav.tsx` imports it (breadcrumbs keep using `SEARCH_ITEMS`); the home
+   navbar renders it. No behavior change in docs.
+2. **Hero (§2–§3)**: merged subcopy (Stitch benefit lead + shadcn-CLI fact);
+   deploy card replaced by a "Registry en vivo" card with the same anatomy but
+   real content — header domain derived from the resolved registry URL,
+   version badge from `site.json` (1.0.0), stats 30 componentes / 8 bloques /
+   40 items, a functional dark-mode `Switch` (next-themes) and an OKLCH tokens
+   fact row. Pill/H1/CTAs/install command unchanged.
+3. **Pillars (§4)**: titles "Personalizable" (new SlidersHorizontal icon +
+   Stitch description, proof note kept) and "Accesible por defecto" (proof
+   note kept); Tokens and 8 Bloques pillars unchanged; section H2 becomes
+   "Diseñado para la velocidad y el control".
+4. **Section headers (§5)**: pillars + sandbox headers left-aligned;
+   sandbox H2/subcopy adopt Stitch wording. Sandbox component untouched.
+5. **Blocks showcase (§6)**: handcrafted `BlockPreview` mocks deleted; each
+   featured card (dashboard/crud/master-detail/settings — current set kept)
+   iframes the real embed route with theme propagation. Parent document keeps
+   exactly one `<h1>`.
+6. **Footer (§8)**: dynamic year; "Docs" renamed "Documentación" for navbar
+   consistency. Links unchanged (all real routes).
+7. **Registry URL from secret (user addition)**: precedence
+   `REGISTRY_URL` (server-only secret, read in RSC via
+   `getServerRegistryUrl()`) > `NEXT_PUBLIC_REGISTRY_URL` > default
+   `https://ui.acme.dev`. Home becomes a server wrapper passing
+   `registryBaseUrl` to the client landing component; `BlockShell` receives
+   the same prop from the docs layout; contract pages canonicalize against
+   the server-resolved URL. `.env.example` documents both variables.
+   When the secret is unset (local/Arena) the default applies — verified by
+   smoke with and without `REGISTRY_URL` set.
+
+Files: `app/page.tsx` (server wrapper), new `components/home/landing-page.tsx`,
+new `components/docs/docs-search.tsx`, `components/docs/top-nav.tsx`,
+`components/docs/block-shell.tsx`, `app/docs/[[...slug]]/layout.tsx` +
+`page.tsx` (canonicalize), `lib/config.ts`, `.env.example`, this audit.
+No registry/contracts changes → no changeset. Gates: types (docs + blocks),
+leakage strict, styles; dev smokes for `/` and `/docs/components`; CI verify
+as final authority (local build blocked by sandbox font fetch).

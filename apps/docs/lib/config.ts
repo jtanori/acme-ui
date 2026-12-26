@@ -10,10 +10,30 @@ export const SITE_CONFIG = {
   registryUrl: normalizeBaseUrl(configuredRegistryUrl || DEFAULT_REGISTRY_URL),
 };
 
-export function registryItemUrl(name: string): string {
-  return `${SITE_CONFIG.registryUrl}/r/${name}.json`;
+/**
+ * Server-side registry base URL. Precedence: `REGISTRY_URL` env secret
+ * (server-only, read in RSC/layouts) > `NEXT_PUBLIC_REGISTRY_URL` >
+ * `DEFAULT_REGISTRY_URL`. When no env var is set (local dev, CI, sandbox
+ * previews) the public default applies. Call only from server components
+ * and pass the result down to client components as a prop.
+ */
+export function getServerRegistryUrl(): string {
+  const secret =
+    (typeof process !== "undefined" ? process.env.REGISTRY_URL : undefined) ?? "";
+  const trimmed = secret.trim();
+  return trimmed ? normalizeBaseUrl(trimmed) : SITE_CONFIG.registryUrl;
 }
 
-export function canonicalizeRegistryUrls(text: string): string {
-  return text.replaceAll(DEFAULT_REGISTRY_URL, SITE_CONFIG.registryUrl);
+export function registryItemUrl(
+  name: string,
+  baseUrl: string = SITE_CONFIG.registryUrl
+): string {
+  return `${normalizeBaseUrl(baseUrl)}/r/${name}.json`;
+}
+
+export function canonicalizeRegistryUrls(
+  text: string,
+  baseUrl: string = SITE_CONFIG.registryUrl
+): string {
+  return text.replaceAll(DEFAULT_REGISTRY_URL, normalizeBaseUrl(baseUrl));
 }
