@@ -40,6 +40,9 @@ pnpm check:contrast
 step "docs drift check (consumer-zero / tokens / contracts)"
 node scripts/check-docs-drift.mjs
 
+step "counts derived from registry.json / SPEC.md (no remembered numbers)"
+node scripts/check-counts.mjs
+
 step "style audit (tokens / layout / markdown)"
 node scripts/audit-styles.mjs
 
