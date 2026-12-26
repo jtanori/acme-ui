@@ -12,6 +12,7 @@ import { InstallCommand } from "./install-command";
 import { BlockInstallCommand } from "./block-install-command";
 import { BlockDemo } from "./block-demo";
 import { ComponentSectionInfo } from "./component-section-info";
+import { ComponentSandbox } from "@/components/sandbox/component-sandbox";
 import { ComponentDemo } from "@/components/demos";
 import { getComponentApplicability } from "@/lib/component-applicability";
 
@@ -73,6 +74,7 @@ export function ComponentDetailTabs({
     <Tabs defaultValue="examples" className="mt-6">
       <TabsList className="w-full justify-start overflow-x-auto">
         <TabsTrigger value="examples">Ejemplos & Estados</TabsTrigger>
+        {isComponent && <TabsTrigger value="sandbox">Sandbox</TabsTrigger>}
         <TabsTrigger value="install">Instalación</TabsTrigger>
         <TabsTrigger value="api">API Props</TabsTrigger>
         <TabsTrigger value="a11y">A11y</TabsTrigger>
@@ -120,6 +122,10 @@ export function ComponentDetailTabs({
             <BlockDemo name={name} />
           </div>
         )}
+      </TabsContent>
+
+      <TabsContent value="sandbox" className="mt-6">
+        {isComponent && <ComponentSandbox component={name} />}
       </TabsContent>
 
       <TabsContent value="install" className="mt-6">

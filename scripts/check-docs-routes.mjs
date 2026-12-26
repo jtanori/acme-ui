@@ -150,6 +150,12 @@ try {
     normalizedLandingHtml.includes(`v${siteData.version}`) &&
       !normalizedLandingHtml.includes("30 UI · 8 Bloques")
   );
+  check(
+    "GET / shows shared interactive sandbox selector",
+    normalizedLandingHtml.includes('id="sandbox-component"') &&
+      normalizedLandingHtml.includes('aria-label="Seleccionar componente"') &&
+      normalizedLandingHtml.includes("Controlador de Estado")
+  );
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
   check(
@@ -180,6 +186,7 @@ try {
       componentDetailHtml.includes("Ejemplos &amp; Estados") &&
       componentDetailHtml.includes("API Props") &&
       componentDetailHtml.includes("A11y") &&
+      componentDetailHtml.includes("Sandbox") &&
       !componentDetailHtml.includes('aria-label="breadcrumb"') &&
       componentDetailHtml.includes("<h1") &&
       componentDetailHtml.includes(">Button</h1>") &&

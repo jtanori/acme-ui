@@ -13,21 +13,15 @@ import {
   Layers,
   LayoutGrid,
   Package,
-  RefreshCw,
   Server,
   ShieldCheck,
-  Sliders,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ComponentSandbox } from "@/components/sandbox/component-sandbox";
 import { registryItemUrl } from "@/lib/config";
 import siteData from "@/lib/generated/site.json";
-
-type SandboxVariant = "default" | "secondary" | "destructive" | "outline";
-type SandboxSize = "sm" | "default" | "lg";
 
 const PILLARS = [
   {
@@ -199,21 +193,8 @@ function BlockPreview({ name }: { name: string }) {
 
 export default function LandingPage() {
   const [copied, setCopied] = React.useState(false);
-  const [sandboxVariant, setSandboxVariant] = React.useState<SandboxVariant>("default");
-  const [sandboxSize, setSandboxSize] = React.useState<SandboxSize>("default");
-  const [sandboxLoading, setSandboxLoading] = React.useState(false);
-  const [sandboxDisabled, setSandboxDisabled] = React.useState(false);
 
   const installCommand = `npx shadcn@latest add ${registryItemUrl("button")}`;
-  const sandboxProps = [
-    `variant="${sandboxVariant}"`,
-    `size="${sandboxSize}"`,
-    sandboxLoading ? "loading" : null,
-    sandboxDisabled ? "disabled" : null,
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const codeSnippet = `<Button ${sandboxProps}>${sandboxLoading ? "Guardando…" : "Guardar cambios"}</Button>`;
 
   const copyCommand = async () => {
     if (typeof navigator === "undefined" || !navigator.clipboard) {
@@ -448,98 +429,8 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto rounded-xl border border-border bg-card shadow-sm overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-border bg-muted/30">
-              <div className="flex items-center gap-2">
-                <Sliders className="size-4 text-primary" />
-                <span className="text-xs font-semibold text-foreground font-mono">Controlador de Estado</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-4 text-xs">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <span className="text-muted-foreground">Cargando:</span>
-                  <Switch checked={sandboxLoading} onCheckedChange={setSandboxLoading} aria-label="Estado cargando" />
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <span className="text-muted-foreground">Deshabilitado:</span>
-                  <Switch checked={sandboxDisabled} onCheckedChange={setSandboxDisabled} aria-label="Estado deshabilitado" />
-                </label>
-              </div>
-            </div>
-
-            <Tabs defaultValue="preview">
-              <div className="px-4 py-2 border-b border-border flex items-center justify-between gap-3">
-                <TabsList>
-                  <TabsTrigger value="preview">Vista previa</TabsTrigger>
-                  <TabsTrigger value="code">Código</TabsTrigger>
-                </TabsList>
-                <span className="text-xs text-muted-foreground font-mono flex items-center gap-2">
-                  <RefreshCw className="size-4" />
-                  {sandboxLoading ? "pending" : sandboxDisabled ? "disabled" : "ready"}
-                </span>
-              </div>
-              <div className="p-8 sm:p-12 flex flex-col items-center justify-center min-h-56 bg-background/50">
-                <TabsContent value="preview" className="w-full flex justify-center">
-                  <Button
-                    variant={sandboxVariant}
-                    size={sandboxSize}
-                    loading={sandboxLoading}
-                    disabled={sandboxDisabled || sandboxLoading}
-                    className="transition-all"
-                  >
-                    {sandboxLoading ? "Guardando…" : "Guardar cambios"}
-                  </Button>
-                </TabsContent>
-                <TabsContent value="code" className="w-full max-w-xl">
-                  <pre className="rounded-md border border-border bg-muted/50 p-4 font-mono text-xs text-foreground overflow-x-auto">
-                    {codeSnippet}
-                  </pre>
-                </TabsContent>
-              </div>
-
-              <div className="p-4 border-t border-border bg-muted/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="flex items-center gap-2">
-                  <span className="text-muted-foreground font-medium w-16">Variante:</span>
-                  <div className="flex gap-2 flex-wrap">
-                    {(["default", "secondary", "destructive", "outline"] as const).map((variant) => (
-                      <button
-                        key={variant}
-                        type="button"
-                        onClick={() => setSandboxVariant(variant)}
-                        aria-pressed={sandboxVariant === variant}
-                        className={`px-3 py-1 rounded-sm border text-xs capitalize transition-colors ${
-                          sandboxVariant === variant
-                            ? "border-primary bg-primary/10 text-primary font-medium"
-                            : "border-border text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {variant}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-muted-foreground font-medium w-16">Tamaño:</span>
-                  <div className="flex gap-2">
-                    {(["sm", "default", "lg"] as const).map((size) => (
-                      <button
-                        key={size}
-                        type="button"
-                        onClick={() => setSandboxSize(size)}
-                        aria-pressed={sandboxSize === size}
-                        className={`px-3 py-1 rounded-sm border text-xs capitalize transition-colors ${
-                          sandboxSize === size
-                            ? "border-primary bg-primary/10 text-primary font-medium"
-                            : "border-border text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {size}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Tabs>
+          <div className="max-w-4xl mx-auto">
+            <ComponentSandbox selectable />
           </div>
         </div>
       </section>
