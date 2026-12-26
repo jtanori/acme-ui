@@ -5,5 +5,5 @@
 - **A11y:** Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).
 - **Checklist:**
   - [ ] Pill activo se distingue en ambos temas.
-  - [ ] `focus-visible` funciona con teclado.
+  - [ ] `focus-visible` funciona con teclado (anillo crisp `ring-2` + `ring-offset-2`, no halo).
   - [ ] Iconos en triggers fijados a `size-4`.

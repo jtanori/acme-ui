@@ -223,8 +223,8 @@
     "anatomy": "`data-slot=\"button\"`, `data-loading` cuando `loading=true`.",
     "structure": "",
     "rules": "`size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).",
-    "states": "**Estados & A11y:** `hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
-    "a11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+    "states": "**Estados & A11y:** `hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+    "a11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
     "checklist": [
       "Matriz 6×4 renderiza.",
       "`asChild` con `<a>` funciona.",
@@ -234,7 +234,7 @@
     "slots": [
       "button"
     ],
-    "raw": "# Contrato: button\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/button.tsx` · **Deps:** `@radix-ui/react-slot`, `class-variance-authority` · **RegDeps:** `utils`, `spinner`\n- **API:** `Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n  - `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n  - `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)\n- **Anatomía:** `data-slot=\"button\"`, `data-loading` cuando `loading=true`.\n- **Estados & A11y:** `hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).\n- **Reglas:** `size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).\n- **Checklist:**\n  - [ ] Matriz 6×4 renderiza.\n  - [ ] `asChild` con `<a>` funciona.\n  - [ ] `loading` bloquea clicks y anuncia `aria-busy`.\n  - [ ] `className` gana (R7).\n",
+    "raw": "# Contrato: button\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/button.tsx` · **Deps:** `@radix-ui/react-slot`, `class-variance-authority` · **RegDeps:** `utils`, `spinner`\n- **API:** `Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n  - `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n  - `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)\n- **Anatomía:** `data-slot=\"button\"`, `data-loading` cuando `loading=true`.\n- **Estados & A11y:** `hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).\n- **Reglas:** `size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).\n- **Checklist:**\n  - [ ] Matriz 6×4 renderiza.\n  - [ ] `asChild` con `<a>` funciona.\n  - [ ] `loading` bloquea clicks y anuncia `aria-busy`.\n  - [ ] `className` gana (R7).\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/button.tsx`",
@@ -242,7 +242,7 @@
       "RegDeps": "`utils`, `spinner`",
       "API": "`Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n- `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n- `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)",
       "Anatomía": "`data-slot=\"button\"`, `data-loading` cuando `loading=true`.",
-      "Estados & A11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+      "Estados & A11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
       "Reglas": "`size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).",
       "Checklist": "- [ ] Matriz 6×4 renderiza.\n- [ ] `asChild` con `<a>` funciona.\n- [ ] `loading` bloquea clicks y anuncia `aria-busy`.\n- [ ] `className` gana (R7)."
     }
@@ -260,7 +260,7 @@
       "utils"
     ],
     "surface": "**Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).",
-    "api": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-[3px]`).",
+    "api": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`).",
     "anatomy": "`data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.",
     "structure": "",
     "rules": "",
@@ -274,14 +274,14 @@
     "slots": [
       "card"
     ],
-    "raw": "# Contrato: card\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/card.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).\n- **API:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n  - `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-[3px]`).\n- **Anatomía:** `data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.\n- **Checklist:**\n  - [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).\n  - [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.\n  - [ ] Radio exterior `rounded-xl` > contenido `rounded-md`.\n",
+    "raw": "# Contrato: card\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/card.tsx` · **Deps:** `class-variance-authority` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).\n- **API:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n  - `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`).\n- **Anatomía:** `data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.\n- **Checklist:**\n  - [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).\n  - [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.\n  - [ ] Radio exterior `rounded-xl` > contenido `rounded-md`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/card.tsx`",
       "Deps": "`class-variance-authority`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 1** (`rounded-xl border bg-card text-card-foreground shadow-sm`).",
-      "API": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-[3px]`).",
+      "API": "`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` (R12).\n- `variant`: `default` | `interactive` (hover: `border-primary/50 shadow-md`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`).",
       "Anatomía": "`data-slot=\"card\"`, `card-header` (grid con `has-data-[slot=card-action]:grid-cols-[1fr_auto]`), `card-title`, `card-description`, `card-action`, `card-content`, `card-footer`.",
       "Checklist": "- [ ] En dark se separa del canvas por luminosidad + borde alpha (R14).\n- [ ] `CardAction` se alinea arriba-derecha sin posicionamiento absoluto.\n- [ ] Radio exterior `rounded-xl` > contenido `rounded-md`."
     }
@@ -304,8 +304,8 @@
     "anatomy": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
     "structure": "",
     "rules": "",
-    "states": "**Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
-    "a11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
+    "states": "**Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
+    "a11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
     "checklist": [
       "Soporta `indeterminate` (vital para selección en lote de CRUD).",
       "`aria-invalid` funciona.",
@@ -315,7 +315,7 @@
       "checkbox",
       "checkbox-indicator"
     ],
-    "raw": "# Contrato: checkbox\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/checkbox.tsx` · **Deps:** `@radix-ui/react-checkbox`, `lucide-react` · **RegDeps:** `utils`\n- **API:** `Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.\n- **Anatomía:** `data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).\n- **Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.\n- **Checklist:**\n  - [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n  - [ ] `aria-invalid` funciona.\n  - [ ] `Space` alterna con foco visible.\n",
+    "raw": "# Contrato: checkbox\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/checkbox.tsx` · **Deps:** `@radix-ui/react-checkbox`, `lucide-react` · **RegDeps:** `utils`\n- **API:** `Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.\n- **Anatomía:** `data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).\n- **Estados & A11y:** `data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.\n- **Checklist:**\n  - [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n  - [ ] `aria-invalid` funciona.\n  - [ ] `Space` alterna con foco visible.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/checkbox.tsx`",
@@ -323,7 +323,7 @@
       "RegDeps": "`utils`",
       "API": "`Checkbox` (`React.ComponentProps<typeof CheckboxPrimitive.Root>`, `forwardRef`). Soporta `checked`: `boolean | \"indeterminate\"`.",
       "Anatomía": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
-      "Estados & A11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-[3px] focus-visible:ring-ring/50`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
+      "Estados & A11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
       "Checklist": "- [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n- [ ] `aria-invalid` funciona.\n- [ ] `Space` alterna con foco visible."
     }
   },
@@ -514,7 +514,7 @@
     ],
     "surface": "**Nivel 2** (`z-(--z-popover) min-w-40 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md`).",
     "api": "`DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem` (`variant?: \"default\" | \"destructive\"`, `inset?: boolean`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`.",
-    "anatomy": "`data-slot=\"dropdown-menu-*\"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.",
+    "anatomy": "`data-slot=\"dropdown-menu-*\"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`; en items marcados (`data-[state=checked]`) el icono indicador (`Check`/`Circle`) usa `text-primary`. Los items no llevan anillo de foco: el roving focus se indica con el realce `bg-accent`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.",
     "structure": "",
     "rules": "",
     "states": "Navegación completa con flechas, typeahead, submenús con flecha derecha/izquierda.",
@@ -527,7 +527,7 @@
     "slots": [
       "dropdown-menu-*"
     ],
-    "raw": "# Contrato: dropdown-menu\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/dropdown-menu.tsx` · **Deps:** `@radix-ui/react-dropdown-menu`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 2** (`z-(--z-popover) min-w-40 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md`).\n- **API:** `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem` (`variant?: \"default\" | \"destructive\"`, `inset?: boolean`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`.\n- **Anatomía:** `data-slot=\"dropdown-menu-*\"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.\n- **A11y:** Navegación completa con flechas, typeahead, submenús con flecha derecha/izquierda.\n- **Checklist:**\n  - [ ] Variante `destructive` legible en ambos temas.\n  - [ ] Flota sobre `Dialog` (z-60).\n  - [ ] `disabled` en item no es enfocable ni clicable.\n",
+    "raw": "# Contrato: dropdown-menu\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/dropdown-menu.tsx` · **Deps:** `@radix-ui/react-dropdown-menu`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 2** (`z-(--z-popover) min-w-40 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md`).\n- **API:** `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem` (`variant?: \"default\" | \"destructive\"`, `inset?: boolean`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`.\n- **Anatomía:** `data-slot=\"dropdown-menu-*\"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`; en items marcados (`data-[state=checked]`) el icono indicador (`Check`/`Circle`) usa `text-primary`. Los items no llevan anillo de foco: el roving focus se indica con el realce `bg-accent`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.\n- **A11y:** Navegación completa con flechas, typeahead, submenús con flecha derecha/izquierda.\n- **Checklist:**\n  - [ ] Variante `destructive` legible en ambos temas.\n  - [ ] Flota sobre `Dialog` (z-60).\n  - [ ] `disabled` en item no es enfocable ni clicable.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/dropdown-menu.tsx`",
@@ -535,7 +535,7 @@
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 2** (`z-(--z-popover) min-w-40 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md`).",
       "API": "`DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem` (`variant?: \"default\" | \"destructive\"`, `inset?: boolean`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`.",
-      "Anatomía": "`data-slot=\"dropdown-menu-*\"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.",
+      "Anatomía": "`data-slot=\"dropdown-menu-*\"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`; en items marcados (`data-[state=checked]`) el icono indicador (`Check`/`Circle`) usa `text-primary`. Los items no llevan anillo de foco: el roving focus se indica con el realce `bg-accent`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.",
       "A11y": "Navegación completa con flechas, typeahead, submenús con flecha derecha/izquierda.",
       "Checklist": "- [ ] Variante `destructive` legible en ambos temas.\n- [ ] Flota sobre `Dialog` (z-60).\n- [ ] `disabled` en item no es enfocable ni clicable."
     }
@@ -1314,8 +1314,8 @@
     "anatomy": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).",
     "structure": "",
     "rules": "",
-    "states": "**Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
-    "a11y": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
+    "states": "**Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
+    "a11y": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
     "checklist": [
       "Contraste claro entre thumb y track en light y dark.",
       "Animación suave y respetuosa con `prefers-reduced-motion`."
@@ -1324,7 +1324,7 @@
       "switch",
       "switch-thumb"
     ],
-    "raw": "# Contrato: switch\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/switch.tsx` · **Deps:** `@radix-ui/react-switch` · **RegDeps:** `utils`\n- **API:** `Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).\n- **Anatomía:** `data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).\n- **Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.\n- **Checklist:**\n  - [ ] Contraste claro entre thumb y track en light y dark.\n  - [ ] Animación suave y respetuosa con `prefers-reduced-motion`.\n",
+    "raw": "# Contrato: switch\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/switch.tsx` · **Deps:** `@radix-ui/react-switch` · **RegDeps:** `utils`\n- **API:** `Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).\n- **Anatomía:** `data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).\n- **Estados & A11y:** `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.\n- **Checklist:**\n  - [ ] Contraste claro entre thumb y track en light y dark.\n  - [ ] Animación suave y respetuosa con `prefers-reduced-motion`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/switch.tsx`",
@@ -1332,7 +1332,7 @@
       "RegDeps": "`utils`",
       "API": "`Switch` (`React.ComponentProps<typeof SwitchPrimitive.Root>`, `forwardRef`).",
       "Anatomía": "`data-slot=\"switch\"` (`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent px-0.5 shadow-sm transition-colors` (inset simétrico de 2px del thumb)) > `data-slot=\"switch-thumb\"` (`size-4 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0` (travel 14px = inset simétrico de 2px junto al `px-0.5` del track y el borde de 1px)).",
-      "Estados & A11y": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-[3px]`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
+      "Estados & A11y": "`data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`, `disabled:opacity-50`. `role=\"switch\"` + `aria-checked` por Radix. Teclado: `Space`/`Enter`.",
       "Checklist": "- [ ] Contraste claro entre thumb y track en light y dark.\n- [ ] Animación suave y respetuosa con `prefers-reduced-motion`."
     }
   },
@@ -1394,13 +1394,13 @@
     "a11y": "Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).",
     "checklist": [
       "Pill activo se distingue en ambos temas.",
-      "`focus-visible` funciona con teclado.",
+      "`focus-visible` funciona con teclado (anillo crisp `ring-2` + `ring-offset-2`, no halo).",
       "Iconos en triggers fijados a `size-4`."
     ],
     "slots": [
       "tabs-list"
     ],
-    "raw": "# Contrato: tabs\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tabs.tsx` · **Deps:** `@radix-ui/react-tabs` · **RegDeps:** `utils`\n- **API:** `Tabs`, `TabsList` (`variant: \"segmented\" | \"underline\"`, default `segmented`; expone `tabsListVariants` R12), `TabsTrigger`, `TabsContent`. `data-variant` en la lista activa los overrides `group-data-[variant=underline]:*` del trigger (texto primario + barra inferior de 2px en activo, sin fondo ni sombra).\n- **Anatomía:** `data-slot=\"tabs-list\"` segmentada (`h-9 rounded-lg bg-muted p-1`) o subrayada (`h-10 items-end gap-2 border-b border-border bg-transparent p-0`; el consumidor añade `w-full` si la baseline debe abarcar el contenedor) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`; en underline: `text-primary` + `border-primary` 2px abajo) + `tabs-content`. Contadores dentro del trigger: componer con `Badge` (p. ej. `defaultSoft`).\n- **A11y:** Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).\n- **Checklist:**\n  - [ ] Pill activo se distingue en ambos temas.\n  - [ ] `focus-visible` funciona con teclado.\n  - [ ] Iconos en triggers fijados a `size-4`.\n",
+    "raw": "# Contrato: tabs\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/tabs.tsx` · **Deps:** `@radix-ui/react-tabs` · **RegDeps:** `utils`\n- **API:** `Tabs`, `TabsList` (`variant: \"segmented\" | \"underline\"`, default `segmented`; expone `tabsListVariants` R12), `TabsTrigger`, `TabsContent`. `data-variant` en la lista activa los overrides `group-data-[variant=underline]:*` del trigger (texto primario + barra inferior de 2px en activo, sin fondo ni sombra).\n- **Anatomía:** `data-slot=\"tabs-list\"` segmentada (`h-9 rounded-lg bg-muted p-1`) o subrayada (`h-10 items-end gap-2 border-b border-border bg-transparent p-0`; el consumidor añade `w-full` si la baseline debe abarcar el contenedor) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`; en underline: `text-primary` + `border-primary` 2px abajo) + `tabs-content`. Contadores dentro del trigger: componer con `Badge` (p. ej. `defaultSoft`).\n- **A11y:** Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).\n- **Checklist:**\n  - [ ] Pill activo se distingue en ambos temas.\n  - [ ] `focus-visible` funciona con teclado (anillo crisp `ring-2` + `ring-offset-2`, no halo).\n  - [ ] Iconos en triggers fijados a `size-4`.\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/tabs.tsx`",
@@ -1409,7 +1409,7 @@
       "API": "`Tabs`, `TabsList` (`variant: \"segmented\" | \"underline\"`, default `segmented`; expone `tabsListVariants` R12), `TabsTrigger`, `TabsContent`. `data-variant` en la lista activa los overrides `group-data-[variant=underline]:*` del trigger (texto primario + barra inferior de 2px en activo, sin fondo ni sombra).",
       "Anatomía": "`data-slot=\"tabs-list\"` segmentada (`h-9 rounded-lg bg-muted p-1`) o subrayada (`h-10 items-end gap-2 border-b border-border bg-transparent p-0`; el consumidor añade `w-full` si la baseline debe abarcar el contenedor) > `tabs-trigger` (`data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm`; en underline: `text-primary` + `border-primary` 2px abajo) + `tabs-content`. Contadores dentro del trigger: componer con `Badge` (p. ej. `defaultSoft`).",
       "A11y": "Flechas izquierda/derecha navegan tabs, `Home`/`End` van a extremos. Estado activo sincronizable con URL (R26).",
-      "Checklist": "- [ ] Pill activo se distingue en ambos temas.\n- [ ] `focus-visible` funciona con teclado.\n- [ ] Iconos en triggers fijados a `size-4`."
+      "Checklist": "- [ ] Pill activo se distingue en ambos temas.\n- [ ] `focus-visible` funciona con teclado (anillo crisp `ring-2` + `ring-offset-2`, no halo).\n- [ ] Iconos en triggers fijados a `size-4`."
     }
   },
   "textarea": {
