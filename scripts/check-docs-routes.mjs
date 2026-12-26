@@ -144,10 +144,11 @@ try {
     readFileSync(path.resolve("apps/docs/lib/generated/site.json"), "utf8")
   );
   const landingHtml = await (await fetch(`${base}/`)).text();
+  const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
   check(
     "GET / shows version without counters chip",
-    landingHtml.includes(`v${siteData.version}`) &&
-      !landingHtml.includes("30 UI · 8 Bloques")
+    normalizedLandingHtml.includes(`v${siteData.version}`) &&
+      !normalizedLandingHtml.includes("30 UI · 8 Bloques")
   );
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
