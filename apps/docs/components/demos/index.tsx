@@ -7,6 +7,8 @@ import {
   ArrowRight,
   Bell,
   Check,
+  ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Copy,
   Download,
@@ -96,6 +98,23 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import {
   Empty,
   EmptyContent,
@@ -965,6 +984,118 @@ function SidebarDemo() {
   );
 }
 
+function AccordionDemo() {
+  return (
+    <Accordion type="single" collapsible defaultValue="envio" className="w-full max-w-md">
+      <AccordionItem value="envio">
+        <AccordionTrigger>¿Cuándo llega mi pedido?</AccordionTrigger>
+        <AccordionContent>
+          Los pedidos nacionales salen en 24 h y llegan en 2 a 4 días hábiles. Recibes el número de
+          guía por correo en cuanto se factura.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="devolucion">
+        <AccordionTrigger>¿Puedo devolver un artículo?</AccordionTrigger>
+        <AccordionContent>
+          Tienes 30 días desde la entrega. La devolución es gratuita si el paquete conserva su
+          embalaje original.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="factura">
+        <AccordionTrigger>¿Cómo descargo mi factura?</AccordionTrigger>
+        <AccordionContent>
+          Entra en Facturación → Facturas y descarga el PDF del mes. También la enviamos al correo
+          de la cuenta.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
+function CollapsibleDemo() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="w-full max-w-md rounded-lg border border-border bg-card p-4">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <div className="flex items-center justify-between gap-4">
+          <div className="grid gap-1">
+            <span className="text-sm font-medium">Equipo de diseño</span>
+            <span className="text-xs text-muted-foreground">6 miembros · 2 invitaciones pendientes</span>
+          </div>
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" size="sm">
+              {open ? "Ocultar" : "Ver miembros"}
+              <ChevronDown
+                aria-hidden="true"
+                className={open ? "size-4 rotate-180 transition-transform" : "size-4 transition-transform"}
+              />
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+        <CollapsibleContent>
+          <ul className="mt-3 grid gap-1 border-t border-border pt-3 text-sm text-muted-foreground">
+            <li>Ana Ruiz · Lead</li>
+            <li>Bruno Silva · Producto</li>
+            <li>Carla Méndez · Investigación</li>
+          </ul>
+        </CollapsibleContent>
+      </Collapsible>
+    </div>
+  );
+}
+
+function RadioGroupDemo() {
+  return (
+    <RadioGroup defaultValue="mensual" className="w-full max-w-sm">
+      {[
+        { value: "mensual", label: "Mensual", hint: "Facturación cada mes, cancela cuando quieras." },
+        { value: "anual", label: "Anual", hint: "Dos meses gratis frente al plan mensual." },
+        { value: "empresa", label: "Empresa", hint: "Contrato anual con factura y soporte dedicado." },
+      ].map((plan) => (
+        <div key={plan.value} className="flex items-start gap-3 rounded-md border border-border p-3">
+          <RadioGroupItem id={`plan-${plan.value}`} value={plan.value} className="mt-0.5" />
+          <div className="grid gap-0.5">
+            <Label htmlFor={`plan-${plan.value}`}>{plan.label}</Label>
+            <span className="text-xs text-muted-foreground">{plan.hint}</span>
+          </div>
+        </div>
+      ))}
+    </RadioGroup>
+  );
+}
+
+function PaginationDemo() {
+  return (
+    <Pagination className="w-full">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="#pagina-anterior" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagina-1">1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagina-2" isActive>
+            2
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagina-3">3</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagina-12">12</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="#pagina-siguiente" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  );
+}
+
 const DEMOS: Record<string, React.ComponentType> = {
   spinner: SpinnerDemo,
   button: ButtonDemo,
@@ -997,6 +1128,10 @@ const DEMOS: Record<string, React.ComponentType> = {
   breadcrumb: BreadcrumbDemo,
   page: PageDemo,
   sidebar: SidebarDemo,
+  accordion: AccordionDemo,
+  collapsible: CollapsibleDemo,
+  "radio-group": RadioGroupDemo,
+  pagination: PaginationDemo,
 };
 
 export function ComponentDemo({ name }: { name: string }) {

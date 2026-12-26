@@ -1,0 +1,40 @@
+---
+title: Pagination
+description: Navegación de páginas con aria-current y buttonVariants; los enlaces son enlaces reales.
+---
+
+# Pagination
+
+Navegación de páginas con aria-current y buttonVariants; los enlaces son enlaces reales.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/pagination
+```
+
+## Superficie
+
+**Nivel 0** (navegación inline). Los enlaces reutilizan `buttonVariants` (`ghost` por defecto, `outline` en la página activa) en vez de inventar una tipografía o un padding propios.
+
+## API
+
+`Pagination` (`label`, por defecto `"Paginación"`), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.
+
+## Anatomía
+
+`<nav role="navigation" aria-label data-slot="pagination">` > `data-slot="pagination-content"` (`<ul>`) > `data-slot="pagination-item"` (`<li>`) > `data-slot="pagination-link"` (`<a>`); `data-slot="pagination-ellipsis"`.
+
+## Estados & A11y
+
+La página activa lleva `aria-current="page"` y `data-active="true"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.
+
+## Reglas
+
+R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).
+
+## Checklist
+
+- [ ] El `aria-label` del `<nav>` distingue varias paginaciones en la misma página.
+- [ ] La página activa es visible por más de un canal (`aria-current` + `outline`).
+- [ ] En móvil solo se muestran las páginas cercanas; `Previous`/`Next` conservan su nombre accesible sin texto visible.

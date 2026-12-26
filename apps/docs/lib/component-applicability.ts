@@ -29,7 +29,11 @@ export type ComponentName =
   | "tabs"
   | "page"
   | "sidebar"
-  | "sonner";
+  | "sonner"
+  | "accordion"
+  | "collapsible"
+  | "pagination"
+  | "radio-group";
 
 export interface ComponentApplicability {
   hasVariants: boolean;
@@ -297,6 +301,45 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     statesInfo:
       'Table no tiene variantes/estados propios; las filas usan data-state="selected" y el estado vacío se compone con DataState/Empty.',
   },
+  accordion: {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: true,
+    statesInfo:
+      "Cerrado, abierto, deshabilitado y apertura múltiple (`type=\"multiple\"`). El estado vive en `data-state` y el chevron rota con `group-data-[state=open]`.",
+  },
+  collapsible: {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: true,
+    statesInfo:
+      "Cerrado y abierto, controlado o no controlado. El trigger no impone decoración: el consumidor decide el affordance y el contenido cerrado sale del árbol de accesibilidad.",
+  },
+  pagination: {
+    hasVariants: false,
+    hasSizes: true,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    variantsAndSizesInfo:
+      "Los enlaces reutilizan `buttonVariants`: `size` acepta `default`, `sm`, `lg` e `icon`. La página activa cambia a `variant=\"outline\"` vía `isActive`, no define un estilo paralelo.",
+    statesInfo:
+      "Página activa (`aria-current=\"page\"`), anterior/siguiente deshabilitados vía `aria-disabled`/falta de `href` en el consumidor, y elipsis decorativa cuando hay muchas páginas.",
+  },
+  "radio-group": {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: true,
+    statesInfo:
+      "Sin marcar, marcado, deshabilitado y `aria-invalid`, con el mismo par de tokens que `checkbox`.",
+  },
+
   tabs: {
     hasVariants: true,
     hasSizes: false,

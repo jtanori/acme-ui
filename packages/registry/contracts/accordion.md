@@ -1,0 +1,12 @@
+# Contrato: accordion
+- **Tipo:** `registry:ui` · **Archivo:** `components/ui/accordion.tsx` · **Deps:** `@radix-ui/react-accordion`, `lucide-react` · **RegDeps:** `utils`
+- **Superficie:** **Nivel 0** (inline, sin elevación): separadores `border-b border-border` entre ítems, sin contenedor propio — la tarjeta la pone el consumidor si la quiere.
+- **API:** `Accordion` (= `Root`, props de Radix: `type` obligatorio, `collapsible`, `defaultValue`/`value`, `onValueChange`), `AccordionItem` (`value`), `AccordionTrigger`, `AccordionContent`.
+- **Anatomía:** `data-slot="accordion-item"` > `data-slot="accordion-header"` (`<h3>` de Radix) > `data-slot="accordion-trigger"`; `data-slot="accordion-content"` > `data-slot="accordion-content-inner"` (el padding vive aquí para que la animación de altura mida contenido real).
+- **Estados & A11y:** Radix expone `aria-expanded` y `aria-controls` en el trigger y `role="region" aria-labelledby` en el contenido: no se añade ARIA a mano. El chevron es decorativo (`aria-hidden`), lo renderiza el componente (R10) y rota por `group-data-[state=open]`. Apertura/cierre animados por `data-state` con `--animate-accordion-down/up` (R16) y `motion-reduce:animate-none`. Foco visible con la receta del sistema (`ring-2 ring-ring ring-offset-2`).
+- **Reglas:** R1 (header semántico, trigger `<button>`), R9 (estado por `data-state`), R10 (icono en el componente), R11 (`data-slot` estable), R16 (animación por atributo).
+- **Checklist:**
+  - [ ] `Accordion` exige `type="single" | "multiple"`; sin él Radix lanza en desarrollo.
+  - [ ] El trigger ocupa todo el ancho (`flex-1`) y responde a `Enter`/`Space` y a flechas (Radix).
+  - [ ] Al cerrarse, el foco permanece en el trigger.
+  - [ ] Con `motion-reduce` no hay animación de altura.

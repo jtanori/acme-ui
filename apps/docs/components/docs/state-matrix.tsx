@@ -10,6 +10,10 @@ import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
 function Cell({ label, children }: { label: string; children: React.ReactNode }) {
@@ -111,6 +115,117 @@ export function StateMatrix({ component }: { component: string }) {
           <InputGroup>
             <InputGroupInput disabled placeholder="Deshabilitado" aria-label="Campo deshabilitado" />
           </InputGroup>
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "accordion") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-2">
+        <Cell label="open">
+          <Accordion type="single" collapsible defaultValue="a" className="w-full">
+            <AccordionItem value="a">
+              <AccordionTrigger>Sección abierta</AccordionTrigger>
+              <AccordionContent>El contenido se anuncia y el chevron rota 180°.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Cell>
+        <Cell label="closed">
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="a">
+              <AccordionTrigger>Sección cerrada</AccordionTrigger>
+              <AccordionContent>Oculto para lectores de pantalla.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Cell>
+        <Cell label="disabled">
+          <Accordion type="single" collapsible disabled className="w-full">
+            <AccordionItem value="a">
+              <AccordionTrigger>Sección deshabilitada</AccordionTrigger>
+              <AccordionContent>No se puede abrir.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Cell>
+        <Cell label="multiple">
+          <Accordion type="multiple" defaultValue={["a", "b"]} className="w-full">
+            <AccordionItem value="a">
+              <AccordionTrigger>Primera</AccordionTrigger>
+              <AccordionContent>Varias secciones pueden estar abiertas.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="b">
+              <AccordionTrigger>Segunda</AccordionTrigger>
+              <AccordionContent>Sin cerrar la anterior.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "collapsible") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-2">
+        <Cell label="open">
+          <Collapsible defaultOpen>
+            <CollapsibleTrigger className="text-sm font-medium underline underline-offset-4">
+              Ocultar detalle
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pt-2 text-sm text-muted-foreground">
+              El panel está en el árbol de accesibilidad.
+            </CollapsibleContent>
+          </Collapsible>
+        </Cell>
+        <Cell label="closed">
+          <Collapsible>
+            <CollapsibleTrigger className="text-sm font-medium underline underline-offset-4">
+              Ver detalle
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pt-2 text-sm text-muted-foreground">
+              Contenido oculto hasta abrir.
+            </CollapsibleContent>
+          </Collapsible>
+        </Cell>
+        <Cell label="disabled">
+          <Collapsible disabled>
+            <CollapsibleTrigger className="text-sm font-medium opacity-50">Deshabilitado</CollapsibleTrigger>
+            <CollapsibleContent className="pt-2 text-sm">No se expande.</CollapsibleContent>
+          </Collapsible>
+        </Cell>
+      </div>
+    );
+  }
+
+  if (component === "radio-group") {
+    return (
+      <div className="my-4 grid gap-3 sm:grid-cols-2">
+        <Cell label="checked">
+          <RadioGroup defaultValue="a" aria-label="Plan seleccionado">
+            <div className="flex items-center gap-2">
+              <RadioGroupItem id="estado-radio-a" value="a" />
+              <Label htmlFor="estado-radio-a">Seleccionado</Label>
+            </div>
+            <div className="flex items-center gap-2">
+              <RadioGroupItem id="estado-radio-b" value="b" />
+              <Label htmlFor="estado-radio-b">Sin seleccionar</Label>
+            </div>
+          </RadioGroup>
+        </Cell>
+        <Cell label="disabled">
+          <RadioGroup defaultValue="a" disabled aria-label="Plan deshabilitado">
+            <div className="flex items-center gap-2">
+              <RadioGroupItem id="estado-radio-c" value="a" />
+              <Label htmlFor="estado-radio-c">Deshabilitado</Label>
+            </div>
+          </RadioGroup>
+        </Cell>
+        <Cell label="aria-invalid">
+          <RadioGroup defaultValue="a" aria-invalid="true" aria-label="Plan inválido">
+            <div className="flex items-center gap-2">
+              <RadioGroupItem id="estado-radio-d" value="a" aria-invalid="true" />
+              <Label htmlFor="estado-radio-d">Con error</Label>
+            </div>
+          </RadioGroup>
         </Cell>
       </div>
     );

@@ -1,4 +1,51 @@
 {
+  "accordion": {
+    "name": "accordion",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@radix-ui/react-accordion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "surface": "**Nivel 0** (inline, sin elevación): separadores `border-b border-border` entre ítems, sin contenedor propio — la tarjeta la pone el consumidor si la quiere.",
+    "api": "`Accordion` (= `Root`, props de Radix: `type` obligatorio, `collapsible`, `defaultValue`/`value`, `onValueChange`), `AccordionItem` (`value`), `AccordionTrigger`, `AccordionContent`.",
+    "anatomy": "`data-slot=\"accordion-item\"` > `data-slot=\"accordion-header\"` (`<h3>` de Radix) > `data-slot=\"accordion-trigger\"`; `data-slot=\"accordion-content\"` > `data-slot=\"accordion-content-inner\"` (el padding vive aquí para que la animación de altura mida contenido real).",
+    "structure": "",
+    "rules": "R1 (header semántico, trigger `<button>`), R9 (estado por `data-state`), R10 (icono en el componente), R11 (`data-slot` estable), R16 (animación por atributo).",
+    "states": "**Estados & A11y:** Radix expone `aria-expanded` y `aria-controls` en el trigger y `role=\"region\" aria-labelledby` en el contenido: no se añade ARIA a mano. El chevron es decorativo (`aria-hidden`), lo renderiza el componente (R10) y rota por `group-data-[state=open]`. Apertura/cierre animados por `data-state` con `--animate-accordion-down/up` (R16) y `motion-reduce:animate-none`. Foco visible con la receta del sistema (`ring-2 ring-ring ring-offset-2`).",
+    "a11y": "Radix expone `aria-expanded` y `aria-controls` en el trigger y `role=\"region\" aria-labelledby` en el contenido: no se añade ARIA a mano. El chevron es decorativo (`aria-hidden`), lo renderiza el componente (R10) y rota por `group-data-[state=open]`. Apertura/cierre animados por `data-state` con `--animate-accordion-down/up` (R16) y `motion-reduce:animate-none`. Foco visible con la receta del sistema (`ring-2 ring-ring ring-offset-2`).",
+    "checklist": [
+      "`Accordion` exige `type=\"single\" | \"multiple\"`; sin él Radix lanza en desarrollo.",
+      "El trigger ocupa todo el ancho (`flex-1`) y responde a `Enter`/`Space` y a flechas (Radix).",
+      "Al cerrarse, el foco permanece en el trigger.",
+      "Con `motion-reduce` no hay animación de altura."
+    ],
+    "slots": [
+      "accordion-item",
+      "accordion-header",
+      "accordion-trigger",
+      "accordion-content",
+      "accordion-content-inner"
+    ],
+    "raw": "# Contrato: accordion\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/accordion.tsx` · **Deps:** `@radix-ui/react-accordion`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 0** (inline, sin elevación): separadores `border-b border-border` entre ítems, sin contenedor propio — la tarjeta la pone el consumidor si la quiere.\n- **API:** `Accordion` (= `Root`, props de Radix: `type` obligatorio, `collapsible`, `defaultValue`/`value`, `onValueChange`), `AccordionItem` (`value`), `AccordionTrigger`, `AccordionContent`.\n- **Anatomía:** `data-slot=\"accordion-item\"` > `data-slot=\"accordion-header\"` (`<h3>` de Radix) > `data-slot=\"accordion-trigger\"`; `data-slot=\"accordion-content\"` > `data-slot=\"accordion-content-inner\"` (el padding vive aquí para que la animación de altura mida contenido real).\n- **Estados & A11y:** Radix expone `aria-expanded` y `aria-controls` en el trigger y `role=\"region\" aria-labelledby` en el contenido: no se añade ARIA a mano. El chevron es decorativo (`aria-hidden`), lo renderiza el componente (R10) y rota por `group-data-[state=open]`. Apertura/cierre animados por `data-state` con `--animate-accordion-down/up` (R16) y `motion-reduce:animate-none`. Foco visible con la receta del sistema (`ring-2 ring-ring ring-offset-2`).\n- **Reglas:** R1 (header semántico, trigger `<button>`), R9 (estado por `data-state`), R10 (icono en el componente), R11 (`data-slot` estable), R16 (animación por atributo).\n- **Checklist:**\n  - [ ] `Accordion` exige `type=\"single\" | \"multiple\"`; sin él Radix lanza en desarrollo.\n  - [ ] El trigger ocupa todo el ancho (`flex-1`) y responde a `Enter`/`Space` y a flechas (Radix).\n  - [ ] Al cerrarse, el foco permanece en el trigger.\n  - [ ] Con `motion-reduce` no hay animación de altura.\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/accordion.tsx`",
+      "Deps": "`@radix-ui/react-accordion`, `lucide-react`",
+      "RegDeps": "`utils`",
+      "Superficie": "**Nivel 0** (inline, sin elevación): separadores `border-b border-border` entre ítems, sin contenedor propio — la tarjeta la pone el consumidor si la quiere.",
+      "API": "`Accordion` (= `Root`, props de Radix: `type` obligatorio, `collapsible`, `defaultValue`/`value`, `onValueChange`), `AccordionItem` (`value`), `AccordionTrigger`, `AccordionContent`.",
+      "Anatomía": "`data-slot=\"accordion-item\"` > `data-slot=\"accordion-header\"` (`<h3>` de Radix) > `data-slot=\"accordion-trigger\"`; `data-slot=\"accordion-content\"` > `data-slot=\"accordion-content-inner\"` (el padding vive aquí para que la animación de altura mida contenido real).",
+      "Estados & A11y": "Radix expone `aria-expanded` y `aria-controls` en el trigger y `role=\"region\" aria-labelledby` en el contenido: no se añade ARIA a mano. El chevron es decorativo (`aria-hidden`), lo renderiza el componente (R10) y rota por `group-data-[state=open]`. Apertura/cierre animados por `data-state` con `--animate-accordion-down/up` (R16) y `motion-reduce:animate-none`. Foco visible con la receta del sistema (`ring-2 ring-ring ring-offset-2`).",
+      "Reglas": "R1 (header semántico, trigger `<button>`), R9 (estado por `data-state`), R10 (icono en el componente), R11 (`data-slot` estable), R16 (animación por atributo).",
+      "Checklist": "- [ ] `Accordion` exige `type=\"single\" | \"multiple\"`; sin él Radix lanza en desarrollo.\n- [ ] El trigger ocupa todo el ancho (`flex-1`) y responde a `Enter`/`Space` y a flechas (Radix).\n- [ ] Al cerrarse, el foco permanece en el trigger.\n- [ ] Con `motion-reduce` no hay animación de altura."
+    }
+  },
   "alert-dialog": {
     "name": "alert-dialog",
     "type": "registry:ui",
@@ -325,6 +372,48 @@
       "Anatomía": "`data-slot=\"checkbox\"` (`size-4 shrink-0 rounded-xs border border-input shadow-sm`) > `data-slot=\"checkbox-indicator\"` (`Check` o `Minus` en indeterminate, `size-3.5`).",
       "Estados & A11y": "`data-[state=checked]` y `data-[state=indeterminate]` aplican `bg-primary border-primary text-primary-foreground`; `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background`; `aria-invalid:border-destructive`; `disabled:opacity-50`. Teclado: `Space` alterna.",
       "Checklist": "- [ ] Soporta `indeterminate` (vital para selección en lote de CRUD).\n- [ ] `aria-invalid` funciona.\n- [ ] `Space` alterna con foco visible."
+    }
+  },
+  "collapsible": {
+    "name": "collapsible",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/collapsible.tsx"
+    ],
+    "dependencies": [
+      "@radix-ui/react-collapsible"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "surface": "**Nivel 0** (inline, sin elevación): el contenedor es del consumidor; el primitivo solo aporta la divulgación.",
+    "api": "`Collapsible` (= `Root`, `open`/`defaultOpen`/`onOpenChange`), `CollapsibleTrigger` (acepta `asChild` de Radix), `CollapsibleContent`.",
+    "anatomy": "`data-slot=\"collapsible-trigger\"` y `data-slot=\"collapsible-content\"`; el trigger es la superficie que el consumidor decora (botón, fila de tabla, encabezado).",
+    "structure": "",
+    "rules": "R7 (`cn()` al final), R8 (ref + spread), R9, R11, R16.",
+    "states": "**Estados & A11y:** Radix pone `aria-expanded`/`aria-controls` en el trigger y oculta el contenido cerrado del árbol de accesibilidad (`hidden`). Sin iconos impuestos: el consumidor decide el affordance, el primitivo no añade decoración. Animación por `data-state` con `--animate-collapsible-down/up` (R16) y `motion-reduce:animate-none`.",
+    "a11y": "Radix pone `aria-expanded`/`aria-controls` en el trigger y oculta el contenido cerrado del árbol de accesibilidad (`hidden`). Sin iconos impuestos: el consumidor decide el affordance, el primitivo no añade decoración. Animación por `data-state` con `--animate-collapsible-down/up` (R16) y `motion-reduce:animate-none`.",
+    "checklist": [
+      "`CollapsibleTrigger asChild` funciona con un `<button>` propio sin perder `aria-expanded`.",
+      "El contenido cerrado no es alcanzable por teclado ni por lector de pantalla.",
+      "La altura se anima desde `--radix-collapsible-content-height`; con `motion-reduce` no hay animación."
+    ],
+    "slots": [
+      "collapsible-trigger",
+      "collapsible-content"
+    ],
+    "raw": "# Contrato: collapsible\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/collapsible.tsx` · **Deps:** `@radix-ui/react-collapsible` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 0** (inline, sin elevación): el contenedor es del consumidor; el primitivo solo aporta la divulgación.\n- **API:** `Collapsible` (= `Root`, `open`/`defaultOpen`/`onOpenChange`), `CollapsibleTrigger` (acepta `asChild` de Radix), `CollapsibleContent`.\n- **Anatomía:** `data-slot=\"collapsible-trigger\"` y `data-slot=\"collapsible-content\"`; el trigger es la superficie que el consumidor decora (botón, fila de tabla, encabezado).\n- **Estados & A11y:** Radix pone `aria-expanded`/`aria-controls` en el trigger y oculta el contenido cerrado del árbol de accesibilidad (`hidden`). Sin iconos impuestos: el consumidor decide el affordance, el primitivo no añade decoración. Animación por `data-state` con `--animate-collapsible-down/up` (R16) y `motion-reduce:animate-none`.\n- **Reglas:** R7 (`cn()` al final), R8 (ref + spread), R9, R11, R16.\n- **Checklist:**\n  - [ ] `CollapsibleTrigger asChild` funciona con un `<button>` propio sin perder `aria-expanded`.\n  - [ ] El contenido cerrado no es alcanzable por teclado ni por lector de pantalla.\n  - [ ] La altura se anima desde `--radix-collapsible-content-height`; con `motion-reduce` no hay animación.\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/collapsible.tsx`",
+      "Deps": "`@radix-ui/react-collapsible`",
+      "RegDeps": "`utils`",
+      "Superficie": "**Nivel 0** (inline, sin elevación): el contenedor es del consumidor; el primitivo solo aporta la divulgación.",
+      "API": "`Collapsible` (= `Root`, `open`/`defaultOpen`/`onOpenChange`), `CollapsibleTrigger` (acepta `asChild` de Radix), `CollapsibleContent`.",
+      "Anatomía": "`data-slot=\"collapsible-trigger\"` y `data-slot=\"collapsible-content\"`; el trigger es la superficie que el consumidor decora (botón, fila de tabla, encabezado).",
+      "Estados & A11y": "Radix pone `aria-expanded`/`aria-controls` en el trigger y oculta el contenido cerrado del árbol de accesibilidad (`hidden`). Sin iconos impuestos: el consumidor decide el affordance, el primitivo no añade decoración. Animación por `data-state` con `--animate-collapsible-down/up` (R16) y `motion-reduce:animate-none`.",
+      "Reglas": "R7 (`cn()` al final), R8 (ref + spread), R9, R11, R16.",
+      "Checklist": "- [ ] `CollapsibleTrigger asChild` funciona con un `<button>` propio sin perder `aria-expanded`.\n- [ ] El contenido cerrado no es alcanzable por teclado ni por lector de pantalla.\n- [ ] La altura se anima desde `--radix-collapsible-content-height`; con `motion-reduce` no hay animación."
     }
   },
   "crud": {
@@ -930,6 +1019,52 @@
       "Checklist": "- [ ] Header hace wrap limpio en móvil sin desbordar acciones.\n- [ ] Tipografía cumple la escala de `SPEC.md` §4.4."
     }
   },
+  "pagination": {
+    "name": "pagination",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/pagination.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ],
+    "surface": "**Nivel 0** (navegación inline). Los enlaces reutilizan `buttonVariants` (`ghost` por defecto, `outline` en la página activa) en vez de inventar una tipografía o un padding propios.",
+    "api": "`Pagination` (`label`, por defecto `\"Paginación\"`), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.",
+    "anatomy": "`<nav role=\"navigation\" aria-label data-slot=\"pagination\">` > `data-slot=\"pagination-content\"` (`<ul>`) > `data-slot=\"pagination-item\"` (`<li>`) > `data-slot=\"pagination-link\"` (`<a>`); `data-slot=\"pagination-ellipsis\"`.",
+    "structure": "",
+    "rules": "R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).",
+    "states": "**Estados & A11y:** La página activa lleva `aria-current=\"page\"` y `data-active=\"true\"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.",
+    "a11y": "La página activa lleva `aria-current=\"page\"` y `data-active=\"true\"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.",
+    "checklist": [
+      "El `aria-label` del `<nav>` distingue varias paginaciones en la misma página.",
+      "La página activa es visible por más de un canal (`aria-current` + `outline`).",
+      "En móvil solo se muestran las páginas cercanas; `Previous`/`Next` conservan su nombre accesible sin texto visible."
+    ],
+    "slots": [
+      "pagination",
+      "pagination-content",
+      "pagination-item",
+      "pagination-link",
+      "pagination-ellipsis"
+    ],
+    "raw": "# Contrato: pagination\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/pagination.tsx` · **Deps:** `lucide-react` · **RegDeps:** `utils`, `button`\n- **Superficie:** **Nivel 0** (navegación inline). Los enlaces reutilizan `buttonVariants` (`ghost` por defecto, `outline` en la página activa) en vez de inventar una tipografía o un padding propios.\n- **API:** `Pagination` (`label`, por defecto `\"Paginación\"`), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.\n- **Anatomía:** `<nav role=\"navigation\" aria-label data-slot=\"pagination\">` > `data-slot=\"pagination-content\"` (`<ul>`) > `data-slot=\"pagination-item\"` (`<li>`) > `data-slot=\"pagination-link\"` (`<a>`); `data-slot=\"pagination-ellipsis\"`.\n- **Estados & A11y:** La página activa lleva `aria-current=\"page\"` y `data-active=\"true\"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.\n- **Reglas:** R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).\n- **Checklist:**\n  - [ ] El `aria-label` del `<nav>` distingue varias paginaciones en la misma página.\n  - [ ] La página activa es visible por más de un canal (`aria-current` + `outline`).\n  - [ ] En móvil solo se muestran las páginas cercanas; `Previous`/`Next` conservan su nombre accesible sin texto visible.\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/pagination.tsx`",
+      "Deps": "`lucide-react`",
+      "RegDeps": "`utils`, `button`",
+      "Superficie": "**Nivel 0** (navegación inline). Los enlaces reutilizan `buttonVariants` (`ghost` por defecto, `outline` en la página activa) en vez de inventar una tipografía o un padding propios.",
+      "API": "`Pagination` (`label`, por defecto `\"Paginación\"`), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.",
+      "Anatomía": "`<nav role=\"navigation\" aria-label data-slot=\"pagination\">` > `data-slot=\"pagination-content\"` (`<ul>`) > `data-slot=\"pagination-item\"` (`<li>`) > `data-slot=\"pagination-link\"` (`<a>`); `data-slot=\"pagination-ellipsis\"`.",
+      "Estados & A11y": "La página activa lleva `aria-current=\"page\"` y `data-active=\"true\"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.",
+      "Reglas": "R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).",
+      "Checklist": "- [ ] El `aria-label` del `<nav>` distingue varias paginaciones en la misma página.\n- [ ] La página activa es visible por más de un canal (`aria-current` + `outline`).\n- [ ] En móvil solo se muestran las páginas cercanas; `Previous`/`Next` conservan su nombre accesible sin texto visible."
+    }
+  },
   "popover": {
     "name": "popover",
     "type": "registry:ui",
@@ -967,6 +1102,50 @@
       "Anatomía": "`data-slot=\"popover-content\"` dentro de `Portal`.",
       "Estados & A11y": "Anima vía `data-[state=open]:animate-scale-in` / `closed:animate-scale-out` (R16). `Esc` cierra y devuelve foco al trigger.",
       "Checklist": "- [ ] Flota sobre `Dialog` (z-60 > z-50, R15).\n- [ ] Cierra al click fuera y `Esc`."
+    }
+  },
+  "radio-group": {
+    "name": "radio-group",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/radio-group.tsx"
+    ],
+    "dependencies": [
+      "@radix-ui/react-radio-group",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "surface": "**Nivel 0** (formulario, inline). Grupo en `grid gap-2`; ítem `size-4 rounded-full border border-input`, mismo lenguaje visual que `checkbox`.",
+    "api": "`RadioGroup` (props de Radix: `value`/`defaultValue`/`onValueChange`, `orientation`, `loop`, `disabled`), `RadioGroupItem` (`value` obligatorio).",
+    "anatomy": "`data-slot=\"radio-group\"` > `data-slot=\"radio-group-item\"` > `data-slot=\"radio-group-indicator\"` con el punto `Circle` que renderiza el componente (R10).",
+    "structure": "",
+    "rules": "R1 (roles nativos de Radix), R4 (estados sutiles por token), R9 (`data-state`), R10, R11, R23.",
+    "states": "**Estados & A11y:** `role=\"radiogroup\"` en la raíz y `role=\"radio\"` + `aria-checked` en el ítem los pone Radix; flechas mueven la selección y el foco dentro del grupo (roving tabindex). El punto es `aria-hidden` (decorativo): el estado lo anuncia `aria-checked`. `aria-invalid` soportado como `checkbox`, `disabled:opacity-50` con `cursor-not-allowed` (R23: el consumidor explica el motivo). Sin label propio: se asocia con `Label htmlFor` o `FormField`, igual que el resto de controles.",
+    "a11y": "`role=\"radiogroup\"` en la raíz y `role=\"radio\"` + `aria-checked` en el ítem los pone Radix; flechas mueven la selección y el foco dentro del grupo (roving tabindex). El punto es `aria-hidden` (decorativo): el estado lo anuncia `aria-checked`. `aria-invalid` soportado como `checkbox`, `disabled:opacity-50` con `cursor-not-allowed` (R23: el consumidor explica el motivo). Sin label propio: se asocia con `Label htmlFor` o `FormField`, igual que el resto de controles.",
+    "checklist": [
+      "Cada `RadioGroupItem` tiene `value`; el grupo es el único con `name` implícito de Radix.",
+      "Flechas + `Space` cambian la selección; `Tab` sale del grupo.",
+      "Contraste del punto y del borde en light/dark (`check:contrast`)."
+    ],
+    "slots": [
+      "radio-group",
+      "radio-group-item",
+      "radio-group-indicator"
+    ],
+    "raw": "# Contrato: radio-group\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/radio-group.tsx` · **Deps:** `@radix-ui/react-radio-group`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 0** (formulario, inline). Grupo en `grid gap-2`; ítem `size-4 rounded-full border border-input`, mismo lenguaje visual que `checkbox`.\n- **API:** `RadioGroup` (props de Radix: `value`/`defaultValue`/`onValueChange`, `orientation`, `loop`, `disabled`), `RadioGroupItem` (`value` obligatorio).\n- **Anatomía:** `data-slot=\"radio-group\"` > `data-slot=\"radio-group-item\"` > `data-slot=\"radio-group-indicator\"` con el punto `Circle` que renderiza el componente (R10).\n- **Estados & A11y:** `role=\"radiogroup\"` en la raíz y `role=\"radio\"` + `aria-checked` en el ítem los pone Radix; flechas mueven la selección y el foco dentro del grupo (roving tabindex). El punto es `aria-hidden` (decorativo): el estado lo anuncia `aria-checked`. `aria-invalid` soportado como `checkbox`, `disabled:opacity-50` con `cursor-not-allowed` (R23: el consumidor explica el motivo). Sin label propio: se asocia con `Label htmlFor` o `FormField`, igual que el resto de controles.\n- **Reglas:** R1 (roles nativos de Radix), R4 (estados sutiles por token), R9 (`data-state`), R10, R11, R23.\n- **Checklist:**\n  - [ ] Cada `RadioGroupItem` tiene `value`; el grupo es el único con `name` implícito de Radix.\n  - [ ] Flechas + `Space` cambian la selección; `Tab` sale del grupo.\n  - [ ] Contraste del punto y del borde en light/dark (`check:contrast`).\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/radio-group.tsx`",
+      "Deps": "`@radix-ui/react-radio-group`, `lucide-react`",
+      "RegDeps": "`utils`",
+      "Superficie": "**Nivel 0** (formulario, inline). Grupo en `grid gap-2`; ítem `size-4 rounded-full border border-input`, mismo lenguaje visual que `checkbox`.",
+      "API": "`RadioGroup` (props de Radix: `value`/`defaultValue`/`onValueChange`, `orientation`, `loop`, `disabled`), `RadioGroupItem` (`value` obligatorio).",
+      "Anatomía": "`data-slot=\"radio-group\"` > `data-slot=\"radio-group-item\"` > `data-slot=\"radio-group-indicator\"` con el punto `Circle` que renderiza el componente (R10).",
+      "Estados & A11y": "`role=\"radiogroup\"` en la raíz y `role=\"radio\"` + `aria-checked` en el ítem los pone Radix; flechas mueven la selección y el foco dentro del grupo (roving tabindex). El punto es `aria-hidden` (decorativo): el estado lo anuncia `aria-checked`. `aria-invalid` soportado como `checkbox`, `disabled:opacity-50` con `cursor-not-allowed` (R23: el consumidor explica el motivo). Sin label propio: se asocia con `Label htmlFor` o `FormField`, igual que el resto de controles.",
+      "Reglas": "R1 (roles nativos de Radix), R4 (estados sutiles por token), R9 (`data-state`), R10, R11, R23.",
+      "Checklist": "- [ ] Cada `RadioGroupItem` tiene `value`; el grupo es el único con `name` implícito de Radix.\n- [ ] Flechas + `Space` cambian la selección; `Tab` sale del grupo.\n- [ ] Contraste del punto y del borde en light/dark (`check:contrast`)."
     }
   },
   "select": {

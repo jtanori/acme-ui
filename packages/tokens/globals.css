@@ -319,6 +319,13 @@
   --animate-slide-in: slide-in var(--duration-slow) var(--ease-out-expo);
   --animate-slide-out: slide-out var(--duration-base) var(--ease-default);
 
+  /* Divulgación por altura: el contenido se mide con las var() de Radix, así que
+     Accordion y Collapsible comparten técnica y cada uno su par de keyframes. */
+  --animate-accordion-down: accordion-down var(--duration-slow) var(--ease-out-expo);
+  --animate-accordion-up: accordion-up var(--duration-base) var(--ease-default);
+  --animate-collapsible-down: collapsible-down var(--duration-slow) var(--ease-out-expo);
+  --animate-collapsible-up: collapsible-up var(--duration-base) var(--ease-default);
+
   @keyframes fade-in  { from { opacity: 0; } }
   @keyframes fade-out { to   { opacity: 0; } }
   @keyframes scale-in {
@@ -332,6 +339,22 @@
   }
   @keyframes slide-out {
     to { opacity: 0; transform: translate(var(--slide-x, 0), var(--slide-y, 0)); }
+  }
+  @keyframes accordion-down {
+    from { height: 0; opacity: 0; }
+    to   { height: var(--radix-accordion-content-height); opacity: 1; }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); opacity: 1; }
+    to   { height: 0; opacity: 0; }
+  }
+  @keyframes collapsible-down {
+    from { height: 0; opacity: 0; }
+    to   { height: var(--radix-collapsible-content-height); opacity: 1; }
+  }
+  @keyframes collapsible-up {
+    from { height: var(--radix-collapsible-content-height); opacity: 1; }
+    to   { height: 0; opacity: 0; }
   }
 }
 

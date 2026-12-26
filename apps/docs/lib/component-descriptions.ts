@@ -63,4 +63,12 @@ export const COMPONENT_DETAILED_DESCRIPTIONS: Record<ComponentName, string> = {
     "Navegación lateral colapsable a riel de iconos con persistencia en cookie, atajo ⌘B y comportamiento offcanvas en móvil. SidebarMenuButton aplica estado activo y tooltips en modo colapsado.",
   sonner:
     "Sistema de notificaciones transitorias tematizado con tokens Nivel 2 y z-toast. Soporta tipos success, error, warning, info y loading con iconos consistentes, closeButton y apilado de toasts.",
+  accordion:
+    "Agrupa preguntas o secciones largas en una pila que se abre una a la vez, con la altura animada por data-state y headings semánticos para que los lectores de pantalla puedan saltar entre secciones. Úsalo para FAQ, filtros avanzados o ajustes agrupados; si cada panel es independiente y sin relación, prefiere Collapsible.",
+  collapsible:
+    "Primitivo de divulgación de un solo panel: aporta la semántica (`aria-expanded`, `aria-controls`) y la animación de altura, y deja el trigger en manos del consumidor para que sea un botón, una fila de tabla o un encabezado. Es la pieza con la que se construyen divulgadores a medida sin reimplementar teclado y ARIA.",
+  "radio-group":
+    "Selección única entre opciones visibles donde el usuario necesita comparar antes de elegir. Radix aporta el patrón completo de teclado (flechas dentro del grupo, Tab fuera) y el rol radiogroup; el punto se marca por aria-checked, no por color, y comparte el vocabulario visual de Checkbox.",
+  pagination:
+    "Navegación entre páginas de un listado, con la página actual anunciada por aria-current además del estilo y enlaces reales para que la URL siga siendo el estado (R26). Reutiliza buttonVariants en vez de definir su propio padding, y permite nombrar cada navegación para distinguir varias paginaciones en la misma vista.",
 };

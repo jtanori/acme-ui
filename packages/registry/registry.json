@@ -357,6 +357,81 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Divulgación apilada con altura animada por data-state y headings semánticos (Radix).",
+      "dependencies": [
+      "@radix-ui/react-accordion",
+      "lucide-react"
+    ],
+      "registryDependencies": [
+      "utils"
+    ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Primitivo de divulgación de un solo panel; el trigger lo decora el consumidor (Radix).",
+      "dependencies": [
+      "@radix-ui/react-collapsible"
+    ],
+      "registryDependencies": [
+      "utils"
+    ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Selección única con roving tabindex y roles nativos (Radix).",
+      "dependencies": [
+      "@radix-ui/react-radio-group",
+      "lucide-react"
+    ],
+      "registryDependencies": [
+      "utils"
+    ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Navegación de páginas con aria-current y buttonVariants; los enlaces son enlaces reales.",
+      "dependencies": [
+      "lucide-react"
+    ],
+      "registryDependencies": [
+      "utils",
+      "button"
+    ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shell",
       "type": "registry:block",
       "title": "App Shell",
