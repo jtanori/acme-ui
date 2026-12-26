@@ -43,11 +43,11 @@ export function PageEnhancements({ slug }: { slug: string }) {
         </div>
         <div>
           <SectionHeading {...headingProps(sections, 3)} />
-          <ZIndexStack />
+          <TokenRadiiAndMotion />
         </div>
         <div>
           <SectionHeading {...headingProps(sections, 4)} />
-          <TokenRadiiAndMotion />
+          <ZIndexStack />
         </div>
       </section>
     );

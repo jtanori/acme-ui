@@ -11,11 +11,11 @@ function section(title: string, id?: string): EnhancementSection {
 
 export const ENHANCEMENT_SECTIONS: Record<string, readonly EnhancementSection[]> = {
   tokens: [
-    section("Tabla de tokens semánticos"),
-    section("Explora las 3 capas"),
-    section("Verificador de contraste (R5)"),
-    section("Jerarquía z-index (R15)", "jerarquia-z-index-r15-widget"),
-    section("Radio y motion (interactivo)", "radio-y-motion-interactivo"),
+    section("Tabla semántica interactiva", "tokens-tabla-interactiva"),
+    section("Explorador de 3 capas", "tokens-explorador-3-capas"),
+    section("Verificador de contraste (R5)", "tokens-verificador-contraste"),
+    section("Radio y motion interactivo", "escalas-radio-motion-interactivo"),
+    section("Z-index interactivo", "profundidad-z-index-interactivo"),
   ],
   surfaces: [
     section("Visualizador de superficies"),

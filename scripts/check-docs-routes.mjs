@@ -324,8 +324,15 @@ try {
   const tokensHtml = await (await fetch(`${base}/docs/tokens`)).text();
   check(
     "GET /docs/tokens has anchored headings and right TOC",
-    tokensHtml.includes('id="capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
+    tokensHtml.includes('id="01-tokens"') &&
+      tokensHtml.includes('id="02-escalas"') &&
+      tokensHtml.includes('id="03-profundidad"') &&
+      tokensHtml.includes('id="escala-tipografica"') &&
+      tokensHtml.includes('id="alturas-de-boton"') &&
+      tokensHtml.includes('id="capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
+      tokensHtml.includes('id="z-index-jerarquia-inviolable-r15"') &&
       tokensHtml.includes('href="#capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
+      tokensHtml.includes('href="#01-tokens"') &&
       tokensHtml.includes('aria-label="En esta página"') &&
       tokensHtml.includes("data-toc-link=") &&
       tokensHtml.includes("data-heading-copy=")
@@ -342,8 +349,9 @@ try {
   );
   check(
     "GET /docs/tokens TOC includes interactive section anchors",
-    tokensHtml.includes('id="tabla-de-tokens-semanticos"') &&
-      tokensHtml.includes('id="radio-y-motion-interactivo"')
+    tokensHtml.includes('id="tokens-tabla-interactiva"') &&
+      tokensHtml.includes('id="escalas-radio-motion-interactivo"') &&
+      tokensHtml.includes('id="profundidad-z-index-interactivo"')
   );
 
   const blockFullHtml = await (await fetch(`${base}/docs/blocks/dashboard`)).text();
