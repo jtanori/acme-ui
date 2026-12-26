@@ -1,26 +1,124 @@
 #!/usr/bin/env node
 /**
- * Full-page screenshots of the docs site in light and dark themes.
+ * Screenshots + focus sweep of the docs site in light and dark themes.
  *
- * Requires a previous `pnpm --filter docs build` and Playwright Chromium
+ * Requires a previous `pnpm --filter docs build` and a Chromium for Playwright
  * (`pnpm exec playwright install chromium`). Used by
  * .github/workflows/screenshots.yml (manual workflow_dispatch).
+ *
+ * In a network-restricted sandbox (no Playwright CDN, no apt) point the script at
+ * the npm-distributed Chromium instead — @sparticuz/chromium ships the binary and
+ * the NSS/NSPR libraries inside the npm tarball:
+ *
+ *   CHROMIUM_PATH=/tmp/chromium \
+ *   LD_LIBRARY_PATH=/tmp/al2023libs/lib:$LD_LIBRARY_PATH \
+ *   node scripts/screenshots.mjs --only button,switch
+ *
+ * Usage
+ *   node scripts/screenshots.mjs                       # every route, light + dark
+ *   node scripts/screenshots.mjs --only button,switch   # substring filter on slugs
+ *   node scripts/screenshots.mjs --theme dark           # light | dark | both (default)
+ *   node scripts/screenshots.mjs --skip-block-shells    # 8 doc pages only (104 captures)
+ *   node scripts/screenshots.mjs --out /tmp/shots       # output dir
+ *   node scripts/screenshots.mjs --focus                # WCAG 2.4.7 sweep (no full pages)
+ *   node scripts/screenshots.mjs --focus --focus-max 60 --focus-shots
+ *   node scripts/screenshots.mjs --list                 # print the route catalogue
+ *
+ * Focus mode walks every keyboard-focusable element of every route with real
+ * keyboard-modality focus, then for each one records whether the computed style
+ * actually changed (outline / ring / border / background) and whether the ring
+ * would be clipped by an ancestor with `overflow: hidden|clip`. It writes
+ * `focus-<theme>.json` plus captures for the failures so a verdict can cite an
+ * artifact instead of an opinion.
  */
 import { spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
-const DOCS_DIR = path.resolve("apps/docs");
+const ROOT = path.resolve(import.meta.dirname, "..");
+const DOCS_DIR = path.join(ROOT, "apps/docs");
 const NEXT_BIN = path.join(DOCS_DIR, "node_modules", "next", "dist", "bin", "next");
-const OUT_DIR = path.resolve("artifacts/screenshots");
+const CATALOG = path.join(DOCS_DIR, "lib/generated/catalog.json");
+
+// ---------------------------------------------------------------------------
+// args
+// ---------------------------------------------------------------------------
+const argv = process.argv.slice(2);
+function readFlag(name, fallback = undefined) {
+  const at = argv.indexOf(`--${name}`);
+  if (at === -1) return fallback;
+  const next = argv[at + 1];
+  return next && !next.startsWith("--") ? next : true;
+}
+const only = readFlag("only");
+const themeArg = String(readFlag("theme", "both"));
+const focusMode = Boolean(readFlag("focus", false));
+const focusShots = Boolean(readFlag("focus-shots", false));
+// 100 covers the longest kitchen-sink page; the cap exists so one pathological
+// page cannot stall the sweep, not to sample the catalogue.
+const focusMax = Number(readFlag("focus-max", 100));
+const listOnly = Boolean(readFlag("list", false));
+const skipBlockShells = Boolean(readFlag("skip-block-shells", false));
+const OUT_DIR = path.resolve(String(readFlag("out", path.join(ROOT, "artifacts/screenshots"))));
+const EXECUTABLE_PATH = String(readFlag("executable-path", process.env.CHROMIUM_PATH ?? ""));
+
+if (!["both", "light", "dark"].includes(themeArg)) {
+  console.error(`screenshots: --theme must be light, dark or both (got "${themeArg}")`);
+  process.exit(1);
+}
+const THEMES = themeArg === "both" ? ["light", "dark"] : [themeArg];
 
 if (!existsSync(path.join(DOCS_DIR, ".next", "BUILD_ID"))) {
   console.error("screenshots: missing apps/docs/.next build — run `pnpm --filter docs build` first");
   process.exit(1);
 }
 
+// ---------------------------------------------------------------------------
+// route catalogue — derived from the generated catalog so a new component or
+// block enters the sweep without editing a hand-kept list here.
+// ---------------------------------------------------------------------------
+const slugFor = (href) => (href === "/" ? "landing" : href.replace(/^\/docs\//, "").replace(/\/+$/, "").replace(/\//g, "-"));
+
+function buildRoutes() {
+  const catalog = JSON.parse(readFileSync(CATALOG, "utf8"));
+  const routes = [{ slug: "landing", path: "/", group: "landing" }];
+  for (const section of catalog.sections) {
+    for (const item of section.items) {
+      const href = item.href;
+      if (!href) continue;
+      routes.push({ slug: slugFor(href), path: href, group: section.group });
+      // Block doc pages have a standalone shell sibling (`/docs/blocks/x`), the
+      // round-trip target of the docs link. It renders the block at full size,
+      // which is where overflow/ring clipping shows up.
+      if (section.group === "blocks" && href.endsWith("/docs") && !skipBlockShells) {
+        const shell = href.replace(/\/docs$/, "");
+        routes.push({ slug: slugFor(shell), path: shell, group: "blocks-shell" });
+      }
+    }
+  }
+  return routes;
+}
+
+const allRoutes = buildRoutes();
+const routes = only && only !== true
+  ? allRoutes.filter((route) => String(only).split(",").some((needle) => route.slug.includes(needle.trim())))
+  : allRoutes;
+
+if (routes.length === 0) {
+  console.error(`screenshots: --only matched no route (catalogue has ${allRoutes.length})`);
+  process.exit(1);
+}
+if (listOnly) {
+  for (const route of routes) console.log(`${route.slug.padEnd(34)} ${route.path}`);
+  console.log(`\n${routes.length} routes · ${routes.length * THEMES.length} captures (${THEMES.join("+")})`);
+  process.exit(0);
+}
+
+// ---------------------------------------------------------------------------
+// docs server
+// ---------------------------------------------------------------------------
 function getFreePort() {
   return new Promise((resolve, reject) => {
     const srv = net.createServer();
@@ -77,41 +175,283 @@ async function waitReady() {
   throw new Error(`server not ready in time\n${logs.split("\n").slice(-10).join("\n")}`);
 }
 
-const ROUTES = [
-  ["landing", "/"],
-  ["tokens", "/docs/tokens"],
-  ["button", "/docs/components/button"],
-  ["rules", "/docs/rules"],
-];
+// ---------------------------------------------------------------------------
+// focus sweep — this is the WCAG 2.4.7 evidence, not a screenshot gallery.
+// ---------------------------------------------------------------------------
+// Only elements that really take Tab focus: `tabIndex >= 0` is the browser's own
+// answer, so roving-tabindex widgets (a tablist with tabindex=-1 triggers, a
+// breadcrumb "page" span) are excluded instead of reported as regressions.
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button",
+  "input:not([type=hidden])",
+  "select",
+  "textarea",
+  "summary",
+  "[tabindex]",
+  "[role=button]",
+  "[role=tab]",
+  "[role=switch]",
+  "[role=checkbox]",
+  "[role=menuitem]",
+].join(",");
 
+// NOTE: this must be a real function, not a string. `page.evaluate("<source>")`
+// silently returns undefined for arrow-function source, which turns every probe
+// into a null result and reports a clean sweep that never measured anything.
+function probeFocus(index) {
+  const el = document.querySelector('[data-sweep-index="' + index + '"]');
+  if (!el) return null;
+  const pick = (cs) => ({
+    outlineStyle: cs.outlineStyle,
+    outlineWidth: cs.outlineWidth,
+    outlineOffset: cs.outlineOffset,
+    boxShadow: cs.boxShadow,
+    borderColor: cs.borderTopColor,
+    background: cs.backgroundColor,
+  });
+  // baseline: read the element while it is NOT focused
+  const previous = document.activeElement;
+  if (previous && previous !== el) previous.blur();
+  el.blur();
+  const before = pick(getComputedStyle(el));
+  el.focus();
+  const cs = getComputedStyle(el);
+  const after = pick(cs);
+  const changed = Object.keys(before).filter((k) => before[k] !== after[k]);
+
+  // ring extent, used only to flag likely clipping (reported, never asserted)
+  const px = (v) => Number.parseFloat(v) || 0;
+  const shadowLengths = (cs.boxShadow.match(/-?\d+(\.\d+)?px/g) || []).map((n) => Math.abs(Number.parseFloat(n)));
+  const ring = Math.max(
+    px(cs.outlineWidth) + Math.max(0, px(cs.outlineOffset)),
+    shadowLengths.length >= 4 ? shadowLengths[2] + shadowLengths[3] : 0,
+  );
+  const rect = el.getBoundingClientRect();
+  const ringBox = {
+    top: rect.top - ring,
+    left: rect.left - ring,
+    bottom: rect.bottom + ring,
+    right: rect.right + ring,
+  };
+  let clippedBy = null;
+  for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+    const ncs = getComputedStyle(node);
+    if (!/(hidden|clip|scroll|auto)/.test(ncs.overflowX + ncs.overflowY)) continue;
+    const box = node.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0) continue;
+    const outside =
+      ringBox.top < box.top - 0.5 ||
+      ringBox.left < box.left - 0.5 ||
+      ringBox.bottom > box.bottom + 0.5 ||
+      ringBox.right > box.right + 0.5;
+    if (outside) {
+      clippedBy = {
+        slot: node.dataset.slot || null,
+        tag: node.tagName.toLowerCase(),
+        overflow: ncs.overflowY === "visible" ? ncs.overflowX : ncs.overflowY,
+        // geometry, so a verdict can say *where* the ring would be cut
+        box: {
+          top: Math.round(box.top),
+          left: Math.round(box.left),
+          bottom: Math.round(box.bottom),
+          right: Math.round(box.right),
+        },
+        bleed: {
+          top: Math.round(Math.max(0, box.top - ringBox.top)),
+          left: Math.round(Math.max(0, box.left - ringBox.left)),
+          bottom: Math.round(Math.max(0, ringBox.bottom - box.bottom)),
+          right: Math.round(Math.max(0, ringBox.right - box.right)),
+        },
+      };
+    }
+    break;
+  }
+
+  const label = (el.getAttribute("aria-label") || el.textContent || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48);
+  // Where the element lives decides who owns a regression: the interactive
+  // sandbox preview is what this sweep is really about, the docs chrome is
+  // shared by all 60 routes, so one bug there would repeat 120 times.
+  const region = el.closest("[data-sandbox-theme]")
+    ? "preview"
+    : el.closest("aside, nav, header, footer")
+      ? "chrome"
+      : "content";
+  return {
+    tag: el.tagName.toLowerCase(),
+    label,
+    slot: el.dataset.slot || null,
+    region,
+    focusVisible: el.matches(":focus-visible"),
+    changed,
+    ring: Math.round(ring * 10) / 10,
+    clippedBy,
+    rect: { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width), height: Math.round(rect.height) },
+  };
+}
+
+async function prepareFocusables(page, limit) {
+  return page.evaluate(
+    ([selector, max]) => {
+      const nodes = [...document.querySelectorAll(selector)].filter((el) => {
+        if (el.closest("[aria-hidden='true']")) return false;
+        if (el.disabled) return false;
+        if (el.tabIndex < 0) return false;
+        if (el.getAttribute("aria-disabled") === "true") return false;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 4 || rect.height < 4) return false;
+        if (getComputedStyle(el).visibility === "hidden") return false;
+        return true;
+      });
+      nodes.forEach((el, i) => el.setAttribute("data-sweep-index", String(i)));
+      return Math.min(nodes.length, max);
+    },
+    [FOCUSABLE_SELECTOR, limit],
+  );
+}
+
+async function sweepFocus(page, route, theme, browserLabel) {
+  // One real Tab press puts the browser in keyboard modality, so :focus-visible
+  // applies to the programmatic focus() calls that follow. Without it every
+  // element would look unstyled and the sweep would report false regressions.
+  await page.keyboard.press("Tab");
+  const count = await prepareFocusables(page, focusMax);
+  const results = [];
+  for (let i = 0; i < count; i += 1) {
+    // Re-arm keyboard modality: focusing a link can navigate or scroll.
+    const probe = await page.evaluate(probeFocus, i);
+    if (!probe) continue;
+    // WCAG 2.4.7 is about *keyboard* focus: only an element the browser considers
+    // :focus-visible can be a failure. A roving-tabindex container (Radix tablist)
+    // accepts programmatic focus but is never Tab-reachable and reads
+    // focus-visible=false — counting that as a regression would be a false positive.
+    const failed = probe.focusVisible && probe.changed.length === 0;
+    const inconclusive = !probe.focusVisible && probe.changed.length === 0;
+    // Clip-risk items get a capture too: a verdict about a cut ring needs a
+    // picture, not a number in a JSON file.
+    const record = { route: route.path, slug: route.slug, theme, index: i, ...probe, failed, inconclusive };
+    if ((failed || probe.clippedBy) && focusShots) {
+      const file = path.join(OUT_DIR, "focus", `${route.slug}-${theme}-${String(i).padStart(2, "0")}.png`);
+      mkdirSync(path.dirname(file), { recursive: true });
+      const clip = {
+        x: Math.max(0, probe.rect.x - 12),
+        y: Math.max(0, probe.rect.y - 12),
+        width: probe.rect.width + 24,
+        height: probe.rect.height + 24,
+      };
+      await page.screenshot({ path: file, clip }).catch(() => {});
+      record.screenshot = path.relative(OUT_DIR, file);
+    }
+    results.push(record);
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-sweep-index]").forEach((el) => el.removeAttribute("data-sweep-index")));
+  if (count > 0 && results.length === 0) {
+    // A silent probe failure must never read as "everything is fine".
+    throw new Error(`focus sweep measured 0 of ${count} focusables on ${route.path} (${theme})`);
+  }
+  return { browser: browserLabel, route: route.path, theme, focusables: count, results };
+}
+
+// ---------------------------------------------------------------------------
+// main
+// ---------------------------------------------------------------------------
 try {
   await waitReady();
   mkdirSync(OUT_DIR, { recursive: true });
-  const browser = await chromium.launch();
+  const launchOptions = EXECUTABLE_PATH
+    ? { executablePath: EXECUTABLE_PATH, args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] }
+    : {};
+  const browser = await chromium.launch(launchOptions);
+  const browserLabel = `chromium ${browser.version()}`;
+  const focusReport = [];
+  let captured = 0;
   try {
-    for (const theme of ["light", "dark"]) {
+    for (const theme of THEMES) {
       const context = await browser.newContext({
         viewport: { width: 1280, height: 900 },
         colorScheme: theme,
       });
+      // `colorScheme` only sets prefers-color-scheme; persist the theme the way
+      // next-themes reads it, so the class on <html> can never disagree with the
+      // screenshot filename.
+      await context.addInitScript(([key, value]) => {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          /* storage blocked: colorScheme still applies */
+        }
+      }, ["theme", theme]);
       const page = await context.newPage();
-      for (const [name, route] of ROUTES) {
+      for (const route of routes) {
         if (exited) throw new Error("server exited during screenshots");
-        const response = await page.goto(`${base}${route}`, { waitUntil: "networkidle", timeout: 60000 });
+        const response = await page.goto(`${base}${route.path}`, { waitUntil: "networkidle", timeout: 60000 });
         if (!response || response.status() !== 200) {
-          throw new Error(`GET ${route} returned ${response ? response.status() : "no response"}`);
+          throw new Error(`GET ${route.path} returned ${response ? response.status() : "no response"}`);
         }
         await page.waitForTimeout(300);
-        const file = path.join(OUT_DIR, `${name}-${theme}.png`);
-        await page.screenshot({ path: file, fullPage: true });
-        console.log(`  ✓ ${file}`);
+        const isDark = await page.evaluate(() => document.documentElement.classList.contains("dark"));
+        if (isDark !== (theme === "dark")) {
+          throw new Error(`${route.path} rendered ${isDark ? "dark" : "light"} while the sweep says ${theme}`);
+        }
+        if (focusMode) {
+          await page.addStyleTag({
+            content: "*, *::before, *::after { transition: none !important; animation: none !important; }",
+          });
+          const report = await sweepFocus(page, route, theme, browserLabel);
+          focusReport.push(report);
+          const failed = report.results.filter((r) => r.failed).length;
+          const inconclusive = report.results.filter((r) => r.inconclusive).length;
+          const clipped = report.results.filter((r) => r.clippedBy).length;
+          console.log(
+            `  ⌨  ${route.slug}-${theme}: ${report.focusables} focusables, ${failed} without indicator` +
+              `${inconclusive ? `, ${inconclusive} not keyboard-focus-visible` : ""}, ${clipped} clip-risk`,
+          );
+        } else {
+          const file = path.join(OUT_DIR, `${route.slug}-${theme}.png`);
+          await page.screenshot({ path: file, fullPage: true });
+          captured += 1;
+          console.log(`  ✓ ${path.relative(ROOT, file)}`);
+        }
       }
       await context.close();
     }
   } finally {
     await browser.close();
   }
-  console.log("screenshots OK");
+
+  const manifest = {
+    generatedAt: new Date().toISOString(),
+    browser: browserLabel,
+    executablePath: EXECUTABLE_PATH || "playwright-bundled",
+    themes: THEMES,
+    mode: focusMode ? "focus" : "screenshots",
+    routes: routes.length,
+    expected: routes.length * THEMES.length,
+    captured,
+  };
+  writeFileSync(path.join(OUT_DIR, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+
+  if (focusMode) {
+    for (const theme of THEMES) {
+      const perTheme = focusReport.filter((r) => r.theme === theme);
+      const file = path.join(OUT_DIR, `focus-${theme}.json`);
+      writeFileSync(file, `${JSON.stringify(perTheme, null, 2)}\n`);
+    }
+    const total = focusReport.reduce((sum, r) => sum + r.results.length, 0);
+    const failed = focusReport.reduce((sum, r) => sum + r.results.filter((x) => x.failed).length, 0);
+    const clipped = focusReport.reduce((sum, r) => sum + r.results.filter((x) => x.clippedBy).length, 0);
+    console.log(
+      `\nfocus sweep: ${routes.length * THEMES.length} page loads · ${total} focusables · ` +
+        `${failed} without a visible indicator · ${clipped} with a ring that a scroll container would clip`,
+    );
+    console.log(`report → ${path.relative(ROOT, path.join(OUT_DIR, `focus-${THEMES[0]}.json`))}`);
+    if (failed > 0) process.exitCode = 1;
+  } else {
+    if (captured !== routes.length * THEMES.length) {
+      throw new Error(`captured ${captured} screenshots, expected ${routes.length * THEMES.length}`);
+    }
+    console.log(`screenshots OK — ${captured} files (${routes.length} routes × ${THEMES.length} themes)`);
+  }
 } catch (err) {
   console.error(`screenshots failed: ${err.message}`);
   process.exitCode = 1;

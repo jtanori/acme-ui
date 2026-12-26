@@ -39,8 +39,23 @@ pnpm check:tokens     # strict arbitrary-class / 4px-grid guardrail
 pnpm check:drift      # consumer-zero / tokens / contracts drift guard
 pnpm check:counts     # every count stated in docs/artifacts must derive from registry.json / SPEC.md
 pnpm check:routes     # HTTP smoke of the production docs build (next start)
-node scripts/screenshots.mjs  # optional: light/dark screenshots (needs Playwright Chromium)
+node scripts/screenshots.mjs            # 120 captures: 60 routes × light/dark (needs Playwright Chromium)
+node scripts/screenshots.mjs --focus    # WCAG 2.4.7 sweep: focus indicator + ring clipping, writes JSON
+node scripts/screenshots.mjs --list     # print the route catalogue derived from the generated catalog
+node scripts/screenshots.mjs --only button,switch --theme dark   # iterate on one thing
+node scripts/screenshots.mjs --focus --focus-shots                # + a capture per finding
 ```
+
+In a network-restricted sandbox (no Playwright CDN, no `apt`) point the script at the
+npm-distributed Chromium — `@sparticuz/chromium` ships the binary and the NSS/NSPR
+libraries inside the tarball, and Playwright drives it fine:
+
+```bash
+CHROMIUM_PATH=/tmp/chromium \
+LD_LIBRARY_PATH=/tmp/al2023libs/lib:$LD_LIBRARY_PATH \
+node scripts/screenshots.mjs --focus --only button
+```
+
 
 `scripts/verify.sh` is the single definition of the gate and CI
 (`.github/workflows/ci.yml`, job `verify`) runs the same command. **Never let
