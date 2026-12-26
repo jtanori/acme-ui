@@ -385,7 +385,9 @@
         "empty",
         "badge",
         "checkbox",
-        "skeleton"
+        "skeleton",
+        "tabs",
+        "avatar"
       ],
       "files": [
         { "path": "blocks/crud/page.tsx", "type": "registry:page", "target": "app/(app)/users/page.tsx" },
@@ -407,8 +409,9 @@
       "name": "dashboard",
       "type": "registry:block",
       "title": "Dashboard",
-      "description": "Grid de KPIs, gráfico placeholder y actividad reciente con estados sistémicos.",
-      "registryDependencies": ["page", "card", "badge", "data-state", "skeleton"],
+      "description": "Grid de KPIs, gráfico secuencial y actividad reciente con estados sistémicos.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["page", "card", "badge", "button", "data-state", "skeleton", "table"],
       "files": [
         { "path": "blocks/dashboard/page.tsx", "type": "registry:component", "target": "components/dashboard-block.tsx" }
       ]
@@ -418,7 +421,8 @@
       "type": "registry:block",
       "title": "Master Detail",
       "description": "Lista con búsqueda y panel de detalle, con selección controlada y estados completos.",
-      "registryDependencies": ["data-state", "skeleton", "empty", "input", "button"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["data-state", "skeleton", "empty", "input", "button", "badge"],
       "files": [
         { "path": "blocks/master-detail/page.tsx", "type": "registry:component", "target": "components/master-detail-block.tsx" }
       ]

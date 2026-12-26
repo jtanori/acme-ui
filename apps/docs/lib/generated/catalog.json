@@ -385,14 +385,16 @@
         {
           "name": "dashboard",
           "title": "Dashboard",
-          "description": "Grid de KPIs, gráfico placeholder y actividad reciente con estados sistémicos.",
+          "description": "Grid de KPIs, gráfico secuencial y actividad reciente con estados sistémicos.",
           "href": "/docs/blocks/dashboard",
           "registryDependencies": [
             "page",
             "card",
             "badge",
+            "button",
             "data-state",
-            "skeleton"
+            "skeleton",
+            "table"
           ]
         },
         {
@@ -411,7 +413,9 @@
             "empty",
             "badge",
             "checkbox",
-            "skeleton"
+            "skeleton",
+            "tabs",
+            "avatar"
           ]
         },
         {
@@ -424,7 +428,8 @@
             "skeleton",
             "empty",
             "input",
-            "button"
+            "button",
+            "badge"
           ]
         },
         {
