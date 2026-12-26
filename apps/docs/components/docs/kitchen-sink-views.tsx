@@ -69,7 +69,6 @@ import {
   PageContainer,
   PageDescription,
   PageHeader,
-  PageTitle,
   PageToolbar,
 } from "@/components/ui/page";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -875,7 +874,7 @@ export function DataNavigationKitchenSink() {
           <PageContainer>
             <PageHeader>
               <div>
-                <PageTitle>Proyectos</PageTitle>
+                <div className="text-xl font-semibold tracking-tight text-foreground">Proyectos</div>
                 <PageDescription>Gestiona los proyectos de tu equipo.</PageDescription>
               </div>
               <PageActions>
