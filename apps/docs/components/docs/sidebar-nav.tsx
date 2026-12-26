@@ -182,34 +182,44 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const toggleGroup = (groupKey: string) => {
     const index = groups.findIndex((group) => group.key === groupKey);
     const willOpen = !openGroups[groupKey];
-    setOpenGroups((previous) => {
-      const nextOpen = !previous[groupKey];
-      const next = { ...previous };
-      if (nextOpen) {
-        // A long group opened near the bottom pushes its own items below the
-        // fold. Closing the groups above it keeps the opened list as close to
-        // the top edge of the rail as possible.
-        for (let i = 0; i < index; i += 1) {
-          const aboveKey = groups[i]?.key;
-          if (aboveKey && next[aboveKey]) {
-            next[aboveKey] = false;
-            writeStoredGroup(aboveKey, false);
-            broadcastGroupChange(aboveKey, false);
-          }
+    const next = { ...openGroups };
+    const changed: Array<{ key: string; open: boolean }> = [];
+
+    if (willOpen) {
+      // A long group opened near the bottom pushes its own items below the
+      // fold. Closing the groups above it keeps the opened list as close to
+      // the top edge of the rail as possible.
+      for (let i = 0; i < index; i += 1) {
+        const aboveKey = groups[i]?.key;
+        if (aboveKey && next[aboveKey]) {
+          next[aboveKey] = false;
+          changed.push({ key: aboveKey, open: false });
         }
       }
-      next[groupKey] = nextOpen;
-      writeStoredGroup(groupKey, nextOpen);
-      broadcastGroupChange(groupKey, nextOpen);
-      return next;
-    });
+    }
+    next[groupKey] = willOpen;
+    changed.push({ key: groupKey, open: willOpen });
+    setOpenGroups(next);
+
+    // Both of these touch the outside world — localStorage and a window event
+    // that re-enters this component through its own listener. Running them
+    // inside the state updater means a setState during render, which React
+    // warns about and can drop, leaving the group visually unopened even
+    // though the handler ran.
+    for (const entry of changed) {
+      writeStoredGroup(entry.key, entry.open);
+      broadcastGroupChange(entry.key, entry.open);
+    }
+
     if (willOpen) {
       // Pull the toggle itself into view when it sits below the current fold.
       requestAnimationFrame(() => {
         const target = document.querySelector(
           `[data-sidebar-group-toggle="${groupKey}"]`
         );
-        target?.scrollIntoView({ block: "nearest" });
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ block: "nearest" });
+        }
       });
     }
   };
@@ -220,7 +230,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         const open = Boolean(openGroups[group.key]);
         const listId = `sidebar-group-${instanceId}-${group.key}`;
         return (
-          <div key={group.key} className="flex flex-col">
+          <div key={group.key} data-sidebar-group={group.key} data-state={open ? "open" : "closed"} className="flex flex-col">
             <button
               type="button"
               data-sidebar-group-toggle={group.key}
