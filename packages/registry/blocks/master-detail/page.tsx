@@ -12,13 +12,18 @@ import {
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { MousePointerClick } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { MousePointerClick, Search } from "lucide-react";
 
 export type MasterDetailItem = {
   id: string;
   title: string;
   meta?: string;
+  /** Extra haystack for the internal search (rich/custom rows). */
+  searchText?: string;
 };
+
+export type MasterDetailRenderItemState = { selected: boolean };
 
 export type MasterDetailBlockProps<T extends MasterDetailItem> = {
   items?: T[];
@@ -27,6 +32,18 @@ export type MasterDetailBlockProps<T extends MasterDetailItem> = {
   onSelect: (item: T) => void;
   onRetry?: () => void;
   renderDetail: (item: T) => React.ReactNode;
+  /** Optional list header (title + count chip) above the search. */
+  listTitle?: string;
+  /** Count chip override; defaults to the total number of items. */
+  listCount?: number;
+  /** Optional action rendered at the right of the list header. */
+  listHeaderAction?: React.ReactNode;
+  /**
+   * Custom row composition (the block still provides the button, the
+   * `--accent` selected background and the left primary bar). Without it,
+   * rows render `title` + `meta`.
+   */
+  renderItem?: (item: T, state: MasterDetailRenderItemState) => React.ReactNode;
 };
 
 export function MasterDetailBlock<T extends MasterDetailItem>({
@@ -36,6 +53,10 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
   onSelect,
   onRetry,
   renderDetail,
+  listTitle,
+  listCount,
+  listHeaderAction,
+  renderItem,
 }: MasterDetailBlockProps<T>) {
   const [query, setQuery] = React.useState("");
   const selected = items?.find((item) => item.id === selectedId);
@@ -43,7 +64,9 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
   const filtered = React.useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     return (items ?? []).filter((item) =>
-      `${item.title} ${item.meta ?? ""}`.toLowerCase().includes(normalizedQuery)
+      `${item.title} ${item.meta ?? ""} ${item.searchText ?? ""}`
+        .toLowerCase()
+        .includes(normalizedQuery)
     );
   }, [items, query]);
 
@@ -51,12 +74,30 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
     <div className="grid min-h-0 flex-1 md:grid-cols-[20rem_1fr]">
       <aside className="flex max-h-[40svh] min-h-0 flex-col border-r md:max-h-none">
         <div className="border-b p-3">
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar…"
-            aria-label="Buscar elementos"
-          />
+          {listTitle ? (
+            <div className="mb-2 flex items-center justify-between gap-2 px-1">
+              <span className="text-sm font-medium">{listTitle}</span>
+              <div className="flex items-center gap-2">
+                <Badge variant="secondary" className="rounded-full tabular-nums">
+                  {listCount ?? items?.length ?? 0}
+                </Badge>
+                {listHeaderAction}
+              </div>
+            </div>
+          ) : null}
+          <div className="relative">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Buscar…"
+              aria-label="Buscar elementos"
+              className="pl-9"
+            />
+          </div>
         </div>
 
         <div className="min-h-0 flex-1 overflow-auto p-2">
@@ -95,13 +136,25 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => onSelect(item)}
-                      className={`flex w-full flex-col gap-0.5 rounded-md p-3 text-left text-sm transition-colors hover:bg-accent ${
+                      className={`relative flex w-full flex-col gap-0.5 rounded-md p-3 text-left text-sm transition-colors hover:bg-accent ${
                         isSelected ? "bg-accent font-medium" : ""
                       }`}
                     >
-                      <span>{item.title}</span>
-                      {item.meta && (
-                        <span className="text-xs text-muted-foreground">{item.meta}</span>
+                      {isSelected ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-2 left-0 w-1 rounded-full bg-primary"
+                        />
+                      ) : null}
+                      {renderItem ? (
+                        renderItem(item, { selected: isSelected })
+                      ) : (
+                        <>
+                          <span>{item.title}</span>
+                          {item.meta && (
+                            <span className="text-xs text-muted-foreground">{item.meta}</span>
+                          )}
+                        </>
                       )}
                     </button>
                   );

@@ -1,12 +1,13 @@
 # Contrato: three-column
 - **Tipo:** `registry:block` · **Archivo:** `blocks/three-column/page.tsx` · **Target:** `components/three-column-block.tsx` · **RegDeps:** `master-detail`
 - **Estructura:** composición de `master-detail` + resources sidebar.
-- **API adicional:** `renderResources(item | undefined)`.
-- **Desktop:** lista + contenido + resources sidebar en `xl`.
+- **API adicional:** `renderResources(item | undefined)`, `resourcesWidth?` (CSS length para el rail en `xl`, default `22.5rem` ≈ 360px; se aplica vía `--tc-resources-width` en el template de la grilla). Hereda toda la API de master-detail (`listTitle`, `renderItem`, selección, búsqueda, estados) vía props.
+- **Desktop:** lista + contenido + resources sidebar en `xl` con el ancho de `resourcesWidth`.
 - **Mobile/tablet:** resources sidebar oculto; el consumidor puede presentarlo mediante `Sheet`.
 - **Reglas:** reutiliza la selección, búsqueda y estados de `master-detail`.
 - **Checklist:**
   - [ ] No duplica la lógica de lista/detalle.
   - [ ] Resources recibe el item seleccionado o `undefined`.
+  - [ ] `resourcesWidth` cambia el ancho del rail sin clases dinámicas de Tailwind (custom property).
   - [ ] No introduce scroll anidado accidental.
   - [ ] En móvil el contenido principal permanece accesible.

@@ -1,8 +1,9 @@
 # Contrato: master-detail
-- **Tipo:** `registry:block` · **Archivo:** `blocks/master-detail/page.tsx` · **Target:** `components/master-detail-block.tsx` · **RegDeps:** `data-state`, `skeleton`, `empty`, `input`, `button`
-- **Estructura:** lista con búsqueda + panel de detalle.
-- **API genérica:** `items`, `selectedId`, `onSelect`, `renderDetail`, `status`, `onRetry`.
-- **Selección:** controlada por el consumidor. El adaptador Next puede guardarla en `?id=...` para cumplir R26.
+- **Tipo:** `registry:block` · **Archivo:** `blocks/master-detail/page.tsx` · **Target:** `components/master-detail-block.tsx` · **RegDeps:** `data-state`, `skeleton`, `empty`, `input`, `button`, `badge`
+- **Estructura:** lista con list-header opcional (título + chip de conteo + acción) sobre búsqueda con icono leading + panel de detalle.
+- **API genérica:** `items` (con `searchText?` opcional para el haystack), `selectedId`, `onSelect`, `renderDetail`, `renderItem?(item, { selected })`, `listTitle?`, `listCount?`, `listHeaderAction?`, `status`, `onRetry`.
+- **Fila:** el block aporta el `<button>` (`aria-pressed`), el fondo `bg-accent` al seleccionar y la **barra izquierda `primary`**; el contenido lo compone el consumidor vía `renderItem` (default: `title` + `meta`).
+- **Selección:** controlada por el consumidor, derivada de `items` sin filtrar (el detalle no se desmonta al filtrar). El adaptador Next puede guardarla en `?id=...` para cumplir R26.
 - **Empty:**
   - Sin selección: "Selecciona un elemento".
   - Sin items: empty genérico.
@@ -13,3 +14,5 @@
   - [ ] La búsqueda no confunde empty con error.
   - [ ] El detalle no se desmonta al filtrar la lista.
   - [ ] Sin selección siempre aparece el Empty obligatorio.
+  - [ ] `renderItem` aloja filas ricas sin tocar el block; seleccionado muestra `--accent` + barra izquierda también con fila custom.
+  - [ ] Sin `listTitle` no hay header (retrocompatible); chip = `listCount` o total de items.

@@ -428,7 +428,8 @@
             "skeleton",
             "empty",
             "input",
-            "button"
+            "button",
+            "badge"
           ]
         },
         {

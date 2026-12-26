@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   MasterDetailBlock,
   type MasterDetailBlockProps,
@@ -9,16 +9,25 @@ import {
 
 export function ThreeColumnBlock<T extends MasterDetailItem>({
   renderResources,
+  resourcesWidth = "22.5rem",
   items,
   selectedId,
   ...props
 }: MasterDetailBlockProps<T> & {
   renderResources: (item: T | undefined) => ReactNode;
+  /**
+   * Resources rail width at `xl` (any CSS length). Default `22.5rem`
+   * (≈360px, per the archetype render; previously fixed at 16rem).
+   */
+  resourcesWidth?: string;
 }) {
   const selected = items?.find((item) => item.id === selectedId);
 
   return (
-    <div className="grid min-h-0 flex-1 xl:grid-cols-[minmax(0,1fr)_16rem]">
+    <div
+      className="grid min-h-0 flex-1 xl:grid-cols-[minmax(0,1fr)_var(--tc-resources-width)]"
+      style={{ "--tc-resources-width": resourcesWidth } as CSSProperties}
+    >
       <MasterDetailBlock
         {...props}
         items={items}

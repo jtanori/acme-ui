@@ -421,7 +421,8 @@
       "type": "registry:block",
       "title": "Master Detail",
       "description": "Lista con búsqueda y panel de detalle, con selección controlada y estados completos.",
-      "registryDependencies": ["data-state", "skeleton", "empty", "input", "button"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["data-state", "skeleton", "empty", "input", "button", "badge"],
       "files": [
         { "path": "blocks/master-detail/page.tsx", "type": "registry:component", "target": "components/master-detail-block.tsx" }
       ]
