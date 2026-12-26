@@ -105,6 +105,19 @@ async function main() {
   );
   console.log(`   tokens.json: light=${Object.keys(tokens.light).length} dark=${Object.keys(tokens.dark).length}`);
 
+  // 2b. Versión canónica desde SPEC.md (contractsVersion) -> site.json
+  const versionMatch = spec.match(/\*\*contractsVersion:\*\*\s*([0-9A-Za-z.+-]+)/);
+  if (!versionMatch) {
+    console.error("\n✗ No se encontró contractsVersion en SPEC.md");
+    process.exit(1);
+  }
+  const version = versionMatch[1].trim();
+  writeFileSync(
+    join(GENERATED_DIR, "site.json"),
+    JSON.stringify({ version }, null, 2)
+  );
+  console.log(`   site.json: version ${version}`);
+
   // 3. Validar 35 reglas presentes en SPEC.md
   const expected = Array.from({ length: 35 }, (_, i) => `R${i + 1}`);
   const missing = expected.filter((id) => !allRuleIdsInSpec.has(id));

@@ -9,7 +9,7 @@
 import { spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const DOCS_DIR = path.resolve("apps/docs");
 const NEXT_BIN = path.join(DOCS_DIR, "node_modules", "next", "dist", "bin", "next");
@@ -139,6 +139,16 @@ try {
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     check(`GET ${route} renders exactly one <h1>`, h1Count === 1, `got ${h1Count}`);
   }
+
+  const siteData = JSON.parse(
+    readFileSync(path.resolve("apps/docs/lib/generated/site.json"), "utf8")
+  );
+  const landingHtml = await (await fetch(`${base}/`)).text();
+  check(
+    "GET / shows version without counters chip",
+    landingHtml.includes(`v${siteData.version}`) &&
+      !landingHtml.includes("30 UI · 8 Bloques")
+  );
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
   check(
