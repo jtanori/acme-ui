@@ -4,6 +4,7 @@ import { MobileTableOfContents, TableOfContents } from "@/components/docs/table-
 import { SidebarNav } from "@/components/docs/sidebar-nav";
 import { TopNavBar } from "@/components/docs/top-nav";
 import { getDocHeadings } from "@/lib/docs-content";
+import { getComponentDetailHeadings } from "@/lib/docs-sections";
 
 export default async function DocsSlugLayout({
   children,
@@ -26,9 +27,14 @@ export default async function DocsSlugLayout({
     return <BlockShell block={blockName}>{children}</BlockShell>;
   }
 
+  const componentName = slug[0] === "components" && slug.length === 2 ? slug[1] : undefined;
   const isInteractivePage =
     slug[0] === "components" || slug[0] === "blocks" || slug[0] === "kitchen-sink";
-  const headings = isInteractivePage ? [] : getDocHeadings(slug);
+  const headings = componentName
+    ? getComponentDetailHeadings()
+    : isInteractivePage
+      ? []
+      : getDocHeadings(slug);
 
   return (
     <div className="flex h-svh w-full flex-col overflow-hidden bg-background text-foreground">
