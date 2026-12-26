@@ -8,7 +8,7 @@ ACME-UI: design system specification + shadcn-compatible registry
 - **`packages/tokens/globals.css`** — visual source of truth (OKLCH 3-layer
   tokens, light + dark, elevation, motion, z-tiers).
 - **`packages/registry/`** — components (`components/ui/*.tsx`), blocks
-  (`blocks/*/*.tsx`), contracts (`contracts/*.md`), `registry.json` (40 items)
+  (`blocks/*/*.tsx`), contracts (`contracts/*.md`), `registry.json` (41 items)
   and build/validation scripts.
 - **`apps/docs/`** — Next.js docs site and registry host. It is the
   **consumer zero**: it installs itself from the registry via `pnpm docs:sync`.

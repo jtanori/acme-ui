@@ -10,6 +10,8 @@ import {
   ChevronRight,
   Copy,
   Download,
+  Eye,
+  EyeOff,
   Mail,
   MoreHorizontal,
   Search,
@@ -29,6 +31,12 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -379,6 +387,54 @@ function InputDemo() {
       <Input placeholder="tu@email.com" type="email" />
       <Input placeholder="Con error" aria-invalid="true" defaultValue="invalido@" />
       <Input placeholder="Deshabilitado" disabled />
+    </div>
+  );
+}
+
+function InputGroupDemo() {
+  const [showPassword, setShowPassword] = React.useState(false);
+
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <InputGroup>
+        <InputGroupAddon>
+          <Search aria-hidden="true" />
+        </InputGroupAddon>
+        <InputGroupInput
+          type="search"
+          placeholder="Buscar componentes…"
+          aria-label="Buscar componentes"
+        />
+        <InputGroupAddon align="end">
+          <Kbd>⌘K</Kbd>
+        </InputGroupAddon>
+      </InputGroup>
+
+      <FormField label="Contraseña" hint="Mínimo 8 caracteres.">
+        <InputGroup>
+          <InputGroupInput
+            type={showPassword ? "text" : "password"}
+            defaultValue="acme-ui"
+            autoComplete="current-password"
+          />
+          <InputGroupAddon align="end">
+            <InputGroupButton
+              aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword((visible) => !visible)}
+            >
+              {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </FormField>
+
+      <InputGroup>
+        <InputGroupAddon>
+          <Search aria-hidden="true" />
+        </InputGroupAddon>
+        <InputGroupInput disabled placeholder="Búsqueda deshabilitada" aria-label="Búsqueda deshabilitada" />
+      </InputGroup>
     </div>
   );
 }
@@ -918,6 +974,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   skeleton: SkeletonDemo,
   avatar: AvatarDemo,
   input: InputDemo,
+  "input-group": InputGroupDemo,
   textarea: TextareaDemo,
   label: LabelDemo,
   checkbox: CheckboxDemo,

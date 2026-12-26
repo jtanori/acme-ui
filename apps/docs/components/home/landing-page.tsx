@@ -24,7 +24,26 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { DocsSearch } from "@/components/docs/docs-search";
 import { ComponentSandbox } from "@/components/sandbox/component-sandbox";
 import { registryItemUrl } from "@/lib/config";
+import catalogData from "@/lib/generated/catalog.json";
 import siteData from "@/lib/generated/site.json";
+
+interface CatalogSection {
+  group: string;
+  count: number;
+}
+
+interface CatalogTotals {
+  items: number;
+  ui: number;
+  blocks: number;
+}
+
+const catalog = catalogData as { sections: CatalogSection[]; totals: CatalogTotals };
+const componentCount = catalog.sections
+  .filter((section) => section.group === "components")
+  .reduce((total, section) => total + section.count, 0);
+const blockCount = catalog.totals.blocks;
+const itemCount = catalog.totals.items;
 
 const PILLARS = [
   {
@@ -234,7 +253,7 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
                     <div>
                       <div className="text-xs uppercase tracking-wider text-muted-foreground">Registry en vivo</div>
                       <div className="text-sm font-semibold text-foreground">{registryDomain}</div>
-                      <div className="text-xs text-muted-foreground font-mono">40 items · listo para instalar</div>
+                      <div className="text-xs text-muted-foreground font-mono">{itemCount} items · listo para instalar</div>
                     </div>
                   </div>
                   <Badge variant="success" className="gap-2 font-medium text-xs">
@@ -246,15 +265,15 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
                 <div className="grid grid-cols-3 gap-3 mb-5">
                   <div className="rounded-md border border-border bg-muted/30 p-3">
                     <div className="text-xs text-muted-foreground">Componentes</div>
-                    <div className="text-sm font-semibold font-mono text-foreground mt-1">30</div>
+                    <div className="text-sm font-semibold font-mono text-foreground mt-1">{componentCount}</div>
                   </div>
                   <div className="rounded-md border border-border bg-muted/30 p-3">
                     <div className="text-xs text-muted-foreground">Bloques</div>
-                    <div className="text-sm font-semibold font-mono text-foreground mt-1">8</div>
+                    <div className="text-sm font-semibold font-mono text-foreground mt-1">{blockCount}</div>
                   </div>
                   <div className="rounded-md border border-border bg-muted/30 p-3">
                     <div className="text-xs text-muted-foreground">Items</div>
-                    <div className="text-sm font-semibold font-mono text-foreground mt-1">40</div>
+                    <div className="text-sm font-semibold font-mono text-foreground mt-1">{itemCount}</div>
                   </div>
                 </div>
 
@@ -445,7 +464,7 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
               href="/docs/components"
               className={buttonVariants({ variant: "outline", size: "lg", className: "h-10 px-6 text-sm font-medium" })}
             >
-              Explorar los 30 componentes
+              Explorar los {componentCount} componentes
             </Link>
           </div>
         </div>

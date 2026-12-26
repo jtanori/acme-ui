@@ -27,6 +27,8 @@ export const COMPONENT_DETAILED_DESCRIPTIONS: Record<ComponentName, string> = {
     "Indicador tipográfico de atajos de teclado, con variante default e inverted para adaptarse a fondos claros u oscuros. Se combina con KbdGroup para representar secuencias como ⌘K o Ctrl+B.",
   "form-field":
     "Molécula que compone Label, control y mensajes de hint/error con ids y aria-describedby generados automáticamente. Al recibir error, marca el control con aria-invalid y anuncia el mensaje; también soporta campos required.",
+  "input-group":
+    "Campo compuesto que agrupa InputGroupInput con addons leading/trailing para iconos, Kbd o botones de acción, manteniendo el halo de foco del campo. Úsalo para búsqueda con atajo visible y contraseñas con toggle de visibilidad accesible (aria-pressed, target ≥44px); se integra con FormField propagando id y atributos ARIA al input.",
   select:
     "Selector desplegable accesible basado en Radix Select, con superficie Nivel 2, navegación por teclado y estados de validación/deshabilitado. Úsalo cuando las opciones son conocidas y conviene mantener un control compacto.",
   breadcrumb:

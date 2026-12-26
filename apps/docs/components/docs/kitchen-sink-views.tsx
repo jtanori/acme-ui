@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Check, Mail, MoreHorizontal, Plus, Settings, SlidersHorizontal, Trash2, User } from "lucide-react";
+import { Check, Eye, EyeOff, Mail, MoreHorizontal, Plus, Search, Settings, SlidersHorizontal, Trash2, User } from "lucide-react";
 import { getSemanticPairs, getTokenGroups } from "@/lib/tokens-parser";
 import { formatRatio } from "@/lib/color-utils";
 import { KITCHEN_SINK_SECTIONS, type KitchenSinkSectionMeta } from "@/lib/docs-sections";
@@ -62,6 +62,12 @@ import { Empty, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "@
 import { ErrorState } from "@/components/ui/error-state";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
 import { Label } from "@/components/ui/label";
 import {
@@ -279,6 +285,7 @@ export function FormsActionsKitchenSink() {
   const [email, setEmail] = React.useState("");
   const [role, setRole] = React.useState("editor");
   const [notify, setNotify] = React.useState(true);
+  const [showPassword, setShowPassword] = React.useState(false);
 
   const submitInvitation = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -359,6 +366,38 @@ export function FormsActionsKitchenSink() {
         </p>
         <div className="mt-4 grid gap-6 lg:grid-cols-2">
           <div className="grid gap-4">
+            <div className="grid gap-3">
+              <InputGroup>
+                <InputGroupAddon>
+                  <Search aria-hidden="true" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  type="search"
+                  placeholder="Buscar componentes…"
+                  aria-label="Buscar componentes"
+                />
+                <InputGroupAddon align="end">
+                  <Kbd>⌘K</Kbd>
+                </InputGroupAddon>
+              </InputGroup>
+              <InputGroup>
+                <InputGroupInput
+                  type={showPassword ? "text" : "password"}
+                  defaultValue="acme-ui"
+                  autoComplete="current-password"
+                  aria-label="Contraseña"
+                />
+                <InputGroupAddon align="end">
+                  <InputGroupButton
+                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((visible) => !visible)}
+                  >
+                    {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                  </InputGroupButton>
+                </InputGroupAddon>
+              </InputGroup>
+            </div>
             <FormField label="Correo electrónico" hint="Usaremos este correo solo para avisos." required>
               <Input type="email" placeholder="tu@empresa.com" />
             </FormField>

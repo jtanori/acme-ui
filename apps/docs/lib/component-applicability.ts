@@ -11,6 +11,7 @@ export type ComponentName =
   | "checkbox"
   | "switch"
   | "kbd"
+  | "input-group"
   | "form-field"
   | "select"
   | "breadcrumb"
@@ -162,6 +163,15 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     statesMatrix: true,
     variantsAndSizesInfo:
       "FormField no tiene variantes ni tamaños predefinidos; compone Label + control + mensaje.",
+  },
+  "input-group": {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: true,
+    variantsAndSizesInfo:
+      "InputGroup no tiene variantes ni tamaños predefinidos; compón addons leading/trailing alrededor de InputGroupInput.",
   },
   select: {
     hasVariants: false,
