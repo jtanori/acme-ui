@@ -184,13 +184,37 @@ try {
   const topBarBreadcrumb = componentDetailHtml.match(
     /<nav[^>]*aria-label="Ubicación actual"[^>]*>[\s\S]*?<\/nav>/
   );
+  const componentSections = [
+    "descripcion",
+    "vista-previa",
+    "instalacion",
+    "sandbox",
+    "variantes-y-tamanos",
+    "estados",
+    "api-props",
+    "anatomia-y-slots",
+    "a11y",
+  ];
+  const sectionPositions = componentSections.map((id) => componentDetailHtml.indexOf(`id="${id}"`));
+  const sectionsInOrder = sectionPositions.every(
+    (position, index) => position >= 0 && (index === 0 || position > sectionPositions[index - 1])
+  );
   check(
-    "GET /docs/components/button has detail tabs and single global breadcrumb",
-    componentDetailHtml.includes('role="tablist"') &&
-      componentDetailHtml.includes("Ejemplos &amp; Estados") &&
-      componentDetailHtml.includes("API Props") &&
-      componentDetailHtml.includes("A11y") &&
+    "GET /docs/components/button is linear with TOC and single global breadcrumb",
+    !componentDetailHtml.includes('role="tablist"') &&
+      sectionsInOrder &&
+      componentDetailHtml.includes('aria-label="En esta página"') &&
+      componentDetailHtml.includes('href="#descripcion"') &&
+      componentDetailHtml.includes('data-heading-copy="descripcion"') &&
+      componentDetailHtml.includes("Descripción") &&
+      componentDetailHtml.includes("Vista previa") &&
+      componentDetailHtml.includes("Instalación") &&
       componentDetailHtml.includes("Sandbox") &&
+      componentDetailHtml.includes("Variantes y tamaños") &&
+      componentDetailHtml.includes("Estados") &&
+      componentDetailHtml.includes("API Props") &&
+      componentDetailHtml.includes("Anatomía y slots") &&
+      componentDetailHtml.includes("A11y") &&
       !componentDetailHtml.includes('aria-label="breadcrumb"') &&
       componentDetailHtml.includes("<h1") &&
       componentDetailHtml.includes(">Button</h1>") &&

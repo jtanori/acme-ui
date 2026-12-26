@@ -237,52 +237,104 @@ function ButtonDemo() {
 
 function BadgeDemo() {
   return (
-    <div className="flex flex-wrap gap-2">
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="destructive">Destructive</Badge>
-      <Badge variant="success">Success</Badge>
-      <Badge variant="warning">Warning</Badge>
-      <Badge variant="info">Info</Badge>
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <div className="rounded-xl border border-border bg-card p-4">
+        <p className="mb-3 text-sm font-medium">Variantes semánticas</p>
+        <div className="flex flex-wrap gap-2">
+          <Badge>Default</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          <Badge variant="outline">Outline</Badge>
+          <Badge variant="destructive">Destructive</Badge>
+          <Badge variant="success">Success</Badge>
+          <Badge variant="warning">Warning</Badge>
+          <Badge variant="info">Info</Badge>
+        </div>
+      </div>
+      <div className="rounded-xl border border-border bg-card p-4">
+        <p className="mb-3 text-sm font-medium">En contexto</p>
+        <div className="grid gap-2 text-sm">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2">
+            <span>Factura INV-0042</span>
+            <Badge variant="success">Pagada</Badge>
+          </div>
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2">
+            <span>Factura INV-0041</span>
+            <Badge variant="warning">Pendiente</Badge>
+          </div>
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2">
+            <span>Notificaciones</span>
+            <Badge variant="info">3 nuevas</Badge>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 function KbdDemo() {
   return (
-    <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-      <KbdGroup>
-        <Kbd>⌘</Kbd>
-        <Kbd>K</Kbd>
-      </KbdGroup>
-      <span>Abrir búsqueda</span>
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
-        <Kbd>B</Kbd>
-      </KbdGroup>
-      <span>Alternar sidebar</span>
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <div className="rounded-xl border border-border bg-card p-4">
+        <p className="mb-3 text-sm font-medium">Atajos de búsqueda y navegación</p>
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <KbdGroup>
+            <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+          <span>Abrir búsqueda</span>
+          <KbdGroup>
+            <Kbd>Ctrl</Kbd>
+            <Kbd>B</Kbd>
+          </KbdGroup>
+          <span>Alternar sidebar</span>
+        </div>
+      </div>
+      <div className="rounded-xl border border-border bg-card p-4">
+        <p className="mb-3 text-sm font-medium">Dentro de un input</p>
+        <div className="flex items-center justify-between gap-2 rounded-lg border border-input px-3 py-2 text-sm text-muted-foreground">
+          <span>Buscar componentes…</span>
+          <KbdGroup>
+            <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+        </div>
+      </div>
     </div>
   );
 }
 
 function SeparatorDemo() {
   return (
-    <div className="w-full max-w-sm">
-      <div className="text-sm">Contenido superior</div>
-      <Separator className="my-3" />
-      <div className="text-sm">Contenido inferior</div>
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <div className="rounded-xl border border-border bg-card p-4">
+        <div className="text-sm">Contenido superior</div>
+        <Separator className="my-3" />
+        <div className="text-sm">Contenido inferior</div>
+      </div>
+      <div className="flex h-28 items-center gap-3 rounded-xl border border-border bg-card p-4 text-sm">
+        <span>Sección A</span>
+        <Separator orientation="vertical" />
+        <span>Sección B</span>
+      </div>
     </div>
   );
 }
 
 function SkeletonDemo() {
   return (
-    <div className="flex w-full max-w-sm items-center gap-4">
-      <Skeleton className="size-10 rounded-full" />
-      <div className="grid flex-1 gap-2">
-        <Skeleton className="h-4 w-40" />
-        <Skeleton className="h-4 w-24" />
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
+        <Skeleton className="size-10 rounded-full" />
+        <div className="grid flex-1 gap-2">
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="h-4 w-24" />
+        </div>
+      </div>
+      <div className="grid gap-2 rounded-xl border border-border bg-card p-4">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-3/4" />
+        <Skeleton className="h-4 w-1/2" />
       </div>
     </div>
   );
@@ -290,14 +342,33 @@ function SkeletonDemo() {
 
 function AvatarDemo() {
   return (
-    <div className="flex items-center gap-3">
-      <Avatar>
-        <AvatarImage src="https://github.com/shadcn.png" alt="Usuario" />
-        <AvatarFallback>AC</AvatarFallback>
-      </Avatar>
-      <Avatar className="size-10">
-        <AvatarFallback>JD</AvatarFallback>
-      </Avatar>
+    <div className="flex w-full flex-wrap items-center gap-6">
+      <div className="flex items-center gap-3">
+        <Avatar>
+          <AvatarImage src="https://github.com/shadcn.png" alt="Usuario" />
+          <AvatarFallback>AC</AvatarFallback>
+        </Avatar>
+        <Avatar className="size-10">
+          <AvatarFallback>JD</AvatarFallback>
+        </Avatar>
+        <Avatar className="size-12">
+          <AvatarFallback>GH</AvatarFallback>
+        </Avatar>
+      </div>
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm">
+        <span className="text-muted-foreground">Equipo</span>
+        <div className="flex -space-x-2">
+          <Avatar className="size-7">
+            <AvatarFallback>AL</AvatarFallback>
+          </Avatar>
+          <Avatar className="size-7">
+            <AvatarFallback>AT</AvatarFallback>
+          </Avatar>
+          <Avatar className="size-7">
+            <AvatarFallback>+3</AvatarFallback>
+          </Avatar>
+        </div>
+      </div>
     </div>
   );
 }
@@ -314,15 +385,31 @@ function InputDemo() {
 
 function TextareaDemo() {
   return (
-    <Textarea className="w-full max-w-sm" placeholder="Escribe tu mensaje…" rows={3} />
+    <div className="grid w-full max-w-sm gap-3">
+      <Textarea placeholder="Escribe tu mensaje…" rows={3} />
+      <Textarea aria-invalid="true" defaultValue="Mensaje demasiado largo" rows={2} />
+      <Textarea disabled placeholder="Deshabilitado" rows={2} />
+    </div>
   );
 }
 
 function LabelDemo() {
   return (
-    <div className="grid gap-2">
-      <Label htmlFor="demo-email">Correo electrónico</Label>
-      <Input id="demo-email" type="email" placeholder="tu@email.com" className="max-w-sm" />
+    <div className="grid w-full max-w-sm gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor="demo-email">Correo electrónico</Label>
+        <Input id="demo-email" type="email" placeholder="tu@email.com" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="demo-company">
+          Empresa <span className="text-destructive">*</span>
+        </Label>
+        <Input id="demo-company" placeholder="Acme Corp" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="demo-disabled">Campo deshabilitado</Label>
+        <Input id="demo-disabled" disabled placeholder="No editable" />
+      </div>
     </div>
   );
 }
@@ -358,16 +445,32 @@ function SwitchDemo() {
 
 function SelectDemo() {
   return (
-    <Select>
-      <SelectTrigger className="w-56">
-        <SelectValue placeholder="Selecciona un rol" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="admin">Administrador</SelectItem>
-        <SelectItem value="member">Miembro</SelectItem>
-        <SelectItem value="viewer">Solo lectura</SelectItem>
-      </SelectContent>
-    </Select>
+    <div className="grid w-full max-w-sm gap-4">
+      <div className="grid gap-2">
+        <Label>Rol del miembro</Label>
+        <Select>
+          <SelectTrigger aria-label="Rol del miembro">
+            <SelectValue placeholder="Selecciona un rol" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="admin">Administrador</SelectItem>
+            <SelectItem value="member">Miembro</SelectItem>
+            <SelectItem value="viewer">Solo lectura</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="grid gap-2">
+        <Label>Plan (deshabilitado)</Label>
+        <Select disabled>
+          <SelectTrigger aria-label="Plan deshabilitado">
+            <SelectValue placeholder="Plan Enterprise" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="enterprise">Enterprise</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
   );
 }
 
@@ -395,18 +498,34 @@ function FormFieldDemo() {
 
 function CardDemo() {
   return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Ingresos</CardTitle>
-        <CardDescription>Últimos 30 días</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-2xl font-semibold tabular-nums">$12,430</p>
-      </CardContent>
-      <CardFooter>
-        <Button variant="outline" size="sm">Ver detalle</Button>
-      </CardFooter>
-    </Card>
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <Card>
+        <CardHeader>
+          <CardTitle>Ingresos</CardTitle>
+          <CardDescription>Últimos 30 días</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-2xl font-semibold tabular-nums">$12,430</p>
+        </CardContent>
+        <CardFooter>
+          <Button variant="outline" size="sm">Ver detalle</Button>
+        </CardFooter>
+      </Card>
+      <Card variant="interactive" tabIndex={0}>
+        <CardHeader>
+          <CardTitle>Proyecto activo</CardTitle>
+          <CardDescription>Card interactive con hover/focus</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            12 tareas completadas · 3 miembros
+          </p>
+        </CardContent>
+        <CardFooter>
+          <Button size="sm" variant="secondary">Abrir proyecto</Button>
+        </CardFooter>
+      </Card>
+    </div>
   );
 }
 
@@ -414,13 +533,24 @@ function PopoverDemo() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline">Abrir popover</Button>
+        <Button variant="outline">Filtrar resultados</Button>
       </PopoverTrigger>
-      <PopoverContent className="w-64">
-        <p className="text-sm font-medium">Configuración rápida</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Superficie Nivel 2 con animación scale por data-state.
-        </p>
+      <PopoverContent className="grid w-64 gap-3">
+        <div>
+          <p className="text-sm font-medium">Filtros rápidos</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Superficie Nivel 2 con animación scale por data-state.
+          </p>
+        </div>
+        <div className="grid gap-2">
+          <label className="flex items-center gap-2 text-sm">
+            <Checkbox defaultChecked /> Solo activos
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <Checkbox /> Solo mis proyectos
+          </label>
+        </div>
+        <Button size="sm">Aplicar filtros</Button>
       </PopoverContent>
     </Popover>
   );
@@ -428,13 +558,19 @@ function PopoverDemo() {
 
 function TooltipDemo() {
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Hover o enfoca</Button>
-        </TooltipTrigger>
-        <TooltipContent>Superficie invertida en z-tooltip (80)</TooltipContent>
-      </Tooltip>
+    <TooltipProvider delayDuration={150}>
+      <div className="grid w-full max-w-sm grid-cols-2 gap-3">
+        {(["top", "right", "bottom", "left"] as const).map((side) => (
+          <Tooltip key={side}>
+            <TooltipTrigger asChild>
+              <Button variant="outline" className="capitalize">{side}</Button>
+            </TooltipTrigger>
+            <TooltipContent side={side}>
+              Tooltip hacia {side} · z-tooltip (80)
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
     </TooltipProvider>
   );
 }
@@ -550,26 +686,43 @@ function TabsDemo() {
 
 function EmptyDemo() {
   return (
-    <Empty className="max-w-md">
-      <EmptyMedia variant="icon"><Mail className="size-5" /></EmptyMedia>
-      <EmptyTitle>No hay mensajes</EmptyTitle>
-      <EmptyDescription>
-        Cuando recibas mensajes aparecerán aquí. Crea una carpeta para empezar.
-      </EmptyDescription>
-      <EmptyContent>
-        <Button size="sm">Nuevo mensaje</Button>
-      </EmptyContent>
-    </Empty>
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <Empty>
+        <EmptyMedia variant="icon"><Mail className="size-5" /></EmptyMedia>
+        <EmptyTitle>No hay mensajes</EmptyTitle>
+        <EmptyDescription>
+          Cuando recibas mensajes aparecerán aquí. Crea una carpeta para empezar.
+        </EmptyDescription>
+        <EmptyContent>
+          <Button size="sm">Nuevo mensaje</Button>
+        </EmptyContent>
+      </Empty>
+      <Empty variant="compact">
+        <EmptyMedia variant="icon"><Mail className="size-5" /></EmptyMedia>
+        <div>
+          <EmptyTitle>Bandeja vacía</EmptyTitle>
+          <EmptyDescription>Variante compact para paneles estrechos.</EmptyDescription>
+        </div>
+      </Empty>
+    </div>
   );
 }
 
 function ErrorStateDemo() {
   return (
-    <ErrorState
-      title="No se pudieron cargar los datos"
-      description="Comprueba tu conexión e inténtalo de nuevo."
-      onRetry={() => {}}
-    />
+    <div className="grid w-full gap-4">
+      <ErrorState
+        title="No se pudieron cargar los datos"
+        description="Comprueba tu conexión e inténtalo de nuevo."
+        onRetry={() => {}}
+      />
+      <ErrorState
+        variant="compact"
+        title="Sin conexión"
+        code="ERR_TIMEOUT · req_8f2c"
+        onRetry={() => {}}
+      />
+    </div>
   );
 }
 
@@ -658,21 +811,42 @@ function TableDemo() {
 
 function BreadcrumbDemo() {
   return (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#">Inicio</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#">Proyectos</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>Acme Corp</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+    <div className="grid w-full gap-4">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Inicio</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Proyectos</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Acme Corp</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Inicio</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Configuración</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Facturación</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Métodos de pago</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </div>
   );
 }
 
@@ -686,6 +860,7 @@ function PageDemo() {
             <PageDescription>Gestiona los proyectos de tu equipo.</PageDescription>
           </div>
           <PageActions>
+            <Button variant="outline" size="sm">Exportar</Button>
             <Button size="sm"><Sparkles className="size-4" /> Nuevo proyecto</Button>
           </PageActions>
         </PageHeader>
