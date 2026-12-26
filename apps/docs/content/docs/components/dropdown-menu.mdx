@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/dropdown-menu
 
 ## Anatomía
 
-`data-slot="dropdown-menu-*"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.
+`data-slot="dropdown-menu-*"`. Items con `focus:bg-accent focus:text-accent-foreground`, iconos `[&_svg]:size-4 [&_svg]:text-muted-foreground`; en items marcados (`data-[state=checked]`) el icono indicador (`Check`/`Circle`) usa `text-primary`. Los items no llevan anillo de foco: el roving focus se indica con el realce `bg-accent`. Variante `destructive` aplica `text-destructive focus:bg-destructive/10 focus:text-destructive`.
 
 ## A11y
 

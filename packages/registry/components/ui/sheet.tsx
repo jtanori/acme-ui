@@ -57,7 +57,7 @@ function SheetContent({ className, side, children, ...props }: SheetContentProps
         {children}
         <SheetPrimitive.Close
           data-slot="sheet-close"
-          className="absolute right-4 top-4 rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4"
+          className="absolute right-4 top-4 rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-4"
         >
           <X aria-hidden="true" />
           <span className="sr-only">Cerrar</span>
