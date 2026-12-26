@@ -116,7 +116,7 @@ try {
   const pages = [
     ["/", "ACME-UI"],
     ["/docs", "Getting started"],
-    ["/docs/tokens", "Tabla de tokens semánticos"],
+    ["/docs/tokens", "Escala tipográfica"],
     ["/docs/rules", "Catálogo interactivo"],
     ["/docs/surfaces", "Visualizador de superficies"],
     ["/docs/components", "Forms &amp; Actions"],
