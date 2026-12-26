@@ -126,6 +126,7 @@ function SelectItem({
         "focus:bg-accent focus:text-accent-foreground",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+        "data-[state=checked]:[&_svg]:text-primary",
         className
       )}
       {...props}
