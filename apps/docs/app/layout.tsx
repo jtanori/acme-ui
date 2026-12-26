@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const inter = { variable: "--font-sans" }; // offline build shim
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "ACME-UI · Design System",
