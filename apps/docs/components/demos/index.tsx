@@ -1053,8 +1053,8 @@ function RadioGroupDemo() {
         { value: "empresa", label: "Empresa", hint: "Contrato anual con factura y soporte dedicado." },
       ].map((plan) => (
         <div key={plan.value} className="flex items-start gap-3 rounded-md border border-border p-3">
-          <RadioGroupItem id={`plan-${plan.value}`} value={plan.value} className="mt-0.5" />
-          <div className="grid gap-0.5">
+          <RadioGroupItem id={`plan-${plan.value}`} value={plan.value} className="mt-1" />
+          <div className="grid gap-1">
             <Label htmlFor={`plan-${plan.value}`}>{plan.label}</Label>
             <span className="text-xs text-muted-foreground">{plan.hint}</span>
           </div>
