@@ -125,10 +125,10 @@ try {
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Desktop"],
     ["/docs/blocks/dashboard/docs", "Demo interactiva"],
-    ["/docs/kitchen-sink/foundations", "Escala de color primitiva"],
-    ["/docs/kitchen-sink/forms-actions", "Matriz de botones"],
-    ["/docs/kitchen-sink/overlays", "Popover de filtros"],
-    ["/docs/kitchen-sink/data-navigation", "Tabla de facturas"],
+    ["/docs/kitchen-sink/foundations", "Escalas de color"],
+    ["/docs/kitchen-sink/forms-actions", "Actions and feedback"],
+    ["/docs/kitchen-sink/overlays", "DropdownMenu"],
+    ["/docs/kitchen-sink/data-navigation", "Sidebar"],
   ];
 
   for (const [route, needle] of pages) {
@@ -150,6 +150,50 @@ try {
     normalizedLandingHtml.includes(`v${siteData.version}`) &&
       !normalizedLandingHtml.includes("30 UI · 8 Bloques")
   );
+  const kitchenSinkFormsHtml = await (await fetch(`${base}/docs/kitchen-sink/forms-actions`)).text();
+  check(
+    "GET /docs/kitchen-sink/forms-actions has Stitch header and numbered cards",
+    kitchenSinkFormsHtml.includes("ACME-UI / Kitchen sink:") &&
+      kitchenSinkFormsHtml.includes("Forms &amp; Actions") &&
+      kitchenSinkFormsHtml.includes("14 componentes") &&
+      kitchenSinkFormsHtml.includes(`v${siteData.version}`) &&
+      kitchenSinkFormsHtml.includes('id="actions-and-feedback"') &&
+      kitchenSinkFormsHtml.includes('id="forms-and-validation"') &&
+      kitchenSinkFormsHtml.includes("c01-actions") &&
+      kitchenSinkFormsHtml.includes("c02-forms") &&
+      kitchenSinkFormsHtml.includes('aria-label="En esta página"') &&
+      kitchenSinkFormsHtml.includes('href="#actions-and-feedback"')
+  );
+
+  const kitchenSinkFoundationsHtml = await (
+    await fetch(`${base}/docs/kitchen-sink/foundations`)
+  ).text();
+  check(
+    "GET /docs/kitchen-sink/foundations includes FU1b typography and button heights",
+    kitchenSinkFoundationsHtml.includes('id="escala-tipografica"') &&
+      kitchenSinkFoundationsHtml.includes('id="alturas-de-boton"') &&
+      kitchenSinkFoundationsHtml.includes('href="#escalas-de-color"')
+  );
+
+  const kitchenSinkOverlaysHtml = await (
+    await fetch(`${base}/docs/kitchen-sink/overlays`)
+  ).text();
+  check(
+    "GET /docs/kitchen-sink/overlays includes DropdownMenu section",
+    kitchenSinkOverlaysHtml.includes('id="dropdown-menu"') &&
+      kitchenSinkOverlaysHtml.includes("c05-dropdown-menu")
+  );
+
+  const kitchenSinkDataHtml = await (
+    await fetch(`${base}/docs/kitchen-sink/data-navigation`)
+  ).text();
+  check(
+    "GET /docs/kitchen-sink/data-navigation includes Card, Empty, ErrorState, Page and Sidebar",
+    ["card", "empty", "error-state", "page", "sidebar"].every((id) =>
+      kitchenSinkDataHtml.includes(`id="${id}"`)
+    )
+  );
+
   check(
     "GET / shows shared interactive sandbox selector",
     normalizedLandingHtml.includes('id="sandbox-component"') &&

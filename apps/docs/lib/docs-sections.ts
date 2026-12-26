@@ -47,3 +47,53 @@ export function getComponentDetailHeadings(): DocHeading[] {
     depth: 2 as const,
   }));
 }
+
+export interface KitchenSinkSectionMeta {
+  id: string;
+  number: number;
+  title: string;
+  tag: string;
+}
+
+export const KITCHEN_SINK_SECTIONS: Record<string, readonly KitchenSinkSectionMeta[]> = {
+  foundations: [
+    { id: "escalas-de-color", number: 1, title: "Escalas de color", tag: "c01-tokens" },
+    { id: "tokens-semanticos", number: 2, title: "Tokens semánticos", tag: "c02-semantic" },
+    { id: "escala-tipografica", number: 3, title: "Escala tipográfica", tag: "c03-type" },
+    { id: "alturas-de-boton", number: 4, title: "Alturas de botón", tag: "c04-button" },
+    { id: "spacing-y-radios", number: 5, title: "Spacing y radios", tag: "c05-radius" },
+    { id: "superficies-y-z-index", number: 6, title: "Superficies y z-index", tag: "c06-depth" },
+  ],
+  "forms-actions": [
+    { id: "actions-and-feedback", number: 1, title: "Actions and feedback", tag: "c01-actions" },
+    { id: "forms-and-validation", number: 2, title: "Forms and validation", tag: "c02-forms" },
+  ],
+  overlays: [
+    { id: "popover", number: 1, title: "Popover", tag: "c01-popover" },
+    { id: "tooltip", number: 2, title: "Tooltip", tag: "c02-tooltip" },
+    { id: "dialog", number: 3, title: "Dialog", tag: "c03-dialog" },
+    { id: "alert-dialog", number: 4, title: "AlertDialog", tag: "c04-alert-dialog" },
+    { id: "dropdown-menu", number: 5, title: "DropdownMenu", tag: "c05-dropdown-menu" },
+    { id: "sheet", number: 6, title: "Sheet", tag: "c06-sheet" },
+    { id: "sonner", number: 7, title: "Sonner", tag: "c07-sonner" },
+  ],
+  "data-navigation": [
+    { id: "breadcrumb", number: 1, title: "Breadcrumb", tag: "c01-breadcrumb" },
+    { id: "card", number: 2, title: "Card", tag: "c02-card" },
+    { id: "empty", number: 3, title: "Empty", tag: "c03-empty" },
+    { id: "error-state", number: 4, title: "ErrorState", tag: "c04-error-state" },
+    { id: "data-state", number: 5, title: "DataState", tag: "c05-data-state" },
+    { id: "table", number: 6, title: "Table", tag: "c06-table" },
+    { id: "tabs", number: 7, title: "Tabs", tag: "c07-tabs" },
+    { id: "page", number: 8, title: "Page", tag: "c08-page" },
+    { id: "sidebar", number: 9, title: "Sidebar", tag: "c09-sidebar" },
+  ],
+};
+
+export function getKitchenSinkHeadings(name: string): DocHeading[] {
+  return (KITCHEN_SINK_SECTIONS[name] ?? []).map((section) => ({
+    id: section.id,
+    text: `${section.number}. ${section.title}`,
+    depth: 2 as const,
+  }));
+}
