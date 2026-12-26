@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { STRUCTURE_DEFINITIONS } from "./definitions-structure";
 import type { SandboxDefinition, SandboxProps } from "./types";
 
 const asString = (props: SandboxProps, key: string, fallback: string): string =>
@@ -365,6 +366,7 @@ const skeletonDefinition: SandboxDefinition = {
 };
 
 export const SANDBOX_DEFINITIONS: Record<string, SandboxDefinition> = {
+  ...STRUCTURE_DEFINITIONS,
   button: buttonDefinition,
   badge: badgeDefinition,
   spinner: spinnerDefinition,
