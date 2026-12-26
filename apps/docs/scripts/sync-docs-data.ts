@@ -16,7 +16,7 @@ async function main() {
 
   const rules: Array<{ id: string; category: string; description: string }> = [];
 
-  // Extraer todas las reglas R1-R35 mencionadas en SPEC.md
+  // Extraer todas las reglas R<n> mencionadas en SPEC.md
   // Formato individual: **R3:** descripción
   const individualRegex = /\*\*R(\d+):\*\*[^\n]*/g;
   let match: RegExpExecArray | null;
@@ -29,7 +29,8 @@ async function main() {
   }
 
   // Formato índice maestro: (R7–R12): R7 desc · R8 desc · ...
-  const masterRegex = /\(R(\d+)–R(\d+)\):\*\*\s*([^*]+)/g;
+  // y también grupos de una sola regla: (R36): R36 desc
+  const masterRegex = /\(R(\d+)(?:[–-]R(\d+))?\):\*\*\s*([^*]+)/g;
   let m;
   while ((m = masterRegex.exec(spec)) !== null) {
     const group = m[3];
@@ -43,13 +44,13 @@ async function main() {
     }
   }
 
-  // Validación final: asegurar que todas las 35 reglas estén presentes
+  // Validación final: asegurar que todas las reglas declaradas estén presentes
   const allRuleIdsInSpec = new Set<string>();
   const anyRRegex = /\bR(\d{1,2})\b/g;
   let am;
   while ((am = anyRRegex.exec(spec)) !== null) {
     const num = parseInt(am[1], 10);
-    if (num >= 1 && num <= 35) {
+    if (num >= 1) {
       allRuleIdsInSpec.add(`R${num}`);
     }
   }
@@ -118,8 +119,12 @@ async function main() {
   );
   console.log(`   site.json: version ${version}`);
 
-  // 3. Validar 35 reglas presentes en SPEC.md
-  const expected = Array.from({ length: 35 }, (_, i) => `R${i + 1}`);
+  // 3. Validar que no falte ninguna regla declarada en SPEC.md
+  const highestRule = Math.max(
+    ...[...allRuleIdsInSpec].map((id) => parseInt(id.slice(1), 10)),
+    0
+  );
+  const expected = Array.from({ length: highestRule }, (_, i) => `R${i + 1}`);
   const missing = expected.filter((id) => !allRuleIdsInSpec.has(id));
   if (missing.length > 0) {
     console.error(`\n✗ Faltan reglas en SPEC.md: ${missing.join(", ")}`);

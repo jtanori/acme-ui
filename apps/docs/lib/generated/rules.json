@@ -1,5 +1,5 @@
 {
-  "count": 35,
+  "count": 36,
   "rules": [
     {
       "id": "R3",
@@ -175,6 +175,11 @@
       "id": "R34",
       "category": "General",
       "description": "R34 personalización fuera del componente ·"
+    },
+    {
+      "id": "R36",
+      "category": "General",
+      "description": "R36 chrome de docs en el borde superior y nunca sobre el mobiliario del bloque ·"
     }
   ]
 }
