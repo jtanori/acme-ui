@@ -487,7 +487,11 @@ try {
       !blockContractHtml.includes('aria-label="breadcrumb"') &&
       blockContractHtml.includes("Bloques") &&
       blockContractHtml.includes("Docs") &&
-      blockContractHtml.includes("Ejemplos &amp; Estados")
+      // Linear, TOC-driven: demo first, contract prose next, no tab bar.
+      blockContractHtml.includes('id="demo"') &&
+      blockContractHtml.includes('aria-label="En esta página"') &&
+      blockContractHtml.includes('href="#estructura"') &&
+      !blockContractHtml.includes('role="tablist"')
   );
 
   const blockContractPagination = blockContractHtml.match(
