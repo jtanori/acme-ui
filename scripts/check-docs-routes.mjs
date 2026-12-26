@@ -196,6 +196,16 @@ try {
     spinnerHtml.includes(">Spinner</h1>") &&
       spinnerHtml.includes('aria-label="Ubicación actual"')
   );
+  check(
+    "GET /docs/components/spinner shows non-applicable section info",
+    spinnerHtml.includes("Spinner no tiene variantes ni tamaños predefinidos") &&
+      spinnerHtml.includes("Spinner no tiene estados visuales adicionales")
+  );
+  check(
+    "GET /docs/components/button keeps variant and state matrices",
+    componentDetailHtml.includes("variant \\ size") &&
+      componentDetailHtml.includes("loading (aria-busy)")
+  );
 
   const componentPagination = componentDetailHtml.match(
     /<nav[^>]*aria-label="Paginación de documentación"[^>]*>[\s\S]*?<\/nav>/
