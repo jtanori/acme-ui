@@ -121,6 +121,7 @@ try {
     ["/docs/surfaces", "Visualizador de superficies"],
     ["/docs/components", "Forms &amp; Actions"],
     ["/docs/components/button", "Vista previa"],
+    ["/docs/components/input-group", "Vista previa"],
     ["/docs/components/spinner", "Vista previa"],
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Desktop"],
@@ -143,6 +144,9 @@ try {
   const siteData = JSON.parse(
     readFileSync(path.resolve("apps/docs/lib/generated/site.json"), "utf8")
   );
+  const catalogData = JSON.parse(
+    readFileSync(path.resolve("apps/docs/lib/generated/catalog.json"), "utf8")
+  );
   const landingHtml = await (await fetch(`${base}/`)).text();
   const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
   check(
@@ -150,17 +154,24 @@ try {
     normalizedLandingHtml.includes(`v${siteData.version}`) &&
       !normalizedLandingHtml.includes("30 UI · 8 Bloques")
   );
+  check(
+    "GET / shows canonical registry counts",
+    normalizedLandingHtml.includes(`${catalogData.totals.items} items · listo para instalar`) &&
+      normalizedLandingHtml.includes(`Explorar los ${catalogData.totals.ui} componentes`)
+  );
   const kitchenSinkFormsHtml = await (await fetch(`${base}/docs/kitchen-sink/forms-actions`)).text();
   check(
     "GET /docs/kitchen-sink/forms-actions has Stitch header and numbered cards",
     kitchenSinkFormsHtml.includes("ACME-UI / Kitchen sink:") &&
       kitchenSinkFormsHtml.includes("Forms &amp; Actions") &&
-      kitchenSinkFormsHtml.includes("14 componentes") &&
+      kitchenSinkFormsHtml.includes("15 componentes") &&
       kitchenSinkFormsHtml.includes(`v${siteData.version}`) &&
       kitchenSinkFormsHtml.includes('id="actions-and-feedback"') &&
       kitchenSinkFormsHtml.includes('id="forms-and-validation"') &&
       kitchenSinkFormsHtml.includes("c01-actions") &&
       kitchenSinkFormsHtml.includes("c02-forms") &&
+      kitchenSinkFormsHtml.includes('data-slot="input-group"') &&
+      kitchenSinkFormsHtml.includes('aria-label="Mostrar contraseña"') &&
       kitchenSinkFormsHtml.includes('aria-label="En esta página"') &&
       kitchenSinkFormsHtml.includes('href="#actions-and-feedback"')
   );
@@ -279,6 +290,17 @@ try {
     "GET /docs/components/spinner shows non-applicable section info",
     spinnerHtml.includes("Spinner no tiene variantes ni tamaños predefinidos") &&
       spinnerHtml.includes("Spinner no tiene estados visuales adicionales")
+  );
+
+  const inputGroupHtml = await (await fetch(`${base}/docs/components/input-group`)).text();
+  check(
+    "GET /docs/components/input-group renders InputGroup preview with Kbd and password toggle",
+    inputGroupHtml.includes('data-slot="input-group"') &&
+      inputGroupHtml.includes('data-slot="input-group-addon"') &&
+      inputGroupHtml.includes('data-slot="input-group-button"') &&
+      inputGroupHtml.includes('aria-label="Mostrar contraseña"') &&
+      inputGroupHtml.includes('aria-pressed="false"') &&
+      inputGroupHtml.includes("⌘K")
   );
   check(
     "GET /docs/components/button keeps variant and state matrices",

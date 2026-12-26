@@ -84,7 +84,7 @@ if (!tokens.exists) {
 }
 
 // -----------------------------------------------------------------------------
-// 3. REGISTRY INVENTORY & STUB DETECTION (40 Items)
+// 3. REGISTRY INVENTORY & STUB DETECTION (41 Items)
 // -----------------------------------------------------------------------------
 const regJson = checkFile("packages/registry/registry.json");
 if (!regJson.exists) {
@@ -93,12 +93,12 @@ if (!regJson.exists) {
   try {
     const parsed = JSON.parse(regJson.content);
     const items = parsed.items || [];
-    logResult("Registry", "Item Count", items.length === 40 ? "PASS" : "FAIL", `Found ${items.length} of 40 items`);
+    logResult("Registry", "Item Count", items.length === 41 ? "PASS" : "FAIL", `Found ${items.length} of 41 items`);
 
     // Audit each item file
     const EXPECTED_UI = [
       "spinner", "button", "input", "textarea", "label", "badge", "avatar", "skeleton",
-      "separator", "checkbox", "switch", "kbd", "form-field", "select", "breadcrumb",
+      "separator", "checkbox", "switch", "kbd", "input-group", "form-field", "select", "breadcrumb",
       "card", "popover", "tooltip", "dialog", "alert-dialog", "dropdown-menu", "sheet",
       "empty", "error-state", "data-state", "table", "tabs", "page", "sidebar", "sonner"
     ];
@@ -149,7 +149,7 @@ if (!regJson.exists) {
 }
 
 // -----------------------------------------------------------------------------
-// 4. CONTRACTS (30 Markdown files)
+// 4. CONTRACTS (31 Markdown files)
 // -----------------------------------------------------------------------------
 const contractsDir = path.join(ROOT, "packages/registry/contracts");
 if (!fs.existsSync(contractsDir)) {
@@ -159,8 +159,8 @@ if (!fs.existsSync(contractsDir)) {
   logResult(
     "Contracts",
     "Contracts Count",
-    contracts.length >= 30 ? "PASS" : "FAIL",
-    `Found ${contracts.length} of 30 contracts`
+    contracts.length >= 31 ? "PASS" : "FAIL",
+    `Found ${contracts.length} of 31 contracts`
   );
 }
 
