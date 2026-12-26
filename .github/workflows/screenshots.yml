@@ -27,8 +27,11 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Capture full-page screenshots (light/dark)
+      - name: Capture full-page screenshots (light/dark, all routes)
         run: node scripts/screenshots.mjs
+
+      - name: Focus sweep (WCAG 2.4.7 evidence)
+        run: node scripts/screenshots.mjs --focus --focus-shots
 
       - name: Upload screenshots artifact
         uses: actions/upload-artifact@v4
