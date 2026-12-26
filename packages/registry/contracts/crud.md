@@ -1,8 +1,10 @@
 # Contrato: crud
-- **Tipo:** `registry:block` · **Archivos:** `blocks/crud/{page,users-table}.tsx` · **RegDeps:** `page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`
-- **Estructura:** `PageContainer > PageHeader + Toolbar(búsqueda + filtros en URL) + Table(con DataState + paginación) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`.
-- **Reglas:** R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (filtros/búsqueda/página en URL), R28, R30 (toolbar overflow y adaptación móvil).
+- **Tipo:** `registry:block` · **Archivos:** `blocks/crud/{page,users-table}.tsx` · **RegDeps:** `page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`, `tabs`, `avatar`
+- **Estructura:** `PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + Tabs segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).
+- **Reglas:** R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **Tabs segmented** (sin Select ni dropdown de rol). Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.
 - **Checklist:**
-  - [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla.
-  - [ ] Bulk bar flota sin provocar layout shift.
-  - [ ] Borrar exige confirmación en `AlertDialog`.
+  - [ ] Toolbar dentro de la card; Tabs segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.
+  - [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).
+  - [ ] Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.
+  - [ ] Paginación: "Mostrando X–Y de Z" + Anterior/números/Siguiente con `aria-current` en la página activa.
+  - [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; demo sembrada no arranca vacía.
