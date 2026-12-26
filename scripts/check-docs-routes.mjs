@@ -120,8 +120,8 @@ try {
     ["/docs/rules", "Catálogo interactivo"],
     ["/docs/surfaces", "Visualizador de superficies"],
     ["/docs/components", "Forms &amp; Actions"],
-    ["/docs/components/button", "Vista previa en vivo"],
-    ["/docs/components/spinner", "Vista previa en vivo"],
+    ["/docs/components/button", "Vista previa"],
+    ["/docs/components/spinner", "Vista previa"],
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Desktop"],
     ["/docs/blocks/dashboard/docs", "Demo interactiva"],
@@ -154,7 +154,11 @@ try {
     "GET / shows shared interactive sandbox selector",
     normalizedLandingHtml.includes('id="sandbox-component"') &&
       normalizedLandingHtml.includes('aria-label="Seleccionar componente"') &&
-      normalizedLandingHtml.includes("Controlador de Estado")
+      normalizedLandingHtml.includes("Controlador de Estado") &&
+      normalizedLandingHtml.includes("data-sandbox-theme-toggle=") &&
+      normalizedLandingHtml.includes('data-sandbox-theme="light"') &&
+      normalizedLandingHtml.includes("Tema claro del sandbox") &&
+      normalizedLandingHtml.includes("Tema oscuro del sandbox")
   );
 
   const docsNavHtml = await (await fetch(`${base}/docs`)).text();
@@ -180,13 +184,37 @@ try {
   const topBarBreadcrumb = componentDetailHtml.match(
     /<nav[^>]*aria-label="Ubicación actual"[^>]*>[\s\S]*?<\/nav>/
   );
+  const componentSections = [
+    "descripcion",
+    "vista-previa",
+    "instalacion",
+    "sandbox",
+    "variantes-y-tamanos",
+    "estados",
+    "api-props",
+    "anatomia-y-slots",
+    "a11y",
+  ];
+  const sectionPositions = componentSections.map((id) => componentDetailHtml.indexOf(`id="${id}"`));
+  const sectionsInOrder = sectionPositions.every(
+    (position, index) => position >= 0 && (index === 0 || position > sectionPositions[index - 1])
+  );
   check(
-    "GET /docs/components/button has detail tabs and single global breadcrumb",
-    componentDetailHtml.includes('role="tablist"') &&
-      componentDetailHtml.includes("Ejemplos &amp; Estados") &&
-      componentDetailHtml.includes("API Props") &&
-      componentDetailHtml.includes("A11y") &&
+    "GET /docs/components/button is linear with TOC and single global breadcrumb",
+    !componentDetailHtml.includes('role="tablist"') &&
+      sectionsInOrder &&
+      componentDetailHtml.includes('aria-label="En esta página"') &&
+      componentDetailHtml.includes('href="#descripcion"') &&
+      componentDetailHtml.includes('data-heading-copy="descripcion"') &&
+      componentDetailHtml.includes("Descripción") &&
+      componentDetailHtml.includes("Vista previa") &&
+      componentDetailHtml.includes("Instalación") &&
       componentDetailHtml.includes("Sandbox") &&
+      componentDetailHtml.includes("Variantes y tamaños") &&
+      componentDetailHtml.includes("Estados") &&
+      componentDetailHtml.includes("API Props") &&
+      componentDetailHtml.includes("Anatomía y slots") &&
+      componentDetailHtml.includes("A11y") &&
       !componentDetailHtml.includes('aria-label="breadcrumb"') &&
       componentDetailHtml.includes("<h1") &&
       componentDetailHtml.includes(">Button</h1>") &&
