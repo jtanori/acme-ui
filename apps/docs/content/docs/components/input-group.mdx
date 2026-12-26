@@ -19,7 +19,7 @@ Campo `h-9` (`rounded-md border-input bg-transparent shadow-sm`) que agrupa `Inp
 
 ## API
 
-`InputGroup` (`React.ComponentProps<"div">`, compatible con `FormField`: reenvía `id`/`aria-invalid`/`aria-describedby` al input vía contexto), `InputGroupInput` (`React.ComponentProps<"input">`, `forwardRef`), `InputGroupAddon` (`React.ComponentProps<"div">` + `align: "start" | "end"`, default `start`; expone `inputGroupAddonVariants` R12), `InputGroupButton` (`React.ComponentProps<"button">`, `forwardRef`, `type="button"` por defecto, target ≥44px vía pseudo-elemento `after:-inset-1`; expone `inputGroupButtonVariants` R12).
+`InputGroup` (`React.ComponentProps<"div">`, `forwardRef`, compatible con `FormField`: reenvía `id`/`aria-invalid`/`aria-describedby` al input vía contexto), `InputGroupInput` (`React.ComponentProps<"input">`, `forwardRef`), `InputGroupAddon` (`React.ComponentProps<"div">` + `align: "start" | "end"`, default `start`, `forwardRef`; expone `inputGroupAddonVariants` R12), `InputGroupButton` (`React.ComponentProps<"button">`, `forwardRef`, `type="button"` por defecto, target ≥44px vía pseudo-elemento `after:-inset-1`; expone `inputGroupButtonVariants` R12).
 
 ## Anatomía
 
@@ -27,7 +27,7 @@ Campo `h-9` (`rounded-md border-input bg-transparent shadow-sm`) que agrupa `Inp
 
 ## Estados & A11y
 
-`InputGroupInput` propaga `id`, `aria-invalid` y `aria-describedby` (también cuando `FormField` envuelve al grupo); foco del wrapper con halo de campo. El botón de visibilidad de contraseña debe llevar `aria-label` dinámico ("Mostrar contraseña"/"Ocultar contraseña") y `aria-pressed`; el icono es `aria-hidden`. Teclado: botón nativo operable con `Enter`/`Space`.
+`InputGroupInput` propaga `id`, `aria-invalid` (preservando valores nativos como `spelling`/`grammar`) y `aria-describedby` (también cuando `FormField` envuelve al grupo); foco del wrapper con halo de campo. El botón de visibilidad de contraseña debe llevar `aria-label` dinámico ("Mostrar contraseña"/"Ocultar contraseña") y `aria-pressed`; el icono es `aria-hidden`. Teclado: botón nativo operable con `Enter`/`Space`.
 
 ## Reglas
 

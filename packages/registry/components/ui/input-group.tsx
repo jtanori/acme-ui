@@ -6,39 +6,46 @@ import { cn } from "@/lib/utils";
 
 interface InputGroupContextValue {
   id?: string;
-  invalid?: boolean;
+  ariaInvalid?: React.AriaAttributes["aria-invalid"];
   describedBy?: string;
 }
 
 const InputGroupContext = React.createContext<InputGroupContextValue | null>(null);
 
-function InputGroup({
-  className,
-  id,
-  "aria-invalid": ariaInvalid,
-  "aria-describedby": ariaDescribedBy,
-  ...props
-}: React.ComponentProps<"div">) {
-  const invalid = ariaInvalid === true || ariaInvalid === "true";
+const InputGroup = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
+  (
+    {
+      className,
+      id,
+      "aria-invalid": ariaInvalid,
+      "aria-describedby": ariaDescribedBy,
+      ...props
+    },
+    ref
+  ) => {
+    const invalid = ariaInvalid === true || ariaInvalid === "true";
 
-  return (
-    <InputGroupContext.Provider value={{ id, invalid, describedBy: ariaDescribedBy }}>
-      <div
-        data-slot="input-group"
-        data-invalid={invalid || undefined}
-        className={cn(
-          "flex h-9 w-full min-w-0 items-center rounded-md border border-input bg-transparent shadow-sm transition-colors",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-muted has-[input:disabled]:text-muted-foreground",
-          "has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/20 dark:has-[input[aria-invalid=true]]:ring-destructive/40",
-          "data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40",
-          className
-        )}
-        {...props}
-      />
-    </InputGroupContext.Provider>
-  );
-}
+    return (
+      <InputGroupContext.Provider value={{ id, ariaInvalid, describedBy: ariaDescribedBy }}>
+        <div
+          ref={ref}
+          data-slot="input-group"
+          data-invalid={invalid || undefined}
+          className={cn(
+            "flex h-9 w-full min-w-0 items-center rounded-md border border-input bg-transparent shadow-sm transition-colors",
+            "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+            "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-muted has-[input:disabled]:text-muted-foreground",
+            "has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/20 dark:has-[input[aria-invalid=true]]:ring-destructive/40",
+            "data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40",
+            className
+          )}
+          {...props}
+        />
+      </InputGroupContext.Provider>
+    );
+  }
+);
+InputGroup.displayName = "InputGroup";
 
 const inputGroupAddonVariants = cva(
   "flex shrink-0 items-center gap-2 text-muted-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -53,20 +60,19 @@ const inputGroupAddonVariants = cva(
   }
 );
 
-function InputGroupAddon({
-  className,
-  align = "start",
-  ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
-  return (
-    <div
-      data-slot="input-group-addon"
-      data-align={align}
-      className={cn(inputGroupAddonVariants({ align }), className)}
-      {...props}
-    />
-  );
-}
+const InputGroupAddon = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>
+>(({ className, align = "start", ...props }, ref) => (
+  <div
+    ref={ref}
+    data-slot="input-group-addon"
+    data-align={align}
+    className={cn(inputGroupAddonVariants({ align }), className)}
+    {...props}
+  />
+));
+InputGroupAddon.displayName = "InputGroupAddon";
 
 const InputGroupInput = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
   (
@@ -81,7 +87,7 @@ const InputGroupInput = React.forwardRef<HTMLInputElement, React.ComponentProps<
     ref
   ) => {
     const group = React.useContext(InputGroupContext);
-    const invalid = ariaInvalid ?? (group?.invalid ? true : undefined);
+    const invalid = ariaInvalid ?? group?.ariaInvalid;
     const describedBy = ariaDescribedBy ?? group?.describedBy;
 
     return (
