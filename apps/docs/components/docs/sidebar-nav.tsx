@@ -83,77 +83,38 @@ function activeGroupKeys(pathname: string): Set<string> {
   return active;
 }
 
-function storageKey(groupKey: string): string {
-  return `acme-sidebar-${groupKey}`;
-}
-
-const SIDEBAR_CHANGE_EVENT = "acme-sidebar-change";
-
-interface SidebarChangeDetail {
-  key: string;
-  open: boolean;
-}
-
-function broadcastGroupChange(key: string, open: boolean): void {
-  try {
-    window.dispatchEvent(
-      new CustomEvent<SidebarChangeDetail>(SIDEBAR_CHANGE_EVENT, {
-        detail: { key, open },
-      })
-    );
-  } catch {
-    /* CustomEvent unavailable */
+function initialOpenGroups(pathname: string): Record<string, boolean> {
+  const active = activeGroupKeys(pathname);
+  const initial: Record<string, boolean> = {};
+  for (const group of groups) {
+    initial[group.key] = active.has(group.key);
   }
+  return initial;
 }
 
-function readStoredGroup(groupKey: string): boolean | null {
-  try {
-    const value = window.localStorage.getItem(storageKey(groupKey));
-    if (value === "true") return true;
-    if (value === "false") return false;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredGroup(groupKey: string, open: boolean): void {
-  try {
-    window.localStorage.setItem(storageKey(groupKey), String(open));
-  } catch {
-    /* localStorage unavailable (private mode / SSR) */
-  }
-}
-
+/**
+ * Group expansion is deliberately dumb: each header toggles its own list and
+ * nothing else. Earlier revisions closed neighbouring groups to keep the rail
+ * short, and because that only ever closed the groups above the clicked one,
+ * opening a group above an open one left both open — so a few clicks filled the
+ * rail with open groups and looked like "everything expanded at once".
+ *
+ * There is no persistence either: no localStorage, no cross-instance event. The
+ * rail starts each page load with the group that owns the current route open,
+ * and keeps whatever the reader opened while navigating client-side (the layout
+ * stays mounted). No stored value from an older build can resurrect groups.
+ */
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const currentPath = normalizePath(pathname);
-  const hydrated = React.useRef(false);
   const instanceId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() => {
-    const active = activeGroupKeys(pathname);
-    const initial: Record<string, boolean> = {};
-    for (const group of groups) {
-      initial[group.key] = active.has(group.key);
-    }
-    return initial;
-  });
+  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() =>
+    initialOpenGroups(pathname)
+  );
 
+  // Follow the route: the group owning the page is revealed on arrival. Groups
+  // the reader opened by hand are left alone.
   React.useEffect(() => {
-    const active = activeGroupKeys(pathname);
-    const next: Record<string, boolean> = {};
-    for (const group of groups) {
-      const stored = readStoredGroup(group.key);
-      next[group.key] = active.has(group.key) ? true : (stored ?? false);
-    }
-    setOpenGroups(next);
-    hydrated.current = true;
-    // Only hydrate from localStorage once on mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  React.useEffect(() => {
-    if (!hydrated.current) return;
     const active = activeGroupKeys(pathname);
     if (active.size === 0) return;
     setOpenGroups((previous) => {
@@ -169,59 +130,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     });
   }, [pathname]);
 
-  React.useEffect(() => {
-    const onSidebarChange = (event: Event) => {
-      const detail = (event as CustomEvent<SidebarChangeDetail>).detail;
-      if (!detail) return;
-      setOpenGroups((previous) => ({ ...previous, [detail.key]: detail.open }));
-    };
-    window.addEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
-    return () => window.removeEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
-  }, []);
-
   const toggleGroup = (groupKey: string) => {
-    const index = groups.findIndex((group) => group.key === groupKey);
-    const willOpen = !openGroups[groupKey];
-    const next = { ...openGroups };
-    const changed: Array<{ key: string; open: boolean }> = [];
-
-    if (willOpen) {
-      // A long group opened near the bottom pushes its own items below the
-      // fold. Closing the groups above it keeps the opened list as close to
-      // the top edge of the rail as possible.
-      for (let i = 0; i < index; i += 1) {
-        const aboveKey = groups[i]?.key;
-        if (aboveKey && next[aboveKey]) {
-          next[aboveKey] = false;
-          changed.push({ key: aboveKey, open: false });
-        }
-      }
-    }
-    next[groupKey] = willOpen;
-    changed.push({ key: groupKey, open: willOpen });
-    setOpenGroups(next);
-
-    // Both of these touch the outside world — localStorage and a window event
-    // that re-enters this component through its own listener. Running them
-    // inside the state updater means a setState during render, which React
-    // warns about and can drop, leaving the group visually unopened even
-    // though the handler ran.
-    for (const entry of changed) {
-      writeStoredGroup(entry.key, entry.open);
-      broadcastGroupChange(entry.key, entry.open);
-    }
-
-    if (willOpen) {
-      // Pull the toggle itself into view when it sits below the current fold.
-      requestAnimationFrame(() => {
-        const target = document.querySelector(
-          `[data-sidebar-group-toggle="${groupKey}"]`
-        );
-        if (target && typeof target.scrollIntoView === "function") {
-          target.scrollIntoView({ block: "nearest" });
-        }
-      });
-    }
+    setOpenGroups((previous) => ({ ...previous, [groupKey]: !previous[groupKey] }));
   };
 
   return (
@@ -230,7 +140,12 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         const open = Boolean(openGroups[group.key]);
         const listId = `sidebar-group-${instanceId}-${group.key}`;
         return (
-          <div key={group.key} data-sidebar-group={group.key} data-state={open ? "open" : "closed"} className="flex flex-col">
+          <div
+            key={group.key}
+            data-sidebar-group={group.key}
+            data-state={open ? "open" : "closed"}
+            className="flex flex-col"
+          >
             <button
               type="button"
               data-sidebar-group-toggle={group.key}
