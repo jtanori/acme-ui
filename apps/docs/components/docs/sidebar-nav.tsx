@@ -227,7 +227,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               onClick={() => toggleGroup(group.key)}
               aria-expanded={open}
               aria-controls={listId}
-              className="flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <ChevronRight
                 aria-hidden="true"
@@ -258,8 +258,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "flex items-center rounded-md bg-primary/10 px-2 py-1.5 text-[13px] font-semibold leading-5 text-primary"
-                          : "flex items-center rounded-md px-2 py-1.5 text-[13px] leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                          ? "flex min-h-8 items-center rounded-md bg-primary/10 px-2 py-1 text-sm font-semibold leading-5 text-primary"
+                          : "flex min-h-8 items-center rounded-md px-2 py-1 text-sm leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                       }
                     >
                       {item.title}
