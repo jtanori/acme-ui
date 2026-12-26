@@ -4,32 +4,90 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
-import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { KbdGroup, Kbd } from "@/components/ui/kbd";
 import { Search } from "lucide-react";
 
-export function SiteHeader() {
+export type ShellCrumb = {
+  label: string;
+  href?: string;
+};
+
+type SiteHeaderProps = {
+  breadcrumbs?: ShellCrumb[];
+  searchLabel?: string;
+  onSearchClick?: () => void;
+  actions?: React.ReactNode;
+};
+
+function defaultCrumbs(pathname: string): ShellCrumb[] {
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments.length === 0) return [{ label: "Inicio" }];
+  const last = (segments[segments.length - 1] ?? "").replace(/-/g, " ");
+  return [
+    { label: "Inicio", href: "/" },
+    { label: last.charAt(0).toUpperCase() + last.slice(1) },
+  ];
+}
+
+export function SiteHeader({
+  breadcrumbs,
+  searchLabel = "Buscar…",
+  onSearchClick,
+  actions,
+}: SiteHeaderProps = {}) {
   const pathname = usePathname();
+  const crumbs = breadcrumbs ?? defaultCrumbs(pathname);
   return (
     <header className="sticky top-0 z-(--z-header) flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm">
       <SidebarTrigger />
       <Separator orientation="vertical" className="h-4" />
       <Breadcrumb>
         <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild><a href="/dashboard">Panel</a></BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{pathname.split("/").pop() ?? "Inicio"}</BreadcrumbPage>
-          </BreadcrumbItem>
+          {crumbs.map((crumb, index) => {
+            const isLast = index === crumbs.length - 1;
+            return (
+              <React.Fragment key={`${crumb.label}-${index}`}>
+                {index > 0 && <BreadcrumbSeparator />}
+                <BreadcrumbItem>
+                  {isLast || !crumb.href ? (
+                    <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+                  ) : (
+                    <BreadcrumbLink asChild>
+                      <a href={crumb.href}>{crumb.label}</a>
+                    </BreadcrumbLink>
+                  )}
+                </BreadcrumbItem>
+              </React.Fragment>
+            );
+          })}
         </BreadcrumbList>
       </Breadcrumb>
       <div className="ml-auto flex items-center gap-2">
-        <Button variant="outline" size="sm" className="text-muted-foreground">
-          Buscar <Search className="ml-1 size-3.5" /> <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onSearchClick}
+          className="w-52 justify-between font-normal text-muted-foreground"
+        >
+          <span className="flex items-center gap-2">
+            <Search className="size-3.5" />
+            {searchLabel}
+          </span>
+          <KbdGroup>
+            <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
         </Button>
+        {actions}
       </div>
     </header>
   );
