@@ -27,6 +27,8 @@ type SidebarContextValue = {
   setOpen: (v: boolean | ((v: boolean) => boolean)) => void;
   toggle: () => void;
   isMobile: boolean;
+  /** Id of the panel element, so `SidebarTrigger` can point `aria-controls` at it. */
+  sidebarId: string;
 };
 const SidebarContext = React.createContext<SidebarContextValue | null>(null);
 
@@ -39,15 +41,27 @@ function useSidebar() {
 function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boolean; children: React.ReactNode }) {
   const [open, setOpenState] = React.useState(defaultOpen);
   const isMobile = useIsMobile();
+  const sidebarId = `sidebar-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
+  // The updater stays pure: it only maps previous state to next state.
   const setOpen = React.useCallback((v: boolean | ((v: boolean) => boolean)) => {
-    setOpenState((prev) => {
-      const next = typeof v === "function" ? v(prev) : v;
-      document.cookie = `sidebar_state=${next}; path=/; max-age=604800`;
-      return next;
-    });
+    setOpenState((prev) => (typeof v === "function" ? v(prev) : v));
   }, []);
   const toggle = React.useCallback(() => setOpen((v) => !v), [setOpen]);
+
+  // Persistence is a best-effort side effect, never part of the toggle: a
+  // throwing `document.cookie` write (sandboxed iframe, blocked storage) must
+  // not be able to swallow the click. The primitive **writes** `sidebar_state`
+  // and deliberately never reads it — reading on the client would flash and
+  // mismatch the server render. Consumers read it on the server
+  // (`cookies().get("sidebar_state")`) and pass the result as `defaultOpen`.
+  React.useEffect(() => {
+    try {
+      document.cookie = `sidebar_state=${open}; path=/; max-age=604800; SameSite=Lax`;
+    } catch {
+      // Storage unavailable: the sidebar keeps working, it just forgets.
+    }
+  }, [open]);
 
   React.useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -62,14 +76,14 @@ function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boole
 
   const state = open ? "expanded" : "collapsed";
   return (
-    <SidebarContext.Provider value={{ state, open, setOpen, toggle, isMobile }}>
+    <SidebarContext.Provider value={{ state, open, setOpen, toggle, isMobile, sidebarId }}>
       <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
     </SidebarContext.Provider>
   );
 }
 
 function Sidebar({ className, children, ...props }: React.ComponentProps<"div">) {
-  const { state, isMobile, open, setOpen } = useSidebar();
+  const { state, isMobile, open, setOpen, sidebarId } = useSidebar();
 
   if (isMobile) {
     return (
@@ -79,7 +93,9 @@ function Sidebar({ className, children, ...props }: React.ComponentProps<"div">)
           className={cn("absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity", open ? "opacity-100" : "opacity-0")}
         />
         <div
+          id={sidebarId}
           data-slot="sidebar"
+          data-state={state}
           className={cn(
             "absolute inset-y-0 left-0 flex w-(--sidebar-width) flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform duration-200",
             open ? "translate-x-0" : "-translate-x-full"
@@ -95,6 +111,8 @@ function Sidebar({ className, children, ...props }: React.ComponentProps<"div">)
     <div data-slot="sidebar-wrapper" data-state={state} className="group peer hidden md:block">
       <div className={cn("relative h-svh bg-transparent transition-[width] duration-200 ease-linear", "w-(--sidebar-width) group-data-[state=collapsed]:w-(--sidebar-width-icon)")} />
       <div
+        id={sidebarId}
+        data-slot="sidebar"
         className={cn(
           "fixed inset-y-0 left-0 z-(--z-sticky) hidden h-svh flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-linear md:flex",
           "w-(--sidebar-width) group-data-[state=collapsed]:w-(--sidebar-width-icon)",
@@ -174,7 +192,7 @@ function SidebarMenuButton({
 }
 
 function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
-  const { toggle } = useSidebar();
+  const { toggle, open, state, sidebarId } = useSidebar();
   return (
     <Button
       data-slot="sidebar-trigger"
@@ -182,6 +200,11 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       size="icon"
       className={cn("size-8", className)}
       aria-label="Alternar sidebar"
+      aria-expanded={open}
+      aria-controls={sidebarId}
+      aria-keyshortcuts="Meta+B Control+B"
+      data-state={state}
+      title="Alternar sidebar (⌘B / Ctrl+B)"
       onClick={(e) => { onClick?.(e); toggle(); }}
       {...props}>
       <PanelLeft />
