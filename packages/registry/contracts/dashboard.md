@@ -1,15 +1,18 @@
 # Contrato: dashboard
-- **Tipo:** `registry:block` · **Archivo:** `blocks/dashboard/page.tsx` · **Target:** `components/dashboard-block.tsx` · **RegDeps:** `page`, `card`, `badge`, `data-state`, `skeleton`
+- **Tipo:** `registry:block` · **Archivo:** `blocks/dashboard/page.tsx` · **Target:** `components/dashboard-block.tsx` · **RegDeps:** `page`, `card`, `badge`, `button`, `data-state`, `skeleton`, `table`
 - **Estructura:**
   - `PageContainer` + `PageHeader`.
-  - Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`.
-  - Gráfica placeholder + actividad reciente.
-- **API:** `data`, `status`, `onRetry`, `empty`.
+  - Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`. Cada KPI: label muted + `icon?` top-right; valor tabular con **delta sólido inline** (`rounded-full`, flecha).
+  - Gráfica "Ingresos mensuales" (año muted en `CardAction`): **rampa secuencial single-hue** (opacity steps de `primary`, nunca `chart-1..5`), labels de eje y baseline.
+  - Actividad reciente: dot por `tone`, título/meta y `time` relativo a la derecha; `CardAction` "Ver todo" si hay `onActivityViewAll`.
+  - Región opcional "Últimas facturas" (solo si `invoices[]`): Factura (mono) / Cliente / Estado (pill sólido `rounded-full`) / Fecha / Importe mono right; header muted "N recientes".
+- **API:** `data` (`kpis[].icon?`, `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`.
 - **Estados:** hereda `pending > error > empty > success` mediante `DataState`.
-- **Skeleton:** replica la geometría de KPI y paneles (R24).
+- **Skeleton:** replica la geometría de KPI, gráfica, actividad y facturas (R24).
 - **Responsive:** las gráficas y feed de actividad se apilan en pantallas pequeñas.
 - **Checklist:**
-  - [ ] Pending muestra skeletons con geometría equivalente.
+  - [ ] Pending muestra skeletons con geometría equivalente (incl. facturas si aplica región).
   - [ ] Error incluye retry cuando `onRetry` está disponible.
   - [ ] Empty puede sobrescribirse desde el consumidor.
-  - [ ] KPI y badges funcionan en light/dark.
+  - [ ] KPI y badges funcionan en light/dark; delta inline no rompe el tabular del valor.
+  - [ ] Chart usa rampa secuencial + labels (sin ciclo `chart-*`); sin `invoices` la región no renderiza.
