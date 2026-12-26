@@ -1,5 +1,5 @@
 import { execSync } from "child_process";
-import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, copyFileSync } from "fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, copyFileSync, rmSync } from "fs";
 import { join } from "path";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
@@ -102,6 +102,20 @@ async function main() {
   const utilsTarget = join(libDir, "utils.ts");
   if (existsSync(utilsSource)) {
     copyFileSync(utilsSource, utilsTarget);
+  }
+
+  // e2) copiar blocks a components/blocks (los demos los renderizan tal cual
+  // se instalan, vía @/components/blocks/*; se regenera desde cero en cada sync)
+  console.log("e2) Copiando blocks de demostración...");
+  const blocksDir = join(DOCS_DIR, "components", "blocks");
+  rmSync(blocksDir, { recursive: true, force: true });
+  for (const item of items.filter((i) => i.type === "registry:block")) {
+    for (const file of item.files) {
+      const sourcePath = join(REGISTRY_DIR, file.path);
+      const targetPath = join(blocksDir, item.name, file.path.split("/").pop()!);
+      mkdirSync(join(targetPath, ".."), { recursive: true });
+      copyFileSync(sourcePath, targetPath);
+    }
   }
 
   // f) post-check imports

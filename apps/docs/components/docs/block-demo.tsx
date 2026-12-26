@@ -1,11 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { BlockDemoContent, hasBlockDemo } from "@/components/block-demos";
+import { useTheme } from "next-themes";
+import { hasBlockDemo } from "@/components/block-demos";
 
+/**
+ * Contract-page preview. Renders the block through the embed iframe route
+ * (same as the fullscreen BlockShell preview) instead of inline: real
+ * registry blocks carry their own page chrome (shell, `<h1>` titles,
+ * `h-svh` layouts) meant for a document of their own, and viewport
+ * breakpoints must respond to the preview width, not the docs page width.
+ */
 export function BlockDemo({ name, title, description }: { name: string; title?: string; description?: string }) {
   const [viewport, setViewport] = React.useState<"desktop" | "mobile">("desktop");
+  const { resolvedTheme } = useTheme();
   const known = hasBlockDemo(name);
+  const embedSrc = `/docs/blocks/${name}/embed?theme=${resolvedTheme === "dark" ? "dark" : "light"}`;
 
   return (
     <div className="my-4 overflow-hidden rounded-xl border border-border bg-card">
@@ -17,29 +27,36 @@ export function BlockDemo({ name, title, description }: { name: string; title?: 
           {title && <p className="text-sm font-medium">{title}</p>}
         </div>
         <div className="flex gap-1">
-          {(["desktop", "mobile"] as const).map((v) => (
+          {([["desktop", "Desktop"], ["mobile", "Móvil"]] as const).map(([value, label]) => (
             <button
-              key={v}
+              key={value}
               type="button"
-              onClick={() => setViewport(v)}
+              onClick={() => setViewport(value)}
+              aria-pressed={viewport === value}
               className={`rounded-md px-2 py-1 text-xs font-medium ${
-                viewport === v
+                viewport === value
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {v === "desktop" ? "Desktop" : "Móvil"}
+              {label}
             </button>
           ))}
         </div>
       </div>
-      <div className="bg-background p-4">
+      <div className="bg-background">
         {known ? (
-          <div className={viewport === "mobile" ? "mx-auto max-w-sm" : "w-full"}>
-            <BlockDemoContent name={name} />
+          <div className={viewport === "mobile" ? "mx-auto w-full max-w-sm" : "w-full"}>
+            <iframe
+              key={embedSrc}
+              src={embedSrc}
+              title={`Vista previa de ${name}`}
+              loading="lazy"
+              className="h-128 w-full border-0 bg-background"
+            />
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Demo no disponible para «{name}».</p>
+          <p className="p-4 text-sm text-muted-foreground">Demo no disponible para «{name}».</p>
         )}
       </div>
       {description && (

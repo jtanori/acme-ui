@@ -13,6 +13,7 @@ import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export type AuthMode = "login" | "register";
 
@@ -24,12 +25,35 @@ export type AuthValues = {
 
 type AuthErrors = Partial<Record<keyof AuthValues, string>>;
 
+/** Consumer-supplied OAuth provider (brand icon = consumer asset). */
+export type AuthProvider = {
+  id: string;
+  label: string;
+  icon?: React.ReactNode;
+  onClick?: () => void;
+};
+
 type AuthBlockProps = {
   mode?: AuthMode;
   errors?: AuthErrors;
   isPending?: boolean;
   onSubmit: (values: AuthValues) => void;
+  /** Legacy single OAuth button; prefer `providers`. */
   onOAuth?: () => void;
+  /** OAuth providers rendered side by side (2-up). */
+  providers?: AuthProvider[];
+  /** Brand lockup rendered above the card. */
+  brand?: React.ReactNode;
+  /** Card header alignment (default: left, per archetype render). */
+  headerAlign?: "left" | "center";
+  /** Login only: "Recordarme" checkbox (controlled). */
+  rememberMe?: boolean;
+  onRememberMeChange?: (value: boolean) => void;
+  /** Login only: forgot-password link (href or handler). */
+  forgotPasswordHref?: string;
+  onForgotPassword?: () => void;
+  /** Legal line rendered under the card. */
+  legal?: React.ReactNode;
 };
 
 export function AuthBlock({
@@ -38,8 +62,24 @@ export function AuthBlock({
   isPending = false,
   onSubmit,
   onOAuth,
+  providers,
+  brand,
+  headerAlign = "left",
+  rememberMe,
+  onRememberMeChange,
+  forgotPasswordHref,
+  onForgotPassword,
+  legal,
 }: AuthBlockProps) {
   const isLogin = mode === "login";
+  const [internalRemember, setInternalRemember] = React.useState(false);
+  const rememberValue = rememberMe ?? internalRemember;
+
+  const toggleRemember = (checked: boolean | "indeterminate") => {
+    const next = checked === true;
+    setInternalRemember(next);
+    onRememberMeChange?.(next);
+  };
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,17 +91,21 @@ export function AuthBlock({
     });
   }
 
+  const showOAuthArea = (providers && providers.length > 0) || Boolean(onOAuth);
+
   return (
     <main className="grid min-h-svh place-items-center bg-muted/40 p-4">
       <div className="grid w-full max-w-sm gap-6">
+        {brand ? <div className="flex justify-center">{brand}</div> : null}
+
         <Card>
-          <CardHeader className="text-center">
+          <CardHeader className={headerAlign === "center" ? "text-center" : "text-left"}>
             <CardTitle className="text-xl">
-              {isLogin ? "Bienvenido de regreso" : "Crea tu cuenta"}
+              {isLogin ? "Inicia sesión" : "Crea tu cuenta"}
             </CardTitle>
             <CardDescription>
               {isLogin
-                ? "Introduce tus credenciales para continuar."
+                ? "Introduce tu correo y contraseña para continuar."
                 : "Completa tus datos para comenzar."}
             </CardDescription>
           </CardHeader>
@@ -87,26 +131,83 @@ export function AuthBlock({
                 />
               </FormField>
 
+              {isLogin ? (
+                <div className="flex items-center justify-between gap-3">
+                  <label
+                    htmlFor="auth-remember-me"
+                    className="flex cursor-pointer items-center gap-2 text-sm"
+                  >
+                    <Checkbox
+                      id="auth-remember-me"
+                      checked={rememberValue}
+                      onCheckedChange={toggleRemember}
+                    />
+                    Recordarme
+                  </label>
+                  {onForgotPassword ? (
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-xs"
+                      onClick={onForgotPassword}
+                    >
+                      ¿Olvidaste tu contraseña?
+                    </Button>
+                  ) : (
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-xs"
+                      asChild
+                    >
+                      <a href={forgotPasswordHref ?? "#"}>¿Olvidaste tu contraseña?</a>
+                    </Button>
+                  )}
+                </div>
+              ) : null}
+
               <Button type="submit" className="w-full" loading={isPending}>
                 {isLogin ? "Entrar" : "Crear cuenta"}
               </Button>
             </form>
           </CardContent>
 
-          <CardFooter className="flex-col gap-4">
-            <div className="flex w-full items-center gap-3 text-xs text-muted-foreground">
-              <Separator className="flex-1" />
-              o
-              <Separator className="flex-1" />
-            </div>
+          {showOAuthArea ? (
+            <CardFooter className="flex-col gap-4">
+              <div className="flex w-full items-center gap-3 text-xs text-muted-foreground">
+                <Separator className="flex-1" />
+                o continúa con
+                <Separator className="flex-1" />
+              </div>
 
-            {onOAuth && (
-              <Button variant="outline" className="w-full" onClick={onOAuth}>
-                Continuar con Google
-              </Button>
-            )}
-          </CardFooter>
+              {providers && providers.length > 0 ? (
+                <div className="grid w-full grid-cols-2 gap-3">
+                  {providers.map((provider) => (
+                    <Button
+                      key={provider.id}
+                      type="button"
+                      variant="outline"
+                      onClick={provider.onClick}
+                    >
+                      {provider.icon}
+                      {provider.label}
+                    </Button>
+                  ))}
+                </div>
+              ) : (
+                <Button variant="outline" className="w-full" onClick={onOAuth}>
+                  Continuar con Google
+                </Button>
+              )}
+            </CardFooter>
+          ) : null}
         </Card>
+
+        {legal ? (
+          <div className="text-center text-xs text-muted-foreground">{legal}</div>
+        ) : null}
       </div>
     </main>
   );
@@ -158,7 +259,7 @@ export function OnboardingBlock({
               aria-valuemin={0}
               aria-valuemax={total}
               aria-valuenow={step}
-              className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
+              className="mt-2 h-2 overflow-hidden rounded-full bg-muted"
             >
               <div className="h-full bg-primary transition-all" style={{ width: `${progress}%` }} />
             </div>

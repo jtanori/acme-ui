@@ -13,6 +13,10 @@ Login, registro y onboarding multi-paso con formularios accesibles.
 npx shadcn@latest add @acme/auth
 ```
 
+## API
+
+`mode?`, `errors?`, `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`"left"` default | `"center"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).
+
 ## Componentes
 
 `AuthBlock`: login y registro; `OnboardingBlock`: flujo multi-paso.
@@ -27,7 +31,7 @@ errores mediante `FormField` + `aria-invalid`.
 
 ## OAuth
 
-botón opcional mediante `onOAuth`.
+iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee (no-go, §15 auditoría). Toggle de visibilidad de contraseña: composición wrapper hasta FU1 `InputGroup` (#77).
 
 ## Onboarding
 
@@ -37,5 +41,6 @@ progreso accesible con `role="progressbar"`.
 
 - [ ] Login y registro share el mismo marco visual.
 - [ ] Errores se anuncian mediante el wiring de `FormField`.
+- [ ] Fila Recordarme + forgot visible solo en login; providers 2-up con divider "o continúa con".
 - [ ] Onboarding evita avanzar con `total = 0`.
 - [ ] El último paso cambia el CTA a "Finalizar".

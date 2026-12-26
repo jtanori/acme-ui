@@ -79,7 +79,7 @@ export function SiteHeader({
           className="w-52 justify-between font-normal text-muted-foreground"
         >
           <span className="flex items-center gap-2">
-            <Search className="size-3.5" />
+            <Search className="size-4" />
             {searchLabel}
           </span>
           <KbdGroup>

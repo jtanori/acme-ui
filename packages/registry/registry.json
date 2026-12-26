@@ -442,7 +442,8 @@
       "type": "registry:block",
       "title": "Settings",
       "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
-      "registryDependencies": ["page", "card", "form-field", "input", "textarea", "button", "alert-dialog"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["page", "card", "form-field", "input", "textarea", "button", "alert-dialog", "avatar", "switch", "badge"],
       "files": [
         { "path": "blocks/settings/page.tsx", "type": "registry:component", "target": "components/settings-block.tsx" }
       ]
@@ -452,7 +453,7 @@
       "type": "registry:block",
       "title": "Auth and Onboarding",
       "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
-      "registryDependencies": ["card", "form-field", "input", "button", "separator"],
+      "registryDependencies": ["card", "form-field", "input", "button", "separator", "checkbox"],
       "files": [
         { "path": "blocks/auth/page.tsx", "type": "registry:component", "target": "components/auth-block.tsx" }
       ]
