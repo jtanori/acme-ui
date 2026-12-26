@@ -24,6 +24,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { registryItemUrl } from "@/lib/config";
+import siteData from "@/lib/generated/site.json";
 
 type SandboxVariant = "default" | "secondary" | "destructive" | "outline";
 type SandboxSize = "sm" | "default" | "lg";
@@ -242,11 +243,13 @@ export default function LandingPage() {
               <span className="h-6 w-6 rounded-sm bg-primary flex items-center justify-center text-primary-foreground font-mono text-xs font-bold shadow-sm">
                 A
               </span>
-              <span>ACME-UI</span>
+              <span className="flex flex-col leading-none">
+                <span className="hidden sm:inline">ACME-UI</span>
+                <span className="mt-1 font-mono text-xs font-normal text-muted-foreground">
+                  v{siteData.version}
+                </span>
+              </span>
             </Link>
-            <Badge variant="outline" className="hidden sm:inline-flex text-xs font-mono font-normal text-muted-foreground border-border">
-              v1.0.0 · 30 UI · 8 Bloques
-            </Badge>
           </div>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground" aria-label="Navegación principal">
