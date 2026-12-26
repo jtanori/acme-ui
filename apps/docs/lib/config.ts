@@ -15,7 +15,9 @@ export const SITE_CONFIG = {
  * (server-only, read in RSC/layouts) > `NEXT_PUBLIC_REGISTRY_URL` >
  * `DEFAULT_REGISTRY_URL`. When no env var is set (local dev, CI, sandbox
  * previews) the public default applies. Call only from server components
- * and pass the result down to client components as a prop.
+ * and pass the result down to client components as a prop. Callers on
+ * statically rendered routes must `await connection()` (next/server) first,
+ * otherwise the value is baked at build time instead of request time.
  */
 export function getServerRegistryUrl(): string {
   const secret =

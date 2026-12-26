@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { BlockShell } from "@/components/docs/block-shell";
 import { HeadingCopyEnhancer } from "@/components/docs/heading-copy-enhancer";
 import { MobileTableOfContents, TableOfContents } from "@/components/docs/table-of-contents";
@@ -24,6 +25,7 @@ export default async function DocsSlugLayout({
   const blockName = slug[0] === "blocks" && slug.length === 2 ? slug[1] : undefined;
 
   if (blockName) {
+    await connection();
     return (
       <BlockShell block={blockName} registryUrl={getServerRegistryUrl()}>
         {children}

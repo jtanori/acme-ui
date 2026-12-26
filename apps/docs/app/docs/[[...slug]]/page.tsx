@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { readdirSync, statSync } from "fs";
 import { join } from "path";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
@@ -73,6 +74,10 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   const isComponent = slug[0] === "components" && slug.length > 1;
   const isBlock = isBlockContract;
   const isKitchenSink = slug[0] === "kitchen-sink" && slug.length > 1;
+  if (!isComponent && !isBlock && !isKitchenSink) {
+    // Registry URL must resolve at request time (server secret), not build.
+    await connection();
+  }
   const body = isComponent || isBlock || isKitchenSink
     ? null
     : renderMarkdownWithAnchors(

@@ -82,7 +82,12 @@ const FEATURED_BLOCKS = [
 
 export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
   const [copied, setCopied] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
   const { resolvedTheme, setTheme } = useTheme();
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const installCommand = `npx shadcn@latest add ${registryItemUrl("button", registryBaseUrl)}`;
   const embedTheme = resolvedTheme === "dark" ? "dark" : "light";
@@ -262,7 +267,8 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
                       </div>
                     </div>
                     <Switch
-                      checked={resolvedTheme === "dark"}
+                      checked={mounted && resolvedTheme === "dark"}
+                      disabled={!mounted}
                       onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
                       aria-label="Modo oscuro"
                     />
@@ -381,13 +387,20 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
                       {block.name}
                     </Badge>
                   </div>
-                  <iframe
-                    key={`${block.name}-${embedTheme}`}
-                    src={`/docs/blocks/${block.name}/embed?theme=${embedTheme}`}
-                    title={`Vista previa en vivo: ${block.title}`}
-                    loading="lazy"
-                    className="h-96 w-full rounded-md border border-border bg-background"
-                  />
+                  {mounted ? (
+                    <iframe
+                      key={`${block.name}-${embedTheme}`}
+                      src={`/docs/blocks/${block.name}/embed?theme=${embedTheme}`}
+                      title={`Vista previa en vivo: ${block.title}`}
+                      loading="lazy"
+                      className="h-96 w-full rounded-md border border-border bg-background"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="h-96 w-full rounded-md border border-border bg-muted/40"
+                    />
+                  )}
                 </div>
               </div>
             ))}
