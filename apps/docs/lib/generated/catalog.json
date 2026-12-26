@@ -453,7 +453,10 @@
             "input",
             "textarea",
             "button",
-            "alert-dialog"
+            "alert-dialog",
+            "avatar",
+            "switch",
+            "badge"
           ]
         },
         {
@@ -466,7 +469,8 @@
             "form-field",
             "input",
             "button",
-            "separator"
+            "separator",
+            "checkbox"
           ]
         },
         {

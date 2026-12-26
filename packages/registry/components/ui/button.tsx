@@ -54,8 +54,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(buttonVariants({ variant, size, className }))}
         {...props}
       >
-        {loading && <Spinner aria-hidden="true" />}
-        {children}
+        {asChild ? (
+          children
+        ) : (
+          <>
+            {loading && <Spinner aria-hidden="true" />}
+            {children}
+          </>
+        )}
       </Comp>
     );
   }
