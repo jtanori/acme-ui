@@ -24,6 +24,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@/components/master-detail-block": [
+        "./components/blocks/master-detail/page.tsx"
       ]
     },
     "target": "ES2017"

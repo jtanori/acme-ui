@@ -136,7 +136,7 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => onSelect(item)}
-                      className={`relative flex w-full flex-col gap-0.5 rounded-md p-3 text-left text-sm transition-colors hover:bg-accent ${
+                      className={`relative flex w-full flex-col gap-1 rounded-md p-3 text-left text-sm transition-colors hover:bg-accent ${
                         isSelected ? "bg-accent font-medium" : ""
                       }`}
                     >

@@ -5,7 +5,7 @@ import { cva } from "class-variance-authority";
 import { PanelLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
@@ -63,7 +63,7 @@ function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boole
   const state = open ? "expanded" : "collapsed";
   return (
     <SidebarContext.Provider value={{ state, open, setOpen, toggle, isMobile }}>
-      {children}
+      <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
     </SidebarContext.Provider>
   );
 }

@@ -132,7 +132,7 @@ export function AppSidebar({
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              className="h-auto w-full justify-start gap-2 px-2 py-1.5 group-data-[state=collapsed]:justify-center"
+              className="h-auto w-full justify-start gap-2 px-2 py-2 group-data-[state=collapsed]:justify-center"
             >
               <Avatar className="size-8">
                 <AvatarFallback>{user.initials}</AvatarFallback>

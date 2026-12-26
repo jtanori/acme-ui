@@ -284,7 +284,7 @@ export function DashboardBlock({
                         <li key={item.id} className="flex items-start gap-3">
                           <span
                             aria-hidden="true"
-                            className={`mt-1.5 size-2 shrink-0 rounded-full ${toneDots[item.tone ?? "muted"]}`}
+                            className={`mt-2 size-2 shrink-0 rounded-full ${toneDots[item.tone ?? "muted"]}`}
                           />
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium">{item.title}</p>

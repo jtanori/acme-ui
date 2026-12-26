@@ -9,16 +9,26 @@ type ShellLayoutProps = {
   children: React.ReactNode;
   sidebarProps?: React.ComponentProps<typeof AppSidebar>;
   headerProps?: React.ComponentProps<typeof SiteHeader>;
+  /** Initial sidebar state for `SidebarProvider` (default: open). */
+  defaultOpen?: boolean;
+  /** Root layout classes (default: full-viewport app shell). */
+  className?: string;
 };
 
-export function ShellLayout({ children, sidebarProps, headerProps }: ShellLayoutProps) {
+export function ShellLayout({
+  children,
+  sidebarProps,
+  headerProps,
+  defaultOpen,
+  className,
+}: ShellLayoutProps) {
   return (
-    <SidebarProvider>
-      <div className="flex h-svh w-full overflow-hidden">
+    <SidebarProvider defaultOpen={defaultOpen}>
+      <div className={className ?? "flex h-svh w-full overflow-hidden"}>
         <AppSidebar {...sidebarProps} />
         <SidebarInset>
           <SiteHeader {...headerProps} />
-          <main className="flex-1 overflow-auto">{children}</main>
+          <main className="flex min-w-0 flex-1 flex-col overflow-auto">{children}</main>
         </SidebarInset>
       </div>
     </SidebarProvider>

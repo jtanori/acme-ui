@@ -1,12 +1,14 @@
 # Contrato: auth
-- **Tipo:** `registry:block` · **Archivo:** `blocks/auth/page.tsx` · **Target:** `components/auth-block.tsx` · **RegDeps:** `card`, `form-field`, `input`, `button`, `separator`
+- **Tipo:** `registry:block` · **Archivo:** `blocks/auth/page.tsx` · **Target:** `components/auth-block.tsx` · **RegDeps:** `card`, `form-field`, `input`, `button`, `separator`, `checkbox`
 - **Componentes:** `AuthBlock`: login y registro; `OnboardingBlock`: flujo multi-paso.
+- **API:** `mode?`, `errors?`, `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`"left"` default | `"center"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).
 - **Estados de formulario:** errores mediante `FormField` + `aria-invalid`.
 - **Pending:** `Button loading` + `aria-busy`.
-- **OAuth:** botón opcional mediante `onOAuth`.
+- **OAuth:** iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee (no-go, §15 auditoría). Toggle de visibilidad de contraseña: composición wrapper hasta FU1 `InputGroup` (#77).
 - **Onboarding:** progreso accesible con `role="progressbar"`.
 - **Checklist:**
   - [ ] Login y registro share el mismo marco visual.
   - [ ] Errores se anuncian mediante el wiring de `FormField`.
+  - [ ] Fila Recordarme + forgot visible solo en login; providers 2-up con divider "o continúa con".
   - [ ] Onboarding evita avanzar con `total = 0`.
   - [ ] El último paso cambia el CTA a "Finalizar".
