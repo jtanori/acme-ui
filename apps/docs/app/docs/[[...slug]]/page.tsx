@@ -1,15 +1,6 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { readdirSync, statSync } from "fs";
 import { join } from "path";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
 import { BlockDemoContent } from "@/components/block-demos";
 import { EmbedThemeSync } from "@/components/docs/block-shell";
@@ -85,59 +76,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
     : renderMarkdownWithAnchors(
         canonicalizeRegistryUrls(stripLeadingHeadingAndDescription(content, description))
       );
-  const componentSection = isComponent
-    ? catalog.sections.find((section) =>
-        section.items.some((item) => item.name === slug[1])
-      )
-    : undefined;
 
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
-      {(isComponent || isBlock) && (
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            {isComponent ? (
-              <>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link href="/docs/components">Componentes</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                {componentSection && (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <span className="text-muted-foreground">{componentSection.label}</span>
-                    </BreadcrumbItem>
-                  </>
-                )}
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{title}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </>
-            ) : (
-              <>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link href="/docs/blocks">Bloques</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link href={`/docs/blocks/${slug[1]}`}>{title}</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Docs</BreadcrumbPage>
-                </BreadcrumbItem>
-              </>
-            )}
-          </BreadcrumbList>
-        </Breadcrumb>
-      )}
       <header className="mb-6 border-b border-border pb-4">
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         {description && (

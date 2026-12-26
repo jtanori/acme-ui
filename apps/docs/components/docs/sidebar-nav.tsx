@@ -188,21 +188,23 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           <div key={group.key} className="flex flex-col">
             <button
               type="button"
+              data-sidebar-group-toggle={group.key}
               onClick={() => toggleGroup(group.key)}
               aria-expanded={open}
               aria-controls={listId}
-              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <ChevronRight
                 aria-hidden="true"
-                className={`size-4 shrink-0 text-muted-foreground transition-transform ${
+                data-sidebar-chevron="true"
+                className={`pointer-events-none size-4 shrink-0 text-muted-foreground transition-transform ${
                   open ? "rotate-90" : ""
                 }`}
               />
-              <span className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="pointer-events-none min-w-0 flex-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {group.label}
               </span>
-              <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
+              <span className="pointer-events-none rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
                 {group.items.length}
               </span>
             </button>

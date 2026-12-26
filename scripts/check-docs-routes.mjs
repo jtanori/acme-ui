@@ -110,6 +110,7 @@ try {
     ["/docs/surfaces", "Visualizador de superficies"],
     ["/docs/components", "Forms &amp; Actions"],
     ["/docs/components/button", "Vista previa en vivo"],
+    ["/docs/components/spinner", "Vista previa en vivo"],
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Desktop"],
     ["/docs/blocks/dashboard/docs", "Demo interactiva"],
@@ -141,7 +142,10 @@ try {
     "GET /docs includes collapsible sidebar nav",
     docsNavHtml.includes('aria-label="Navegación de documentación"') &&
       docsNavHtml.includes('aria-expanded="true"') &&
-      docsNavHtml.includes('aria-expanded="false"')
+      docsNavHtml.includes('aria-expanded="false"') &&
+      docsNavHtml.includes("data-sidebar-group-toggle=") &&
+      docsNavHtml.includes("data-sidebar-chevron=") &&
+      docsNavHtml.includes('aria-controls="sidebar-group-')
   );
 
   const componentDetailHtml = await (await fetch(`${base}/docs/components/button`)).text();
@@ -149,17 +153,26 @@ try {
     /<nav[^>]*aria-label="Ubicación actual"[^>]*>[\s\S]*?<\/nav>/
   );
   check(
-    "GET /docs/components/button has detail tabs, page breadcrumb and slim bar breadcrumb",
+    "GET /docs/components/button has detail tabs and single global breadcrumb",
     componentDetailHtml.includes('role="tablist"') &&
       componentDetailHtml.includes("Ejemplos &amp; Estados") &&
       componentDetailHtml.includes("API Props") &&
       componentDetailHtml.includes("A11y") &&
-      componentDetailHtml.includes('aria-label="breadcrumb"') &&
+      !componentDetailHtml.includes('aria-label="breadcrumb"') &&
+      componentDetailHtml.includes("<h1") &&
+      componentDetailHtml.includes(">Button</h1>") &&
       Boolean(
         topBarBreadcrumb &&
           topBarBreadcrumb[0].includes("Componentes") &&
           topBarBreadcrumb[0].includes("Button")
       )
+  );
+
+  const spinnerHtml = await (await fetch(`${base}/docs/components/spinner`)).text();
+  check(
+    "GET /docs/components/spinner uses canonical title",
+    spinnerHtml.includes(">Spinner</h1>") &&
+      spinnerHtml.includes('aria-label="Ubicación actual"')
   );
 
   const tokensHtml = await (await fetch(`${base}/docs/tokens`)).text();
@@ -168,6 +181,7 @@ try {
     tokensHtml.includes('id="capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
       tokensHtml.includes('href="#capa-1-primitivos-paleta-stitch-grupo-a-en-oklch"') &&
       tokensHtml.includes('aria-label="En esta página"') &&
+      tokensHtml.includes("data-toc-link=") &&
       tokensHtml.includes("data-heading-copy=")
   );
   check(
@@ -192,6 +206,7 @@ try {
     "GET /docs/blocks/dashboard/docs renders contract in docs shell",
     blockContractHtml.includes('aria-label="Navegación de documentación"') &&
       blockContractHtml.includes('aria-label="Ubicación actual"') &&
+      !blockContractHtml.includes('aria-label="breadcrumb"') &&
       blockContractHtml.includes("Bloques") &&
       blockContractHtml.includes("Docs") &&
       blockContractHtml.includes("Ejemplos &amp; Estados")
