@@ -79,10 +79,15 @@ export function BlockShell({
   // offcanvas, …) respond to the preview width instead of the docs window
   // width, and floating elements position against the app viewport. The
   // frame itself never scrolls: the iframe document owns its scrollport.
+  //
+  // The frame needs a *definite* height (h-svh, not min-h-svh): main below is
+  // flex-1 and the iframe is h-full, so an indefinite height made the preview
+  // collapse to the iframe's intrinsic size and the rest of the page went
+  // blank (#105).
   const embedSrc = `/docs/blocks/${block}/embed?theme=${resolvedTheme === "dark" ? "dark" : "light"}`;
 
   return (
-    <div className="flex min-h-svh flex-col bg-background text-foreground">
+    <div className="flex h-svh flex-col overflow-hidden bg-background text-foreground">
       <header className="sticky top-0 z-(--z-sticky) flex min-h-14 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-2 backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2">
           <h1 className="truncate font-mono text-sm font-semibold text-foreground">{block}</h1>
