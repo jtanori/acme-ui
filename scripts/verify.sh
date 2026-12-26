@@ -55,6 +55,16 @@ pnpm --filter docs build
 step "docs route smoke (production build)"
 node scripts/check-docs-routes.mjs
 
+# Both audits below need a browser. In CI that is
+# `pnpm exec playwright install --with-deps chromium`; locally the same command,
+# or point CHROMIUM_PATH at a Chromium build. They fail loudly when the browser
+# is missing — a gate that silently skips is not a gate.
+step "accessibility audit (axe-core, every route, light + dark)"
+node scripts/audit-a11y.mjs --json a11y-report.json
+
+step "bundle budget (per-route gzip js/css vs scripts/bundle-budget.json)"
+node scripts/audit-bundle.mjs --json bundle-report.json
+
 step "secret scan"
 node scripts/secret-scan.mjs
 

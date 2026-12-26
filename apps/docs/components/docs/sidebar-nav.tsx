@@ -183,7 +183,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "flex min-h-8 items-center rounded-md bg-primary/10 px-2 py-1 text-sm font-semibold leading-5 text-primary"
+                          ? "flex min-h-8 items-center rounded-md bg-primary/10 px-2 py-1 text-sm font-semibold leading-5 text-primary-soft-foreground"
                           : "flex min-h-8 items-center rounded-md px-2 py-1 text-sm leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                       }
                     >

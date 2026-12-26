@@ -33,6 +33,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # The a11y and bundle-budget audits drive a real browser. Same install the
+      # screenshots workflow uses; `--with-deps` pulls the system libraries.
+      - name: Chromium for the audits
+        run: pnpm exec playwright install --with-deps chromium
+
       # Single source of truth: local `pnpm verify` and CI run the same steps.
       - name: Acceptance gate (pnpm verify)
         run: pnpm verify

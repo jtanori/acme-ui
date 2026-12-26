@@ -220,7 +220,9 @@ try {
   check(
     "GET /docs includes slim utility bar",
     docsNavHtml.includes('aria-label="Ubicación actual"') &&
-      docsNavHtml.includes('aria-label="Buscar en la documentación"') &&
+      // The name now comes from content (WCAG 2.5.3: the accessible name must
+      // contain the visible "Buscar…"), so assert the text, not an aria-label.
+      docsNavHtml.includes("Buscar en la documentación") &&
       docsNavHtml.includes('aria-label="Alternar tema"') &&
       docsNavHtml.includes('aria-label="GitHub de ACME-UI"') &&
       !docsNavHtml.includes('aria-label="Secciones de documentación"')

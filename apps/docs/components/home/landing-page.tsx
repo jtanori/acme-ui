@@ -188,6 +188,7 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
         </div>
       </header>
 
+      <main>
       {/* 2. HERO */}
       <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden border-b border-border/40">
         <div className="container max-w-7xl mx-auto px-4 sm:px-8">
@@ -228,7 +229,12 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
               </div>
 
               <div className="w-full max-w-md flex items-center justify-between gap-3 rounded-md border border-border bg-muted/60 px-4 py-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-muted-foreground overflow-x-auto">
+                <div
+                  role="group"
+                  tabIndex={0}
+                  aria-label="Comando de instalación"
+                  className="flex items-center gap-2 text-muted-foreground overflow-x-auto"
+                >
                   <span className="text-primary font-bold">$</span>
                   <span className="text-foreground whitespace-nowrap">{installCommand}</span>
                 </div>
@@ -438,7 +444,12 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
           </p>
 
           <div className="max-w-md mx-auto flex items-center justify-between gap-3 rounded-md border border-border bg-muted/60 px-4 py-3 font-mono text-xs mb-6">
-            <div className="flex items-center gap-2 text-muted-foreground overflow-x-auto">
+            <div
+              role="group"
+              tabIndex={0}
+              aria-label="Comando de instalación"
+              className="flex items-center gap-2 text-muted-foreground overflow-x-auto"
+            >
               <span className="text-primary font-bold">$</span>
               <span className="text-foreground whitespace-nowrap">{installCommand}</span>
             </div>
@@ -469,6 +480,8 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* 7. FOOTER */}
       <footer className="mt-auto border-t border-border/80 bg-background py-8 text-xs text-muted-foreground">

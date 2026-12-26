@@ -48,38 +48,46 @@ export function StateMatrix({ component }: { component: string }) {
       <div className="my-4 grid gap-3 sm:grid-cols-3">
         <Cell label="default">
           {component === "textarea" ? (
-            <Textarea placeholder="Escribe…" />
+            <Textarea aria-label="Campo de ejemplo" placeholder="Escribe…" />
           ) : component === "select" ? (
-            <select className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+            <select
+              aria-label="Campo de ejemplo"
+              className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
+            >
               <option>Opción</option>
             </select>
           ) : (
-            <Input placeholder="Escribe…" />
+            <Input aria-label="Campo de ejemplo" placeholder="Escribe…" />
           )}
         </Cell>
         <Cell label="aria-invalid">
           {component === "textarea" ? (
-            <Textarea aria-invalid="true" defaultValue="valor inválido" />
+            <Textarea aria-label="Campo inválido" aria-invalid="true" defaultValue="valor inválido" />
           ) : component === "select" ? (
             <select
+              aria-label="Campo inválido"
               aria-invalid="true"
               className="h-9 w-full rounded-md border border-destructive bg-transparent px-3 text-sm"
             >
               <option>Opción</option>
             </select>
           ) : (
-            <Input aria-invalid="true" defaultValue="invalido@" />
+            <Input aria-label="Campo inválido" aria-invalid="true" defaultValue="invalido@" />
           )}
         </Cell>
         <Cell label="disabled">
           {component === "textarea" ? (
-            <Textarea disabled placeholder="Deshabilitado" />
+            <Textarea aria-label="Campo deshabilitado" disabled placeholder="Deshabilitado" />
           ) : component === "select" ? (
-            <select disabled className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm opacity-50">
+            <select
+              aria-label="Campo deshabilitado"
+              disabled
+              className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm opacity-50"
+            >
               <option>Opción</option>
             </select>
           ) : (
-            <Input disabled placeholder="Deshabilitado" />
+            <Input aria-label="Campo deshabilitado" disabled placeholder="Deshabilitado" />
           )}
         </Cell>
       </div>

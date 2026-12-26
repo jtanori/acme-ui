@@ -52,6 +52,12 @@
       `AUDIT_REPORT_PATH` para otra ruta).
 - [ ] Cuando existan (issues #5/#9): `node scripts/audit-styles.mjs` y
       `node scripts/check-docs-drift.mjs` en verde.
+- [ ] `node scripts/audit-a11y.mjs` en **0 violaciones** (axe-core, todas las
+      rutas del catálogo, light + dark). Ambas corridas son parte de
+      `pnpm verify`; requiere un Chromium (`pnpm exec playwright install
+      --with-deps chromium`, o `CHROMIUM_PATH`).
+- [ ] `node scripts/audit-bundle.mjs` dentro del presupuesto de
+      `scripts/bundle-budget.json` (gzip por ruta, medido en el navegador).
 
 ## 4. Tests y gates
 

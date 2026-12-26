@@ -117,10 +117,11 @@ export function DocsSearch() {
       <button
         type="button"
         onClick={() => setSearchOpen(true)}
-        aria-label="Buscar en la documentación"
+        aria-keyshortcuts="Meta+K Control+K"
         className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <Search aria-hidden="true" className="size-4" />
+        <span className="sr-only">Buscar en la documentación</span>
         <span className="hidden lg:inline">Buscar…</span>
         <Kbd className="hidden lg:inline-flex">⌘K</Kbd>
       </button>
@@ -178,7 +179,7 @@ export function DocsSearch() {
                     onClick={() => openResult(item.href)}
                     className={
                       active
-                        ? "flex w-full items-center justify-between gap-3 rounded-md bg-primary/10 px-3 py-2 text-left text-primary"
+                        ? "flex w-full items-center justify-between gap-3 rounded-md bg-primary/10 px-3 py-2 text-left text-primary-soft-foreground"
                         : "flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-foreground transition-colors hover:bg-accent"
                     }
                   >
