@@ -44,7 +44,7 @@ const BreadcrumbEllipsis = React.forwardRef<
         data-slot="breadcrumb-ellipsis"
         aria-label="Mostrar ruta oculta"
         className={cn(
-          "flex items-center rounded-md px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4",
+          "flex items-center rounded-md px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
           className
         )}
         {...props}
