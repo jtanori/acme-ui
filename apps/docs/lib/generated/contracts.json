@@ -1093,6 +1093,7 @@
       "button",
       "separator",
       "avatar",
+      "badge",
       "dropdown-menu",
       "page",
       "kbd"
@@ -1101,7 +1102,7 @@
     "api": "",
     "anatomy": "",
     "structure": "`SidebarProvider > flex h-svh w-full overflow-hidden > AppSidebar + SidebarInset > SiteHeader(sticky z-header bg-background/80 backdrop-blur-sm) + main(flex-1 overflow-auto)`.",
-    "rules": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). Incluye trigger de `⌘K` con `Kbd` y `UserMenu` con `Avatar` + `DropdownMenu`.",
+    "rules": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven: `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`). Defaults retrocompatibles con el comportamiento previo.",
     "states": "",
     "a11y": "",
     "checklist": [
@@ -1110,13 +1111,13 @@
       "Header mantiene contraste al hacer scroll bajo contenido."
     ],
     "slots": [],
-    "raw": "# Contrato: shell\n- **Tipo:** `registry:block` · **Archivos:** `blocks/shell/{layout,app-sidebar,site-header}.tsx` · **RegDeps:** `sidebar`, `breadcrumb`, `button`, `separator`, `avatar`, `dropdown-menu`, `page`, `kbd`\n- **Estructura:** `SidebarProvider > flex h-svh w-full overflow-hidden > AppSidebar + SidebarInset > SiteHeader(sticky z-header bg-background/80 backdrop-blur-sm) + main(flex-1 overflow-auto)`.\n- **Reglas:** R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). Incluye trigger de `⌘K` con `Kbd` y `UserMenu` con `Avatar` + `DropdownMenu`.\n- **Checklist:**\n  - [ ] Solo `main` y `SidebarContent` hacen scroll.\n  - [ ] Breadcrumbs reflejan ruta.\n  - [ ] Header mantiene contraste al hacer scroll bajo contenido.\n",
+    "raw": "# Contrato: shell\n- **Tipo:** `registry:block` · **Archivos:** `blocks/shell/{layout,app-sidebar,site-header}.tsx` · **RegDeps:** `sidebar`, `breadcrumb`, `button`, `separator`, `avatar`, `badge`, `dropdown-menu`, `page`, `kbd`\n- **Estructura:** `SidebarProvider > flex h-svh w-full overflow-hidden > AppSidebar + SidebarInset > SiteHeader(sticky z-header bg-background/80 backdrop-blur-sm) + main(flex-1 overflow-auto)`.\n- **Reglas:** R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven: `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`). Defaults retrocompatibles con el comportamiento previo.\n- **Checklist:**\n  - [ ] Solo `main` y `SidebarContent` hacen scroll.\n  - [ ] Breadcrumbs reflejan ruta.\n  - [ ] Header mantiene contraste al hacer scroll bajo contenido.\n",
     "fields": {
       "Tipo": "`registry:block`",
       "Archivos": "`blocks/shell/{layout,app-sidebar,site-header}.tsx`",
-      "RegDeps": "`sidebar`, `breadcrumb`, `button`, `separator`, `avatar`, `dropdown-menu`, `page`, `kbd`",
+      "RegDeps": "`sidebar`, `breadcrumb`, `button`, `separator`, `avatar`, `badge`, `dropdown-menu`, `page`, `kbd`",
       "Estructura": "`SidebarProvider > flex h-svh w-full overflow-hidden > AppSidebar + SidebarInset > SiteHeader(sticky z-header bg-background/80 backdrop-blur-sm) + main(flex-1 overflow-auto)`.",
-      "Reglas": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). Incluye trigger de `⌘K` con `Kbd` y `UserMenu` con `Avatar` + `DropdownMenu`.",
+      "Reglas": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven: `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`). Defaults retrocompatibles con el comportamiento previo.",
       "Checklist": "- [ ] Solo `main` y `SidebarContent` hacen scroll.\n- [ ] Breadcrumbs reflejan ruta.\n- [ ] Header mantiene contraste al hacer scroll bajo contenido."
     }
   },
@@ -1137,9 +1138,9 @@
       "tooltip",
       "separator"
     ],
-    "surface": "Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).",
+    "surface": "Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--accent)`, `--sidebar-accent-foreground` = `var(--primary-soft-foreground)` — el nav activo/hover usa el par accent semántico, no un neutro); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).",
     "api": "`SidebarProvider` (`defaultOpen`), `useSidebar`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.",
-    "anatomy": "`data-slot=\"sidebar-*\"`, `data-state=\"expanded|collapsed\"`, `data-active=\"true\"`.",
+    "anatomy": "`data-slot=\"sidebar-*\"`, `data-state=\"expanded|collapsed\"`, `data-active=\"true\"`; `sidebar-group-label`: `text-xs font-medium uppercase tracking-wide text-muted-foreground` (oculto en colapsado).",
     "structure": "",
     "rules": "",
     "states": "",
@@ -1152,15 +1153,15 @@
     "slots": [
       "sidebar-*"
     ],
-    "raw": "# Contrato: sidebar\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/sidebar.tsx` · **Deps:** `@radix-ui/react-slot`, `class-variance-authority`, `lucide-react` · **RegDeps:** `utils`, `button`, `tooltip`, `separator`\n- **Superficie:** Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).\n- **API:** `SidebarProvider` (`defaultOpen`), `useSidebar`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.\n- **Anatomía:** `data-slot=\"sidebar-*\"`, `data-state=\"expanded|collapsed\"`, `data-active=\"true\"`.\n- **Comportamiento:** Colapsa de `--sidebar-width` (16rem) a `--sidebar-width-icon` (3.5rem); persiste en cookie `sidebar_state`; atajo `⌘B`/`Ctrl+B`; colapsado en desktop muestra `tooltip` Nivel 2 a la derecha.\n- **Checklist:**\n  - [ ] `⌘B` alterna y sobrevive reload.\n  - [ ] Sin scroll en `body` (R27).\n  - [ ] Offcanvas en `<768px` (R30).\n",
+    "raw": "# Contrato: sidebar\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/sidebar.tsx` · **Deps:** `@radix-ui/react-slot`, `class-variance-authority`, `lucide-react` · **RegDeps:** `utils`, `button`, `tooltip`, `separator`\n- **Superficie:** Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--accent)`, `--sidebar-accent-foreground` = `var(--primary-soft-foreground)` — el nav activo/hover usa el par accent semántico, no un neutro); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).\n- **API:** `SidebarProvider` (`defaultOpen`), `useSidebar`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.\n- **Anatomía:** `data-slot=\"sidebar-*\"`, `data-state=\"expanded|collapsed\"`, `data-active=\"true\"`; `sidebar-group-label`: `text-xs font-medium uppercase tracking-wide text-muted-foreground` (oculto en colapsado).\n- **Comportamiento:** Colapsa de `--sidebar-width` (16rem) a `--sidebar-width-icon` (3.5rem); persiste en cookie `sidebar_state`; atajo `⌘B`/`Ctrl+B`; colapsado en desktop muestra `tooltip` Nivel 2 a la derecha.\n- **Checklist:**\n  - [ ] `⌘B` alterna y sobrevive reload.\n  - [ ] Sin scroll en `body` (R27).\n  - [ ] Offcanvas en `<768px` (R30).\n",
     "fields": {
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/sidebar.tsx`",
       "Deps": "`@radix-ui/react-slot`, `class-variance-authority`, `lucide-react`",
       "RegDeps": "`utils`, `button`, `tooltip`, `separator`",
-      "Superficie": "Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).",
+      "Superficie": "Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--accent)`, `--sidebar-accent-foreground` = `var(--primary-soft-foreground)` — el nav activo/hover usa el par accent semántico, no un neutro); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).",
       "API": "`SidebarProvider` (`defaultOpen`), `useSidebar`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.",
-      "Anatomía": "`data-slot=\"sidebar-*\"`, `data-state=\"expanded|collapsed\"`, `data-active=\"true\"`.",
+      "Anatomía": "`data-slot=\"sidebar-*\"`, `data-state=\"expanded|collapsed\"`, `data-active=\"true\"`; `sidebar-group-label`: `text-xs font-medium uppercase tracking-wide text-muted-foreground` (oculto en colapsado).",
       "Comportamiento": "Colapsa de `--sidebar-width` (16rem) a `--sidebar-width-icon` (3.5rem); persiste en cookie `sidebar_state`; atajo `⌘B`/`Ctrl+B`; colapsado en desktop muestra `tooltip` Nivel 2 a la derecha.",
       "Checklist": "- [ ] `⌘B` alterna y sobrevive reload.\n- [ ] Sin scroll en `body` (R27).\n- [ ] Offcanvas en `<768px` (R30)."
     }

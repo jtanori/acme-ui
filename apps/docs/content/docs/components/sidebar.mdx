@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/sidebar
 
 ## Superficie
 
-Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).
+Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--accent)`, `--sidebar-accent-foreground` = `var(--primary-soft-foreground)` — el nav activo/hover usa el par accent semántico, no un neutro); Móvil = offcanvas **Nivel 3** (`z-(--z-modal)` + scrim adaptativo).
 
 ## API
 
@@ -23,7 +23,7 @@ Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`); Móvil = offcanvas **Nivel 3*
 
 ## Anatomía
 
-`data-slot="sidebar-*"`, `data-state="expanded|collapsed"`, `data-active="true"`.
+`data-slot="sidebar-*"`, `data-state="expanded|collapsed"`, `data-active="true"`; `sidebar-group-label`: `text-xs font-medium uppercase tracking-wide text-muted-foreground` (oculto en colapsado).
 
 ## Comportamiento
 

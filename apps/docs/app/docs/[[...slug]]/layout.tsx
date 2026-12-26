@@ -14,6 +14,12 @@ export default async function DocsSlugLayout({
 }) {
   const { slug: resolvedSlug } = await params;
   const slug = resolvedSlug ?? [];
+  // Embed route (block preview iframe): no docs chrome at all.
+  const isBlockEmbed = slug[0] === "blocks" && slug.length === 3 && slug[2] === "embed";
+  if (isBlockEmbed) {
+    return <>{children}</>;
+  }
+
   const blockName = slug[0] === "blocks" && slug.length === 2 ? slug[1] : undefined;
 
   if (blockName) {

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import { Check, Copy, FileText, Monitor, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -9,15 +10,36 @@ import { registryItemUrl } from "@/lib/config";
 
 type Viewport = "desktop" | "mobile";
 
+/**
+ * Applies the docs theme (passed via ?theme=) to the embed document so the
+ * preview iframe matches the surrounding docs theme. The iframe is a
+ * separate document, so the parent's `.dark` class does not cascade into it.
+ */
+export function EmbedThemeSync() {
+  React.useEffect(() => {
+    const theme = new URLSearchParams(window.location.search).get("theme");
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+      root.style.colorScheme = "dark";
+    } else {
+      root.classList.remove("dark");
+      root.style.colorScheme = "light";
+    }
+  }, []);
+  return null;
+}
+
 export function BlockShell({
   block,
-  children,
 }: {
   block: string;
-  children: React.ReactNode;
+  // Accepted for layout compatibility; the preview renders via iframe.
+  children?: React.ReactNode;
 }) {
   const [viewport, setViewport] = React.useState<Viewport>("desktop");
   const [copied, setCopied] = React.useState(false);
+  const { resolvedTheme } = useTheme();
   const installCommand = `npx shadcn@latest add ${registryItemUrl(block)}`;
 
   const copyCommand = async () => {
@@ -50,6 +72,12 @@ export function BlockShell({
       </button>
     );
   };
+
+  // The block renders in an iframe so viewport breakpoints (md:, sidebar
+  // offcanvas, …) respond to the preview width instead of the docs window
+  // width, and floating elements position against the app viewport. The
+  // frame itself never scrolls: the iframe document owns its scrollport.
+  const embedSrc = `/docs/blocks/${block}/embed?theme=${resolvedTheme === "dark" ? "dark" : "light"}`;
 
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
@@ -97,9 +125,14 @@ export function BlockShell({
         </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-auto bg-background p-4">
-        <div className={viewport === "mobile" ? "mx-auto w-full max-w-sm" : "w-full"}>
-          {children}
+      <main className="min-h-0 flex-1 overflow-hidden bg-background">
+        <div className={viewport === "mobile" ? "mx-auto h-full w-full max-w-sm" : "h-full w-full"}>
+          <iframe
+            key={embedSrc}
+            src={embedSrc}
+            title={`Vista previa de ${block}`}
+            className="h-full w-full border-0 bg-background"
+          />
         </div>
       </main>
     </div>

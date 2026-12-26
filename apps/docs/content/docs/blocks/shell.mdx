@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/shell
 
 ## Reglas
 
-R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). Incluye trigger de `⌘K` con `Kbd` y `UserMenu` con `Avatar` + `DropdownMenu`.
+R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven: `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`). Defaults retrocompatibles con el comportamiento previo.
 
 ## Checklist
 
