@@ -124,6 +124,14 @@
   .heading-anchor {
     padding: 0 0.15rem;
   }
+  /* Inside rendered MDX, `.markdown-body a` outranks `.heading-anchor`, so the
+     permalink picked up the prose link colour and underline — visible as a bare
+     blue underline after every prose heading. */
+  .markdown-body .heading-anchor,
+  .markdown-body .heading-copy {
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
   .heading-copy {
     border: 0;
     background: transparent;

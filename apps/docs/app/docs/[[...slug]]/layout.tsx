@@ -7,7 +7,7 @@ import { SidebarNav } from "@/components/docs/sidebar-nav";
 import { TopNavBar } from "@/components/docs/top-nav";
 import { getServerRegistryUrl } from "@/lib/config";
 import { getDocHeadings } from "@/lib/docs-content";
-import { getComponentDetailHeadings, getKitchenSinkHeadings } from "@/lib/docs-sections";
+import { getBlockDetailHeadings, getComponentDetailHeadings, getKitchenSinkHeadings } from "@/lib/docs-sections";
 
 export default async function DocsSlugLayout({
   children,
@@ -37,15 +37,21 @@ export default async function DocsSlugLayout({
 
   const componentName = slug[0] === "components" && slug.length === 2 ? slug[1] : undefined;
   const kitchenSinkName = slug[0] === "kitchen-sink" && slug.length === 2 ? slug[1] : undefined;
+  // Block contract pages wrap the block's own MDX, so their TOC is the demo,
+  // the prose headings and the contract tables — not those of `/blocks/<n>/docs`.
+  const blockContractName =
+    slug[0] === "blocks" && slug.length === 3 && slug[2] === "docs" ? slug[1] : undefined;
   const isInteractivePage =
     slug[0] === "components" || slug[0] === "blocks" || slug[0] === "kitchen-sink";
   const headings = componentName
     ? getComponentDetailHeadings()
     : kitchenSinkName
       ? getKitchenSinkHeadings(kitchenSinkName)
-      : isInteractivePage
-        ? []
-        : getDocHeadings(slug);
+      : blockContractName
+        ? getBlockDetailHeadings(getDocHeadings(["blocks", blockContractName]))
+        : isInteractivePage
+          ? []
+          : getDocHeadings(slug);
 
   return (
     <div className="flex h-svh w-full flex-col overflow-hidden bg-background text-foreground">

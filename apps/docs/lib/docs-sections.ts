@@ -28,11 +28,17 @@ export function getEnhancementSections(slug: string): readonly EnhancementSectio
   return ENHANCEMENT_SECTIONS[slug] ?? [];
 }
 
+/**
+ * Component pages are a single column of anchored sections — the right-hand TOC
+ * is the only navigation. The old "Ejemplos / Sandbox / Instalación / API / A11y"
+ * tab bar duplicated both the TOC and the preview, and hid most of the page
+ * behind a click, so it is gone: "Vista previa interactiva" *is* the sandbox
+ * (controls, preview and generated code in one card).
+ */
 export const COMPONENT_DETAIL_SECTIONS = [
   { id: "descripcion", title: "Descripción" },
-  { id: "vista-previa", title: "Vista previa" },
+  { id: "vista-previa", title: "Vista previa interactiva" },
   { id: "instalacion", title: "Instalación" },
-  { id: "sandbox", title: "Sandbox" },
   { id: "variantes-y-tamanos", title: "Variantes y tamaños" },
   { id: "estados", title: "Estados" },
   { id: "api-props", title: "API Props" },
@@ -40,12 +46,36 @@ export const COMPONENT_DETAIL_SECTIONS = [
   { id: "a11y", title: "A11y" },
 ] as const;
 
+/**
+ * Block docs keep their contract prose (Estructura, Reglas, Checklist, Instalación)
+ * as the body of the page, with the interactive demo first and the contract
+ * tables closing it. These are the two anchored sections bolted around that prose.
+ */
+export const BLOCK_DETAIL_SECTIONS = {
+  demo: { id: "demo", title: "Demo interactiva" },
+  api: { id: "api-props", title: "API Props" },
+  a11y: { id: "a11y", title: "A11y" },
+} as const;
+
 export function getComponentDetailHeadings(): DocHeading[] {
   return COMPONENT_DETAIL_SECTIONS.map((section) => ({
     id: section.id,
     text: section.title,
     depth: 2 as const,
   }));
+}
+
+/**
+ * Block checklist TOC: the demo leads, then the contract prose from the MDX
+ * (Instalación, Estructura, Reglas, Checklist), then the contract tables.
+ */
+export function getBlockDetailHeadings(proseHeadings: DocHeading[]): DocHeading[] {
+  return [
+    { id: BLOCK_DETAIL_SECTIONS.demo.id, text: BLOCK_DETAIL_SECTIONS.demo.title, depth: 2 },
+    ...proseHeadings,
+    { id: BLOCK_DETAIL_SECTIONS.api.id, text: BLOCK_DETAIL_SECTIONS.api.title, depth: 2 },
+    { id: BLOCK_DETAIL_SECTIONS.a11y.id, text: BLOCK_DETAIL_SECTIONS.a11y.title, depth: 2 },
+  ];
 }
 
 export interface KitchenSinkSectionMeta {

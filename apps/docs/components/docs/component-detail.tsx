@@ -2,13 +2,11 @@
 
 import * as React from "react";
 import catalogData from "@/lib/generated/catalog.json";
-import { ComponentDemo } from "@/components/demos";
 import { ComponentSandbox } from "@/components/sandbox/component-sandbox";
 import { getComponentApplicability, type ComponentName } from "@/lib/component-applicability";
 import { COMPONENT_DETAILED_DESCRIPTIONS } from "@/lib/component-descriptions";
 import { COMPONENT_DETAIL_SECTIONS } from "@/lib/docs-sections";
 import { A11yNotes } from "./a11y-notes";
-import { ComponentPreview } from "./component-preview";
 import { ComponentSectionInfo } from "./component-section-info";
 import { ContractTable } from "./contract-table";
 import { DataSlotTable } from "./data-slot-table";
@@ -55,19 +53,12 @@ export function ComponentDetail({ name }: { name: string }) {
 
       <div>
         <SectionHeading id="vista-previa" title={sectionTitle("vista-previa")} />
-        <ComponentPreview name={name}>
-          <ComponentDemo name={name} />
-        </ComponentPreview>
+        <ComponentSandbox component={name} />
       </div>
 
       <div>
         <SectionHeading id="instalacion" title={sectionTitle("instalacion")} />
         <InstallCommand item={name} />
-      </div>
-
-      <div>
-        <SectionHeading id="sandbox" title={sectionTitle("sandbox")} />
-        <ComponentSandbox component={name} />
       </div>
 
       <div>

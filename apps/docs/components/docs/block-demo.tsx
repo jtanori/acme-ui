@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { Maximize2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { hasBlockDemo } from "@/components/block-demos";
 
@@ -26,22 +28,36 @@ export function BlockDemo({ name, title, description }: { name: string; title?: 
           </p>
           {title && <p className="text-sm font-medium">{title}</p>}
         </div>
-        <div className="flex gap-1">
-          {([["desktop", "Desktop"], ["mobile", "Móvil"]] as const).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setViewport(value)}
-              aria-pressed={viewport === value}
-              className={`rounded-md px-2 py-1 text-xs font-medium ${
-                viewport === value
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex gap-1">
+            {([["desktop", "Desktop"], ["mobile", "Móvil"]] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setViewport(value)}
+                aria-pressed={viewport === value}
+                className={`rounded-md px-2 py-1 text-xs font-medium ${
+                  viewport === value
+                    ? "bg-background text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {/* The standalone shell links here via "Docs"; this is the way back.
+              Without it the full-screen version is unreachable from the docs. */}
+          <Link
+            href={`/docs/blocks/${name}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Abrir ${name} en pantalla completa`}
+            className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-background px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            <Maximize2 aria-hidden="true" className="size-4" />
+            <span className="hidden sm:inline">Pantalla completa</span>
+          </Link>
         </div>
       </div>
       <div className="bg-background">

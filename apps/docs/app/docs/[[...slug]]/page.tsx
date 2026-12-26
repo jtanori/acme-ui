@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { readdirSync, statSync } from "fs";
 import { join } from "path";
 import { PageEnhancements } from "@/components/docs/page-enhancements";
+import { BlockDemoSection, BlockSpecSections } from "@/components/docs/block-detail-sections";
 import { PrevNextNav } from "@/components/docs/prev-next-nav";
 import { BlockDemoContent } from "@/components/block-demos";
 import { EmbedThemeSync } from "@/components/docs/block-shell";
@@ -79,7 +80,10 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
     // Registry URL must resolve at request time (server secret), not build.
     await connection();
   }
-  const body = isComponent || isBlock || isKitchenSink
+  // Block docs keep their contract prose (Instalación, Estructura, Reglas,
+  // Checklist); only component pages drop it, because their MDX body is the
+  // generated version of the sections rendered below.
+  const body = isComponent || isKitchenSink
     ? null
     : renderMarkdownWithAnchors(
         canonicalizeRegistryUrls(
@@ -120,8 +124,14 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
           )}
         </header>
       )}
-      {isComponent || isBlock ? (
+      {isComponent ? (
         <PageEnhancements slug={contentSlugPath} />
+      ) : isBlock && slug[1] ? (
+        <>
+          <BlockDemoSection name={slug[1]} />
+          <div className="markdown-body mt-10" dangerouslySetInnerHTML={{ __html: body ?? "" }} />
+          <BlockSpecSections name={slug[1]} />
+        </>
       ) : isKitchenSink ? (
         <PageEnhancements slug={slugPath} />
       ) : (
