@@ -16,7 +16,7 @@ ACME-UI: design system specification + shadcn-compatible registry
   `apps/docs/app/tokens.generated.css` are **generated and gitignored** —
   never edit them by hand. Edit the source in `packages/registry` or
   `packages/tokens` and re-run `pnpm docs:sync`.
-- **`SPEC.md`** — 35 inviolable rules (R1–R35). The source of truth. If code
+- **`SPEC.md`** — 36 inviolable rules (R1–R36). The source of truth. If code
   and spec disagree, the code is wrong.
 - **`docs/definition-of-done.md`** — closure checklist for every change.
 
@@ -52,7 +52,7 @@ only.
 in your environment, say `"not verified locally — CI will run it"` and state
 exactly what was skipped. Never report "all checks passed" for a partial run.
 
-## Design system invariants (R1–R35)
+## Design system invariants (R1–R36)
 
 - **R1** Components consume only semantic tokens (`bg-card`, `text-primary`…).
   Never raw primitives (`--neutral-900`) or hex in components.
@@ -71,6 +71,13 @@ exactly what was skipped. Never report "all checks passed" for a partial run.
 - **R31–R35** shadcn-valid items, complete topological
   `registryDependencies`, themes without touching components, customization
   outside component files, semver on `contractsVersion`.
+- **R36** Preview chrome: docs chrome sits on the top edge of the preview and
+  never covers the artifact's own bottom furniture (CRUD bulk actions, Settings
+  save bar); the artifact keeps its in-preview chrome (sidebar, breadcrumb,
+  search) and docs does not duplicate it; preview frames always have a definite
+  height (`h-svh` + `h-full` iframe; card + `h-128` for contract pages; never
+  `min-h-svh`); depth comes from `--z-*` tokens and z is never compared across
+  the iframe boundary. See `SPEC.md` §5.1.
 
 ## Changing the system
 
@@ -113,7 +120,7 @@ No PR is opened without an adversarial pass over the diff, recorded in the PR
 body (*Adversarial review* section):
 
 1. **Scope:** every changed file declared in *In scope*? One issue per PR?
-2. **Design system / contracts:** R1–R35 respected? contract + `registry.json`
+2. **Design system / contracts:** R1–R36 respected? contract + `registry.json`
    updated? `contractsVersion` bump if breaking? tokens docs consistent?
 3. **a11y / UX:** focus visible, keyboard, ARIA wiring, light + dark contrast?
 4. **Tests/gates:** is there a gate that reproduces the bug / verifies the

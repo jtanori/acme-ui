@@ -1,9 +1,9 @@
 ---
 title: Reglas (SPEC)
-description: Las 35 reglas R1–R35 del design system.
+description: Las 36 reglas R1–R36 del design system.
 ---
 
-# Reglas R1–R35
+# Reglas R1–R36
 
 Esta página está sincronizada directamente desde `SPEC.md`.
 
@@ -59,3 +59,7 @@ Esta página está sincronizada directamente desde `SPEC.md`.
 - **R33:** Temas sin tocar componentes.
 - **R34:** Personalización fuera del componente.
 - **R35:** Semver en contratos.
+
+## Chrome de preview (R36)
+
+- **R36:** El chrome de docs vive en el borde superior del preview y nunca cubre el mobiliario inferior del bloque (acciones masivas de CRUD, barra de guardado de Settings). El artefacto conserva su propio chrome —sidebar, breadcrumb, buscador— y docs no lo duplica. Los marcos de preview siempre tienen altura definida (`h-svh` + iframe `h-full`; card + `h-128` en contratos; nunca `min-h-svh`). La profundidad sale de tokens `--z-*` y el z nunca se compara a través del iframe. Detalle en `SPEC.md` §5.1.
