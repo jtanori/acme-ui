@@ -99,6 +99,17 @@ function check(name, ok, detail = "") {
   }
 }
 
+function paginationMatches(paginationHtml, prevHref, nextHref) {
+  const anchors = Array.from(
+    paginationHtml.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)
+  );
+  const prevAnchor = anchors.find((anchor) => anchor[2].includes("Anterior"));
+  const nextAnchor = anchors.find((anchor) => anchor[2].includes("Siguiente"));
+  const prevOk = prevHref ? prevAnchor?.[1] === prevHref : !prevAnchor;
+  const nextOk = nextHref ? nextAnchor?.[1] === nextHref : !nextAnchor;
+  return prevOk && nextOk;
+}
+
 try {
   await waitForServer(`${base}/api/health`);
 
@@ -182,8 +193,11 @@ try {
     "GET /docs/components/button has prev/next pagination",
     Boolean(
       componentPagination &&
-        componentPagination[0].includes('href="/docs/components"') &&
-        componentPagination[0].includes('href="/docs/components/spinner"')
+        paginationMatches(
+          componentPagination[0],
+          "/docs/components",
+          "/docs/components/spinner"
+        )
     )
   );
 
@@ -192,11 +206,7 @@ try {
   );
   check(
     "GET /docs shows first-page pagination",
-    Boolean(
-      docsPagination &&
-        docsPagination[0].includes('href="/docs/getting-started"') &&
-        !docsPagination[0].includes("Anterior")
-    )
+    Boolean(docsPagination && paginationMatches(docsPagination[0], undefined, "/docs/getting-started"))
   );
 
   const lastDocsHtml = await (await fetch(`${base}/docs/changelog`)).text();
@@ -207,8 +217,7 @@ try {
     "GET /docs/changelog shows last-page pagination",
     Boolean(
       lastDocsPagination &&
-        lastDocsPagination[0].includes('href="/docs/migration"') &&
-        !lastDocsPagination[0].includes("Siguiente")
+        paginationMatches(lastDocsPagination[0], "/docs/migration", undefined)
     )
   );
 
@@ -228,10 +237,7 @@ try {
     "GET /docs/tokens has prev/next pagination",
     Boolean(
       tokensPagination &&
-        tokensPagination[0].includes('href="/docs/architecture"') &&
-        tokensPagination[0].includes('href="/docs/theming"') &&
-        tokensPagination[0].includes("Anterior") &&
-        tokensPagination[0].includes("Siguiente")
+        paginationMatches(tokensPagination[0], "/docs/architecture", "/docs/theming")
     )
   );
   check(
@@ -270,8 +276,11 @@ try {
     "GET /docs/blocks/dashboard/docs has prev/next pagination",
     Boolean(
       blockContractPagination &&
-        blockContractPagination[0].includes('href="/docs/blocks/shell/docs"') &&
-        blockContractPagination[0].includes('href="/docs/blocks/crud/docs"')
+        paginationMatches(
+          blockContractPagination[0],
+          "/docs/blocks/shell/docs",
+          "/docs/blocks/crud/docs"
+        )
     )
   );
 
