@@ -5,36 +5,11 @@ description: El modelo de tokens OKLCH de 3 capas: primitivos, semánticos y com
 
 # Tokens
 
+## 01 · Tokens
+
 ACME-UI se organiza en **tres capas de tokens**. La disciplina clave: los componentes solo conocen la **Capa 2 (semántica)**. El theming consiste en reconectar la Capa 2 a diferentes primitivos de la Capa 1, sin tocar un solo componente.
 
-## Capa 1 · Primitivos (paleta Stitch Grupo A en OKLCH)
-
-Valores de color fijos que describen la paleta sin significado de uso. **Prohibido usarlos en componentes (R1).**
-
-### Escala neutra (croma bajo)
-
-| Token | Valor OKLCH | Hex de referencia |
-|---|---|---|
-| `--neutral-0` | `oklch(1.0000 0.0000 89.88)` | `#FFFFFF` |
-| `--neutral-50` | `oklch(0.9906 0.0017 247.84)` | `#FBFCFD` |
-| `--neutral-100` | `oklch(0.9605 0.0046 258.32)` | `#F0F2F5` |
-| `--neutral-200` | `oklch(0.9488 0.0099 267.36)` | `#EBEEF5` |
-| `--neutral-300` | `oklch(0.9003 0.0101 267.35)` | `#DBDEE5` |
-| `--neutral-400` | `oklch(0.6494 0.0206 265.91)` | `#898F9C` |
-| `--neutral-500` | `oklch(0.4996 0.0201 267.61)` | `#5E636F` |
-| `--neutral-600` | `oklch(0.2690 0.0155 269.10)` | `#23262E` |
-| `--neutral-700` | `oklch(0.2391 0.0248 263.93)` | `#191F2B` |
-| `--neutral-800` | `oklch(0.2213 0.0192 262.09)` | `#161B24` |
-| `--neutral-850` | `oklch(0.2003 0.0148 266.83)` | `#13161D` |
-| `--neutral-900` | `oklch(0.1786 0.0217 267.38)` | `#0D111B` |
-| `--neutral-925` | `oklch(0.1590 0.0183 263.71)` | `#090D15` |
-| `--neutral-950` | `oklch(0.1218 0.0139 262.51)` | `#04060B` |
-
-### Acentos
-
-Paleta Stitch Grupo A con las cinco familias completas en pasos `400/500/600` monótonos en luminosidad: azul cobalto (`--blue-400 #6198FF`, `--blue-500 #4B82FF`, `--blue-600 #3061EF`), índigo (`--indigo-400 #9BA8F3`, `--indigo-500 #818CF8`, `--indigo-600 #6366F1`), rojo (`--red-400 #F14D4C`, `--red-500 #DF202E`, `--red-600 #CC272E`), verde (`--green-400 #3FAC4A`, `--green-500 #299236`, `--green-600 #118226`) y ámbar (`--amber-400 #DE9300`, `--amber-500 #D48E00`, `--amber-600 #BC7400`). Extensiones fuera de la escala Stitch, reservadas a su semántica: info (`--info-600 #0073B8`, `--info-500 #0089D5`) y violeta de marca (`--violet-600 #7C49E3`, `--violet-500 #A584FF`, solo gradiente).
-
-## Capa 2 · Tokens semánticos (el contrato)
+### Capa 2 · Tokens semánticos (el contrato)
 
 Todo token de superficie lleva su **par `-foreground` obligatorio (R2)** para garantizar contraste.
 
@@ -68,7 +43,95 @@ Estos tokens son la base de las variantes semánticas de `Badge` y de los estado
 
 `--border`, `--input`, `--ring` y `--scrim`. En light usan `neutral-300` (`#DBDEE5`) y `blue-600` (`#3061EF`); `--scrim` es el velo oscuro del Nivel 3 (60% en light, 70% en dark, vía `bg-scrim`). En dark, `border` e `input` usan **alpha** (`oklch(1 0 0 / 0.12)`) calibrado para verse como `#23262E` sobre `#04060B` (R14), y `ring` usa `blue-500` (`#4B82FF`).
 
-## Z-Index — jerarquía inviolable (R15)
+### Mapéo a Tailwind
+
+Via `@theme inline` cada token semántico se expone como utilidad de Tailwind y admite modificadores de opacidad (`bg-primary/10`, `text-destructive/80` — R4).
+
+```css
+@theme inline {
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  /* ...resto de tokens */
+}
+```
+
+### Verificación de contraste (R5)
+
+| Par | Mínimo | Resultado |
+|---|---|---|
+| `background/foreground` | 15:1 | 18.37:1 (light) · 18.07:1 (dark) |
+| `muted-foreground` sobre `muted` | 4.5:1 | 5.36:1 / 5.58:1 |
+| `primary/primary-foreground` | 4.5:1 | 5.14:1 / 5.73:1 |
+| `primary-hover/primary-foreground` | 4.5:1 | 6.38:1 / 6.85:1 |
+
+El check está automatizado en `pnpm check:contrast`.
+
+## 02 · Escalas
+
+### Capa 1 · Primitivos (paleta Stitch Grupo A en OKLCH)
+
+Valores de color fijos que describen la paleta sin significado de uso. **Prohibido usarlos en componentes (R1).**
+
+#### Escala neutra (croma bajo)
+
+| Token | Valor OKLCH | Hex de referencia |
+|---|---|---|
+| `--neutral-0` | `oklch(1.0000 0.0000 89.88)` | `#FFFFFF` |
+| `--neutral-50` | `oklch(0.9906 0.0017 247.84)` | `#FBFCFD` |
+| `--neutral-100` | `oklch(0.9605 0.0046 258.32)` | `#F0F2F5` |
+| `--neutral-200` | `oklch(0.9488 0.0099 267.36)` | `#EBEEF5` |
+| `--neutral-300` | `oklch(0.9003 0.0101 267.35)` | `#DBDEE5` |
+| `--neutral-400` | `oklch(0.6494 0.0206 265.91)` | `#898F9C` |
+| `--neutral-500` | `oklch(0.4996 0.0201 267.61)` | `#5E636F` |
+| `--neutral-600` | `oklch(0.2690 0.0155 269.10)` | `#23262E` |
+| `--neutral-700` | `oklch(0.2391 0.0248 263.93)` | `#191F2B` |
+| `--neutral-800` | `oklch(0.2213 0.0192 262.09)` | `#161B24` |
+| `--neutral-850` | `oklch(0.2003 0.0148 266.83)` | `#13161D` |
+| `--neutral-900` | `oklch(0.1786 0.0217 267.38)` | `#0D111B` |
+| `--neutral-925` | `oklch(0.1590 0.0183 263.71)` | `#090D15` |
+| `--neutral-950` | `oklch(0.1218 0.0139 262.51)` | `#04060B` |
+
+#### Acentos
+
+Paleta Stitch Grupo A con las cinco familias completas en pasos `400/500/600` monótonos en luminosidad: azul cobalto (`--blue-400 #6198FF`, `--blue-500 #4B82FF`, `--blue-600 #3061EF`), índigo (`--indigo-400 #9BA8F3`, `--indigo-500 #818CF8`, `--indigo-600 #6366F1`), rojo (`--red-400 #F14D4C`, `--red-500 #DF202E`, `--red-600 #CC272E`), verde (`--green-400 #3FAC4A`, `--green-500 #299236`, `--green-600 #118226`) y ámbar (`--amber-400 #DE9300`, `--amber-500 #D48E00`, `--amber-600 #BC7400`). Extensiones fuera de la escala Stitch, reservadas a su semántica: info (`--info-600 #0073B8`, `--info-500 #0089D5`) y violeta de marca (`--violet-600 #7C49E3`, `--violet-500 #A584FF`, solo gradiente).
+
+### Escala tipográfica
+
+| Tamaño | Utilidad Tailwind | Peso / uso |
+|---|---|---|
+| 36px | `text-4xl` | `semibold` — títulos de página / hero |
+| 30px | `text-3xl` | `semibold` — títulos de sección |
+| 24px | `text-2xl` | `semibold` — subtítulos y métricas |
+| 20px | `text-xl` | `medium` — encabezados de card |
+| 14px | `text-sm` | `regular` — cuerpo de texto |
+| 12px | `text-xs` | `muted` / `font-mono` — labels y código |
+
+### Alturas de botón
+
+| Tamaño | Altura | Utilidad | Uso |
+|---|---|---|---|
+| `sm` | 32px | `h-8` | acciones compactas y toolbars |
+| `default` | 36px | `h-9` | acción estándar (par con Input) |
+| `lg` | 40px | `h-10` | CTAs y formularios destacados |
+| `icon` | 36px | `size-9` | botones de solo icono (requieren `aria-label`) |
+
+### Spacing
+
+La escala base es de **4px**: `space-1 = 4px`, `space-2 = 8px`, `space-3 = 12px`, `space-4 = 16px`, `space-6 = 24px`, `space-8 = 32px`. Layout y componentes usan múltiplos de esta unidad; evita valores arbitrarios.
+
+### Radio y Motion
+
+- **Radio base:** `--radius: 0.625rem` (10px). La escala derivada es `sm = -4px`, `md = -2px`, `lg = base`, `xl = +4px`. `xs = 4px` (`--radius-xs: 0.25rem`) es **fijo** y no deriva de `--radius`: si cambias el radio base, ajusta `--radius-xs` por separado.
+- **Duraciones:** `--duration-fast: 100ms` · `--duration-base: 150ms` · `--duration-slow: 250ms`.
+- **Easing:** `--ease-default: cubic-bezier(0.4, 0, 0.2, 1)` · `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
+
+## 03 · Profundidad
+
+### Superficies y sombras
+
+La profundidad se organiza en **4 niveles** (`0 Canvas`, `1 Contenido`, `2 Flotante`, `3 Overlay`) y se comunica con sombras en light y luminosidad + bordes alpha en dark (R13/R14). El scrim del Nivel 3 usa `--scrim` (60% light / 70% dark) vía `bg-scrim`. Consulta el detalle y el visualizador en [Superficies](/docs/surfaces).
+
+### Z-Index — jerarquía inviolable (R15)
 
 | Tier | Token | Valor | Uso |
 |---|---|---|---|
@@ -81,32 +144,3 @@ Estos tokens son la base de las variantes semánticas de `Badge` y de los estado
 | Tooltip | `--z-tooltip` | `80` | Siempre visible, incluso sobre modales |
 
 **Regla de oro:** `popover (60) > modal (50)`. Un dropdown abierto dentro de un modal siempre queda por encima.
-
-## Radio y Motion
-
-- **Radio base:** `--radius: 0.625rem` (10px). La escala derivada es `sm = -4px`, `md = -2px`, `lg = base`, `xl = +4px`. `xs = 4px` (`--radius-xs: 0.25rem`) es **fijo** y no deriva de `--radius`: si cambias el radio base, ajusta `--radius-xs` por separado.
-- **Duraciones:** `--duration-fast: 100ms` · `--duration-base: 150ms` · `--duration-slow: 250ms`.
-- **Easing:** `--ease-default: cubic-bezier(0.4, 0, 0.2, 1)` · `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
-
-## Mapéo a Tailwind
-
-Via `@theme inline` cada token semántico se expone como utilidad de Tailwind y admite modificadores de opacidad (`bg-primary/10`, `text-destructive/80` — R4).
-
-```css
-@theme inline {
-  --color-background: var(--background);
-  --color-primary: var(--primary);
-  /* ...resto de tokens */
-}
-```
-
-## Verificación de contraste (R5)
-
-| Par | Mínimo | Resultado |
-|---|---|---|
-| `background/foreground` | 15:1 | 18.37:1 (light) · 18.07:1 (dark) |
-| `muted-foreground` sobre `muted` | 4.5:1 | 5.36:1 / 5.58:1 |
-| `primary/primary-foreground` | 4.5:1 | 5.14:1 / 5.73:1 |
-| `primary-hover/primary-foreground` | 4.5:1 | 6.38:1 / 6.85:1 |
-
-El check está automatizado en `pnpm check:contrast`.
