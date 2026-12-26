@@ -30,7 +30,7 @@ Closes #
      hallazgo como fixed / deferred to follow-up issue / rejected with rationale. -->
 
 - [ ] Scope: cada archivo cambiado está declarado arriba; un issue por PR
-- [ ] Design system / contracts: R1–R35 respetadas; contrato + `registry.json` actualizados si aplica; `contractsVersion` si es breaking
+- [ ] Design system / contracts: R1–R36 respetadas; contrato + `registry.json` actualizados si aplica; `contractsVersion` si es breaking
 - [ ] a11y / UX: foco visible, teclado, ARIA, contraste light/dark (R5)
 - [ ] Tests / gates: un test o gate reproduce el bug / verifica el fix (o por qué no aplica)
 - [ ] Docs: comandos, contratos o páginas de docs actualizados si cambiaron

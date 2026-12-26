@@ -2,7 +2,7 @@
 
 ## Antes de empezar
 
-1. Lee [SPEC.md](./SPEC.md) — las reglas R1–R35 son inviolables
+1. Lee [SPEC.md](./SPEC.md) — las reglas R1–R36 son inviolables
 2. Revisa los [contracts](./packages/registry/contracts/) existentes
 3. Ejecuta `pnpm check:all` — debe pasar en tu máquina
 

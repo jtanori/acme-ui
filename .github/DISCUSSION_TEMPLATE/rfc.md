@@ -17,7 +17,7 @@ labels: ["rfc"]
 
 ## Impacto en SPEC.md
 
-<!-- ¿Qué reglas R1-R35 cambian o se añaden? -->
+<!-- ¿Qué reglas R1-R36 cambian o se añaden? -->
 
 ## Impacto en contratos
 
