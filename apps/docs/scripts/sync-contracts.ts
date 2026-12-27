@@ -404,7 +404,19 @@ ${sections.join("\n")}`;
   }
 
   // ── Bloques ──────────────────────────────────────────────────────────────
-  const blockOrder = ["shell", "dashboard", "crud", "master-detail", "three-column", "settings", "auth", "empty-first"];
+  const blockOrder = [
+    "shell",
+    "dashboard",
+    "crud",
+    "master-detail",
+    "three-column",
+    "settings",
+    "auth",
+    "empty-first",
+    "navbar",
+    "header",
+    "footer",
+  ];
   assertPageCoverage(
     "blocks",
     [{ names: blockOrder }],

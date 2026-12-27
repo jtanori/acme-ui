@@ -8,6 +8,9 @@
     "three-column",
     "settings",
     "auth",
-    "empty-first"
+    "empty-first",
+    "navbar",
+    "header",
+    "footer"
   ]
 }
