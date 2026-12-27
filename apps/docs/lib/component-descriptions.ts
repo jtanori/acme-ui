@@ -77,4 +77,16 @@ export const COMPONENT_DETAILED_DESCRIPTIONS: Record<ComponentName, string> = {
     "Paleta de comandos sobre cmdk: búsqueda con teclado, agrupación y estado vacío anunciado. El primitivo trae el patrón combobox + listbox completo (aria-activedescendant incluido), así que el consumidor solo declara grupos e ítems; dentro de CommandDialog añade el atajo global de la app.",
   form:
     "El binding entre React Hook Form y el sistema visual: reparte ids, marca aria-invalid y anuncia el error sin que el consumidor escriba ARIA ni repita el cableado por campo. No sustituye a form-field — ese es el wrapper presentacional sin librería —, y la validación (zod, yup, la que sea) la elige el consumidor.",
+  toggle:
+    "Botón que conserva un estado entre pulsaciones (negrita, vista de lista o cuadrícula, silenciar). Radix aporta `aria-pressed` y el estado se estiliza por `data-state`, así que el consumidor no inventa un `Button` con `aria-pressed` a mano. Para acciones sin estado, usa Button.",
+  "toggle-group":
+    "Conjunto de toggles con un solo dueño de la escala visual: el grupo propaga variante y tamaño. `type=\"single\"` se comporta como grupo de radios (roving tabindex, flechas) y `type=\"multiple\"` como varios botones de estado. Úsalo para alineación, filtros de vista o densidad.",
+  slider:
+    "Rango continuo con uno o varios thumbs, teclado completo (flechas, Home/End) y valor anunciado por Radix. Sirve para volumen, zoom o rangos de precio; cuando el valor exacto importa, acompáñalo de un Input numérico.",
+  progress:
+    "Progreso determinado con `role=\"progressbar\"`: la pista mide siempre lo mismo (cero layout shift) y el indicador se anima por transform. Sin `value` es indeterminado — para eso está Spinner, no un progress a cero.",
+  alert:
+    "Aviso inline que no bloquea: cinco variantes por token, icono decorativo y rol según severidad (`alert` para lo que interrumpe, `status` para lo informativo). El color nunca es la única señal: título y descripción dicen qué pasó y qué hacer.",
+  "scroll-area":
+    "Contenedor con scroll estilado y viewport enfocable, para listas y tablas largas dentro de una región acotada. La altura la declara el consumidor (sin ella no hay scroll) y el foco visible cumple el requisito de región desplazable alcanzable por teclado.",
 };

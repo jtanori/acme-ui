@@ -1105,6 +1105,12 @@ const NavigationMenuDemo = dynamic(() =>
   import("./navigation-menu-demo").then((mod) => mod.NavigationMenuDemo)
 );
 const CommandDemo = dynamic(() => import("./command-demo").then((mod) => mod.CommandDemo));
+const ToggleDemo = dynamic(() => import("./toggle-demo").then((mod) => mod.ToggleDemo));
+const ToggleGroupDemo = dynamic(() => import("./toggle-group-demo").then((mod) => mod.ToggleGroupDemo));
+const SliderDemo = dynamic(() => import("./slider-demo").then((mod) => mod.SliderDemo));
+const ProgressDemo = dynamic(() => import("./progress-demo").then((mod) => mod.ProgressDemo));
+const AlertDemo = dynamic(() => import("./alert-demo").then((mod) => mod.AlertDemo));
+const ScrollAreaDemo = dynamic(() => import("./scroll-area-demo").then((mod) => mod.ScrollAreaDemo));
 
 const DEMOS: Record<string, React.ComponentType> = {
   spinner: SpinnerDemo,
@@ -1145,6 +1151,12 @@ const DEMOS: Record<string, React.ComponentType> = {
   "navigation-menu": NavigationMenuDemo,
   command: CommandDemo,
   form: FormDemo,
+  toggle: ToggleDemo,
+  "toggle-group": ToggleGroupDemo,
+  slider: SliderDemo,
+  progress: ProgressDemo,
+  alert: AlertDemo,
+  "scroll-area": ScrollAreaDemo,
 };
 
 export function ComponentDemo({ name }: { name: string }) {

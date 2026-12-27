@@ -15,7 +15,6 @@ interface ContractInfo {
   slots: string[];
   states: string;
   checklist: string[];
-  raw: string;
 }
 
 const contracts = contractsData as Record<string, ContractInfo>;

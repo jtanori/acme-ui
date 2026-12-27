@@ -22,7 +22,6 @@ export interface ContractInfo {
   a11y: string;
   checklist: string[];
   slots: string[];
-  raw: string;
   fields: Record<string, string>;
 }
 
@@ -131,7 +130,9 @@ function parseContract(name: string, raw: string): ContractInfo {
     a11y,
     checklist,
     slots,
-    raw,
+    // `raw` (el markdown completo) no se emite a propósito: es el mayor peso
+    // del JSON y ya está renderizado en las secciones y en el MDX. Sin él
+    // `contracts.json` baja ~5 kB gzip en todas las rutas.
     fields,
   };
 }
@@ -340,11 +341,24 @@ function main() {
         "select",
         "radio-group",
         "form",
+        "toggle",
+        "toggle-group",
+        "slider",
       ],
     },
     {
       label: "Overlays & Feedback",
-      names: ["popover", "tooltip", "dialog", "alert-dialog", "dropdown-menu", "sheet", "sonner"],
+      names: [
+        "popover",
+        "tooltip",
+        "dialog",
+        "alert-dialog",
+        "dropdown-menu",
+        "sheet",
+        "sonner",
+        "alert",
+        "progress",
+      ],
     },
     {
       label: "Data & Navigation",
@@ -354,6 +368,7 @@ function main() {
         "accordion",
         "collapsible",
         "pagination",
+        "scroll-area",
         "breadcrumb",
         "card",
         "empty",

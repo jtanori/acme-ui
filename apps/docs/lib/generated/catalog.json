@@ -1,8 +1,8 @@
 {
   "version": 1,
   "totals": {
-    "items": 51,
-    "ui": 38,
+    "items": 57,
+    "ui": 44,
     "blocks": 11
   },
   "sections": [
@@ -222,9 +222,37 @@
             "utils",
             "label"
           ]
+        },
+        {
+          "name": "toggle",
+          "title": "Toggle",
+          "description": "Botón de dos estados con aria-pressed y variantes/sizes compartidos con toggle-group.",
+          "href": "/docs/components/toggle",
+          "registryDependencies": [
+            "utils"
+          ]
+        },
+        {
+          "name": "toggle-group",
+          "title": "Toggle Group",
+          "description": "Grupo de toggles simple o múltiple con roving tabindex (Radix).",
+          "href": "/docs/components/toggle-group",
+          "registryDependencies": [
+            "utils",
+            "toggle"
+          ]
+        },
+        {
+          "name": "slider",
+          "title": "Slider",
+          "description": "Rango continuo con uno o varios thumbs, teclado completo y valor anunciado (Radix).",
+          "href": "/docs/components/slider",
+          "registryDependencies": [
+            "utils"
+          ]
         }
       ],
-      "count": 17
+      "count": 20
     },
     {
       "id": "overlays-feedback",
@@ -294,9 +322,27 @@
           "registryDependencies": [
             "utils"
           ]
+        },
+        {
+          "name": "alert",
+          "title": "Alert",
+          "description": "Aviso inline con rol según severidad, icono decorativo y tinte por token.",
+          "href": "/docs/components/alert",
+          "registryDependencies": [
+            "utils"
+          ]
+        },
+        {
+          "name": "progress",
+          "title": "Progress",
+          "description": "Progreso determinado con role=progressbar; indeterminado se resuelve con spinner.",
+          "href": "/docs/components/progress",
+          "registryDependencies": [
+            "utils"
+          ]
         }
       ],
-      "count": 7
+      "count": 9
     },
     {
       "id": "data-navigation",
@@ -348,6 +394,15 @@
           "registryDependencies": [
             "utils",
             "button"
+          ]
+        },
+        {
+          "name": "scroll-area",
+          "title": "Scroll Area",
+          "description": "Contenedor con scroll estilado y viewport alcanzable por teclado (Radix).",
+          "href": "/docs/components/scroll-area",
+          "registryDependencies": [
+            "utils"
           ]
         },
         {
@@ -438,7 +493,7 @@
           ]
         }
       ],
-      "count": 14
+      "count": 15
     },
     {
       "id": "blocks",

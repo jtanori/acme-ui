@@ -36,7 +36,13 @@ export type ComponentName =
   | "radio-group"
   | "navigation-menu"
   | "command"
-  | "form";
+  | "form"
+  | "toggle"
+  | "toggle-group"
+  | "slider"
+  | "progress"
+  | "alert"
+  | "scroll-area";
 
 export interface ComponentApplicability {
   hasVariants: boolean;
@@ -330,6 +336,65 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     statesMatrix: true,
     statesInfo:
       "Válido, con error del resolver (`role=\"alert\"` + `aria-invalid`), con descripción persistente y deshabilitado durante el envío (`isSubmitting`).",
+  },
+
+  toggle: {
+    hasVariants: true,
+    hasSizes: true,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    variantsAndSizesInfo:
+      "Variantes `default` y `outline`; tamaños `sm`, `default`, `lg` e `icon`. La escala completa vive en `toggleVariants`, que es contrato (R12).",
+    statesInfo: "Apagado y encendido por `data-state` (`aria-pressed`); deshabilitado con `opacity-50`.",
+  },
+  "toggle-group": {
+    hasVariants: true,
+    hasSizes: true,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    variantsAndSizesInfo:
+      "El grupo propaga `variant`/`size` a sus ítems: no se declaran escalas paralelas.",
+    statesInfo:
+      "`type=\"single\"` (uno activo, roving tabindex) o `type=\"multiple\"` (varios `aria-pressed`); ítem deshabilitado individual.",
+  },
+  slider: {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    statesInfo:
+      "Un thumb o varios (`value` con dos números), deshabilitado y foco por teclado (flechas, `Home`/`End`).",
+  },
+  progress: {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    statesInfo:
+      "Determinado (`value`) o indeterminado (sin `value`); `indicatorClassName` permite cambiar el color sin duplicar geometría.",
+  },
+  alert: {
+    hasVariants: true,
+    hasSizes: false,
+    hasStates: false,
+    variantsMatrix: false,
+    statesMatrix: false,
+    variantsAndSizesInfo:
+      "Cinco variantes: `default`, `info`, `success`, `warning` y `destructive`. No hay tamaños: el aviso se compone con título + descripción.",
+    statesInfo: "No tiene estados interactivos; el rol cambia según la severidad (`alert` vs `status`).",
+  },
+  "scroll-area": {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    statesInfo:
+      "Barra vertical u horizontal, visible al hacer scroll (`type`), viewport con foco visible para teclado.",
   },
 
   accordion: {
