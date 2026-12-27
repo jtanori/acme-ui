@@ -231,6 +231,7 @@ export default defineConfig({
       "components/public-pages-block.tsx",
       "components/ui/calendar.tsx",
       "components/ui/combobox.tsx",
+      "components/ui/input-group.tsx",
     ];
     for (const file of expectedFiles) {
       assert(existsSync(join(tmpDir, file)), `${file} was not installed from the local registry`);

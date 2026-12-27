@@ -1,32 +1,32 @@
 {
   "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note in `notes` saying what the new bytes buy.",
   "default": {
-    "js": 350,
+    "js": 352,
     "css": 20
   },
   "routes": {
     "/docs/components/calendar": {
-      "js": 366,
+      "js": 368,
       "css": 20
     },
     "/docs/components/form": {
-      "js": 392,
+      "js": 394,
       "css": 20
     },
     "/docs/components/slider": {
-      "js": 351,
+      "js": 353,
       "css": 20
     },
     "/docs/components/navigation-menu": {
-      "js": 355,
+      "js": 357,
       "css": 20
     },
     "/docs/kitchen-sink/forms-actions": {
-      "js": 356,
+      "js": 357,
       "css": 20
     },
     "/docs/kitchen-sink/data-navigation": {
-      "js": 353,
+      "js": 355,
       "css": 20
     }
   },
@@ -42,6 +42,7 @@
     "2026-12-27 (#150 + #152): techo 345 → 346 kB y excepciones form 387 → 388, slider 346 → 347, navigation-menu 350 → 351, kitchen-sink/forms-actions 350 → 351. `SettingsLayout` + contrato de tema/docs añaden ~0.6–0.9 kB gzip al chunk compartido; command/scroll-area caben en el nuevo techo base.",
     "2026-12-27 (#171): techo 346 → 348 kB y excepciones form 388 → 389, slider 347 → 348, navigation-menu 351 → 352, kitchen-sink/forms-actions 351 → 352. El contrato/demo del block `public-pages` añade ~1 kB gzip al chunk compartido de docs; deuda de code-splitting sigue en #134.",
     "2026-12-27 (#155): techo 348 → 349 kB, nueva excepción `/docs/components/calendar` 364 kB (`react-day-picker` v9 + demo fecha/rango/hora), y reajustes form 389 → 390, slider 348 → 349, navigation-menu 352 → 354, kitchen-sink/forms-actions 352 → 354, data-navigation 350 → 351. El mapa `next/dynamic` de demos suma ~0.6–1.2 kB al chunk compartido y `calendar` paga su dependencia real; la deuda de code-splitting sigue en #134.",
-    "2026-12-27 (#156): techo 349 → 350 kB y reajustes calendar 364 → 366, form 390 → 392, slider 349 → 351, navigation-menu 354 → 355, kitchen-sink/forms-actions 354 → 356, data-navigation 351 → 353. El contrato/demo de `combobox` (Popover + listbox propio) suma ~0.8–1.4 kB al chunk compartido y las rutas pesadas conservan su dependencia real; command/scroll-area/combobox caben en el nuevo techo base y la deuda de code-splitting sigue en #134."
+    "2026-12-27 (#156): techo 349 → 350 kB y reajustes calendar 364 → 366, form 390 → 392, slider 349 → 351, navigation-menu 354 → 355, kitchen-sink/forms-actions 354 → 356, data-navigation 351 → 353. El contrato/demo de `combobox` (Popover + listbox propio) suma ~0.8–1.4 kB al chunk compartido y las rutas pesadas conservan su dependencia real; command/scroll-area/combobox caben en el nuevo techo base y la deuda de code-splitting sigue en #134.",
+    "2026-12-27 (#160): techo 350 → 352 kB y reajustes calendar 366 → 368, form 392 → 394, slider 351 → 353, navigation-menu 355 → 357, kitchen-sink/forms-actions 356 → 357, data-navigation 353 → 355. El contrato/demo de `auth` ampliado (6 modos + `InputGroup` en el bloque) suma ~1.9–2.3 kB al chunk compartido; command/scroll-area/overlays caben en el nuevo techo base y la deuda de code-splitting sigue en #134."
   ]
 }
