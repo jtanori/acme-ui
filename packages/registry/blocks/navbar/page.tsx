@@ -168,7 +168,7 @@ export function NavbarBlock({
                         key={link.label}
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className="rounded-md px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="rounded-md px-2 py-1 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {link.label}
                       </a>

@@ -112,7 +112,7 @@ export function FooterBlock({
               <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {column.title}
               </span>
-              <ul className="grid gap-1.5">
+              <ul className="grid gap-2">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <a
