@@ -106,13 +106,31 @@ const badgeDefinition: SandboxDefinition = {
                 { value: "success", label: "success" },
                 { value: "warning", label: "warning" },
                 { value: "info", label: "info" },
+                { value: "defaultSoft", label: "defaultSoft" },
+                { value: "secondarySoft", label: "secondarySoft" },
+                { value: "destructiveSoft", label: "destructiveSoft" },
+                { value: "successSoft", label: "successSoft" },
+                { value: "warningSoft", label: "warningSoft" },
+                { value: "infoSoft", label: "infoSoft" },
+            ],
+        },
+        {
+            type: "select",
+            key: "radius",
+            label: "Radio",
+            options: [
+                { value: "default", label: "Por defecto" },
+                { value: "rounded-md", label: "rounded-md (override)" },
             ],
         },
         { type: "text", key: "label", label: "Texto", placeholder: "Etiqueta" },
     ],
-    defaultProps: { variant: "default", label: "Etiqueta" },
+    defaultProps: { variant: "default", radius: "default", label: "Etiqueta" },
     render: (props, update) => (<LazyBadgePreview key={JSON.stringify(props)} previewProps={props} update={update}/>),
-    generateCode: (props) => `<Badge variant="${asString(props, "variant", "default")}">${asString(props, "label", "Etiqueta")}</Badge>`,
+    generateCode: (props) => {
+        const radius = asString(props, "radius", "default") === "rounded-md" ? ' className="rounded-md"' : "";
+        return `<Badge variant="${asString(props, "variant", "default")}"${radius}>${asString(props, "label", "Etiqueta")}</Badge>`;
+    },
 };
 const spinnerDefinition: SandboxDefinition = {
     name: "spinner",

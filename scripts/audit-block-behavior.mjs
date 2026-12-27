@@ -271,6 +271,38 @@ check("public-pages: layout labels and meta prefixes are configurable", async (p
     .waitFor({ state: "visible" });
 });
 
+check("badge: soft pill radius is intentional and className overrides it", async (page) => {
+  await page.goto(`${base}/docs/components/badge`, { waitUntil: "networkidle", timeout: 60000 });
+  const badge = page.locator('[data-slot="badge"]').filter({ hasText: "Etiqueta" }).first();
+  await badge.waitFor({ state: "visible" });
+
+  await page.getByRole("combobox", { name: "Variante" }).click();
+  await page.getByRole("option", { name: "successSoft", exact: true }).click();
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll('[data-slot="badge"]')).some(
+      (el) => el.textContent?.includes("Etiqueta") && el.className.includes("rounded-full")
+    )
+  );
+  let classes = await badge.getAttribute("class");
+  assert(classes?.includes("rounded-full"), "soft variant should default to pill radius");
+
+  await page.getByRole("combobox", { name: "Radio" }).click();
+  await page.getByRole("option", { name: "rounded-md (override)", exact: true }).click();
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll('[data-slot="badge"]')).some(
+      (el) =>
+        el.textContent?.includes("Etiqueta") &&
+        el.className.includes("rounded-md") &&
+        !el.className.includes("rounded-full")
+    )
+  );
+  classes = await badge.getAttribute("class");
+  assert(
+    classes?.includes("rounded-md") && !classes?.includes("rounded-full"),
+    "className rounded-md did not override the soft pill radius"
+  );
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });
