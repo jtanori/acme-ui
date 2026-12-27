@@ -60,5 +60,6 @@ Ver [CONTRIBUTING.md](./CONTRIBUTING.md). Lee [SPEC.md](./SPEC.md) antes de prop
 - [AGENTS.md](./AGENTS.md) — guía operativa para agentes y colaboradores.
 - [docs/definition-of-done.md](./docs/definition-of-done.md) — checklist de cierre.
 - [docs/core-vs-demos.md](./docs/core-vs-demos.md) — qué está en core y qué solo en demos (#111).
+- [docs/adoption-feedback-wasistant.md](./docs/adoption-feedback-wasistant.md) — triage del handoff de Wasistant y follow-ups (#146).
 - [docs/workflow-plan.md](./docs/workflow-plan.md) — auditoría del flujo, branch protection y plan de issues.
 - [docs/deployment.md](./docs/deployment.md) — despliegue CI-based en Railway (URL actual, variables, health checks).
