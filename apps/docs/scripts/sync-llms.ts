@@ -4,7 +4,7 @@ import { join } from "path";
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const DOCS_DIR = join(ROOT, "apps", "docs");
 const GENERATED_DIR = join(DOCS_DIR, "lib", "generated");
-const URL_TOKEN = "__REGISTRY_URL__";
+const REGISTRY_PLACEHOLDER = "__REGISTRY_URL__";
 
 type RegistryItem = {
   name: string;
@@ -94,7 +94,7 @@ function docsHref(item: RegistryItem): string {
 function itemLine(item: RegistryItem): string {
   const title = item.title ?? item.name;
   const description = item.description ? ` — ${item.description}` : "";
-  return `- **${title}** (\`${item.name}\`)${description} — \`${URL_TOKEN}/r/${item.name}.json\` · \`${docsHref(item)}\``;
+  return `- **${title}** (\`${item.name}\`)${description} — \`${REGISTRY_PLACEHOLDER}/r/${item.name}.json\` · \`${docsHref(item)}\``;
 }
 
 const lines: string[] = [
@@ -102,24 +102,24 @@ const lines: string[] = [
   "",
   "> Design system specification + shadcn-compatible registry. Tokens semánticos (R1–R36), primitivas accesibles y bloques SaaS consumer-owned; tu aplicación conserva router, estado, sesión y datos.",
   "",
-  `Registry base URL: ${URL_TOKEN}`,
+  `Registry base URL: ${REGISTRY_PLACEHOLDER}`,
   "",
   "## Descubrimiento",
   "",
   "Endpoints canónicos (sin secretos):",
   "",
-  `- Registry base: \`${URL_TOKEN}\``,
-  `- Índice enriquecido: \`${URL_TOKEN}/r/index.json\``,
-  `- Contratos (${Object.keys(contracts).length}): \`${URL_TOKEN}/r/contracts.json\``,
-  `- Tokens light/dark: \`${URL_TOKEN}/r/tokens.json\``,
-  `- Reglas SPEC: \`${URL_TOKEN}/r/rules.json\``,
+  `- Registry base: \`${REGISTRY_PLACEHOLDER}\``,
+  `- Índice enriquecido: \`${REGISTRY_PLACEHOLDER}/r/index.json\``,
+  `- Contratos (${Object.keys(contracts).length}): \`${REGISTRY_PLACEHOLDER}/r/contracts.json\``,
+  `- Tokens light/dark: \`${REGISTRY_PLACEHOLDER}/r/tokens.json\``,
+  `- Reglas SPEC: \`${REGISTRY_PLACEHOLDER}/r/rules.json\``,
   "- Documentación: `/docs/getting-started`, `/docs/adoption`, `/docs/architecture`, `/docs/theming`, `/docs/tokens`, `/docs/rules`, `/docs/distribution`",
   "",
   "## Instalación",
   "",
   "```bash",
   "npx shadcn@latest init",
-  `npx shadcn@latest add ${URL_TOKEN}/r/theme-base.json`,
+  `npx shadcn@latest add ${REGISTRY_PLACEHOLDER}/r/theme-base.json`,
   "npx shadcn@latest add @acme/button",
   "```",
   "",
