@@ -365,7 +365,7 @@ const errorStateDefinition: SandboxDefinition = {
     retry: true,
     retrying: false,
   },
-  render: (props) => {
+  render: (props, update) => {
     const variant = asString(props, "variant", "default") as "default" | "compact";
     return (
       <ErrorState
@@ -374,7 +374,11 @@ const errorStateDefinition: SandboxDefinition = {
         description="La conexión se interrumpió. Vuelve a intentarlo."
         code={asBoolean(props, "code") ? "E_NETWORK_503" : undefined}
         retrying={asBoolean(props, "retrying")}
-        onRetry={asBoolean(props, "retry") ? () => undefined : undefined}
+        onRetry={
+          asBoolean(props, "retry")
+            ? () => update("retrying", true)
+            : undefined
+        }
         className="w-full max-w-md"
       />
     );

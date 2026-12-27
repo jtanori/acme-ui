@@ -785,19 +785,23 @@ function EmptyDemo() {
 }
 
 function ErrorStateDemo() {
+  const [retries, setRetries] = React.useState(0);
   return (
     <div className="grid w-full gap-4">
       <ErrorState
         title="No se pudieron cargar los datos"
         description="Comprueba tu conexión e inténtalo de nuevo."
-        onRetry={() => {}}
+        onRetry={() => setRetries((current) => current + 1)}
       />
       <ErrorState
         variant="compact"
         title="Sin conexión"
         code="ERR_TIMEOUT · req_8f2c"
-        onRetry={() => {}}
+        onRetry={() => setRetries((current) => current + 1)}
       />
+      <p className="text-xs text-muted-foreground" data-error-retry>
+        Reintentos: {retries}
+      </p>
     </div>
   );
 }
