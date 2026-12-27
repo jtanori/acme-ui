@@ -103,7 +103,7 @@ function check(name, fn) {
 }
 
 check("header: consumer actions are wired and observable", async (page) => {
-  await page.goto(`${base}/docs/blocks/header`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${base}/docs/blocks/header/embed`, { waitUntil: "networkidle", timeout: 60000 });
   const header = page.locator('header[data-slot="app-header"]');
   await header.waitFor({ state: "visible" });
 
@@ -129,7 +129,7 @@ check("header: consumer actions are wired and observable", async (page) => {
 });
 
 check("header: no dead controls when handlers are absent", async (page) => {
-  await page.goto(`${base}/docs/blocks/header`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${base}/docs/blocks/header/embed`, { waitUntil: "networkidle", timeout: 60000 });
   const header = page.locator('header[data-slot="app-header"]');
   await header.waitFor({ state: "visible" });
 
@@ -146,7 +146,7 @@ check("header: no dead controls when handlers are absent", async (page) => {
 });
 
 check("footer: newsletter states and no fake success without handler", async (page) => {
-  await page.goto(`${base}/docs/blocks/footer`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${base}/docs/blocks/footer/embed`, { waitUntil: "networkidle", timeout: 60000 });
   const footer = page.locator('footer[data-slot="footer"]');
   await footer.waitFor({ state: "visible" });
   const input = footer.locator("#footer-newsletter");
@@ -175,7 +175,7 @@ check("footer: newsletter states and no fake success without handler", async (pa
 });
 
 check("navbar: brand target is consumer-provided", async (page) => {
-  await page.goto(`${base}/docs/blocks/navbar`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${base}/docs/blocks/navbar/embed`, { waitUntil: "networkidle", timeout: 60000 });
   const header = page.locator('header[data-slot="navbar"]');
   await header.waitFor({ state: "visible" });
   assert(
