@@ -491,6 +491,115 @@
       ]
     },
     {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Botón de dos estados con aria-pressed y variantes/sizes compartidos con toggle-group.",
+      "dependencies": [
+      "@radix-ui/react-toggle"
+      ],
+      "registryDependencies": [
+      "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Grupo de toggles simple o múltiple con roving tabindex (Radix).",
+      "dependencies": [
+      "@radix-ui/react-toggle-group"
+      ],
+      "registryDependencies": [
+      "utils",
+      "toggle"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Rango continuo con uno o varios thumbs, teclado completo y valor anunciado (Radix).",
+      "dependencies": [
+      "@radix-ui/react-slider"
+      ],
+      "registryDependencies": [
+      "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progreso determinado con role=progressbar; indeterminado se resuelve con spinner.",
+      "dependencies": [
+      "@radix-ui/react-progress"
+      ],
+      "registryDependencies": [
+      "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Aviso inline con rol según severidad, icono decorativo y tinte por token.",
+      "dependencies": [
+      "lucide-react"
+      ],
+      "registryDependencies": [
+      "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Contenedor con scroll estilado y viewport alcanzable por teclado (Radix).",
+      "dependencies": [
+      "@radix-ui/react-scroll-area"
+      ],
+      "registryDependencies": [
+      "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shell",
       "type": "registry:block",
       "title": "App Shell",

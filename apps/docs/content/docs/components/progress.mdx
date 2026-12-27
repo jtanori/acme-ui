@@ -1,0 +1,40 @@
+---
+title: Progress
+description: Progreso determinado con role=progressbar; indeterminado se resuelve con spinner.
+---
+
+# Progress
+
+Progreso determinado con role=progressbar; indeterminado se resuelve con spinner.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/progress
+```
+
+## Superficie
+
+**Nivel 0**. Pista `h-2 rounded-full bg-muted` con indicador `bg-primary`; `indicatorClassName` permite reutilizar la misma geometría con otra semántica (p. ej. `bg-destructive` en un cupo agotado) sin crear una variante por color.
+
+## API
+
+`Progress` (`value` 0–100, `max`, `indicatorClassName`, `aria-label`/`aria-labelledby`).
+
+## Anatomía
+
+`data-slot="progress"` > `data-slot="progress-indicator"`; el desplazamiento es `translateX` — anima por transform, no por width (menos repintado, `motion-reduce` desactivado).
+
+## Estados & A11y
+
+`role="progressbar"` con `aria-valuemin`/`max`/`now` los pone Radix. **Sin `value` el estado es indeterminado** (`aria-valuenow` ausente, el indicador ocupa un tercio de la pista y pulsa con `animate-pulse` + `motion-reduce:animate-none`): úsalo cuando el trabajo avanza pero no hay porcentaje; si solo esperas una respuesta corta sin avance, usa `spinner`. El componente **necesita nombre accesible**: `aria-label` o `aria-labelledby` al texto que lo explica.
+
+## Reglas
+
+R2, R9, R16, R24 (no cambia la geometría del contenedor: la pista mide siempre lo mismo), R25.
+
+## Checklist
+
+- [ ] `0 %` y `100 %` se leen correctamente (`aria-valuenow` 0 / 100).
+- [ ] Tiene nombre accesible y no depende solo del color de la barra.
+- [ ] Con `motion-reduce` no hay transición ni pulso.

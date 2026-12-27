@@ -1,0 +1,40 @@
+---
+title: Alert
+description: Aviso inline con rol según severidad, icono decorativo y tinte por token.
+---
+
+# Alert
+
+Aviso inline con rol según severidad, icono decorativo y tinte por token.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/alert
+```
+
+## Superficie
+
+**Nivel 0** (inline, sin elevación): `rounded-lg border p-4` con tinte `bg-*/10` + borde `border-*/40` por variante (`default`, `info`, `success`, `warning`, `destructive`).
+
+## API
+
+`Alert` (`variant`), `AlertTitle` (texto fuerte, **no** encabezado), `AlertDescription`, `alertVariants` (CVA, R12).
+
+## Anatomía
+
+`data-slot="alert"` (`data-variant`) > icono (del componente, `aria-hidden`) + `data-slot="alert-content"` > `data-slot="alert-title"` / `data-slot="alert-description"`.
+
+## Estados & A11y
+
+El rol depende de la severidad: `destructive`/`warning` → `role="alert"` + `aria-live="assertive"` (interrumpen); `info`/`success`/`default` → `role="status"` + `aria-live="polite"`. El icono es decorativo y **nunca** el único canal: el título dice qué pasó y el texto qué hacer. El color nunca es la única señal (R5: el contraste del texto se mide en `check:contrast`).
+
+## Reglas
+
+R2 (cada tinte con su par de texto), R4, R9, R10 (icono del componente), R11, R25.
+
+## Checklist
+
+- [ ] Un `alert` destructivo se anuncia al aparecer, y solo hay uno a la vez en la página.
+- [ ] Título + descripción se entienden sin ver el icono ni el color.
+- [ ] No se usa para errores de campo (para eso `FormMessage`) ni para confirmaciones efímeras (para eso `sonner`).

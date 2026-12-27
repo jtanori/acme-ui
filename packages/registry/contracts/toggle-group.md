@@ -1,0 +1,11 @@
+# Contrato: toggle-group
+- **Tipo:** `registry:ui` · **Archivo:** `components/ui/toggle-group.tsx` · **Deps:** `@radix-ui/react-toggle-group` · **RegDeps:** `utils`, `toggle`
+- **Superficie:** **Nivel 0**. Contenedor `inline-flex gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants`.
+- **API:** `ToggleGroup` (`type="single" | "multiple"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`), `ToggleGroupItem` (`value` obligatorio).
+- **Anatomía:** `data-slot="toggle-group"` (`data-variant`, `data-size`) > `data-slot="toggle-group-item"` con `data-state="on" | "off"`.
+- **Estados & A11y:** `type="single"` → `role="radiogroup"` con `aria-checked` y roving tabindex (flechas); `type="multiple"` → grupo de `aria-pressed`. Radix pone el rol y el teclado. Si el grupo es de iconos, cada ítem necesita `aria-label`; si es de texto, el texto es el nombre.
+- **Reglas:** R1, R9, R11, R12 (la escala de tamaños viene de `toggle`, no se duplica), R30 (en móvil, `orientation="vertical"` o envolver en `flex-wrap` del consumidor).
+- **Checklist:**
+  - [ ] `type="single"` no permite deseleccionar (salvo `type="multiple"`).
+  - [ ] Flechas mueven el foco dentro del grupo y `Tab` sale.
+  - [ ] Sin valores duplicados entre ítems.
