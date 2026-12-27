@@ -43,6 +43,10 @@ pnpm test:consumer
 step "contrast check (R5)"
 pnpm check:contrast
 
+step "consumer theme contract (required tokens + contrast, light/dark + light-only example)"
+pnpm check:theme packages/registry/themes/base.css
+pnpm check:theme packages/registry/themes/example-brand.css --light-only
+
 step "docs drift check (consumer-zero / tokens / contracts)"
 node scripts/check-docs-drift.mjs
 
