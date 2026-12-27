@@ -65,41 +65,87 @@ function useSidebar() {
   return ctx;
 }
 
-function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boolean; children: React.ReactNode }) {
-  const [open, setOpenState] = React.useState(defaultOpen);
+type SidebarProviderProps = {
+  defaultOpen?: boolean;
+  /** Controlled desktop state. Without `onOpenChange` the provider is read-only. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Controlled mobile drawer state. Without `onMobileOpenChange` it is read-only. */
+  mobileOpen?: boolean;
+  onMobileOpenChange?: (open: boolean) => void;
+  children: React.ReactNode;
+};
+
+function SidebarProvider({
+  defaultOpen = true,
+  open: openProp,
+  onOpenChange,
+  mobileOpen: mobileOpenProp,
+  onMobileOpenChange,
+  children,
+}: SidebarProviderProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
   // El drawer arranca cerrado aunque `defaultOpen` sea `true`: en móvil no hay
   // sitio para un panel permanente, y abrirlo taparía el contenido (y en un
   // preview embebido, el overlay se comería todos los clics).
-  const [mobileOpen, setMobileOpenState] = React.useState(false);
+  const [uncontrolledMobileOpen, setUncontrolledMobileOpen] = React.useState(false);
+  const isOpenControlled = openProp !== undefined;
+  const isMobileControlled = mobileOpenProp !== undefined;
+  const open = isOpenControlled ? openProp : uncontrolledOpen;
+  const mobileOpen = isMobileControlled ? mobileOpenProp : uncontrolledMobileOpen;
+  const openRef = React.useRef(open);
+  openRef.current = open;
+  const mobileOpenRef = React.useRef(mobileOpen);
+  mobileOpenRef.current = mobileOpen;
+  const onOpenChangeRef = React.useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+  const onMobileOpenChangeRef = React.useRef(onMobileOpenChange);
+  onMobileOpenChangeRef.current = onMobileOpenChange;
   const isMobile = useIsMobile();
   const sidebarId = `sidebar-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
-  // The updater stays pure: it only maps previous state to next state.
-  const setOpen = React.useCallback((v: boolean | ((v: boolean) => boolean)) => {
-    setOpenState((prev) => (typeof v === "function" ? v(prev) : v));
-  }, []);
-  const setMobileOpen = React.useCallback((v: boolean | ((v: boolean) => boolean)) => {
-    setMobileOpenState((prev) => (typeof v === "function" ? v(prev) : v));
-  }, []);
+  const setOpen = React.useCallback(
+    (v: boolean | ((v: boolean) => boolean)) => {
+      if (isOpenControlled) {
+        const next = typeof v === "function" ? v(openRef.current) : v;
+        onOpenChangeRef.current?.(next);
+        return;
+      }
+      // The updater stays pure: it only maps previous state to next state.
+      setUncontrolledOpen((prev) => (typeof v === "function" ? v(prev) : v));
+    },
+    [isOpenControlled]
+  );
+  const setMobileOpen = React.useCallback(
+    (v: boolean | ((v: boolean) => boolean)) => {
+      if (isMobileControlled) {
+        const next = typeof v === "function" ? v(mobileOpenRef.current) : v;
+        onMobileOpenChangeRef.current?.(next);
+        return;
+      }
+      setUncontrolledMobileOpen((prev) => (typeof v === "function" ? v(prev) : v));
+    },
+    [isMobileControlled]
+  );
 
   // Un solo `toggle`, dos estados: el atajo ⌘B y el trigger no tienen que saber
   // en qué modo están.
   const toggle = React.useCallback(() => {
-    if (isMobile) setMobileOpenState((v) => !v);
-    else setOpenState((v) => !v);
-  }, [isMobile]);
+    if (isMobile) setMobileOpen((v) => !v);
+    else setOpen((v) => !v);
+  }, [isMobile, setMobileOpen, setOpen]);
 
   // Al pasar a escritorio el drawer se cierra: el panel de desktop es estático y
   // si quedara abierto reaparecería al encoger la ventana de nuevo.
   React.useEffect(() => {
-    if (!isMobile) setMobileOpenState(false);
-  }, [isMobile]);
+    if (!isMobile && mobileOpen) setMobileOpen(false);
+  }, [isMobile, mobileOpen, setMobileOpen]);
 
   // Drawer abierto = modal: `Esc` cierra y el fondo no scrollea (R27).
   React.useEffect(() => {
     if (!isMobile || !mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpenState(false);
+      if (e.key === "Escape") setMobileOpen(false);
     };
     const releaseScrollLock = lockBodyScroll();
     window.addEventListener("keydown", onKeyDown);
@@ -107,21 +153,23 @@ function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boole
       releaseScrollLock();
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isMobile, mobileOpen]);
+  }, [isMobile, mobileOpen, setMobileOpen]);
 
   // Persistence is a best-effort side effect, never part of the toggle: a
   // throwing `document.cookie` write (sandboxed iframe, blocked storage) must
   // not be able to swallow the click. The primitive **writes** `sidebar_state`
-  // and deliberately never reads it — reading on the client would flash and
-  // mismatch the server render. Consumers read it on the server
+  // in uncontrolled mode and deliberately never reads it — reading on the client
+  // would flash and mismatch the server render. Consumers read it on the server
   // (`cookies().get("sidebar_state")`) and pass the result as `defaultOpen`.
+  // In controlled mode the consumer owns persistence.
   React.useEffect(() => {
+    if (isOpenControlled) return;
     try {
       document.cookie = `sidebar_state=${open}; path=/; max-age=604800; SameSite=Lax`;
     } catch {
       // Storage unavailable: the sidebar keeps working, it just forgets.
     }
-  }, [open]);
+  }, [open, isOpenControlled]);
 
   React.useEffect(() => {
     const handler = (e: KeyboardEvent) => {

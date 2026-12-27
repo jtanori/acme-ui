@@ -19,7 +19,7 @@ Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--ac
 
 ## API
 
-`SidebarProvider` (`defaultOpen`), `useSidebar` → `{ state, open, setOpen, mobileOpen, setMobileOpen, toggle, isMobile, sidebarId }` (**dos estados**: `open` es el sidebar de escritorio y `mobileOpen` el drawer; `toggle` alterna el del modo activo), `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.
+`SidebarProvider` (`defaultOpen`, `open?`, `onOpenChange?`, `mobileOpen?`, `onMobileOpenChange?`; controlled/uncontrolled: si `open` o `mobileOpen` están definidos, el consumidor posee ese estado; sin callback el estado es solo lectura), `useSidebar` → `{ state, open, setOpen, mobileOpen, setMobileOpen, toggle, isMobile, sidebarId }` (**dos estados**: `open` es el sidebar de escritorio y `mobileOpen` el drawer; `toggle` alterna el del modo activo), `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.
 
 ## Anatomía
 
@@ -27,13 +27,14 @@ Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--ac
 
 ## Comportamiento
 
-Dos máquinas de estado independientes: el colapso de escritorio (`defaultOpen` + cookie) y el drawer móvil, que **arranca cerrado** y se cierra al volver a escritorio. Drawer abierto = modal: `Esc` cierra, la capa `bg-background/80` cierra al clic y el `body` no scrollea. Colapsa de `--sidebar-width` (16rem) a `--sidebar-width-icon` (3.5rem); atajo `⌘B`/`Ctrl+B` (anunciado en el trigger); colapsado en desktop muestra `tooltip` Nivel 2 a la derecha. Persistencia: escribe la cookie `sidebar_state` (7 días, `SameSite=Lax`) en un `useEffect` con `try/catch` — nunca dentro del updater de estado, así que un fallo de escritura (iframe restringido) no rompe el toggle. El primitivo **no** la lee: el consumidor la lee en servidor (`cookies().get("sidebar_state")`) y la pasa como `defaultOpen`, evitando flash y mismatch de hidratación.
+Dos máquinas de estado independientes: el colapso de escritorio (`defaultOpen`/`open` + cookie) y el drawer móvil, que **arranca cerrado** y se cierra al volver a escritorio. Drawer abierto = modal: `Esc` cierra, la capa `bg-background/80` cierra al clic y el `body` no scrollea. Colapsa de `--sidebar-width` (16rem) a `--sidebar-width-icon` (3.5rem); atajo `⌘B`/`Ctrl+B` (anunciado en el trigger); colapsado en desktop muestra `tooltip` Nivel 2 a la derecha. Persistencia: en modo no controlado escribe la cookie `sidebar_state` (7 días, `SameSite=Lax`) en un `useEffect` con `try/catch` — nunca dentro del updater de estado, así que un fallo de escritura (iframe restringido) no rompe el toggle. El primitivo **no** la lee: el consumidor la lee en servidor (`cookies().get("sidebar_state")`) y la pasa como `defaultOpen`, evitando flash y mismatch de hidratación. En modo controlado (`open`/`mobileOpen` + callbacks) el consumidor posee persistencia y efectos; `Esc`/backdrop/resize notifican `onMobileOpenChange(false)` y no se escribe cookie.
 
 ## Checklist
 
-- [ ] `⌘B` alterna y sobrevive reload (solo el estado de escritorio se persiste).
+- [ ] `⌘B` alterna y sobrevive reload (solo el estado de escritorio se persiste en no controlado).
 - [ ] `SidebarTrigger` anuncia estado (`aria-expanded`) y atajo (`aria-keyshortcuts` + `title`).
 - [ ] Toggle sigue funcionando si la cookie no se puede escribir.
+- [ ] `open`/`onOpenChange` y `mobileOpen`/`onMobileOpenChange` controlan el estado sin remount; sin callback el estado controlado es solo lectura.
 - [ ] Sin scroll en `body` (R27); con el drawer abierto el fondo queda bloqueado.
 - [ ] Offcanvas en `<768px` (R30): arranca **cerrado**, `inert` mientras lo está, `Esc` y clic en la capa lo cierran.
 - [ ] En móvil, los controles del contenido reciben el clic sin abrir el drawer (el overlay no existe hasta abrirlo).
