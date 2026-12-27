@@ -110,6 +110,13 @@ Point the consumer's `@acme` registry at `http://127.0.0.1:3100/r/{name}.json`.
 Transitive dependencies are namespaced (`@acme/<name>`), so no local proxy is
 needed.
 
+To verify the consumer path automatically (install, typecheck, Vite build,
+no-Next import scan, theme token coverage):
+
+```bash
+pnpm test:consumer
+```
+
 ## Rollback / troubleshooting
 
 - Inspect deployments: `railway deployment list --project ce1b0379-8d2e-4b6d-973c-aceb4fc9af9d --environment production --service acme-ui-docs --json`

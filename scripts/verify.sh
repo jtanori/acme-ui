@@ -37,6 +37,9 @@ pnpm build:registry
 step "validate registry (schema, graph, no cycles)"
 pnpm check:registry
 
+step "consumer fixture (Vite/React, local registry)"
+pnpm test:consumer
+
 step "contrast check (R5)"
 pnpm check:contrast
 
