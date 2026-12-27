@@ -333,8 +333,9 @@ check("auth: modes, visibility, errors and consumer states work", async (page) =
   await title.filter({ hasText: "Recupera tu contraseña" }).waitFor({ state: "visible" });
   await page.locator('input[name="email"]').fill("ana@example.com");
   await page.getByRole("button", { name: "Enviar instrucciones" }).click();
-  const success = page.getByRole("status").filter({ hasText: "Revisa tu correo" });
+  const success = page.getByRole("status").filter({ hasText: "Enviamos instrucciones de recuperación" });
   await success.waitFor({ state: "visible" });
+  assert((await title.innerText()).includes("Revisa tu correo"), "recovery success title did not render");
   assert((await success.innerText()).includes("ana@example.com"), "recovery success did not reflect consumer result");
   await page.getByRole("button", { name: "Volver a iniciar sesión" }).last().click();
   await title.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
@@ -364,7 +365,8 @@ check("auth: modes, visibility, errors and consumer states work", async (page) =
   );
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: "Verificar cuenta" }).click();
-  await page.getByRole("status").filter({ hasText: "Cuenta verificada" }).waitFor({ state: "visible" });
+  await page.getByRole("status").filter({ hasText: "El correo quedó verificado" }).waitFor({ state: "visible" });
+  assert((await title.innerText()).includes("Cuenta verificada"), "verification success title did not render");
 
   await page.getByRole("button", { name: "Volver a iniciar sesión" }).last().click();
   await page.getByRole("button", { name: "Cambio de contraseña" }).click();
@@ -373,7 +375,8 @@ check("auth: modes, visibility, errors and consumer states work", async (page) =
   await page.locator('input[name="newPassword"]').fill("nueva123");
   await page.locator('input[name="confirmPassword"]').fill("nueva123");
   await page.getByRole("button", { name: "Cambiar contraseña" }).click();
-  await page.getByRole("status").filter({ hasText: "Contraseña actualizada" }).waitFor({ state: "visible" });
+  await page.getByRole("status").filter({ hasText: "Usa tu nueva contraseña" }).waitFor({ state: "visible" });
+  assert((await title.innerText()).includes("Contraseña actualizada"), "change-password success title did not render");
 });
 
 check("sidebar: controlled open state works without remount", async (page) => {
