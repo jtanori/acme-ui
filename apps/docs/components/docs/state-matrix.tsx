@@ -123,7 +123,7 @@ export function StateMatrix({ component }: { component: string }) {
     return (
       <div className="my-4 grid gap-3 text-sm text-muted-foreground">
         <Cell label="error">
-          <div className="grid gap-1.5">
+          <div className="grid gap-2">
             <Label htmlFor="estado-form-email">Correo electrónico</Label>
             <Input id="estado-form-email" aria-invalid="true" aria-describedby="estado-form-email-error" defaultValue="ana@" />
             <p id="estado-form-email-error" role="alert" className="text-xs font-medium text-destructive">
@@ -132,7 +132,7 @@ export function StateMatrix({ component }: { component: string }) {
           </div>
         </Cell>
         <Cell label="descripción + válido">
-          <div className="grid gap-1.5">
+          <div className="grid gap-2">
             <Label htmlFor="estado-form-nombre">Nombre</Label>
             <Input id="estado-form-nombre" aria-describedby="estado-form-nombre-hint" defaultValue="Ana Ruiz" />
             <p id="estado-form-nombre-hint" className="text-xs text-muted-foreground">
@@ -141,7 +141,7 @@ export function StateMatrix({ component }: { component: string }) {
           </div>
         </Cell>
         <Cell label="enviando (disabled)">
-          <div className="grid gap-1.5">
+          <div className="grid gap-2">
             <Label htmlFor="estado-form-disabled">Correo electrónico</Label>
             <Input id="estado-form-disabled" disabled defaultValue="ana@empresa.com" />
           </div>
