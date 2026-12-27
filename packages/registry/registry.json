@@ -788,6 +788,26 @@
           "target": "app/(marketing)/_components/footer.tsx"
         }
       ]
+    },
+    {
+      "name": "public-pages",
+      "type": "registry:block",
+      "title": "Public Pages",
+      "description": "Páginas públicas simples y configurables: TOS, About, Privacy, Unsubscribe y Contact, con layout compartido y estados consumer-owned.",
+      "registryDependencies": [
+        "@acme/utils",
+        "@acme/button",
+        "@acme/form-field",
+        "@acme/input",
+        "@acme/textarea"
+      ],
+      "files": [
+        {
+          "path": "blocks/public-pages/page.tsx",
+          "type": "registry:component",
+          "target": "components/public-pages-block.tsx"
+        }
+      ]
     }
   ]
 }

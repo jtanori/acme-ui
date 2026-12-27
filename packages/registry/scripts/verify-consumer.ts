@@ -18,6 +18,7 @@ const SELECTED_ITEMS = [
   "auth",
   "shell",
   "crud",
+  "public-pages",
 ];
 
 function serveRegistry(): Promise<{ url: string; close: () => void }> {
@@ -225,6 +226,7 @@ export default defineConfig({
       "components/app-sidebar.tsx",
       "components/site-header.tsx",
       "components/crud-block.tsx",
+      "components/public-pages-block.tsx",
     ];
     for (const file of expectedFiles) {
       assert(existsSync(join(tmpDir, file)), `${file} was not installed from the local registry`);
