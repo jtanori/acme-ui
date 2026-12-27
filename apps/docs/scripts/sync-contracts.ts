@@ -378,6 +378,7 @@ function main() {
         "tabs",
         "page",
         "sidebar",
+        "settings-layout",
       ],
     },
   ];

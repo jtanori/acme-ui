@@ -691,12 +691,22 @@
       ]
     },
     {
+      "name": "settings-layout",
+      "type": "registry:ui",
+      "title": "Settings Layout",
+      "description": "Layout reutilizable de configuración: navegación por anclas con scrollspy, cards por sección y SaveBar sticky controlada.",
+      "registryDependencies": ["@acme/utils", "@acme/page", "@acme/card", "@acme/button"],
+      "files": [
+        { "path": "components/ui/settings-layout.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "settings",
       "type": "registry:block",
       "title": "Settings",
       "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["@acme/page", "@acme/card", "@acme/form-field", "@acme/input", "@acme/textarea", "@acme/button", "@acme/alert-dialog", "@acme/avatar", "@acme/switch", "@acme/badge", "@acme/toggle-group", "@acme/slider", "@acme/progress"],
+      "registryDependencies": ["@acme/settings-layout", "@acme/form-field", "@acme/input", "@acme/textarea", "@acme/button", "@acme/alert-dialog", "@acme/avatar", "@acme/switch", "@acme/badge", "@acme/toggle-group", "@acme/slider", "@acme/progress"],
       "files": [
         { "path": "blocks/settings/page.tsx", "type": "registry:component", "target": "components/settings-block.tsx" }
       ]
