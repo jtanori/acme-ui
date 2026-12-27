@@ -760,7 +760,7 @@
       "files": [
         {
           "path": "blocks/navbar/page.tsx",
-          "type": "registry:page",
+          "type": "registry:component",
           "target": "app/(marketing)/_components/navbar.tsx"
         }
       ]
@@ -785,7 +785,7 @@
       "files": [
         {
           "path": "blocks/header/page.tsx",
-          "type": "registry:page",
+          "type": "registry:component",
           "target": "app/(app)/_components/header.tsx"
         }
       ]
@@ -807,7 +807,7 @@
       "files": [
         {
           "path": "blocks/footer/page.tsx",
-          "type": "registry:page",
+          "type": "registry:component",
           "target": "app/(marketing)/_components/footer.tsx"
         }
       ]

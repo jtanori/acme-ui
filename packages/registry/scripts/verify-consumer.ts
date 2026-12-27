@@ -21,6 +21,9 @@ const SELECTED_ITEMS = [
   "public-pages",
   "calendar",
   "combobox",
+  "header",
+  "navbar",
+  "footer",
 ];
 
 function serveRegistry(): Promise<{ url: string; close: () => void }> {
@@ -232,6 +235,9 @@ export default defineConfig({
       "components/ui/calendar.tsx",
       "components/ui/combobox.tsx",
       "components/ui/input-group.tsx",
+      "app/(app)/_components/header.tsx",
+      "app/(marketing)/_components/navbar.tsx",
+      "app/(marketing)/_components/footer.tsx",
     ];
     for (const file of expectedFiles) {
       assert(existsSync(join(tmpDir, file)), `${file} was not installed from the local registry`);
