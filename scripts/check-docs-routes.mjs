@@ -547,7 +547,25 @@ try {
 
   const healthRes = await fetch(`${base}/api/health`);
   const health = await healthRes.json().catch(() => null);
+  const healthRegistryData = JSON.parse(readFileSync(path.resolve("packages/registry/registry.json"), "utf8"));
+  const healthSiteData = JSON.parse(readFileSync(path.resolve("apps/docs/lib/generated/site.json"), "utf8"));
+  const healthDocsPackage = JSON.parse(readFileSync(path.resolve("apps/docs/package.json"), "utf8"));
   check("GET /api/health -> 200 JSON", healthRes.status === 200 && health?.status === "ok");
+  check(
+    "GET /api/health reports canonical contractsVersion",
+    health?.contractsVersion === healthSiteData.version,
+    `expected ${healthSiteData.version}, got ${health?.contractsVersion}`
+  );
+  check(
+    "GET /api/health reports app package version",
+    health?.version === healthDocsPackage.version,
+    `expected ${healthDocsPackage.version}, got ${health?.version}`
+  );
+  check(
+    "GET /api/health counts registry items without index",
+    health?.registry?.itemsCount === healthRegistryData.items.length,
+    `expected ${healthRegistryData.items.length}, got ${health?.registry?.itemsCount}`
+  );
 
   const regRes = await fetch(`${base}/r/button.json`);
   const regBody = await regRes.text();

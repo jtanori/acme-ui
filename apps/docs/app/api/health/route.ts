@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
 
+import site from "@/lib/generated/site.json";
+import docsPackage from "../../../package.json";
+
 export async function GET() {
   const uptimeSeconds = Math.floor(process.uptime());
 
@@ -9,7 +12,9 @@ export async function GET() {
   try {
     const registryDir = path.join(process.cwd(), "public/r");
     if (fs.existsSync(registryDir)) {
-      registryCount = fs.readdirSync(registryDir).filter((f) => f.endsWith(".json")).length;
+      registryCount = fs
+        .readdirSync(registryDir)
+        .filter((f) => f.endsWith(".json") && f !== "index.json").length;
     }
   } catch {
     registryCount = 0;
@@ -20,8 +25,8 @@ export async function GET() {
       status: "ok",
       timestamp: new Date().toISOString(),
       uptimeSeconds,
-      version: process.env.npm_package_version || "1.0.0",
-      contractsVersion: "1.0.0",
+      version: docsPackage.version,
+      contractsVersion: site.version,
       registry: {
         itemsCount: registryCount,
         endpoint: "/r",
