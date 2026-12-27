@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Spinner } from "@/components/ui/spinner";
@@ -22,6 +22,11 @@ interface ComboboxProps
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** Selección múltiple controlada/no controlada con `values`/`defaultValues`/`onValuesChange`. */
+  multiple?: boolean;
+  values?: string[];
+  defaultValues?: string[];
+  onValuesChange?: (values: string[]) => void;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -51,9 +56,10 @@ function defaultFilter(option: ComboboxOption, query: string) {
 }
 
 /**
- * Combobox editable de selección simple sobre tokens semánticos y Popover.
+ * Combobox editable single/multiple sobre tokens semánticos y Popover.
  * Mantiene el foco en el input, expone patrón WAI-ARIA (combobox + listbox +
- * aria-activedescendant) y delega async/validación/timezone al consumidor.
+ * aria-activedescendant; `aria-multiselectable` en múltiple) y delega
+ * async/validación/timezone al consumidor.
  */
 const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
   (
@@ -62,6 +68,10 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
       value,
       defaultValue = "",
       onValueChange,
+      multiple = false,
+      values,
+      defaultValues = [],
+      onValuesChange,
       open: openProp,
       defaultOpen = false,
       onOpenChange,
@@ -107,14 +117,31 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
     const openRef = React.useRef(isOpen);
     openRef.current = isOpen;
 
+    const isMultiple = multiple;
     const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
     const currentValue = value ?? uncontrolledValue;
+    const [uncontrolledValues, setUncontrolledValues] = React.useState<string[]>(defaultValues);
+    const selectedValues = React.useMemo(
+      () => (isMultiple ? (values ?? uncontrolledValues) : []),
+      [isMultiple, uncontrolledValues, values]
+    );
     const [query, setQuery] = React.useState("");
     const [activeValue, setActiveValue] = React.useState<string | undefined>(undefined);
 
     const selectedOption = React.useMemo(
       () => options.find((option) => option.value === currentValue),
       [options, currentValue]
+    );
+    const selectedOptions = React.useMemo(
+      () =>
+        selectedValues.map(
+          (selectedValue) =>
+            options.find((option) => option.value === selectedValue) ?? {
+              value: selectedValue,
+              label: selectedValue,
+            }
+        ),
+      [options, selectedValues]
     );
 
     const filteredOptions = React.useMemo(() => {
@@ -132,9 +159,10 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
       return (
         enabledOptions.find((option) => option.value === activeValue) ??
         enabledOptions.find((option) => option.value === currentValue) ??
+        enabledOptions.find((option) => selectedValues.includes(option.value)) ??
         enabledOptions[0]
       );
-    }, [activeValue, currentValue, enabledOptions, isOpen]);
+    }, [activeValue, currentValue, enabledOptions, isOpen, selectedValues]);
 
     const showListbox = isOpen && !loading && !error;
     const activeOptionIndex = activeOption
@@ -187,12 +215,43 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
     const selectOption = React.useCallback(
       (option: ComboboxOption) => {
         if (option.disabled) return;
+        if (isMultiple) {
+          const next = selectedValues.includes(option.value)
+            ? selectedValues.filter((selectedValue) => selectedValue !== option.value)
+            : [...selectedValues, option.value];
+          if (values === undefined) setUncontrolledValues(next);
+          onValuesChange?.(next);
+          inputRef.current?.focus();
+          if (query !== "") updateQuery("");
+          setActiveValue(option.value);
+          return;
+        }
         if (value === undefined) setUncontrolledValue(option.value);
         onValueChange?.(option.value);
         inputRef.current?.focus();
         closePopup();
       },
-      [closePopup, onValueChange, value]
+      [
+        closePopup,
+        isMultiple,
+        onValueChange,
+        onValuesChange,
+        query,
+        selectedValues,
+        updateQuery,
+        value,
+        values,
+      ]
+    );
+
+    const removeValue = React.useCallback(
+      (targetValue: string) => {
+        const next = selectedValues.filter((selectedValue) => selectedValue !== targetValue);
+        if (values === undefined) setUncontrolledValues(next);
+        onValuesChange?.(next);
+        inputRef.current?.focus();
+      },
+      [onValuesChange, selectedValues, values]
     );
 
     React.useEffect(() => {
@@ -220,6 +279,12 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
 
     const handleClick = () => {
       if (!disabled && !openRef.current) openPopup();
+    };
+
+    const handleControlClick = () => {
+      if (disabled) return;
+      inputRef.current?.focus();
+      if (!openRef.current) openPopup();
     };
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -252,6 +317,17 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
         return;
       }
 
+      if (
+        event.key === "Backspace" &&
+        isMultiple &&
+        query === "" &&
+        selectedValues.length > 0
+      ) {
+        event.preventDefault();
+        removeValue(selectedValues[selectedValues.length - 1] ?? "");
+        return;
+      }
+
       if (event.key === "Enter" && openRef.current && activeOption) {
         event.preventDefault();
         selectOption(activeOption);
@@ -270,11 +346,58 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
       }
     };
 
-    const inputValue = isOpen ? query : (selectedOption?.label ?? "");
+    const inputValue = isMultiple
+      ? isOpen
+        ? query
+        : ""
+      : isOpen
+        ? query
+        : (selectedOption?.label ?? "");
     const activePlaceholder = isOpen ? (searchPlaceholder ?? placeholder) : placeholder;
     const describedBy =
       [ariaDescribedBy, isOpen && error ? errorId : undefined].filter(Boolean).join(" ") ||
       undefined;
+    const inputElement = (
+      <input
+        {...inputProps}
+        ref={setInputRef}
+        id={inputId}
+        type="text"
+        role="combobox"
+        autoComplete="off"
+        spellCheck={false}
+        aria-label={ariaLabel}
+        aria-expanded={isOpen}
+        aria-controls={showListbox ? listboxId : undefined}
+        aria-haspopup="listbox"
+        aria-autocomplete="list"
+        aria-activedescendant={activeOptionId}
+        aria-invalid={ariaInvalid || (error ? true : undefined)}
+        aria-describedby={describedBy}
+        aria-busy={loading || undefined}
+        disabled={disabled}
+        placeholder={activePlaceholder}
+        value={inputValue}
+        onChange={handleChange}
+        onFocus={handleFocus}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+        data-slot="combobox-input"
+        className={cn(
+          isMultiple
+            ? "h-6 min-w-20 flex-1 border-0 bg-transparent p-0 text-sm shadow-none outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:cursor-not-allowed disabled:text-muted-foreground"
+            : "flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent py-1 pl-3 pr-8 text-sm shadow-sm transition-colors",
+          !isMultiple && "placeholder:text-muted-foreground",
+          !isMultiple &&
+            "focus-visible:outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          isMultiple && disabled && "cursor-not-allowed text-muted-foreground",
+          isMultiple && (ariaInvalid || error) && "text-destructive",
+          !isMultiple && "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
+          !isMultiple &&
+            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+        )}
+      />
+    );
 
     return (
       <div
@@ -282,43 +405,51 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
         data-slot="combobox"
         data-open={isOpen || undefined}
         data-disabled={disabled || undefined}
+        data-multiple={isMultiple || undefined}
         className={cn("relative w-full", className)}
       >
         <Popover open={isOpen} onOpenChange={handleOpenChange}>
           <PopoverAnchor className="relative">
-            <input
-              {...inputProps}
-              ref={setInputRef}
-              id={inputId}
-              type="text"
-              role="combobox"
-              autoComplete="off"
-              spellCheck={false}
-              aria-label={ariaLabel}
-              aria-expanded={isOpen}
-              aria-controls={showListbox ? listboxId : undefined}
-              aria-haspopup="listbox"
-              aria-autocomplete="list"
-              aria-activedescendant={activeOptionId}
-              aria-invalid={ariaInvalid || (error ? true : undefined)}
-              aria-describedby={describedBy}
-              aria-busy={loading || undefined}
-              disabled={disabled}
-              placeholder={activePlaceholder}
-              value={inputValue}
-              onChange={handleChange}
-              onFocus={handleFocus}
-              onClick={handleClick}
-              onKeyDown={handleKeyDown}
-              data-slot="combobox-input"
-              className={cn(
-                "flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent py-1 pl-3 pr-8 text-sm shadow-sm transition-colors",
-                "placeholder:text-muted-foreground",
-                "focus-visible:outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
-                "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
-              )}
-            />
+            {isMultiple ? (
+              <div
+                data-slot="combobox-control"
+                onClick={handleControlClick}
+                className={cn(
+                  "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-transparent py-1 pl-2 pr-8 text-sm shadow-sm transition-colors",
+                  "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+                  disabled && "cursor-not-allowed bg-muted text-muted-foreground",
+                  (ariaInvalid || error) &&
+                    "border-destructive ring-destructive/20 dark:ring-destructive/40"
+                )}
+              >
+                {selectedOptions.map((option) => (
+                  <span
+                    key={option.value}
+                    data-slot="combobox-chip"
+                    className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+                  >
+                    <span className="max-w-32 truncate">{option.label}</span>
+                    <button
+                      type="button"
+                      aria-label={`Quitar ${option.label}`}
+                      data-slot="combobox-chip-remove"
+                      disabled={disabled}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        removeValue(option.value);
+                      }}
+                      className="rounded-sm p-0.5 text-muted-foreground outline-none transition-colors hover:bg-background/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+                    >
+                      <X aria-hidden="true" className="size-3" />
+                    </button>
+                  </span>
+                ))}
+                {inputElement}
+              </div>
+            ) : (
+              inputElement
+            )}
             <ChevronDown
               aria-hidden="true"
               className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -362,6 +493,7 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
                 id={listboxId}
                 role="listbox"
                 aria-label={ariaLabel ?? "Opciones"}
+                aria-multiselectable={isMultiple || undefined}
                 data-slot="combobox-listbox"
                 className="max-h-72 overflow-y-auto scroll-py-2"
               >
@@ -377,7 +509,9 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
                   </div>
                 ) : (
                   filteredOptions.map((option, index) => {
-                    const isSelected = option.value === currentValue;
+                    const isSelected = isMultiple
+                      ? selectedValues.includes(option.value)
+                      : option.value === currentValue;
                     const isActive = option.value === activeOption?.value;
                     return (
                       <div
@@ -421,15 +555,27 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
           </PopoverContent>
         </Popover>
 
-        {name && (
-          <input
-            type="hidden"
-            name={name}
-            value={currentValue}
-            disabled={disabled}
-            data-slot="combobox-value"
-          />
-        )}
+        {name &&
+          (isMultiple ? (
+            selectedValues.map((selectedValue) => (
+              <input
+                key={selectedValue}
+                type="hidden"
+                name={name}
+                value={selectedValue}
+                disabled={disabled}
+                data-slot="combobox-value"
+              />
+            ))
+          ) : (
+            <input
+              type="hidden"
+              name={name}
+              value={currentValue}
+              disabled={disabled}
+              data-slot="combobox-value"
+            />
+          ))}
       </div>
     );
   }

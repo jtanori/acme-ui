@@ -1,11 +1,11 @@
 ---
 title: Combobox
-description: Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.
+description: Combobox editable de selección simple o múltiple con búsqueda, chips removibles, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.
 ---
 
 # Combobox
 
-Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.
+Combobox editable de selección simple o múltiple con búsqueda, chips removibles, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.
 
 ## Instalación
 
@@ -20,15 +20,16 @@ tokens semánticos (`border-input`, `bg-popover`, `text-popover-foreground`, `bg
 ## API
 
 `Combobox` + tipos `ComboboxOption` (`value`, `label`, `description?`, `disabled?`), `ComboboxProps`, `ComboboxFilter`.
-- Selección: `value` / `defaultValue` / `onValueChange` (single-select controlada o no controlada; `""` limpia).
+- Selección simple: `value` / `defaultValue` / `onValueChange` (controlada o no controlada; `""` limpia).
+- Selección múltiple: `multiple`, `values` / `defaultValues` (`string[]`) / `onValuesChange`; `value`/`onValueChange` no se mezclan (en `multiple` manda `values`/`defaultValues`).
 - Apertura: `open` / `defaultOpen` / `onOpenChange`.
 - Búsqueda/async: `onSearchChange`, `shouldFilter` (default `true`), `filter` (default label/description sin acentos ni mayúsculas).
 - Estados: `loading`, `loadingMessage`, `error`, `emptyMessage`, `placeholder`, `searchPlaceholder`.
-- Formulario: `id`, `name` (hidden input con el valor), `disabled`, `aria-label`, `aria-invalid`, `aria-describedby` y props de `<input>` reenviadas.
+- Formulario: `id`, `name` (hidden input con el valor; en múltiple un hidden input por valor para `FormData.getAll`), `disabled`, `aria-label`, `aria-invalid`, `aria-describedby` y props de `<input>` reenviadas.
 
 ## Anatomía
 
-`[data-slot="combobox"]` raíz con `data-open`/`data-disabled`; `[data-slot="combobox-input"]` (`role="combobox"`, `aria-expanded`, `aria-controls`, `aria-haspopup="listbox"`, `aria-autocomplete="list"`, `aria-activedescendant`, `aria-invalid`, `aria-busy`); `[data-slot="combobox-listbox"]` (`role="listbox"`); `[data-slot="combobox-option"]` (`role="option"`, `aria-selected`, `aria-disabled`, `data-selected`, `data-active`); `[data-slot="combobox-loading"]` (`role="status"`); `[data-slot="combobox-error"]` (`role="alert"`); `[data-slot="combobox-empty"]` (opción deshabilitada); `[data-slot="combobox-value"]` hidden input.
+`[data-slot="combobox"]` raíz con `data-open`/`data-disabled`/`data-multiple`; `[data-slot="combobox-input"]` (`role="combobox"`, `aria-expanded`, `aria-controls`, `aria-haspopup="listbox"`, `aria-autocomplete="list"`, `aria-activedescendant`, `aria-invalid`, `aria-busy`); en múltiple `[data-slot="combobox-control"]` envuelve input + `[data-slot="combobox-chip"]` con botón `[data-slot="combobox-chip-remove"]` (`aria-label="Quitar <label>"`); `[data-slot="combobox-listbox"]` (`role="listbox"`, `aria-multiselectable="true"` en múltiple); `[data-slot="combobox-option"]` (`role="option"`, `aria-selected`, `aria-disabled`, `data-selected`, `data-active`); `[data-slot="combobox-loading"]` (`role="status"`); `[data-slot="combobox-error"]` (`role="alert"`); `[data-slot="combobox-empty"]` (opción deshabilitada); `[data-slot="combobox-value"]` hidden input(s).
 
 ## A11y
 
@@ -48,7 +49,7 @@ se registra una primitiva `Combobox` compuesta sobre el `Popover` existente y un
 
 ## Teclado y foco
 
-foco permanece en el input; `ArrowDown`/`ArrowUp` abren y mueven la opción activa (`aria-activedescendant`, salta deshabilitadas); `Enter` selecciona la activa y cierra; `Escape` cierra sin cambios y conserva foco; `Tab` cierra y deja avanzar el foco; escribir filtra/abre; clic en opción selecciona sin robar foco. `PopoverContent` usa `onOpenAutoFocus`/`onCloseAutoFocus` con `preventDefault()` para no mover el foco fuera del combobox.
+foco permanece en el input; `ArrowDown`/`ArrowUp` abren y mueven la opción activa (`aria-activedescendant`, salta deshabilitadas); en simple `Enter` selecciona y cierra; en múltiple `Enter`/clic alternan la opción y mantienen el popup abierto, limpian la query y actualizan chips; `Backspace` con query vacía quita el último chip; `Escape` cierra sin cambios y conserva foco; `Tab` cierra; escribir filtra/abre; clic en chip `Quitar <label>` elimina sin robar foco. `PopoverContent` usa `onOpenAutoFocus`/`onCloseAutoFocus` con `preventDefault()` para no mover el foco fuera del combobox.
 
 ## Formulario
 
@@ -60,7 +61,7 @@ el consumidor controla `options`, `loading`, `error` y la búsqueda con `onSearc
 
 ## Fuera de alcance
 
-multi-select, creatable/tags, virtualization y fetch interno quedan fuera de esta primitiva (multi-select en follow-up).
+creatable/tags libres, `maxSelected`, virtualization y fetch interno quedan fuera de esta primitiva. La selección múltiple se limita a `multiple` + `values`/`defaultValues`/`onValuesChange` con chips removibles.
 
 ## Checklist
 
@@ -68,4 +69,5 @@ multi-select, creatable/tags, virtualization y fetch interno quedan fuera de est
 - [ ] `ArrowDown`/`ArrowUp`/`Enter`/`Escape`/`Tab` funcionan, saltan deshabilitadas y conservan foco en el input.
 - [ ] Loading, error, vacío y disabled se muestran y anuncian sin romper el listbox.
 - [ ] `id`, `name`, `aria-invalid`, `aria-describedby` funcionan con `FormField`.
+- [ ] En múltiple: `aria-multiselectable`, opciones `aria-selected`, `Enter` alterna sin cerrar, chips con `Quitar <label>`, Backspace quita el último y hidden inputs emitidos por valor.
 - [ ] `data-slot="combobox"` presente y sin imports de `next/*`.

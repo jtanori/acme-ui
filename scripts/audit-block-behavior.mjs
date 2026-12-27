@@ -300,6 +300,48 @@ check("combobox: keyboard, filtering, selection and async states work", async (p
   assert((await value.innerText()) === "es", "selection did not stay consumer-controlled");
 });
 
+check("combobox multiple: chips, toggle selection, filtering and removal work", async (page) => {
+  await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
+  const combobox = page.getByRole("combobox", { name: "Mercados" });
+  await combobox.waitFor({ state: "visible" });
+  const root = page.locator('[data-slot="combobox"][data-multiple="true"]');
+  const multiValue = page.locator("[data-combobox-multi-value]");
+  assert((await combobox.inputValue()) === "", "multiple combobox input should start empty for search");
+  assert((await multiValue.innerText()) === "mx,es", "multiple combobox did not start with controlled values");
+  assert((await root.locator('[data-slot="combobox-chip"]').count()) === 2, "selected chips did not render");
+
+  await page.getByRole("button", { name: "Quitar España" }).click();
+  assert((await multiValue.innerText()) === "mx", "chip remove did not update values");
+
+  await combobox.focus();
+  const listbox = page.locator('[data-slot="combobox-listbox"]');
+  await listbox.waitFor({ state: "visible" });
+  assert((await listbox.getAttribute("aria-multiselectable")) === "true", "multiple listbox missing aria-multiselectable");
+  await combobox.press("ArrowDown");
+  await combobox.press("Enter");
+  await page.waitForFunction(() => document.querySelector("[data-combobox-multi-value]")?.textContent === "mx,es");
+  assert((await combobox.getAttribute("aria-expanded")) === "true", "Enter in multiple selection should keep the popup open");
+
+  await combobox.fill("arg");
+  await combobox.press("Enter");
+  await page.waitForFunction(() => document.querySelector("[data-combobox-multi-value]")?.textContent === "mx,es,ar");
+  assert((await combobox.getAttribute("aria-expanded")) === "true", "filtered selection closed the multiple popup");
+  await combobox.press("Escape");
+  assert((await combobox.getAttribute("aria-expanded")) === "false", "Escape did not close the multiple popup");
+
+  await page.getByRole("button", { name: "Quitar México" }).click();
+  assert((await multiValue.innerText()) === "es,ar", "removing a chip did not preserve the others");
+  const hiddenValues = await root
+    .locator('[data-slot="combobox-value"]')
+    .evaluateAll((inputs) => inputs.map((input) => input.value));
+  assert(
+    JSON.stringify(hiddenValues) === JSON.stringify(["es", "ar"]),
+    `hidden inputs did not expose selected values: ${hiddenValues.join(",")}`
+  );
+  await combobox.press("Backspace");
+  assert((await multiValue.innerText()) === "es", "Backspace with empty query did not remove the last chip");
+});
+
 check("auth: modes, visibility, errors and consumer states work", async (page) => {
   await page.goto(`${base}/docs/blocks/auth/embed`, { waitUntil: "networkidle", timeout: 60000 });
   const title = page.locator('[data-slot="card-title"]');
