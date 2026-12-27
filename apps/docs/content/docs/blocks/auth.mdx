@@ -31,7 +31,11 @@ errores por campo mediante `FormField` + `aria-invalid`; un error del servidor (
 
 ## OAuth
 
-iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee (no-go, §15 auditoría). Toggle de visibilidad de contraseña: composición wrapper hasta FU1 `InputGroup` (#77).
+iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee (no-go, §15 auditoría). El toggle de visibilidad de contraseña se compone con `InputGroup` (ver contrato `input-group`); `AuthBlock` no lo aplica automáticamente.
+
+## Cambio de contraseña
+
+`AuthBlock` solo cubre login y registro; el flujo de contraseña actual/nueva/confirmación es una composición del consumidor con `FormField`, `Input`/`InputGroup` y `Button`.
 
 ## Onboarding
 

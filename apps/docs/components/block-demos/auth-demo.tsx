@@ -21,13 +21,15 @@ function AuthDemo() {
       <DemoBar
         note={
           <DemoNote>
-            <p className="font-medium">OAuth y contraseña (no-go / FU1)</p>
+            <p className="font-medium">OAuth (no-go / FU1) y contraseña (composición)</p>
             <p className="mt-1 text-muted-foreground">
               Los iconos de marca (GitHub, Google) no existen en el build de
               lucide-react: son assets del consumidor, por eso el demo usa
-              iconos genéricos. El toggle de visibilidad de la contraseña
-              depende de `InputGroup` (follow-up #77); hasta entonces iría
-              como composición wrapper sobre el input.
+              iconos genéricos. La visibilidad de la contraseña se compone con
+              `InputGroup` (ver contrato `input-group`); `AuthBlock` no lo
+              aplica automáticamente. El cambio de contraseña
+              (actual/nueva/confirmación) es una composición del consumidor,
+              no un modo de `AuthBlock`.
             </p>
           </DemoNote>
         }
