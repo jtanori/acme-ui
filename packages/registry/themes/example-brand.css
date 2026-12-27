@@ -1,0 +1,315 @@
+/* Example consumer brand theme (light-only).
+ * Copy this pattern for a custom brand; keep required tokens/mappings and
+ * run: node scripts/check-theme.mjs path/to/theme.css --light-only
+ */
+/* ============================================================
+   CAPA 1 · PRIMITIVOS — Stitch Grupo A (Light + Dark)
+   Escala neutra + acentos cromáticos en OKLCH.
+   ⚠️ PROHIBIDO usar estos tokens directamente en componentes.
+   ============================================================ */
+:root {
+  /* Neutros (ordenados por luminosidad) */
+  --neutral-0:   oklch(1.0000 0.0000 89.88);   /* #FFFFFF */
+  --neutral-50:  oklch(0.9906 0.0017 247.84);  /* #FBFCFD */
+  --neutral-100: oklch(0.9605 0.0046 258.32);  /* #F0F2F5 */
+  --neutral-200: oklch(0.9488 0.0099 267.36);  /* #EBEEF5 */
+  --neutral-300: oklch(0.9003 0.0101 267.35);  /* #DBDEE5 */
+  --neutral-400: oklch(0.6494 0.0206 265.91);  /* #898F9C */
+  --neutral-500: oklch(0.4996 0.0201 267.61);  /* #5E636F */
+  --neutral-600: oklch(0.2690 0.0155 269.10);  /* #23262E */
+  --neutral-700: oklch(0.2391 0.0248 263.93);  /* #191F2B */
+  --neutral-800: oklch(0.2213 0.0192 262.09);  /* #161B24 */
+  --neutral-850: oklch(0.2003 0.0148 266.83);  /* #13161D */
+  --neutral-900: oklch(0.1786 0.0217 267.38);  /* #0D111B */
+  --neutral-925: oklch(0.1590 0.0183 263.71);  /* #090D15 */
+  --neutral-950: oklch(0.1218 0.0139 262.51);  /* #04060B */
+
+  /* Acentos Stitch Grupo A */
+  --blue-50:    oklch(0.9396 0.0200 267.29);   /* #E5EBF9 */
+  --blue-400:   oklch(0.6950 0.1750 263.00);   /* #6198FF */
+  --blue-500:   oklch(0.6351 0.1951 263.85);   /* #4B82FF */
+  --blue-600:   oklch(0.5490 0.2202 265.11);   /* #3061EF */
+  --red-400:    oklch(0.6500 0.2000 25.00);    /* #F14D4C */
+  --red-500:    oklch(0.5800 0.2202 24.96);    /* #DF202E */
+  --red-600:    oklch(0.5494 0.1993 25.12);    /* #CC272E */
+  --amber-400:  oklch(0.7211 0.1536 73.01);    /* #DE9300 */
+  --amber-500:  oklch(0.7000 0.1482 74.14);    /* #D48E00 */
+  --amber-600:  oklch(0.6200 0.1500 72.00);    /* #BC7400 */
+  --green-400:  oklch(0.6600 0.1700 145.00);   /* #3FAC4A */
+  --green-500:  oklch(0.5810 0.1608 144.97);   /* #299236 */
+  --green-600:  oklch(0.5295 0.1598 145.00);   /* #118226 */
+  --info-500:   oklch(0.6074 0.1504 244.22);   /* #0089D5 */
+  --info-600:   oklch(0.5380 0.1375 245.71);   /* #0073B8 */
+  --indigo-400: oklch(0.7500 0.1100 276.00);   /* #9BA8F3 */
+  --indigo-500: oklch(0.6801 0.1583 276.93);   /* #818CF8 */
+  --indigo-600: oklch(0.5854 0.2041 277.12);   /* #6366F1 */
+  --violet-500: oklch(0.6980 0.1759 293.70);   /* #A584FF */
+  --violet-600: oklch(0.5507 0.2198 292.95);   /* #7C49E3 */
+
+  /* Radio base — TODO el sistema deriva de este número */
+  --radius: 0.625rem; /* 10px → sm 6 / md 8 / lg 10 / xl 14 */
+}
+
+/* ============================================================
+   CAPA 2 · TOKENS SEMÁNTICOS — Tema Light (default)
+   Contrato: todo token de superficie lleva su par -foreground.
+   ============================================================ */
+:root {
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
+
+  --card: var(--neutral-0);
+  --card-foreground: var(--neutral-900);
+
+  --popover: var(--neutral-0);
+  --popover-foreground: var(--neutral-900);
+
+  --primary: var(--blue-600);
+  --primary-foreground: var(--neutral-0);
+  --primary-hover: oklch(0.5000 0.2202 265.11); /* hover opaco R5 ~6.38:1 */
+  --primary-soft-foreground: oklch(0.5000 0.2202 265.11);
+
+  --secondary: var(--neutral-200);
+  --secondary-foreground: var(--neutral-900);
+
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-500);
+
+  --accent: var(--blue-50);
+  --accent-foreground: var(--neutral-900);
+
+  /* Estado destructivo */
+  --destructive: var(--red-600);
+  --destructive-foreground: var(--neutral-0);
+  --destructive-soft-foreground: oklch(0.4800 0.2000 25.12);
+
+  /* Extensión: semántica de estado completa */
+  --success: var(--green-600);
+  --success-foreground: var(--neutral-0);
+  --success-soft-foreground: oklch(0.4500 0.1500 145.00);
+
+  --warning: var(--amber-500);
+  --warning-foreground: var(--neutral-900);
+  --warning-soft-foreground: oklch(0.5200 0.1200 74.00);
+
+  --info: var(--info-600);
+  --info-foreground: var(--neutral-0);
+  --info-soft-foreground: oklch(0.4800 0.1375 245.71);
+
+  /* Estructurales */
+  --border: var(--neutral-300);
+  --input: var(--neutral-300);
+  --ring: var(--blue-600);
+  --hover: var(--accent);
+  --scrim: oklch(0.1218 0.0139 262.51 / 0.6); /* neutral-950 al 60% (Stitch Nivel 3) */
+
+  /* Gradiente de marca Stitch Grupo A (usado por la landing) */
+  --gradient-brand-from: var(--blue-600);
+  --gradient-brand-via: var(--indigo-600);
+  --gradient-brand-to: var(--violet-600);
+
+  /* Gráficas (5 categóricos, separados en la rueda de tono) */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.600 0.118 184.704);
+  --chart-3: oklch(0.398 0.070 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  /* Shell / Sidebar */
+  --sidebar: var(--neutral-0);
+  --sidebar-foreground: var(--neutral-900);
+  --sidebar-primary: var(--blue-600);
+  --sidebar-primary-foreground: var(--neutral-0);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--primary-soft-foreground);
+  --sidebar-border: var(--neutral-300);
+  --sidebar-ring: var(--blue-600);
+
+  /* Layout del shell */
+  --sidebar-width: 16rem;
+  --sidebar-width-icon: 3.5rem;
+}
+
+/* ============================================================
+   CAPA 2 · Tema Dark — mismos nombres, nuevos valores
+   ============================================================ */
+
+/* ============================================================
+   ELEVACIÓN — sombras por tema
+   ============================================================ */
+:root {
+  --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.05), 0 1px 3px 0 oklch(0 0 0 / 0.04);
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.08), 0 2px 4px -2px oklch(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.10), 0 4px 6px -4px oklch(0 0 0 / 0.06);
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.12), 0 8px 10px -6px oklch(0 0 0 / 0.06);
+}
+
+/* ============================================================
+   GLUE · Mapeo a utilidades Tailwind v4
+   `inline` permite modificadores de opacidad: bg-primary/10
+   ============================================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hover: var(--hover);
+  --color-scrim: var(--scrim);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-info-soft-foreground: var(--info-soft-foreground);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radios derivados del base — escala coherente automática */
+  --radius-xs: 0.25rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Tipografía */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+
+  /* Motion */
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-slow: 250ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index — tiers para el sistema de Surfaces.
+     Regla: dropdown/popover SIEMPRE por encima de modal. */
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+
+  /* Sombras */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+}
+
+/* MOTION — keyframes para data-state */
+@theme {
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-default);
+  --animate-fade-out: fade-out var(--duration-base) var(--ease-default);
+  --animate-scale-in: scale-in var(--duration-slow) var(--ease-out-expo);
+  --animate-scale-out: scale-out var(--duration-base) var(--ease-default);
+
+  /* Slide parametrizado para Sheet (4 direcciones, var() resuelta en uso) */
+  --animate-slide-in: slide-in var(--duration-slow) var(--ease-out-expo);
+  --animate-slide-out: slide-out var(--duration-base) var(--ease-default);
+
+  /* Divulgación por altura: el contenido se mide con las var() de Radix, así que
+     Accordion y Collapsible comparten técnica y cada uno su par de keyframes. */
+  --animate-accordion-down: accordion-down var(--duration-slow) var(--ease-out-expo);
+  --animate-accordion-up: accordion-up var(--duration-base) var(--ease-default);
+  --animate-collapsible-down: collapsible-down var(--duration-slow) var(--ease-out-expo);
+  --animate-collapsible-up: collapsible-up var(--duration-base) var(--ease-default);
+
+  @keyframes fade-in  { from { opacity: 0; } }
+  @keyframes fade-out { to   { opacity: 0; } }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+  }
+  @keyframes scale-out {
+    to { opacity: 0; transform: scale(0.95); }
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translate(var(--slide-x, 0), var(--slide-y, 0)); }
+  }
+  @keyframes slide-out {
+    to { opacity: 0; transform: translate(var(--slide-x, 0), var(--slide-y, 0)); }
+  }
+  @keyframes accordion-down {
+    from { height: 0; opacity: 0; }
+    to   { height: var(--radix-accordion-content-height); opacity: 1; }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); opacity: 1; }
+    to   { height: 0; opacity: 0; }
+  }
+  @keyframes collapsible-down {
+    from { height: 0; opacity: 0; }
+    to   { height: var(--radix-collapsible-content-height); opacity: 1; }
+  }
+  @keyframes collapsible-up {
+    from { height: var(--radix-collapsible-content-height); opacity: 1; }
+    to   { height: 0; opacity: 0; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Focus visible consistente en todo el sistema */
+  :focus-visible {
+    @apply outline-[3px] outline-ring/50 outline-offset-2;
+  }
+
+  /* Accesibilidad de motion — aplica a todo el sistema */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+/* Brand remap: deep teal primary */
+:root {
+  --primary: #0F766E;
+  --primary-hover: #115E59;
+  --primary-foreground: #FFFFFF;
+  --primary-soft-foreground: #0F766E;
+  --ring: #0F766E;
+  --sidebar-primary: #0F766E;
+  --sidebar-ring: #0F766E;
+}

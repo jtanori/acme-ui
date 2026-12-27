@@ -19,6 +19,7 @@
     "check:types": "pnpm --filter registry check:types && pnpm --filter docs check:types",
     "check:blocks-types": "pnpm --filter registry check:blocks-types",
     "check:contrast": "pnpm --filter registry contrast",
+    "check:theme": "node scripts/check-theme.mjs",
     "check:workflow": "bash scripts/check-workflow.sh",
     "check:styles": "node scripts/audit-styles.mjs",
     "check:tokens": "node scripts/audit-token-leakage.mjs --strict",

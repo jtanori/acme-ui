@@ -44,11 +44,52 @@ Ejemplo: un tema esmeralda y un tema violeta, cambiando solo `--primary`, `--pri
 
 ### Los temas son items instalables
 
-Un tema es un item `registry:theme` que se fusiona con el CSS del consumidor sin tocar código de componentes (R33):
+`theme-base` es el item `registry:theme` de referencia y se fusiona con el CSS
+del consumidor sin tocar código de componentes (R33):
 
 ```bash
-npx shadcn@latest add @acme/theme-violet
+npx shadcn@latest add @acme/theme-base
 ```
+
+No hay presets de marca adicionales en el registry; para una marca propia usa
+un tema custom como el ejemplo `packages/registry/themes/example-brand.css`
+(remapa los tokens semánticos y pasa el checker).
+
+## Contrato de tokens para consumidores
+
+El contrato machine-readable está en
+`packages/tokens/theme-contract.json`:
+
+- **Requeridos:** tokens semánticos de color/estado/superficie/sidebar,
+  mappings `@theme inline` (`--color-*`), radios, sombras, motion, z-tiers,
+  fuentes y keyframes/animaciones usadas por los componentes.
+- **Opcionales:** primitivos de la paleta Stitch (`--neutral-*`, `--blue-*`,
+  etc.), `--chart-*`/`--color-chart-*`, gradientes `--gradient-brand-*` y
+  `--font-mono` (necesario solo si instalas `kbd`/`command`).
+- **Modo oscuro:** un tema light-only puede omitir `.dark`, pero debe declarar
+  todos los tokens requeridos en `:root` y validarse con `--light-only`.
+
+Valida cualquier tema (propio o `theme-base`) con:
+
+```bash
+node scripts/check-theme.mjs path/to/theme.css
+node scripts/check-theme.mjs path/to/theme.css --light-only
+```
+
+El checker falla si falta un token/mapping requerido o si un par de contraste
+R5 no cumple; `pnpm verify` valida `theme-base` y el ejemplo light-only.
+
+### Tema de marca custom (ejemplo)
+
+`packages/registry/themes/example-brand.css` parte de `theme-base`, elimina
+`.dark` y remapa la marca a teal (`#0F766E` / `#115E59`) declarando los tokens
+requeridos. Para una marca propia:
+
+1. copia la estructura de tokens de `theme-base` (o el ejemplo) en tu CSS;
+2. remapa los tokens semánticos que quieras (no hace falta rotar solo el hue
+   si validas contraste);
+3. añade tus tokens propios fuera de los nombres ACME si son específicos;
+4. ejecuta `node scripts/check-theme.mjs tu-tema.css [--light-only]`.
 
 ## Modo oscuro — física de superficies (R14)
 
