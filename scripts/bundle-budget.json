@@ -9,6 +9,10 @@
       "js": 386,
       "css": 20
     },
+    "/docs/components/slider": {
+      "js": 346,
+      "css": 20
+    },
     "/docs/components/navigation-menu": {
       "js": 350,
       "css": 20
@@ -28,6 +32,7 @@
     "2026-12-26 (#138): 340 → 345 kB. Los tres blocks de chrome (navbar/header/footer) también se code-splitean: metidos en el chunk compartido de `block-demos` costaban +15 kB en cada página, y quedan en +5.6 kB. Esos 5.6 kB son el runtime de `next/dynamic` que hace posible el split, no código de los blocks: se compra un runtime chico para no servir tres pantallas que cada visitante no usa. Las excepciones por ruta suben en la misma proporción (el demo pesado que sí renderizan esas páginas).",
     "2026-12-26 (#142): el techo vuelve a 345 y la lista de excepciones se reduce a tres. Las cuatro vistas de kitchen-sink y los demos de dashboard/crud/settings/auth pasan a `next/dynamic`: sus imports (toggle, toggle-group, slider, progress, alert, scroll-area) solo los paga la ruta que los renderiza, así que la base compartida baja de 343.9 a 336.8 kB. `kitchen-sink/forms-actions` (347.3 kB) conserva excepción porque su vista renderiza el catálogo de formularios completo; `form` y `navigation-menu` se reajustan a lo que miden (385 y 350 kB). Desaparecen las excepciones de command, slider, scroll-area, toggle, toggle-group, progress y alert: al mover los demos pesados fuera del chunk compartido vuelven a caber en el techo.",
     "2026-12-26 (#142): `/docs/kitchen-sink/data-navigation` (345.1 kB) declara excepción propia. La vista renderiza casi todo el grupo de navegación en una sola pantalla (navigation-menu, command, pagination, breadcrumbs, tabs y el scroll-area horizontal), así que no entra en el techo compartido por el mismo motivo que forms-actions. Cuando #134 cargue cada demo por separado, se reajusta o desaparece.",
-    "2026-12-27 (#148): `/docs/components/form` 385 → 386 kB. El estado controlado de `SidebarProvider` añade ~0.3 kB gzip al chunk compartido que ya carga el sandbox de overlays en esa ruta; el resto de rutas sigue bajo el techo de 345 kB."
+    "2026-12-27 (#148): `/docs/components/form` 385 → 386 kB. El estado controlado de `SidebarProvider` añade ~0.3 kB gzip al chunk compartido que ya carga el sandbox de overlays en esa ruta; el resto de rutas sigue bajo el techo de 345 kB.",
+    "2026-12-27 (#149): `/docs/components/slider` 345 → 346 kB. Los contratos/docs de header/navbar/footer añaden ~0.2 kB gzip al chunk compartido que carga esa ruta; el resto sigue bajo el techo."
   ]
 }
