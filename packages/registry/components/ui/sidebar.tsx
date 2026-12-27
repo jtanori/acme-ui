@@ -21,6 +21,27 @@ function useIsMobile() {
   return isMobile;
 }
 
+// El bloqueo del `body` se cuenta: dos providers en la misma página (un block
+// dentro de otro, dos previews) no deben pisarse. Cada uno libera lo suyo y el
+// scroll vuelve solo cuando se cierra el último.
+let bodyScrollLocks = 0;
+let bodyOverflowBeforeLock = "";
+
+function lockBodyScroll() {
+  if (bodyScrollLocks === 0) {
+    bodyOverflowBeforeLock = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  bodyScrollLocks += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    bodyScrollLocks -= 1;
+    if (bodyScrollLocks === 0) document.body.style.overflow = bodyOverflowBeforeLock;
+  };
+}
+
 type SidebarContextValue = {
   /** Estado del sidebar de escritorio. */
   state: "expanded" | "collapsed";
@@ -80,11 +101,10 @@ function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boole
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpenState(false);
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [isMobile, mobileOpen]);
