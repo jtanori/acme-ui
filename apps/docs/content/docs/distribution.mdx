@@ -29,6 +29,18 @@ npx shadcn@latest add @acme/theme-base
 contrato de tokens y `scripts/check-theme.mjs` documentados en
 [Theming](/docs/theming).
 
+## Endpoints machine-readable
+
+Bajo `/r/` se publican, además de cada item:
+
+- `/r/index.json` — array de items con `name`, `type`, `title`, `description`, `dependencies`, `registryDependencies` (namespaced `@acme/*`) y `files` (`path`/`type`/`target`), manteniendo compatibilidad shadcn.
+- `/r/contracts.json` — contratos parseados (API, anatomía, estados, a11y, checklist).
+- `/r/tokens.json` — tokens light/dark generados desde `packages/tokens/globals.css`.
+- `/r/rules.json` — reglas de `SPEC.md` con su conteo canónico.
+
+Todos se sirven con CORS y caché de `/r/*`; se regeneran en el build de docs
+desde las fuentes canónicas.
+
 ## Actualización sin deriva (R34)
 
 La personalización vive fuera de los archivos del componente (tokens en `globals.css`, overrides vía `className`). Un consumidor conforme tiene componentes byte-idénticos al upstream → `add --overwrite` es upgrade limpio.

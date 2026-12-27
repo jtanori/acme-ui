@@ -11,10 +11,10 @@ export async function GET() {
   let registryCount = 0;
   try {
     const registryDir = path.join(process.cwd(), "public/r");
-    if (fs.existsSync(registryDir)) {
-      registryCount = fs
-        .readdirSync(registryDir)
-        .filter((f) => f.endsWith(".json") && f !== "index.json").length;
+    const indexPath = path.join(registryDir, "index.json");
+    if (fs.existsSync(indexPath)) {
+      const index = JSON.parse(fs.readFileSync(indexPath, "utf-8"));
+      registryCount = Array.isArray(index) ? index.length : 0;
     }
   } catch {
     registryCount = 0;
