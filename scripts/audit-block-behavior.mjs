@@ -281,19 +281,21 @@ check("combobox: keyboard, filtering, selection and async states work", async (p
   assert((await combobox.getAttribute("aria-expanded")) === "false", "Escape did not close the popup");
   assert((await combobox.inputValue()) === "España", "Escape did not restore the selected label");
 
-  await page.getByRole("button", { name: "Cargando" }).click();
+  await page.getByRole("switch", { name: "Cargando" }).click();
   await combobox.click();
   await page.getByRole("status").filter({ hasText: "Cargando opciones" }).waitFor({ state: "visible" });
   assert((await combobox.getAttribute("aria-busy")) === "true", "loading state did not mark aria-busy");
   await combobox.press("Escape");
+  await page.getByRole("switch", { name: "Cargando" }).click();
 
-  await page.getByRole("button", { name: "Error" }).click();
+  await page.getByRole("switch", { name: "Error" }).click();
   await combobox.click();
   await page.getByRole("alert").filter({ hasText: "No se pudieron cargar los países" }).waitFor({ state: "visible" });
   assert((await combobox.getAttribute("aria-invalid")) === "true", "error state did not mark aria-invalid");
   await combobox.press("Escape");
+  await page.getByRole("switch", { name: "Error" }).click();
 
-  await page.getByRole("button", { name: "Deshabilitado" }).click();
+  await page.getByRole("switch", { name: "Deshabilitado" }).click();
   assert(await combobox.isDisabled(), "disabled state did not disable the combobox");
   assert((await value.innerText()) === "es", "selection did not stay consumer-controlled");
 });
@@ -419,6 +421,21 @@ check("error-state: retry control is observable", async (page) => {
     );
   });
   assert((await retryButton.getAttribute("aria-busy")) === "true", "ErrorState retry did not enter retrying state");
+});
+
+check("sandbox: extra component controls update preview and generated code", async (page) => {
+  await page.goto(`${base}/docs/components/toggle`, { waitUntil: "networkidle", timeout: 60000 });
+  const preview = page.locator('[data-sandbox-theme] [data-slot="toggle"]');
+  await preview.waitFor({ state: "visible", timeout: 60000 });
+  assert(!(await preview.isDisabled()), "toggle preview did not start enabled");
+  await page.getByRole("switch", { name: "Deshabilitado" }).click();
+  await page.waitForFunction(() => {
+    const toggle = document.querySelector('[data-sandbox-theme] [data-slot="toggle"]');
+    return Boolean(toggle && toggle.hasAttribute("disabled"));
+  });
+  await page.getByRole("button", { name: "Código", exact: true }).click();
+  const code = await page.locator("[data-sandbox-code] code").innerText();
+  assert(code.includes("disabled"), "generated code did not reflect the disabled control");
 });
 
 check("sidebar: controlled open state works without remount", async (page) => {
