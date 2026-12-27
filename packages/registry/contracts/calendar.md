@@ -9,7 +9,7 @@
   - **Date range:** `Calendar mode="range" selected={range} onSelect={setRange}` con `DateRange` del consumidor.
   - **Date-time:** `Calendar mode="single"` + `Input type="time"` (o `Select`) controlado por el consumidor; el valor final y timezone/locale son responsabilidad del consumidor.
 - **Reglas:** R1–R2 (tokens semánticos), R5 (estados seleccionados legibles), R7 (`cn()` al final), R15 (z-index de popover si se compone), R30 (responsive). Sin dependencia de Next/router; sin reglas de disponibilidad/reservas/timezone.
-- **A11y:** `DayPicker` aporta navegación por teclado (flechas/PageUp/PageDown/Home/End), labels de mes y navegación; los chevrons son decorativos (`aria-hidden`); el consumidor debe asociar label/trigger y devolver foco al cerrar Popover.
+- **A11y:** `DayPicker` aporta navegación por teclado (flechas/PageUp/PageDown/Home/End), labels de mes y navegación; los chevrons son decorativos (`aria-hidden`); `labelDayButton` incluye el número visible del día para cumplir WCAG 2.5.3 (label-content-name-mismatch) y puede sobrescribirse vía `labels`; los días fuera de mes usan `text-muted-foreground` sin opacidad para mantener contraste; el consumidor debe asociar label/trigger y devolver foco al cerrar Popover.
 - **Checklist:**
   - [ ] Selección simple y rango controladas actualizan el estado del consumidor.
   - [ ] Teclado y foco visible funcionan en días y botones de mes; `disabled`/outside no son seleccionables.

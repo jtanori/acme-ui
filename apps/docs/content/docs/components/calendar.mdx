@@ -27,7 +27,7 @@ tokens semánticos (`bg-background`, `text-foreground`, `bg-primary`, `bg-accent
 
 ## A11y
 
-`DayPicker` aporta navegación por teclado (flechas/PageUp/PageDown/Home/End), labels de mes y navegación; los chevrons son decorativos (`aria-hidden`); el consumidor debe asociar label/trigger y devolver foco al cerrar Popover.
+`DayPicker` aporta navegación por teclado (flechas/PageUp/PageDown/Home/End), labels de mes y navegación; los chevrons son decorativos (`aria-hidden`); `labelDayButton` incluye el número visible del día para cumplir WCAG 2.5.3 (label-content-name-mismatch) y puede sobrescribirse vía `labels`; los días fuera de mes usan `text-muted-foreground` sin opacidad para mantener contraste; el consumidor debe asociar label/trigger y devolver foco al cerrar Popover.
 
 ## Reglas
 

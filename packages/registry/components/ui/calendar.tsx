@@ -19,6 +19,7 @@ function Calendar({
   classNames,
   showOutsideDays = true,
   components,
+  labels,
   ...props
 }: CalendarProps) {
   return (
@@ -26,6 +27,18 @@ function Calendar({
       showOutsideDays={showOutsideDays}
       data-slot="calendar"
       className={cn("p-3", className)}
+      labels={{
+        labelDayButton: (date, modifiers, _options, dateLib) => {
+          const dayNumber = dateLib?.format(date, "d") ?? String(date.getDate());
+          const fullDate = dateLib?.format(date, "PPPP") ?? date.toLocaleDateString();
+          const state = [
+            modifiers.today ? "today" : null,
+            modifiers.selected ? "selected" : null,
+          ].filter(Boolean);
+          return [dayNumber, fullDate, ...state].join(", ");
+        },
+        ...labels,
+      }}
       classNames={{
         months: "flex flex-col gap-4 sm:flex-row",
         month: "grid gap-4",
@@ -55,7 +68,7 @@ function Calendar({
         selected:
           "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
         today: "bg-accent text-accent-foreground",
-        outside: "text-muted-foreground opacity-50",
+        outside: "text-muted-foreground",
         disabled: "text-muted-foreground opacity-50",
         hidden: "invisible",
         ...classNames,
