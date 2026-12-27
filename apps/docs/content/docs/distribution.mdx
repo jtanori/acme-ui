@@ -31,6 +31,8 @@ contrato de tokens y `scripts/check-theme.mjs` documentados en
 
 ## Endpoints machine-readable
 
+- `/llms.txt` — contexto plano y determinista para agentes, generado desde `SPEC.md`, `registry.json`, tokens y contratos; incluye catálogo enlazado, reglas, tokens, z-tiers y máquina de estados. Usa la URL del registry configurada en runtime (fallback `https://ui.acme.dev`).
+
 Bajo `/r/` se publican, además de cada item:
 
 - `/r/index.json` — array de items con `name`, `type`, `title`, `description`, `dependencies`, `registryDependencies` (namespaced `@acme/*`) y `files` (`path`/`type`/`target`), manteniendo compatibilidad shadcn.

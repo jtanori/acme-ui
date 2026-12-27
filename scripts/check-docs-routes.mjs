@@ -669,6 +669,114 @@ try {
         publicRules.rules?.length === generatedRulesData.rules.length
     )
   );
+  const registryItems = healthRegistryData.items;
+  const registryCounts = registryItems.reduce((acc, item) => {
+    acc[item.type] = (acc[item.type] ?? 0) + 1;
+    return acc;
+  }, {});
+  const llmsRes = await fetch(`${base}/llms.txt`);
+  const llmsBody = await llmsRes.text();
+  const llmsContentType = (llmsRes.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  check("GET /llms.txt -> 200", llmsRes.status === 200);
+  check("/llms.txt content-type is text/plain", llmsContentType === "text/plain", llmsContentType || "missing");
+  check(
+    "/llms.txt includes identity, default registry URL and install commands",
+    llmsBody.includes("# ACME-UI") &&
+      llmsBody.includes("https://ui.acme.dev") &&
+      !llmsBody.includes("https://ui.acme.dev//") &&
+      llmsBody.includes("npx shadcn@latest add https://ui.acme.dev/r/theme-base.json") &&
+      llmsBody.includes("npx shadcn@latest add @acme/button")
+  );
+  check(
+    "/llms.txt catalog derives counts from registry.json",
+    llmsBody.includes(
+      `(${registryItems.length} items: ${registryCounts["registry:ui"] ?? 0} UI · ${registryCounts["registry:block"] ?? 0} bloques · ${registryCounts["registry:theme"] ?? 0} theme · ${registryCounts["registry:lib"] ?? 0} lib)`
+    )
+  );
+  const missingLlmsItems = registryItems.filter(
+    (item) =>
+      !llmsBody.includes(`https://ui.acme.dev/r/${item.name}.json`) ||
+      !llmsBody.includes(`**${item.title ?? item.name}**`)
+  );
+  check(
+    "/llms.txt links every registry item to /r/<name>.json",
+    missingLlmsItems.length === 0,
+    missingLlmsItems.map((item) => item.name).join(", ")
+  );
+  const missingLlmsRules = Array.from({ length: generatedRulesData.count }, (_, index) => `R${index + 1}`).filter(
+    (id) => !llmsBody.includes(`**${id}**`)
+  );
+  check(
+    "/llms.txt summarizes every SPEC rule",
+    missingLlmsRules.length === 0 && llmsBody.includes(`## Reglas de SPEC.md (${generatedRulesData.count})`),
+    missingLlmsRules.join(", ")
+  );
+  check(
+    "/llms.txt includes tokens, z-tiers and R19 state machine",
+    llmsBody.includes("## Tokens semánticos") &&
+      llmsBody.includes("--z-popover") &&
+      llmsBody.includes("--z-tooltip") &&
+      llmsBody.includes("`pending > error > empty > success`") &&
+      llmsBody.includes("/r/tokens.json") &&
+      llmsBody.includes("/r/contracts.json")
+  );
+  // Runtime env override: NEXT_PUBLIC_REGISTRY_URL custom (with trailing slash)
+  // must be normalized and injected into /llms.txt without double slashes.
+  {
+    const customPort = await getFreePort();
+    const customBase = `http://127.0.0.1:${customPort}`;
+    const customEnvUrl = "https://registry.example.test/";
+    const customChild = spawn(
+      process.execPath,
+      [NEXT_BIN, "start", "-p", String(customPort), "-H", "127.0.0.1"],
+      {
+        cwd: DOCS_DIR,
+        env: {
+          ...process.env,
+          NODE_ENV: "production",
+          NEXT_PUBLIC_REGISTRY_URL: customEnvUrl,
+          REGISTRY_URL: "",
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
+    let customLogs = "";
+    let customReady = false;
+    let customExited = false;
+    customChild.once("exit", () => {
+      customExited = true;
+    });
+    customChild.once("error", () => {
+      customExited = true;
+    });
+    customChild.stdout.on("data", (d) => {
+      customLogs += d.toString();
+      if (/Ready in/i.test(customLogs)) customReady = true;
+    });
+    customChild.stderr.on("data", (d) => {
+      customLogs += d.toString();
+    });
+    try {
+      const start = Date.now();
+      while (!customReady && !customExited && Date.now() - start < 60000) {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+      if (!customReady) throw new Error("custom-env server did not become ready");
+      const customRes = await fetch(`${customBase}/llms.txt`);
+      const customBody = await customRes.text();
+      check(
+        "/llms.txt uses NEXT_PUBLIC_REGISTRY_URL at runtime without double slash",
+        customRes.status === 200 &&
+          customBody.includes("Registry base URL: https://registry.example.test") &&
+          customBody.includes("https://registry.example.test/r/button.json") &&
+          !customBody.includes("https://registry.example.test//") &&
+          !customBody.includes("https://ui.acme.dev")
+      );
+    } finally {
+      if (!customChild.killed) customChild.kill("SIGTERM");
+    }
+  }
+
   check("spawned server process stayed alive", !serverExited);
 
   for (const [file, needle] of [

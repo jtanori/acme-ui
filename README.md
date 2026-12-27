@@ -45,8 +45,9 @@ CI ejecuta exactamente el mismo comando en el job `verify`.
 npx shadcn@latest add https://ui.acme.dev/r/button.json
 ```
 
-Endpoints machine-readable: `/r/index.json` (metadatos enriquecidos),
-`/r/contracts.json`, `/r/tokens.json` y `/r/rules.json`.
+Endpoints machine-readable: `/llms.txt` (contexto para agentes),
+`/r/index.json` (metadatos enriquecidos), `/r/contracts.json`, `/r/tokens.json`
+y `/r/rules.json`.
 
 ## Contribuir
 
