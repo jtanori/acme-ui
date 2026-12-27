@@ -7,6 +7,8 @@
     "installation",
     "adoption",
     "agents",
+    "agents/guides",
+    "agents/prompts",
     "guides/data-table",
     "guides/i18n",
     "---Fundamentos---",

@@ -45,7 +45,10 @@ const groups: NavGroup[] = [
  * entry, so the `/docs` suffix must not break active state or group expansion.
  */
 function itemMatchesPath(currentPath: string, href: string): boolean {
-  if (currentPath === href || currentPath.startsWith(`${href}/`)) return true;
+  if (currentPath === href) return true;
+  // Block docs live at `/docs/blocks/<name>/docs`, while `/docs/blocks/<name>`
+  // is the standalone preview of the same block. Both belong to the same
+  // sidebar entry, so the `/docs` suffix must not break active state.
   if (href.endsWith("/docs")) {
     return currentPath === href.slice(0, -"/docs".length);
   }
