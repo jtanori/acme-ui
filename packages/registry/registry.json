@@ -617,7 +617,7 @@
         "kbd"
       ],
       "files": [
-        { "path": "blocks/shell/layout.tsx", "type": "registry:page", "target": "app/(app)/layout.tsx" },
+        { "path": "blocks/shell/layout.tsx", "type": "registry:component", "target": "components/shell-layout.tsx" },
         { "path": "blocks/shell/app-sidebar.tsx", "type": "registry:component", "target": "components/app-sidebar.tsx" },
         { "path": "blocks/shell/site-header.tsx", "type": "registry:component", "target": "components/site-header.tsx" }
       ]
