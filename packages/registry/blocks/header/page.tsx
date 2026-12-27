@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Bell, LogOut, Menu, Search, Settings, User } from "lucide-react";
+import { Bell, Menu, Search } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -23,17 +23,39 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { cn } from "@/lib/utils";
 
 export type AppHeaderCrumb = { label: string; href?: string };
+
+export type AppHeaderMenuItem =
+  | {
+      label: string;
+      icon?: React.ReactNode;
+      onSelect?: () => void;
+      href?: string;
+    }
+  | "separator";
+
+export type AppHeaderNotifications =
+  | number
+  | {
+      count?: number;
+      content: React.ReactNode;
+      label?: string;
+    };
 
 type AppHeaderBlockProps = {
   breadcrumbs?: AppHeaderCrumb[];
   user?: { name: string; email?: string; initials?: string };
-  notifications?: number;
+  /** Número > 0 = indicador no interactivo; objeto = menú con contenido del consumidor. */
+  notifications?: AppHeaderNotifications;
+  /** Acciones del menú de cuenta; sin items el avatar no se vuelve un menú vacío. */
+  userMenuItems?: AppHeaderMenuItem[];
   onOpenSidebar?: () => void;
   onOpenSearch?: () => void;
   searchLabel?: string;
   shortcutLabel?: string;
+  className?: string;
 };
 
 /**
@@ -46,26 +68,51 @@ type AppHeaderBlockProps = {
 export function AppHeaderBlock({
   breadcrumbs = [{ label: "Inicio", href: "#" }, { label: "Proyectos" }],
   user = { name: "Ana Ruiz", email: "ana@empresa.com", initials: "AR" },
-  notifications = 2,
+  notifications,
+  userMenuItems,
   onOpenSidebar,
   onOpenSearch,
   searchLabel = "Buscar",
   shortcutLabel = "⌘K",
+  className,
 }: AppHeaderBlockProps) {
+  const notificationCount =
+    typeof notifications === "number" ? notifications : notifications?.count;
+  const notificationContent =
+    typeof notifications === "object" && notifications !== null
+      ? notifications.content
+      : null;
+  const notificationLabel =
+    typeof notifications === "object" && notifications !== null
+      ? notifications.label ?? "Notificaciones"
+      : "Notificaciones";
+  const notificationAriaLabel =
+    notificationCount && notificationCount > 0
+      ? `${notificationLabel} (${notificationCount})`
+      : notificationLabel;
+  const menuItems =
+    userMenuItems?.filter((item) => item === "separator" || item.label.trim().length > 0) ?? [];
+  const hasAccountMenu = menuItems.some((item) => item !== "separator");
+
   return (
     <header
       data-slot="app-header"
-      className="sticky top-0 z-(--z-header) flex h-14 w-full items-center gap-3 border-b border-border/80 bg-background/80 px-4 backdrop-blur-md"
+      className={cn(
+        "sticky top-0 z-(--z-header) flex h-14 w-full items-center gap-3 border-b border-border/80 bg-background/80 px-4 backdrop-blur-md",
+        className
+      )}
     >
-      <Button
-        variant="ghost"
-        size="icon"
-        className="lg:hidden"
-        aria-label="Abrir navegación"
-        onClick={onOpenSidebar}
-      >
-        <Menu aria-hidden="true" className="size-4" />
-      </Button>
+      {onOpenSidebar ? (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="lg:hidden"
+          aria-label="Abrir navegación"
+          onClick={onOpenSidebar}
+        >
+          <Menu aria-hidden="true" className="size-4" />
+        </Button>
+      ) : null}
 
       <Breadcrumb>
         <BreadcrumbList>
@@ -88,81 +135,136 @@ export function AppHeaderBlock({
       </Breadcrumb>
 
       <div className="ml-auto flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onOpenSearch}
-          className="hidden gap-2 text-muted-foreground sm:inline-flex"
-        >
-          <Search aria-hidden="true" className="size-4" />
-          <span>{searchLabel}</span>
-          <KbdGroup>
-            <Kbd>{shortcutLabel}</Kbd>
-          </KbdGroup>
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="sm:hidden"
-          aria-label="Buscar"
-          onClick={onOpenSearch}
-        >
-          <Search aria-hidden="true" className="size-4" />
-        </Button>
+        {onOpenSearch ? (
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onOpenSearch}
+              className="hidden gap-2 text-muted-foreground sm:inline-flex"
+            >
+              <Search aria-hidden="true" className="size-4" />
+              <span>{searchLabel}</span>
+              <KbdGroup>
+                <Kbd>{shortcutLabel}</Kbd>
+              </KbdGroup>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="sm:hidden"
+              aria-label="Buscar"
+              onClick={onOpenSearch}
+            >
+              <Search aria-hidden="true" className="size-4" />
+            </Button>
+          </>
+        ) : null}
 
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative" aria-label="Notificaciones">
+        {typeof notifications === "number" ? (
+          notifications > 0 ? (
+            <span
+              role="status"
+              aria-label={notificationAriaLabel}
+              className="relative inline-flex size-9 items-center justify-center text-muted-foreground"
+            >
               <Bell aria-hidden="true" className="size-4" />
-              {notifications > 0 && (
-                <Badge
-                  variant="destructive"
-                  className="absolute -right-1 -top-1 size-4 justify-center rounded-full p-0 text-xs"
-                >
-                  {notifications}
-                </Badge>
-              )}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-64">
-            <DropdownMenuLabel>Tienes {notifications} avisos</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Factura #0042 emitida</DropdownMenuItem>
-            <DropdownMenuItem>Permiso de Bruno actualizado</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              <Badge
+                aria-hidden="true"
+                variant="destructive"
+                className="absolute -right-1 -top-1 size-4 justify-center rounded-full p-0 text-xs"
+              >
+                {notifications}
+              </Badge>
+            </span>
+          ) : null
+        ) : notificationContent ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="relative"
+                aria-label={notificationAriaLabel}
+              >
+                <Bell aria-hidden="true" className="size-4" />
+                {notificationCount && notificationCount > 0 ? (
+                  <Badge
+                    aria-hidden="true"
+                    variant="destructive"
+                    className="absolute -right-1 -top-1 size-4 justify-center rounded-full p-0 text-xs"
+                  >
+                    {notificationCount}
+                  </Badge>
+                ) : null}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64">
+              <DropdownMenuLabel>{notificationLabel}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {notificationContent}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null}
 
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="rounded-full" aria-label={`Cuenta de ${user.name}`}>
-              <Avatar className="size-7">
-                <AvatarFallback className="text-xs">{user.initials ?? user.name.slice(0, 1)}</AvatarFallback>
-              </Avatar>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>
-              <span className="block text-sm font-medium">{user.name}</span>
-              {user.email && (
-                <span className="block text-xs font-normal text-muted-foreground">{user.email}</span>
+        {hasAccountMenu ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full"
+                aria-label={`Cuenta de ${user.name}`}
+              >
+                <Avatar className="size-7">
+                  <AvatarFallback className="text-xs">
+                    {user.initials ?? user.name.slice(0, 1)}
+                  </AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>
+                <span className="block text-sm font-medium">{user.name}</span>
+                {user.email ? (
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    {user.email}
+                  </span>
+                ) : null}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {menuItems.map((item, index) =>
+                item === "separator" ? (
+                  <DropdownMenuSeparator key={`separator-${index}`} />
+                ) : item.href ? (
+                  <DropdownMenuItem key={item.label} asChild onSelect={item.onSelect}>
+                    <a href={item.href}>
+                      {item.icon}
+                      {item.label}
+                    </a>
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem key={item.label} onSelect={item.onSelect}>
+                    {item.icon}
+                    {item.label}
+                  </DropdownMenuItem>
+                )
               )}
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <User aria-hidden="true" className="size-4" />
-              Perfil
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Settings aria-hidden="true" className="size-4" />
-              Preferencias
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut aria-hidden="true" className="size-4" />
-              Cerrar sesión
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <span
+            role="img"
+            aria-label={`Cuenta de ${user.name}`}
+            className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground"
+          >
+            <Avatar className="size-7">
+              <AvatarFallback className="text-xs">
+                {user.initials ?? user.name.slice(0, 1)}
+              </AvatarFallback>
+            </Avatar>
+          </span>
+        )}
       </div>
     </header>
   );

@@ -742,6 +742,7 @@
       "lucide-react"
       ],
       "registryDependencies": [
+      "utils",
       "avatar",
       "badge",
       "breadcrumb",
@@ -766,6 +767,7 @@
       "lucide-react"
       ],
       "registryDependencies": [
+      "utils",
       "button",
       "input",
       "label"

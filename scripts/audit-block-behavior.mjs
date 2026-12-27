@@ -1,0 +1,269 @@
+#!/usr/bin/env node
+/**
+ * Interaction gate for block demos that axe cannot catch: dead controls,
+ * consumer-owned notifications/account actions, footer newsletter states, and
+ * consumer-provided brand targets.
+ *
+ * Requires a previous `pnpm --filter docs build` and a Chromium for Playwright
+ * (same provisioning as scripts/audit-a11y.mjs).
+ *
+ * Usage
+ *   node scripts/audit-block-behavior.mjs
+ *   node scripts/audit-block-behavior.mjs --only header,footer
+ *   node scripts/audit-block-behavior.mjs --json block-behavior-report.json
+ */
+import { spawn } from "node:child_process";
+import net from "node:net";
+import path from "node:path";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { chromium } from "playwright";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const DOCS_DIR = path.join(ROOT, "apps/docs");
+const NEXT_BIN = path.join(DOCS_DIR, "node_modules", "next", "dist", "bin", "next");
+
+const argv = process.argv.slice(2);
+function readFlag(name, fallback = undefined) {
+  const at = argv.indexOf(`--${name}`);
+  if (at === -1) return fallback;
+  const next = argv[at + 1];
+  return next && !next.startsWith("--") ? next : true;
+}
+const only = readFlag("only");
+const JSON_OUT = String(readFlag("json", path.join(ROOT, "block-behavior-report.json")));
+const EXECUTABLE_PATH = String(readFlag("executable-path", process.env.CHROMIUM_PATH ?? ""));
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.on("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      server.close(() => resolve(port));
+    });
+  });
+}
+
+if (!existsSync(NEXT_BIN)) {
+  console.error("audit-block-behavior: docs build missing — run `pnpm --filter docs build` first");
+  process.exit(1);
+}
+
+const port = await getFreePort();
+const base = `http://127.0.0.1:${port}`;
+const child = spawn(process.execPath, [NEXT_BIN, "start", "-p", String(port), "-H", "127.0.0.1"], {
+  cwd: DOCS_DIR,
+  env: { ...process.env, NODE_ENV: "production" },
+  stdio: ["ignore", "pipe", "pipe"],
+});
+let logs = "";
+let ready = false;
+let exited = false;
+child.once("exit", () => { exited = true; });
+child.once("error", () => { exited = true; });
+child.stdout.on("data", (d) => {
+  logs += d.toString();
+  if (/Ready in/i.test(logs)) ready = true;
+});
+child.stderr.on("data", (d) => { logs += d.toString(); });
+
+function cleanup() {
+  if (!child.killed) child.kill("SIGTERM");
+}
+process.on("SIGINT", () => { cleanup(); process.exit(130); });
+process.on("SIGTERM", () => { cleanup(); process.exit(143); });
+
+async function waitReady() {
+  const start = Date.now();
+  while (Date.now() - start < 60000) {
+    if (exited) {
+      throw new Error(`server exited before ready\n${logs.split("\n").slice(-10).join("\n")}`);
+    }
+    if (ready) {
+      try {
+        const res = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(3000) });
+        if (res.status === 200) return;
+      } catch {
+        /* retry */
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`server not ready in time\n${logs.split("\n").slice(-10).join("\n")}`);
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const checks = [];
+function check(name, fn) {
+  checks.push({ name, fn });
+}
+
+check("header: consumer actions are wired and observable", async (page) => {
+  await page.goto(`${base}/docs/blocks/header/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  const header = page.locator('header[data-slot="app-header"]');
+  await header.waitFor({ state: "visible" });
+
+  await header.locator("button").filter({ hasText: "Buscar" }).first().click();
+  assert(
+    (await page.locator("[data-header-action]").innerText()).includes("Abrir búsqueda"),
+    "search button did not update the observable demo action"
+  );
+
+  await header.getByRole("button", { name: "Notificaciones (2)" }).click();
+  await page.getByRole("menuitem", { name: "Factura #0042 emitida" }).click();
+  assert(
+    (await page.locator("[data-header-action]").innerText()).includes("Abrir factura #0042"),
+    "consumer notification item did not run its action"
+  );
+
+  await header.getByRole("button", { name: "Cuenta de Ana Ruiz" }).click();
+  await page.getByRole("menuitem", { name: "Perfil" }).click();
+  assert(
+    (await page.locator("[data-header-action]").innerText()).includes("Abrir perfil"),
+    "consumer account menu item did not run its action"
+  );
+});
+
+check("header: no dead controls when handlers are absent", async (page) => {
+  await page.goto(`${base}/docs/blocks/header/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  const header = page.locator('header[data-slot="app-header"]');
+  await header.waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Quitar acciones" }).click();
+  assert((await header.locator("button").count()) === 0, "header still renders buttons without handlers");
+  assert(
+    (await header.getByRole("img", { name: "Cuenta de Ana Ruiz" }).count()) === 1,
+    "static account indicator missing when no menu items exist"
+  );
+  assert(
+    (await page.getByText("Factura #0042 emitida").count()) === 0,
+    "consumer notification content leaked when notifications are absent"
+  );
+});
+
+check("footer: newsletter states and no fake success without handler", async (page) => {
+  await page.goto(`${base}/docs/blocks/footer/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  const footer = page.locator('footer[data-slot="footer"]');
+  await footer.waitFor({ state: "visible" });
+  const input = footer.locator("#footer-newsletter");
+  await input.fill("demo@example.com");
+
+  await page.getByRole("button", { name: "Simular error" }).click();
+  await footer.getByRole("button", { name: "Suscribirme" }).click();
+  await footer.getByRole("alert").waitFor({ state: "visible" });
+  assert(
+    (await footer.getByRole("alert").innerText()).includes("No se pudo completar la suscripción"),
+    "footer error state did not render the configured error message"
+  );
+  assert((await input.inputValue()) === "demo@example.com", "footer cleared the email after an error");
+
+  await page.getByRole("button", { name: "Simular éxito" }).click();
+  await footer.getByRole("button", { name: "Suscribirme" }).click();
+  await footer.getByRole("status").filter({ hasText: "Listo: revisa tu correo" }).waitFor({ state: "visible" });
+  assert((await input.inputValue()) === "", "footer did not clear the email after success");
+
+  await page.getByRole("button", { name: "Ocultar boletín" }).click();
+  assert((await footer.locator("form").count()) === 0, "footer still renders the newsletter form without onSubscribe");
+  assert(
+    (await footer.getByText("Listo: revisa tu correo para confirmar.").count()) === 0,
+    "footer shows a success message without a subscription handler"
+  );
+});
+
+check("navbar: brand target is consumer-provided", async (page) => {
+  await page.goto(`${base}/docs/blocks/navbar/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  const header = page.locator('header[data-slot="navbar"]');
+  await header.waitFor({ state: "visible" });
+  assert(
+    (await header.locator('a[href="#inicio"]').count()) === 1,
+    "navbar brand did not use the consumer-provided brandHref"
+  );
+});
+
+check("sidebar: controlled open state works without remount", async (page) => {
+  await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
+  const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
+  await wrapper.waitFor({ state: "visible" });
+  assert(
+    (await wrapper.getAttribute("data-state")) === "expanded",
+    "sidebar did not start expanded"
+  );
+
+  await page.getByRole("switch", { name: "Abierto" }).click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-slot="sidebar-wrapper"]')?.getAttribute("data-state") === "collapsed"
+  );
+  assert(
+    (await wrapper.getAttribute("data-state")) === "collapsed",
+    "controlled open=false did not collapse the sidebar"
+  );
+
+  await page.locator('[data-slot="sidebar-trigger"]:visible').first().click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-slot="sidebar-wrapper"]')?.getAttribute("data-state") === "expanded"
+  );
+  assert(
+    (await wrapper.getAttribute("data-state")) === "expanded",
+    "trigger did not call onOpenChange to expand the controlled sidebar"
+  );
+});
+
+const selected = only && only !== true
+  ? checks.filter((item) => String(only).split(",").some((needle) => item.name.includes(needle.trim())))
+  : checks;
+
+if (selected.length === 0) {
+  console.error(`audit-block-behavior: --only matched no check`);
+  cleanup();
+  process.exit(1);
+}
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  checks: [],
+};
+let failed = false;
+
+try {
+  await waitReady();
+  const launchOptions = EXECUTABLE_PATH
+    ? { executablePath: EXECUTABLE_PATH, args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] }
+    : {};
+  const browser = await chromium.launch(launchOptions);
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => {
+      console.error(`pageerror: ${error.message}`);
+      failed = true;
+    });
+    for (const item of selected) {
+      try {
+        await item.fn(page);
+        report.checks.push({ name: item.name, status: "passed" });
+        console.log(`✓ ${item.name}`);
+      } catch (error) {
+        failed = true;
+        report.checks.push({ name: item.name, status: "failed", error: error.message });
+        console.error(`✗ ${item.name}: ${error.message}`);
+      }
+    }
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+
+  mkdirSync(path.dirname(JSON_OUT), { recursive: true });
+  writeFileSync(JSON_OUT, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(`report: ${path.relative(ROOT, JSON_OUT)}`);
+  cleanup();
+  process.exit(failed ? 1 : 0);
+} catch (error) {
+  console.error(`audit-block-behavior: ${error.message}`);
+  cleanup();
+  process.exit(1);
+}

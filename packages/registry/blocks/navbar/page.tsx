@@ -34,6 +34,8 @@ export type NavbarItem = {
 
 type NavbarBlockProps = {
   brand?: React.ReactNode;
+  /** Destino de la marca; por defecto `/`. El consumidor debe pasar su ruta real. */
+  brandHref?: string;
   items?: NavbarItem[];
   ctaLabel?: string;
   ctaHref?: string;
@@ -68,6 +70,7 @@ const DEFAULT_ITEMS: NavbarItem[] = [
  */
 export function NavbarBlock({
   brand = "ACME-UI",
+  brandHref = "/",
   items = DEFAULT_ITEMS,
   ctaLabel = "Empezar",
   ctaHref = "#empezar",
@@ -83,7 +86,7 @@ export function NavbarBlock({
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
         <a
-          href="#inicio"
+          href={brandHref}
           className="flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <span

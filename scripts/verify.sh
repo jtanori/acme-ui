@@ -55,6 +55,9 @@ pnpm --filter docs build
 step "docs route smoke (production build)"
 node scripts/check-docs-routes.mjs
 
+step "block behavior audit (dead controls, footer states, brand target)"
+node scripts/audit-block-behavior.mjs --json block-behavior-report.json
+
 # Both audits below need a browser. In CI that is
 # `pnpm exec playwright install --with-deps chromium`; locally the same command,
 # or point CHROMIUM_PATH at a Chromium build. They fail loudly when the browser
