@@ -16,6 +16,8 @@ import {
   CardAction,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { DataState } from "@/components/ui/data-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -36,6 +38,11 @@ export type DashboardKpi = {
   delta: number;
   /** Optional icon rendered muted at the top-right of the KPI card. */
   icon?: React.ReactNode;
+  /**
+   * Meta del KPI (misma unidad que `value` no es posible inferirla, así que se
+   * declara el par completo): `current`/`goal` se muestran como barra de avance.
+   */
+  goal?: { current: number; target: number; label?: string };
 };
 
 export type DashboardSeriesPoint = { label: string; value: number };
@@ -209,6 +216,23 @@ export function DashboardBlock({
                             </span>
                           </CardAction>
                         ) : null}
+                        {kpi.goal ? (
+                          <div className="col-span-full mt-3 grid gap-1">
+                            <Progress
+                              value={Math.min(
+                                100,
+                                Math.round((kpi.goal.current / Math.max(kpi.goal.target, 1)) * 100),
+                              )}
+                              aria-label={`${kpi.label}: ${kpi.goal.current} de ${kpi.goal.target}${
+                                kpi.goal.label ? ` ${kpi.goal.label}` : ""
+                              }`}
+                            />
+                            <span className="text-xs text-muted-foreground tabular-nums">
+                              {kpi.goal.current} de {kpi.goal.target}
+                              {kpi.goal.label ? ` ${kpi.goal.label}` : ""}
+                            </span>
+                          </div>
+                        ) : null}
                       </CardHeader>
                     </Card>
                   );
@@ -279,6 +303,7 @@ export function DashboardBlock({
                     ) : null}
                   </CardHeader>
                   <CardContent>
+                    <ScrollArea className="h-72 pr-3">
                     <ul className="grid gap-3">
                       {dashboard.activity.map((item) => (
                         <li key={item.id} className="flex items-start gap-3">
@@ -298,6 +323,7 @@ export function DashboardBlock({
                         </li>
                       ))}
                     </ul>
+                    </ScrollArea>
                   </CardContent>
                 </Card>
               </div>

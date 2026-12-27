@@ -5,39 +5,19 @@
     "css": 20
   },
   "routes": {
-    "/docs/components/command": {
-      "js": 350,
+    "/docs/components/form": {
+      "js": 385,
       "css": 20
     },
     "/docs/components/navigation-menu": {
-      "js": 355,
-      "css": 20
-    },
-    "/docs/components/form": {
-      "js": 395,
-      "css": 20
-    },
-    "/docs/components/slider": {
-      "js": 355,
-      "css": 20
-    },
-    "/docs/components/scroll-area": {
       "js": 350,
       "css": 20
     },
-    "/docs/components/toggle": {
+    "/docs/kitchen-sink/forms-actions": {
       "js": 350,
       "css": 20
     },
-    "/docs/components/toggle-group": {
-      "js": 350,
-      "css": 20
-    },
-    "/docs/components/progress": {
-      "js": 350,
-      "css": 20
-    },
-    "/docs/components/alert": {
+    "/docs/kitchen-sink/data-navigation": {
       "js": 350,
       "css": 20
     }
@@ -46,6 +26,7 @@
     "2026-12-26: 320 → 340 kB. Cuatro primitivos nuevos (accordion, collapsible, radio-group, pagination) entran en el módulo compartido de demos, así que cada página paga ~20 kB gzip por componentes que solo usa una. La corrección de fondo (import por demo) está en #134.",
     "2026-12-26 (#136): sin subir el techo. `command`, `navigation-menu` y `form` se code-splitean a su propio chunk, así que el resto de páginas vuelve al techo de 340 y solo esas tres rutas declaran una excepción: lo que gastan de más es exactamente el demo que renderizan (cmdk, Radix NavigationMenu y React Hook Form + zod). Esas tres excepciones son la lista de la compra de #134: cuando todos los demos se carguen por demanda, `--update` las reajusta o las elimina.",
     "2026-12-26 (#138): 340 → 345 kB. Los tres blocks de chrome (navbar/header/footer) también se code-splitean: metidos en el chunk compartido de `block-demos` costaban +15 kB en cada página, y quedan en +5.6 kB. Esos 5.6 kB son el runtime de `next/dynamic` que hace posible el split, no código de los blocks: se compra un runtime chico para no servir tres pantallas que cada visitante no usa. Las excepciones por ruta suben en la misma proporción (el demo pesado que sí renderizan esas páginas).",
-    "2026-12-26 (#140): techo intacto en 345 kB. Los seis demos nuevos (toggle, toggle-group, slider, progress, alert, scroll-area) van cada uno en su propio chunk vía `next/dynamic`, así que solo su ruta paga sus 1–6 kB y esas seis rutas declaran excepción con el número que miden. Para no subir el techo por el lado del dato compartido se dejó de emitir `raw` en `contracts.json`: eran ~5 kB gzip en las 79 rutas de un campo que ninguna vista usa (el markdown ya está renderizado en las secciones y en el MDX). `form` sube 390 → 395 porque el mismo ajuste movió su chunk; las seis excepciones nuevas se suman a command/navigation-menu/form en la lista de la compra de #134."
+    "2026-12-26 (#142): el techo vuelve a 345 y la lista de excepciones se reduce a tres. Las cuatro vistas de kitchen-sink y los demos de dashboard/crud/settings/auth pasan a `next/dynamic`: sus imports (toggle, toggle-group, slider, progress, alert, scroll-area) solo los paga la ruta que los renderiza, así que la base compartida baja de 343.9 a 336.8 kB. `kitchen-sink/forms-actions` (347.3 kB) conserva excepción porque su vista renderiza el catálogo de formularios completo; `form` y `navigation-menu` se reajustan a lo que miden (385 y 350 kB). Desaparecen las excepciones de command, slider, scroll-area, toggle, toggle-group, progress y alert: al mover los demos pesados fuera del chunk compartido vuelven a caber en el techo.",
+    "2026-12-26 (#142): `/docs/kitchen-sink/data-navigation` (345.1 kB) declara excepción propia. La vista renderiza casi todo el grupo de navegación en una sola pantalla (navigation-menu, command, pagination, breadcrumbs, tabs y el scroll-area horizontal), así que no entra en el techo compartido por el mismo motivo que forms-actions. Cuando #134 cargue cada demo por separado, se reajusta o desaparece."
   ]
 }

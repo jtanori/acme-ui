@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -287,18 +287,26 @@ export function CrudPage({
                 className="pl-9"
               />
             </div>
-            <Tabs
+            {/* Filtro de lista, no pestañas: no hay panel que cambiar, así que
+                `ToggleGroup` da el estado (`aria-pressed`) y el roving tabindex
+                correctos sin prometer un `tabpanel` que no existe. */}
+            <ToggleGroup
+              type="single"
+              size="sm"
+              variant="outline"
               value={statusFilterValue}
-              onValueChange={(value) => changeStatusFilter(value as CrudStatusFilter)}
+              onValueChange={(value) => {
+                if (!value) return;
+                changeStatusFilter(value as CrudStatusFilter);
+              }}
+              aria-label="Filtrar por estado"
             >
-              <TabsList aria-label="Filtrar por estado">
-                {statusTabs.map((tab) => (
-                  <TabsTrigger key={tab.value} value={tab.value}>
-                    {tab.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
+              {statusTabs.map((tab) => (
+                <ToggleGroupItem key={tab.value} value={tab.value}>
+                  {tab.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
           </div>
 
           <DataState
@@ -576,14 +584,31 @@ function CrudPageWithUrlState(props: CrudPageUrlProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  // Un cambio de filtro dispara dos callbacks (el filtro y el reset de página).
+  // Aplicarlos por separado hace que el segundo `replace` se calcule con los
+  // `searchParams` todavía viejos y revierta el primero, así que los parches se
+  // acumulan y se escriben una sola vez por tick.
+  const pendingPatch = React.useRef<Record<string, string | null>>({});
+  const flushScheduled = React.useRef(false);
+  const searchParamsRef = React.useRef(searchParams);
+  searchParamsRef.current = searchParams;
+
   const updateParams = (patch: Record<string, string | null>) => {
-    const next = new URLSearchParams(searchParams.toString());
-    for (const [key, value] of Object.entries(patch)) {
-      if (value === null || value === "") next.delete(key);
-      else next.set(key, value);
-    }
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    pendingPatch.current = { ...pendingPatch.current, ...patch };
+    if (flushScheduled.current) return;
+    flushScheduled.current = true;
+    queueMicrotask(() => {
+      flushScheduled.current = false;
+      const merged = pendingPatch.current;
+      pendingPatch.current = {};
+      const next = new URLSearchParams(searchParamsRef.current.toString());
+      for (const [key, value] of Object.entries(merged)) {
+        if (value === null || value === "") next.delete(key);
+        else next.set(key, value);
+      }
+      const qs = next.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    });
   };
 
   const statusParam = searchParams.get("status");

@@ -12,6 +12,7 @@ import {
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 
@@ -36,6 +37,11 @@ export type AuthProvider = {
 type AuthBlockProps = {
   mode?: AuthMode;
   errors?: AuthErrors;
+  /**
+   * Error a nivel de formulario (servidor, OAuth, rate limit). Los errores por
+   * campo van en `errors`; este se anuncia con `role="alert"` una sola vez.
+   */
+  formError?: string;
   isPending?: boolean;
   onSubmit: (values: AuthValues) => void;
   /** Legacy single OAuth button; prefer `providers`. */
@@ -59,6 +65,7 @@ type AuthBlockProps = {
 export function AuthBlock({
   mode = "login",
   errors,
+  formError,
   isPending = false,
   onSubmit,
   onOAuth,
@@ -112,6 +119,13 @@ export function AuthBlock({
 
           <CardContent>
             <form onSubmit={submit} className="grid gap-4">
+              {formError ? (
+                <Alert variant="destructive">
+                  <AlertTitle>No pudimos continuar</AlertTitle>
+                  <AlertDescription>{formError}</AlertDescription>
+                </Alert>
+              ) : null}
+
               {!isLogin && (
                 <FormField label="Nombre" error={errors?.name} required>
                   <Input name="name" required autoComplete="name" />

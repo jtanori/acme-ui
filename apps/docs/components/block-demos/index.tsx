@@ -9,11 +9,8 @@ import {
   Calendar,
   Check,
   CheckCheck,
-  Code2,
   Download,
   FileText,
-  Globe,
-  Info,
   Mail,
   Paperclip,
   Send,
@@ -25,7 +22,6 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -38,134 +34,22 @@ import {
 import { Empty, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
 import { ShellLayout } from "@/components/blocks/shell/layout";
-import {
-  DashboardBlock,
-  type DashboardData,
-} from "@/components/blocks/dashboard/page";
-import { UsersTable } from "@/components/blocks/crud/users-table";
+
+import { DemoBar, DemoNote, searchIconNote, type Status } from "./shared";
 import { MasterDetailBlock } from "@/components/blocks/master-detail/page";
 import { ThreeColumnBlock } from "@/components/blocks/three-column/page";
-import { SettingsBlock } from "@/components/blocks/settings/page";
-import { AuthBlock } from "@/components/blocks/auth/page";
 import { EmptyFirstPage } from "@/components/blocks/empty-first/page";
 
 import {
   MOCK_CONVERSATION_RESOURCES,
   MOCK_CONVERSATIONS,
-  MOCK_DASHBOARD_ACTIVITY,
-  MOCK_DASHBOARD_INVOICES,
-  MOCK_DASHBOARD_KPIS,
-  MOCK_DASHBOARD_SERIES,
   MOCK_FIRST_PROJECT,
   MOCK_INVOICE_DETAILS,
   MOCK_INVOICES,
-  MOCK_SETTINGS_VALUES,
   MOCK_THREADS,
   type MockInvoice,
   type MockThreadMessage,
 } from "@/lib/mock-data";
-
-type Status = "pending" | "error" | "success";
-
-/**
- * Docs-only state switcher (success / loading / error), de-emphasized in a
- * slim bar above the block chrome. Retained per §17.11 where the block
- * exposes `status`.
- */
-function StatusControls({
-  status,
-  setStatus,
-}: {
-  status: Status;
-  setStatus: (s: Status) => void;
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-2" aria-label="Estado del demo">
-      {(
-        [
-          ["success", "success"],
-          ["pending", "loading"],
-          ["error", "error"],
-        ] as const
-      ).map(([value, label]) => (
-        <Button
-          key={value}
-          size="sm"
-          variant={status === value ? "default" : "ghost"}
-          onClick={() => setStatus(value)}
-          className="h-7 px-2 text-xs"
-          aria-pressed={status === value}
-        >
-          {label}
-        </Button>
-      ))}
-    </div>
-  );
-}
-
-/** Popover note for no-go / demo-only elements (§7.5 achievability rule). */
-function DemoNote({ children }: { children: React.ReactNode }) {
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="h-7 gap-2 px-2 text-xs text-muted-foreground"
-        >
-          <Info aria-hidden="true" className="size-4" />
-          Nota de demo
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="end" className="w-80 text-sm leading-relaxed">
-        {children}
-      </PopoverContent>
-    </Popover>
-  );
-}
-
-/**
- * Demo controls bar. Render it as a child of the block's content column
- * (`ShellLayout` children), never stacked *above* the shell: the block's
- * sidebar is `fixed inset-y-0 h-svh`, so a bar outside the shell both
- * overflows the iframe by its own height and ends up painted behind the
- * sidebar (#105).
- */
-function DemoBar({
-  status,
-  setStatus,
-  note,
-}: {
-  status?: Status;
-  setStatus?: (s: Status) => void;
-  note?: React.ReactNode;
-}) {
-  return (
-    <div
-      data-slot="demo-bar"
-      className="sticky top-0 z-(--z-sticky) flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/90 px-3 py-2 backdrop-blur-sm"
-    >
-      {status && setStatus ? (
-        <StatusControls status={status} setStatus={setStatus} />
-      ) : (
-        <span className="text-xs text-muted-foreground">Demo · registry block</span>
-      )}
-      {note}
-    </div>
-  );
-}
-
-const searchIconNote = (
-  <>
-    <p className="font-medium">Icono de búsqueda (composición)</p>
-    <p className="mt-1 text-muted-foreground">
-      El icono leading del buscador es composición por wrapper. El adornment
-      idiomático (`InputGroup`) llega con el follow-up #77; hasta entonces el
-      block lo resuelve así, igual que en CRUD.
-    </p>
-  </>
-);
 
 /* ── Shell ─────────────────────────────────────────────────────────────── */
 function ShellDemo() {
@@ -180,57 +64,6 @@ function ShellDemo() {
           El shell fija el layout (h-svh + overflow-hidden) y solo el main hace scroll (R27).
         </p>
       </div>
-    </ShellLayout>
-  );
-}
-
-/* ── Dashboard ─────────────────────────────────────────────────────────── */
-function DashboardDemo() {
-  const [status, setStatus] = React.useState<Status>("success");
-
-  const data: DashboardData = {
-    kpis: MOCK_DASHBOARD_KPIS.map((kpi) => {
-      const Icon = kpi.icon;
-      return {
-        id: kpi.id,
-        label: kpi.label,
-        value: kpi.value,
-        delta: kpi.delta,
-        icon: <Icon aria-hidden="true" />,
-      };
-    }),
-    series: MOCK_DASHBOARD_SERIES,
-    activity: MOCK_DASHBOARD_ACTIVITY,
-    invoices: MOCK_DASHBOARD_INVOICES,
-  };
-
-  return (
-    <ShellLayout
-      headerProps={{
-        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Panel" }],
-      }}
-    >
-      <DemoBar status={status} setStatus={setStatus} />
-      <DashboardBlock
-        data={data}
-        status={status}
-        onRetry={() => setStatus("success")}
-        onActivityViewAll={() => setStatus("success")}
-      />
-    </ShellLayout>
-  );
-}
-
-/* ── CRUD ──────────────────────────────────────────────────────────────── */
-function CrudDemo() {
-  return (
-    <ShellLayout
-      headerProps={{
-        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Usuarios" }],
-      }}
-    >
-      <DemoBar note={<DemoNote>{searchIconNote}</DemoNote>} />
-      <UsersTable />
     </ShellLayout>
   );
 }
@@ -839,116 +672,13 @@ function ThreeColumnDemo() {
   );
 }
 
-/* ── Settings ──────────────────────────────────────────────────────────── */
-function SettingsDemo() {
-  return (
-    <ShellLayout
-      headerProps={{
-        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Ajustes" }],
-      }}
-    >
-      <SettingsBlock
-        initialValues={MOCK_SETTINGS_VALUES}
-        onSave={async () => {
-          await new Promise((resolve) => setTimeout(resolve, 700));
-        }}
-        onDelete={() => {}}
-        onAvatarChange={() => {}}
-        onAvatarRemove={() => {}}
-      />
-    </ShellLayout>
-  );
-}
-
-/* ── Auth ──────────────────────────────────────────────────────────────── */
-function AuthDemo() {
-  const [pending, setPending] = React.useState(false);
-  const [errors, setErrors] = React.useState<{ email?: string; password?: string } | undefined>(
-    undefined,
-  );
-  const [remember, setRemember] = React.useState(false);
-
-  return (
-    <div className="flex h-svh flex-col overflow-auto">
-      <DemoBar
-        note={
-          <DemoNote>
-            <p className="font-medium">OAuth y contraseña (no-go / FU1)</p>
-            <p className="mt-1 text-muted-foreground">
-              Los iconos de marca (GitHub, Google) no existen en el build de
-              lucide-react: son assets del consumidor, por eso el demo usa
-              iconos genéricos. El toggle de visibilidad de la contraseña
-              depende de `InputGroup` (follow-up #77); hasta entonces iría
-              como composición wrapper sobre el input.
-            </p>
-          </DemoNote>
-        }
-      />
-      <AuthBlock
-        mode="login"
-        errors={errors}
-        isPending={pending}
-        brand={
-          <span className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="flex size-8 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground"
-            >
-              A
-            </span>
-            <span className="text-lg font-semibold">Acme</span>
-          </span>
-        }
-        providers={[
-          {
-            id: "github",
-            label: "GitHub",
-            icon: <Code2 aria-hidden="true" className="size-4" />,
-            onClick: () => {},
-          },
-          {
-            id: "google",
-            label: "Google",
-            icon: <Globe aria-hidden="true" className="size-4" />,
-            onClick: () => {},
-          },
-        ]}
-        rememberMe={remember}
-        onRememberMeChange={setRemember}
-        onForgotPassword={() => {}}
-        legal={
-          <>
-            Al continuar aceptas nuestros{" "}
-            <a href="#" className="underline underline-offset-2">
-              Términos
-            </a>{" "}
-            y la{" "}
-            <a href="#" className="underline underline-offset-2">
-              Política de privacidad
-            </a>
-            .
-          </>
-        }
-        onSubmit={(values) => {
-          const next: { email?: string; password?: string } = {};
-          if (!values.email.includes("@")) {
-            next.email = "Introduce un email válido.";
-          }
-          if (values.password.length < 6) {
-            next.password = "La contraseña debe tener al menos 6 caracteres.";
-          }
-          setErrors(Object.keys(next).length > 0 ? next : undefined);
-          if (Object.keys(next).length === 0) {
-            setPending(true);
-            setTimeout(() => setPending(false), 1200);
-          }
-        }}
-      />
-    </div>
-  );
-}
-// Los blocks con dependencias pesadas (NavigationMenu, Sheet, DropdownMenu) van por
-// demanda: el chunk solo lo descarga la página que lo renderiza.
+// Los blocks con dependencias pesadas (NavigationMenu, Sheet, DropdownMenu, Radix
+// Slider/ScrollArea/ToggleGroup) van por demanda: el chunk solo lo descarga la
+// página que lo renderiza.
+const DashboardDemo = dynamic(() => import("./dashboard-demo").then((mod) => mod.DashboardDemo));
+const CrudDemo = dynamic(() => import("./crud-demo").then((mod) => mod.CrudDemo));
+const SettingsDemo = dynamic(() => import("./settings-demo").then((mod) => mod.SettingsDemo));
+const AuthDemo = dynamic(() => import("./auth-demo").then((mod) => mod.AuthDemo));
 const NavbarDemo = dynamic(() => import("./navbar-demo").then((mod) => mod.NavbarDemo));
 const HeaderDemo = dynamic(() => import("./header-demo").then((mod) => mod.HeaderDemo));
 const FooterDemo = dynamic(() => import("./footer-demo").then((mod) => mod.FooterDemo));

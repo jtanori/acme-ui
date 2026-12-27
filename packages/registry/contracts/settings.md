@@ -1,14 +1,15 @@
 # Contrato: settings
-- **Tipo:** `registry:block` · **Archivo:** `blocks/settings/page.tsx` · **Target:** `components/settings-block.tsx` · **RegDeps:** `page`, `card`, `form-field`, `input`, `textarea`, `button`, `alert-dialog`, `avatar`, `switch`, `badge`
+- **Tipo:** `registry:block` · **Archivo:** `blocks/settings/page.tsx` · **Target:** `components/settings-block.tsx` · **RegDeps:** `page`, `card`, `form-field`, `input`, `textarea`, `button`, `alert-dialog`, `avatar`, `switch`, `badge`, `toggle-group`, `slider`, `progress`
 - **Estructura:** navegación por anclas con activo (`bg-accent` + `aria-current`) y scrollspy (`IntersectionObserver`) + secciones Card + SaveBar.
-- **API:** `initialValues` (`name`, `description`, `email?`, `role?`, `billingEmail?`, `notifications?`, `appearance?`), `onSave`, `onDelete?`, `sections?` (reemplaza el modelo por defecto), `onAvatarChange?`, `onAvatarRemove?`, `dangerTint?` (default true).
-- **Modelo por defecto:** Perfil (avatar + Nombre/Correo/Rol/Bio), Cuenta, Notificaciones (3 `Switch` con descripción), Apariencia (theme picker: tarjetas Claro/Oscuro/Sistema con preview, `aria-pressed`, ring `primary` al seleccionar), Facturación (plan + email) y Zona de peligro si hay `onDelete`.
+- **API:** `initialValues` (`name`, `description`, `email?`, `role?`, `billingEmail?`, `notifications?`, `appearance?`, `density?` 0–100 con default 50), `onSave`, `onDelete?`, `sections?` (reemplaza el modelo por defecto), `onAvatarChange?`, `onAvatarRemove?`, `dangerTint?` (default true).
+- **Modelo por defecto:** Perfil (avatar + Nombre/Correo/Rol/Bio), Cuenta, Notificaciones (3 `Switch` con descripción), Apariencia (`ToggleGroup type="single"` con las tarjetas Claro/Oscuro/Sistema —la miniatura vive dentro de cada item— y `Slider` de densidad con el porcentaje en texto), Facturación (plan + `Progress` de almacenamiento + email) y Zona de peligro si hay `onDelete`.
 - **SaveBar:** sticky inferior y visible solamente cuando hay cambios (dirty compara valores completos, incluidas notificaciones y apariencia). La vista estática con botón "Guardar" siempre visible es desviación del render, no SPEC.
 - **Danger zone:** opcional, renderizada solamente si `onDelete` está presente; superficie `bg-destructive/10` salvo `dangerTint={false}`.
 - **Confirmación destructiva:** obligatoria mediante `AlertDialog`.
 - **Checklist:**
   - [ ] Descartar restaura los últimos valores guardados.
-  - [ ] SaveBar no aparece en estado limpio; cambiar un `Switch` o el tema sí lo muestra.
+  - [ ] SaveBar no aparece en estado limpio; cambiar un `Switch`, el tema o la densidad sí lo muestra.
+  - [ ] El `ToggleGroup` de tema no permite deseleccionar (siempre hay un tema activo) y conserva la miniatura dentro del item.
   - [ ] Guardado muestra `Button loading`.
   - [ ] Nav marca la sección activa con `aria-current` al hacer scroll/click.
   - [ ] La acción destructiva nunca se ejecuta sin confirmación.

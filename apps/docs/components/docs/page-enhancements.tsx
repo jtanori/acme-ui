@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { TokenGrid, TokenTable, TokenRadiiAndMotion } from "./token-table";
 import { ContrastChecker } from "./contrast-checker";
 import { ZIndexStack } from "./z-index-stack";
@@ -11,12 +12,34 @@ import { BlockCatalog } from "./block-catalog";
 import { ComponentDetail } from "./component-detail";
 import { SectionHeading } from "./section-heading";
 import { ENHANCEMENT_SECTIONS, type EnhancementSection } from "@/lib/docs-sections";
-import {
-  DataNavigationKitchenSink,
-  FormsActionsKitchenSink,
-  FoundationsKitchenSink,
-  OverlaysKitchenSink,
-} from "./kitchen-sink-views";
+// Las cuatro vistas de kitchen-sink van por demanda: importadas a mano, sus
+// imports (toggle, slider, alert, progress, scroll-area…) los pagaban las 79
+// rutas de docs; así solo los paga la ruta que los renderiza.
+const FoundationsKitchenSink = dynamic(
+  () => import("./kitchen-sink/foundations-view").then((mod) => mod.FoundationsKitchenSink),
+  { loading: () => <KitchenSinkFallback /> },
+);
+const FormsActionsKitchenSink = dynamic(
+  () => import("./kitchen-sink/forms-actions-view").then((mod) => mod.FormsActionsKitchenSink),
+  { loading: () => <KitchenSinkFallback /> },
+);
+const OverlaysKitchenSink = dynamic(
+  () => import("./kitchen-sink/overlays-view").then((mod) => mod.OverlaysKitchenSink),
+  { loading: () => <KitchenSinkFallback /> },
+);
+const DataNavigationKitchenSink = dynamic(
+  () => import("./kitchen-sink/data-navigation-view").then((mod) => mod.DataNavigationKitchenSink),
+  { loading: () => <KitchenSinkFallback /> },
+);
+
+function KitchenSinkFallback() {
+  return (
+    <div className="mt-8 grid gap-4" aria-hidden="true">
+      <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
+      <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
+    </div>
+  );
+}
 
 function headingProps(sections: readonly EnhancementSection[] | undefined, index: number) {
   const section = sections?.[index];
