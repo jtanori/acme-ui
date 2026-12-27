@@ -138,7 +138,7 @@ async function main() {
     await run("pnpm", ["add", "react", "react-dom"], tmpDir);
     await run(
       "pnpm",
-      ["add", "-D", "vite", "@vitejs/plugin-react", "tailwindcss", "@tailwindcss/vite", "typescript@5.9.3", "@types/react", "@types/react-dom"],
+      ["add", "-D", "vite", "@vitejs/plugin-react", "tailwindcss", "@tailwindcss/vite", "typescript@5.9.3", "@types/react", "@types/react-dom", "@types/node"],
       tmpDir
     );
 
