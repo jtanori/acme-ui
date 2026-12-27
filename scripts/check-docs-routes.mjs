@@ -118,6 +118,7 @@ try {
     ["/docs", "Getting started"],
     ["/docs/adoption", "Adopción"],
     ["/docs/agents", "Plantillas para agentes"],
+    ["/docs/guides/data-table", "Receta: data-table avanzada"],
     ["/docs/tokens", "Escala tipográfica"],
     ["/docs/rules", "Catálogo interactivo"],
     ["/docs/surfaces", "Visualizador de superficies"],
@@ -335,6 +336,21 @@ try {
     `all ${allUiItems.length} UI component pages expose sandbox controls`,
     missingSandboxControls.length === 0,
     missingSandboxControls.join(", ")
+  );
+
+  const dataTableRecipeHtml = await (await fetch(`${base}/docs/guides/data-table`)).text();
+  const tableComponentHtml = await (await fetch(`${base}/docs/components/table`)).text();
+  const paginationComponentHtml = await (await fetch(`${base}/docs/components/pagination`)).text();
+  check(
+    "GET /docs/guides/data-table includes functional demo and links from table/pagination",
+    dataTableRecipeHtml.includes('id="demo"') &&
+      dataTableRecipeHtml.includes('href="/docs/components/table"') &&
+      dataTableRecipeHtml.includes('href="/docs/components/pagination"') &&
+      dataTableRecipeHtml.includes('href="/docs/components/checkbox"') &&
+      dataTableRecipeHtml.includes('href="/docs/components/dropdown-menu"') &&
+      dataTableRecipeHtml.includes('href="/docs/components/data-state"') &&
+      tableComponentHtml.includes('href="/docs/guides/data-table"') &&
+      paginationComponentHtml.includes('href="/docs/guides/data-table"')
   );
 
   const standaloneShellHtml = await (await fetch(`${base}/docs/blocks/crud`)).text();

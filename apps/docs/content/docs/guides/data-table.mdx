@@ -1,0 +1,81 @@
+---
+title: "Receta: data-table avanzada"
+description: Composición de Table, Pagination, Checkbox, DropdownMenu y DataState para sorting, filtros, columnas, selección y paginación server-side; no es un componente core monolítico.
+---
+
+# Receta: data-table avanzada
+
+## Decisión y alcance
+
+ACME-UI **no publica un `DataTable` monolítico** en el registry. La tabla avanzada es una receta de composición sobre primitivas existentes; el consumidor conserva columnas, datos, API, estado de URL y reglas de negocio (ver [qué está en core y qué solo en demos](/docs/adoption)).
+
+Esta receta cubre:
+
+- **sorting** por columna con `aria-sort` y botón accesible en el header;
+- **filtering** por texto y por estado;
+- **column visibility** con `DropdownMenuCheckboxItem`;
+- **row selection** con `Checkbox` y estado indeterminado en el header;
+- **paginación server-side** con `Pagination` y una frontera explícita `params → { rows, total }`;
+- estados `pending > error > empty > success` con `DataState`, `Skeleton` y `ErrorState`.
+
+La demo de abajo usa estado nativo y un mock de servidor en memoria (`queryInvoices`) para que la receta sea copiable sin añadir dependencias. Si prefieres TanStack Table, úsalo solo como capa de modelo en tu app; no se añade al registry ni a las dependencias de ACME.
+
+## Modelo de datos y columnas
+
+Declara columnas con `key`, `label` y si son ordenables. El estado mínimo es: `page`, `pageSize`, `sort`, filtros (`q`, `status`), columnas visibles y `selectedIds`.
+
+```tsx
+type ColumnKey = "invoice" | "customer" | "status" | "amount" | "issuedAt";
+type Sort = { key: ColumnKey; direction: "asc" | "desc" };
+```
+
+## Sorting y filtering
+
+- El header ordenable es un `<button>` dentro de `<th aria-sort="ascending | descending | none">`; el icono es `aria-hidden`.
+- Ordena en la consulta/server, no solo en la página visible: el cliente envía `sort=amount:desc`.
+- Filtros de texto y estado se traducen a parámetros de consulta (`q`, `status`) y reinician `page` a 1.
+- La demo muestra la query resultante en `[data-table-query]` para que la frontera server-side sea visible.
+
+## Column visibility
+
+`DropdownMenu` + `DropdownMenuCheckboxItem` con `onSelect={(event) => event.preventDefault()}` mantiene el menú abierto mientras se alternan columnas. No elimines acciones críticas (selección o identidad) sin una alternativa visible.
+
+## Row selection
+
+- Cada fila tiene un `Checkbox` con `aria-label` específico (`Seleccionar F-2042`).
+- El header usa `checked="indeterminate"` si hay selección parcial y `aria-label="Seleccionar filas de la página"`.
+- Guarda IDs, no índices: la selección sobrevive cambios de página y orden.
+- La acción masiva debe ser real y observable; en la demo se registra en `[data-table-action]` y se deshabilita sin selección.
+
+## Paginación server-side
+
+La app envía `page`, `pageSize`, `sort` y filtros al servidor y recibe `{ rows, total }`. Calcula `pageCount = ceil(total / pageSize)` y dibuja `Pagination`:
+
+```tsx
+const result = await fetch(`/api/invoices?${queryString}`).then((r) => r.json());
+// result = { rows: InvoiceRow[], total: number }
+```
+
+En la demo, `queryInvoices({ page, pageSize, query, status, sort })` simula esa frontera; sustitúyela por el `fetch` real. La página activa del `PaginationLink` usa `aria-current="page"`; los enlaces `Previous`/`Next` conservan su nombre accesible.
+
+## Estados y a11y
+
+- **pending:** `DataState` con `loading` que replica la geometría de filas (`Skeleton`).
+- **error:** `ErrorState` con retry obligatorio; no ocultes el error de red.
+- **empty:** `Empty` con CTA para limpiar filtros; distingue vacío real de vacío por filtros.
+- **success:** `Table` con `TableHeader`/`TableBody`; las filas seleccionadas usan `data-state="selected"`.
+- Foco visible en headers ordenables, checkboxes, select, inputs y paginación; no dependas solo del color para estado/orden.
+- La URL debe ser la fuente de verdad de `page`, `sort` y filtros en producción (R26); esta demo usa estado local por ser una receta aislada.
+
+## Composición
+
+- [Table](/docs/components/table) — estructura, scroll horizontal y `data-state="selected"`.
+- [Pagination](/docs/components/pagination) — navegación con `aria-current` y `buttonVariants`.
+- [Checkbox](/docs/components/checkbox) — selección de filas y estado indeterminado.
+- [DropdownMenu](/docs/components/dropdown-menu) — visibilidad de columnas.
+- [DataState](/docs/components/data-state), [ErrorState](/docs/components/error-state) y [Empty](/docs/components/empty) — estados R19.
+- [Adopción](/docs/adoption) — frontera core vs consumidor.
+
+## Demo funcional
+
+La demo siguiente está code-split y vive solo en esta página (`#demo`). Prueba buscar `Ana`, ordenar por `Importe`, ocultar una columna, seleccionar filas y cambiar de página; los botones de estado muestran `pending`, `error` y `success`.

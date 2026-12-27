@@ -5,6 +5,7 @@
 - **Anatomía:** `<nav role="navigation" aria-label data-slot="pagination">` > `data-slot="pagination-content"` (`<ul>`) > `data-slot="pagination-item"` (`<li>`) > `data-slot="pagination-link"` (`<a>`); `data-slot="pagination-ellipsis"`.
 - **Estados & A11y:** La página activa lleva `aria-current="page"` y `data-active="true"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.
 - **Reglas:** R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).
+- **Receta:** integración con tabla, selección y filtros server-side en [Data-table avanzada](/docs/guides/data-table).
 - **Checklist:**
   - [ ] El `aria-label` del `<nav>` distingue varias paginaciones en la misma página.
   - [ ] La página activa es visible por más de un canal (`aria-current` + `outline`).

@@ -31,6 +31,10 @@ const DataNavigationKitchenSink = dynamic(
   () => import("./kitchen-sink/data-navigation-view").then((mod) => mod.DataNavigationKitchenSink),
   { loading: () => <KitchenSinkFallback /> },
 );
+const DataTableDemo = dynamic(
+  () => import("./data-table-demo").then((mod) => mod.DataTableDemo),
+  { loading: () => <KitchenSinkFallback /> },
+);
 
 function KitchenSinkFallback() {
   return (
@@ -115,6 +119,15 @@ export function PageEnhancements({ slug }: { slug: string }) {
     if (view === "overlays") return <OverlaysKitchenSink />;
     if (view === "data-navigation") return <DataNavigationKitchenSink />;
     return null;
+  }
+
+  if (slug === "guides/data-table") {
+    return (
+      <section className="mt-8">
+        <SectionHeading id="demo" title="Demo funcional" />
+        <DataTableDemo />
+      </section>
+    );
   }
 
   if (slug.startsWith("components/")) {
