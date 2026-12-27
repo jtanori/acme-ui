@@ -291,7 +291,7 @@ check("combobox: keyboard, filtering, selection and async states work", async (p
 });
 
 check("auth: modes, visibility, errors and consumer states work", async (page) => {
-  await page.goto(`${base}/docs/blocks/auth`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${base}/docs/blocks/auth/embed`, { waitUntil: "networkidle", timeout: 60000 });
   const title = page.locator('[data-slot="card-title"]');
   await page.locator('[data-slot="auth-form"]').waitFor({ state: "visible" });
   assert((await title.innerText()).includes("Inicia sesión"), "auth did not start in login mode");
