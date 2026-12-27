@@ -25,7 +25,7 @@ const ScrollArea = React.forwardRef<
       // contenga elementos enfocables.
       tabIndex={0}
       data-slot="scroll-area-viewport"
-      className="size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       {children}
     </ScrollAreaPrimitive.Viewport>

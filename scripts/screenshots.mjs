@@ -220,13 +220,36 @@ function probeFocus(index) {
   const after = pick(cs);
   const changed = Object.keys(before).filter((k) => before[k] !== after[k]);
 
-  // ring extent, used only to flag likely clipping (reported, never asserted)
+  // ring extent, used only to flag likely clipping (reported, never asserted).
+  // Outline width only counts when outline-style is painted; inset box-shadows
+  // (Tailwind `ring-inset`) stay inside the border box and cannot bleed out.
   const px = (v) => Number.parseFloat(v) || 0;
-  const shadowLengths = (cs.boxShadow.match(/-?\d+(\.\d+)?px/g) || []).map((n) => Math.abs(Number.parseFloat(n)));
-  const ring = Math.max(
-    px(cs.outlineWidth) + Math.max(0, px(cs.outlineOffset)),
-    shadowLengths.length >= 4 ? shadowLengths[2] + shadowLengths[3] : 0,
-  );
+  const shadowExtent = (boxShadow) => {
+    if (!boxShadow || boxShadow === "none") return 0;
+    const shadows = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < boxShadow.length; i++) {
+      const ch = boxShadow[i];
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      else if (ch === "," && depth === 0) {
+        shadows.push(boxShadow.slice(start, i));
+        start = i + 1;
+      }
+    }
+    shadows.push(boxShadow.slice(start));
+    let extent = 0;
+    for (const shadow of shadows) {
+      if (/\binset\b/.test(shadow)) continue;
+      const lengths = (shadow.match(/-?\d+(\.\d+)?px/g) || []).map((n) => Math.abs(Number.parseFloat(n)));
+      if (lengths.length >= 4) extent = Math.max(extent, lengths[2] + lengths[3]);
+    }
+    return extent;
+  };
+  const outlineExtent =
+    cs.outlineStyle === "none" ? 0 : px(cs.outlineWidth) + Math.max(0, px(cs.outlineOffset));
+  const ring = Math.max(outlineExtent, shadowExtent(cs.boxShadow));
   const rect = el.getBoundingClientRect();
   const ringBox = {
     top: rect.top - ring,
