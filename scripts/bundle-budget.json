@@ -9,6 +9,10 @@
       "js": 335,
       "css": 20
     },
+    "/docs/components/alert-dialog": {
+      "js": 326,
+      "css": 20
+    },
     "/docs/components/calendar": {
       "js": 345,
       "css": 20
@@ -38,11 +42,15 @@
       "css": 20
     },
     "/docs/components/radio-group": {
-      "js": 337,
+      "js": 338,
       "css": 20
     },
     "/docs/components/scroll-area": {
       "js": 334,
+      "css": 20
+    },
+    "/docs/components/settings-layout": {
+      "js": 326,
       "css": 20
     },
     "/docs/components/slider": {
@@ -58,7 +66,7 @@
       "css": 20
     },
     "/docs/kitchen-sink/data-navigation": {
-      "js": 336,
+      "js": 337,
       "css": 20
     },
     "/docs/kitchen-sink/forms-actions": {
@@ -92,6 +100,7 @@
     "2026-12-27 (#119): techo 353 → 356 kB y reajustes calendar 369 → 371, slider 353 → 356, navigation-menu 358 → 360, kitchen-sink/forms-actions 358 → 360, data-navigation 355 → 358. Las definiciones/controles de los 16 componentes UI restantes (con previews lazy por componente para no meter libs pesadas al chunk base) añaden ~0.4–1.7 kB por ruta; command/scroll-area/overlays caben en el nuevo techo base y la deuda de code-splitting general sigue en #134.",
     "2026-12-27 (#134): techo 356 → 325 kB y excepciones por preview lazy por componente (accordion 334, calendar 344, collapsible 330, combobox 326, command 330, form 339, navigation-menu 341, progress 326, radio-group 337, scroll-area 333, slider 336, toggle 328, toggle-group 334, kitchen-sink/data-navigation 336, forms-actions 343, overlays 330). Las previews 1:1 salen del chunk compartido (metadata ligera para controles SSR) y `demos/index.tsx` pasa a fallback lazy: base de docs 349.1 → 322.7 kB (landing 277.9 → 229.3 kB). El objetivo ≤260 kB no se alcanza en páginas de docs por el suelo de Next/chrome (~323 kB); queda documentado en #134.",
     "2026-12-27 (#157): excepciones +1 kB (accordion 335, calendar 345, command 331, navigation-menu 342, slider 337, toggle 329, toggle-group 335, kitchen-sink/forms-actions 344, overlays 331). La entrada `DataTableDemo` en el mapa `next/dynamic` de PageEnhancements suma ~0.2–0.4 kB gzip al chunk compartido; el techo default queda en 325 kB y la receta demo se carga sólo en su ruta.",
-    "2026-12-27 (#178): reajustes combobox 326 → 328, form 339 → 340, progress 326 → 327, collapsible 330 → 331, scroll-area 333 → 334 y nueva excepción kitchen-sink/foundations 326. La extensión multi-select + chips/teclado del Combobox añade ~1 kB al chunk compartido y 0.1–0.4 kB a rutas con preview lazy; el techo default queda en 325 kB (settings-layout cabe justo en 325)."
+    "2026-12-27 (#178): reajustes combobox 326 → 328, form 339 → 340, progress 326 → 327, collapsible 330 → 331, scroll-area 333 → 334 y nueva excepción kitchen-sink/foundations 326. La extensión multi-select + chips/teclado del Combobox añade ~1 kB al chunk compartido y 0.1–0.4 kB a rutas con preview lazy; el techo default queda en 325 kB (settings-layout cabe justo en 325).",
+    "2026-12-27 (#190): excepciones radio-group 337 → 338, alert-dialog 325 → 326, settings-layout 325 → 326 y kitchen-sink/data-navigation 336 → 337. El contrato/demo de public-pages (navLabel/prefijos de meta + toggle ES/EN) añade ~0.2 kB gzip al chunk compartido de docs; el techo default queda en 325 kB."
   ]
 }
