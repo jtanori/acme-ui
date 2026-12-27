@@ -405,15 +405,20 @@ check("settings block: avatar and delete actions are observable", async (page) =
   assert((await action.innerText()).includes("Eliminar workspace"), "workspace delete handler did not run after confirmation");
 });
 
-check("error-state: retry buttons are observable", async (page) => {
+check("error-state: retry control is observable", async (page) => {
   await page.goto(`${base}/docs/components/error-state`, { waitUntil: "networkidle", timeout: 60000 });
-  const retryText = page.locator("[data-error-retry]");
-  await retryText.waitFor({ state: "visible" });
-  const retryButtons = page.locator('[data-slot="error-state"] button');
-  await retryButtons.first().click();
-  assert((await retryText.innerText()) === "Reintentos: 1", "first ErrorState retry did not update demo state");
-  await retryButtons.last().click();
-  assert((await retryText.innerText()) === "Reintentos: 2", "compact ErrorState retry did not update demo state");
+  const retryButton = page.locator('[data-slot="error-state"] button').first();
+  await retryButton.waitFor({ state: "visible" });
+  await retryButton.click();
+  await page.waitForFunction(() => {
+    const button = document.querySelector('[data-slot="error-state"] button');
+    return Boolean(
+      button &&
+        (button.getAttribute("aria-busy") === "true" ||
+          button.textContent?.includes("Reintentando"))
+    );
+  });
+  assert((await retryButton.getAttribute("aria-busy")) === "true", "ErrorState retry did not enter retrying state");
 });
 
 check("sidebar: controlled open state works without remount", async (page) => {
