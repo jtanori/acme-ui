@@ -7,6 +7,14 @@ const REGISTRY_DIR = join(ROOT, "packages", "registry");
 const DOCS_DIR = join(ROOT, "apps", "docs");
 const DIST_R = join(REGISTRY_DIR, "dist", "r");
 
+const REGISTRY_DEPENDENCY_PREFIX = "@acme/";
+
+function dependencyName(dep: string): string {
+  return dep.startsWith(REGISTRY_DEPENDENCY_PREFIX)
+    ? dep.slice(REGISTRY_DEPENDENCY_PREFIX.length)
+    : dep;
+}
+
 async function main() {
   console.log("🔄 docs:sync — consumidor cero\n");
 
@@ -48,10 +56,11 @@ async function main() {
     temp.add(name);
     const item = items.find((i) => i.name === name);
     for (const dep of item?.registryDependencies ?? []) {
-      if (!itemNames.has(dep)) {
+      const depName = dependencyName(dep);
+      if (!itemNames.has(depName)) {
         throw new Error(`${name}: registryDependency not found: ${dep}`);
       }
-      visit(dep);
+      visit(depName);
     }
     temp.delete(name);
     visited.add(name);

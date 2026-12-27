@@ -11,6 +11,14 @@ interface RegistryItem {
   files: Array<{ path: string }>;
 }
 
+const REGISTRY_DEPENDENCY_PREFIX = "@acme/";
+
+function dependencyName(dep: string): string {
+  return dep.startsWith(REGISTRY_DEPENDENCY_PREFIX)
+    ? dep.slice(REGISTRY_DEPENDENCY_PREFIX.length)
+    : dep;
+}
+
 function validateRegistry() {
   const registryJson = JSON.parse(
     readFileSync(join(REGISTRY_DIR, "registry.json"), "utf-8")
@@ -28,7 +36,12 @@ function validateRegistry() {
     }
 
     for (const dep of item.registryDependencies ?? []) {
-      if (!itemNames.has(dep)) {
+      if (!dep.startsWith(REGISTRY_DEPENDENCY_PREFIX)) {
+        errors.push(`${item.name}: registryDependency must be namespaced as @acme/<name>: ${dep}`);
+        continue;
+      }
+      const depName = dependencyName(dep);
+      if (!itemNames.has(depName)) {
         errors.push(`${item.name}: registryDependency not found: ${dep}`);
       }
     }
@@ -60,7 +73,7 @@ function validateRegistry() {
 
     const item = items.find((i) => i.name === name);
     for (const dep of item?.registryDependencies ?? []) {
-      if (hasCycle(dep)) return true;
+      if (hasCycle(dependencyName(dep))) return true;
     }
 
     recursionStack.delete(name);
