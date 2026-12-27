@@ -1,0 +1,41 @@
+---
+title: Navigation Menu
+description: Menús de sitio con viewport compartido, teclado completo y animación por data-state (Radix).
+---
+
+# Navigation Menu
+
+Menús de sitio con viewport compartido, teclado completo y animación por data-state (Radix).
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/navigation-menu
+```
+
+## Superficie
+
+**Nivel 1–2**: el `Viewport` es una superficie flotante (`rounded-lg border bg-popover shadow-md`) que reposiciona el contenido activo bajo el trigger; el root se queda en `z-(--z-sticky)` y el viewport/indicator suben a `z-(--z-popover)` (R15).
+
+## API
+
+`NavigationMenu` (= `Root`, `value`/`defaultValue`/`onValueChange`, `delayDuration`, `viewport`), `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger` (chevron del componente, R10), `NavigationMenuContent`, `NavigationMenuLink` (acepta `asChild`), `NavigationMenuIndicator`, `NavigationMenuViewport` (montado por el root; exportado para casos manuales), `navigationMenuTriggerStyle` (CVA, contrato R12).
+
+## Anatomía
+
+`data-slot="navigation-menu"` > `data-slot="navigation-menu-list"` > `data-slot="navigation-menu-trigger"` + `data-slot="navigation-menu-content"`; `data-slot="navigation-menu-viewport-wrapper"` > `data-slot="navigation-menu-viewport"`; `data-slot="navigation-menu-indicator"`.
+
+## Estados & A11y
+
+La semántica la pone Radix: `role="navigation"` implícito del `<nav>` del consumidor, `aria-expanded`/`aria-controls` en el trigger, apertura con flechas y cierre con `Esc` devolviendo el foco al trigger. Typeahead: escribir salta al ítem. El contenido abierto se mide y se mueve al `Viewport` por `--radix-navigation-menu-viewport-*`, así que la animación es por `data-[motion]` y `data-[state]` (R16) con `motion-reduce:animate-none`.
+
+## Reglas
+
+R9, R10, R11, R12 (`navigationMenuTriggerStyle`), R15, R16, R29 (sticky: el consumidor hereda el z-tier). `aria-label` por defecto es **"Navegación principal"** (Radix trae `"Main"`, en inglés y repetido en cada instancia): dos menús en la misma página necesitan etiquetas distintas o axe marca `landmark-unique`.
+
+## Checklist
+
+- [ ] `Tab` recorre triggers y, dentro del contenido abierto, sus enlaces; `Esc` cierra y devuelve el foco al trigger.
+- [ ] Flechas izquierda/derecha cambian de trigger; abajo entra en el contenido.
+- [ ] En móvil (`viewport={false}`) el contenido se apila y sigue siendo alcanzable con teclado.
+- [ ] Nunca se usa para acciones: es navegación, así que cada hoja es un `<a>` (`NavigationMenuLink asChild`).

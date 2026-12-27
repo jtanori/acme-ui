@@ -41,7 +41,7 @@
 - [ ] `pnpm check:types` sin errores.
 - [ ] `pnpm check:blocks-types` typechequea todos los archivos de
       `packages/registry/blocks` sin errores.
-- [ ] `pnpm check:registry` sin errores (45 items, sin ciclos).
+- [ ] `pnpm check:registry` sin errores (48 items, sin ciclos).
 - [ ] `pnpm check:contrast` sin errores.
 - [ ] `pnpm check:tokens` (`node scripts/audit-token-leakage.mjs --strict`) sin
       clases arbitrarias `[...]` ni fracciones fuera del grid 4px en docs/landing.

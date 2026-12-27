@@ -1,0 +1,41 @@
+---
+title: Form
+description: Binding de React Hook Form al sistema: ids, aria-invalid y error anunciado sin escribir ARIA a mano.
+---
+
+# Form
+
+Binding de React Hook Form al sistema: ids, aria-invalid y error anunciado sin escribir ARIA a mano.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/form
+```
+
+## Superficie
+
+**Nivel 0** (formulario). No dibuja superficie propia: `FormItem` es `grid gap-1.5` y el control lo pone el consumidor (`Input`, `Textarea`, `Select`, `RadioGroup`…).
+
+## API
+
+`Form` (= `FormProvider` de React Hook Form), `Field` (`control`, `name`, `render`, `rules` — el binder; **no** se llama `FormField` porque ese nombre ya es el wrapper presentacional de `form-field`, ver Reglas), `FormItem`, `FormLabel`, `FormControl` (`asChild` con `Slot`), `FormDescription`, `FormMessage`, `useFormField` (hook de escape: `id`, `formItemId`, `formDescriptionId`, `formMessageId`, `error`).
+
+## Anatomía
+
+`data-slot="form-item"` > `data-slot="form-label"` + `data-slot="form-control"` + `data-slot="form-description"` + `data-slot="form-message"`. La misma `form-message` que usa `form-field`, distinguible por `id` y por `role`.
+
+## Estados & A11y
+
+Los ids salen de `useId()` y se cablean solos: `FormLabel.htmlFor = formItemId`, `FormControl.id = formItemId`, y `aria-describedby` incluye la descripción y, si hay error, el mensaje. `aria-invalid` se activa con el error del resolver. `FormMessage` es `role="alert"`: el error se anuncia al aparecer sin que el consumidor escriba `aria-live`. `data-error` en la label tiñe el texto de `destructive` (estado por atributo, R9).
+
+## Reglas
+
+R2 (`destructive` con su par), R7, R9, R11, R25 (`role="alert"` para el error). **No duplica el vocabulario de `form-field`**: ese item es el wrapper presentacional (sin librería de formularios); este es el binding a React Hook Form. Si el formulario no usa RHF, usa `form-field`; si usa RHF, usa `form`.
+
+## Checklist
+
+- [ ] El error aparece con `role="alert"` y `aria-describedby` apunta al mensaje.
+- [ ] `FormControl asChild` funciona con `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` y `Switch`.
+- [ ] Con zod: `zodResolver` del consumidor; el componente no impone librería de validación (solo RHF).
+- [ ] Reset/`setError` de RHF actualizan label y mensaje sin re-render manual.

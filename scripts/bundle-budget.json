@@ -4,8 +4,22 @@
     "js": 340,
     "css": 20
   },
-  "routes": {},
+  "routes": {
+    "/docs/components/command": {
+      "js": 345,
+      "css": 20
+    },
+    "/docs/components/navigation-menu": {
+      "js": 350,
+      "css": 20
+    },
+    "/docs/components/form": {
+      "js": 390,
+      "css": 20
+    }
+  },
   "notes": [
-    "2026-12-26: 320 → 340 kB. Cuatro primitivos nuevos (accordion, collapsible, radio-group, pagination) entran en el módulo compartido de demos, así que cada página paga ~20 kB gzip por componentes que solo usa una. La corrección de fondo (import por demo) está en el issue de splitting; mientras tanto el techo sube con este registro en vez de hacerse el sueco."
+    "2026-12-26: 320 → 340 kB. Cuatro primitivos nuevos (accordion, collapsible, radio-group, pagination) entran en el módulo compartido de demos, así que cada página paga ~20 kB gzip por componentes que solo usa una. La corrección de fondo (import por demo) está en #134.",
+    "2026-12-26 (#136): sin subir el techo. `command`, `navigation-menu` y `form` se code-splitean a su propio chunk, así que el resto de páginas vuelve al techo de 340 y solo esas tres rutas declaran una excepción: lo que gastan de más es exactamente el demo que renderizan (cmdk, Radix NavigationMenu y React Hook Form + zod). Esas tres excepciones son la lista de la compra de #134: cuando todos los demos se carguen por demanda, `--update` las reajusta o las elimina."
   ]
 }

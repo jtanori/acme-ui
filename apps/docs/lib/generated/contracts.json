@@ -416,6 +416,59 @@
       "Checklist": "- [ ] `CollapsibleTrigger asChild` funciona con un `<button>` propio sin perder `aria-expanded`.\n- [ ] El contenido cerrado no es alcanzable por teclado ni por lector de pantalla.\n- [ ] La altura se anima desde `--radix-collapsible-content-height`; con `motion-reduce` no hay animación."
     }
   },
+  "command": {
+    "name": "command",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/command.tsx"
+    ],
+    "dependencies": [
+      "cmdk",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "dialog"
+    ],
+    "surface": "**Nivel 2** dentro de `CommandDialog` (el `Dialog` aporta `z-(--z-modal)` y el scrim de tokens, R17); como `Command` suelto es una superficie plana `bg-popover` sin elevación propia.",
+    "api": "`Command` (props de `cmdk`: `label`, `loop`, `shouldFilter`, `filter`), `CommandDialog` (`open`/`onOpenChange`, `title`, `description`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` (`value`, `onSelect`, `keywords`), `CommandSeparator`, `CommandShortcut`, `CommandSelectedIcon`.",
+    "anatomy": "`data-slot=\"command\"` > `data-slot=\"command-input-wrapper\"` > `data-slot=\"command-input\"`; `data-slot=\"command-list\"` > `data-slot=\"command-group\"` > `data-slot=\"command-item\"`; `data-slot=\"command-empty\"`, `data-slot=\"command-separator\"`, `data-slot=\"command-shortcut\"`.",
+    "structure": "",
+    "rules": "R1 (roles del patrón combobox/listbox), R10 (iconos del componente), R11, R16 (animación del diálogo por `data-state`), R17 (scrim desde tokens).",
+    "states": "**Estados & A11y:** `cmdk` pone el patrón completo: el input es un `combobox` con `aria-expanded`/`aria-controls`, la lista es un `listbox` y el ítem activo se sigue con `aria-activedescendant` — no se escribe ARIA a mano. `CommandEmpty` es el estado vacío del propio listbox: cmdk fija `role=\"presentation\"` en su Empty (después del spread, así que no se puede sobrescribir por props), lo que deja el listbox sin hijos válidos (`aria-required-children`). El componente lee `useCommandState` y, cuando no hay resultados, renderiza el mensaje como **opción deshabilitada** — contenido válido del listbox, anunciado y saltado por las flechas. `Command` acepta `label` (por defecto **\"Sugerencias\"**), que es el nombre accesible del listbox y del input vía `aria-labelledby`: sin él cmdk impone `\"Suggestions\"` en inglés. `CommandDialog` exige nombre: monta `DialogTitle`/`DialogDescription` con `sr-only` por defecto (`title`/`description` configurables) para no romper `aria-dialog-name`. El input **necesita nombre accesible**: pásale `aria-label` o envuélvelo en un `Command label`.",
+    "a11y": "`cmdk` pone el patrón completo: el input es un `combobox` con `aria-expanded`/`aria-controls`, la lista es un `listbox` y el ítem activo se sigue con `aria-activedescendant` — no se escribe ARIA a mano. `CommandEmpty` es el estado vacío del propio listbox: cmdk fija `role=\"presentation\"` en su Empty (después del spread, así que no se puede sobrescribir por props), lo que deja el listbox sin hijos válidos (`aria-required-children`). El componente lee `useCommandState` y, cuando no hay resultados, renderiza el mensaje como **opción deshabilitada** — contenido válido del listbox, anunciado y saltado por las flechas. `Command` acepta `label` (por defecto **\"Sugerencias\"**), que es el nombre accesible del listbox y del input vía `aria-labelledby`: sin él cmdk impone `\"Suggestions\"` en inglés. `CommandDialog` exige nombre: monta `DialogTitle`/`DialogDescription` con `sr-only` por defecto (`title`/`description` configurables) para no romper `aria-dialog-name`. El input **necesita nombre accesible**: pásale `aria-label` o envuélvelo en un `Command label`.",
+    "checklist": [
+      "`Cmd/Ctrl+K` abre, `Esc` cierra y el foco vuelve al disparador del consumidor.",
+      "Escribir filtra; flechas mueven la selección; `Enter` ejecuta `onSelect`.",
+      "Sin resultados se anuncia `CommandEmpty` y el listbox no queda vacío sin mensaje.",
+      "Cada `CommandItem` que ejecuta una acción es un `<button>`/`div` con `role=\"option\"` de cmdk y texto visible: nunca solo un icono."
+    ],
+    "slots": [
+      "command",
+      "command-input-wrapper",
+      "command-input",
+      "command-list",
+      "command-group",
+      "command-item",
+      "command-empty",
+      "command-separator",
+      "command-shortcut"
+    ],
+    "raw": "# Contrato: command\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/command.tsx` · **Deps:** `cmdk`, `lucide-react` · **RegDeps:** `utils`, `dialog`\n- **Superficie:** **Nivel 2** dentro de `CommandDialog` (el `Dialog` aporta `z-(--z-modal)` y el scrim de tokens, R17); como `Command` suelto es una superficie plana `bg-popover` sin elevación propia.\n- **API:** `Command` (props de `cmdk`: `label`, `loop`, `shouldFilter`, `filter`), `CommandDialog` (`open`/`onOpenChange`, `title`, `description`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` (`value`, `onSelect`, `keywords`), `CommandSeparator`, `CommandShortcut`, `CommandSelectedIcon`.\n- **Anatomía:** `data-slot=\"command\"` > `data-slot=\"command-input-wrapper\"` > `data-slot=\"command-input\"`; `data-slot=\"command-list\"` > `data-slot=\"command-group\"` > `data-slot=\"command-item\"`; `data-slot=\"command-empty\"`, `data-slot=\"command-separator\"`, `data-slot=\"command-shortcut\"`.\n- **Nota de implementación:** `CommandSeparator` es decorativo (`role=\"presentation\"` + `aria-hidden`): `role=\"separator\"` como hijo directo de un `listbox` no es válido (axe `aria-required-children`) y la estructura ya la da `role=\"group\"`. Conserva el comportamiento de cmdk de ocultarse mientras se filtra (`alwaysRender` lo desactiva).\n- **Estados & A11y:** `cmdk` pone el patrón completo: el input es un `combobox` con `aria-expanded`/`aria-controls`, la lista es un `listbox` y el ítem activo se sigue con `aria-activedescendant` — no se escribe ARIA a mano. `CommandEmpty` es el estado vacío del propio listbox: cmdk fija `role=\"presentation\"` en su Empty (después del spread, así que no se puede sobrescribir por props), lo que deja el listbox sin hijos válidos (`aria-required-children`). El componente lee `useCommandState` y, cuando no hay resultados, renderiza el mensaje como **opción deshabilitada** — contenido válido del listbox, anunciado y saltado por las flechas. `Command` acepta `label` (por defecto **\"Sugerencias\"**), que es el nombre accesible del listbox y del input vía `aria-labelledby`: sin él cmdk impone `\"Suggestions\"` en inglés. `CommandDialog` exige nombre: monta `DialogTitle`/`DialogDescription` con `sr-only` por defecto (`title`/`description` configurables) para no romper `aria-dialog-name`. El input **necesita nombre accesible**: pásale `aria-label` o envuélvelo en un `Command label`.\n- **Reglas:** R1 (roles del patrón combobox/listbox), R10 (iconos del componente), R11, R16 (animación del diálogo por `data-state`), R17 (scrim desde tokens).\n- **Checklist:**\n  - [ ] `Cmd/Ctrl+K` abre, `Esc` cierra y el foco vuelve al disparador del consumidor.\n  - [ ] Escribir filtra; flechas mueven la selección; `Enter` ejecuta `onSelect`.\n  - [ ] Sin resultados se anuncia `CommandEmpty` y el listbox no queda vacío sin mensaje.\n  - [ ] Cada `CommandItem` que ejecuta una acción es un `<button>`/`div` con `role=\"option\"` de cmdk y texto visible: nunca solo un icono.\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/command.tsx`",
+      "Deps": "`cmdk`, `lucide-react`",
+      "RegDeps": "`utils`, `dialog`",
+      "Superficie": "**Nivel 2** dentro de `CommandDialog` (el `Dialog` aporta `z-(--z-modal)` y el scrim de tokens, R17); como `Command` suelto es una superficie plana `bg-popover` sin elevación propia.",
+      "API": "`Command` (props de `cmdk`: `label`, `loop`, `shouldFilter`, `filter`), `CommandDialog` (`open`/`onOpenChange`, `title`, `description`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` (`value`, `onSelect`, `keywords`), `CommandSeparator`, `CommandShortcut`, `CommandSelectedIcon`.",
+      "Anatomía": "`data-slot=\"command\"` > `data-slot=\"command-input-wrapper\"` > `data-slot=\"command-input\"`; `data-slot=\"command-list\"` > `data-slot=\"command-group\"` > `data-slot=\"command-item\"`; `data-slot=\"command-empty\"`, `data-slot=\"command-separator\"`, `data-slot=\"command-shortcut\"`.",
+      "Nota de implementación": "`CommandSeparator` es decorativo (`role=\"presentation\"` + `aria-hidden`): `role=\"separator\"` como hijo directo de un `listbox` no es válido (axe `aria-required-children`) y la estructura ya la da `role=\"group\"`. Conserva el comportamiento de cmdk de ocultarse mientras se filtra (`alwaysRender` lo desactiva).",
+      "Estados & A11y": "`cmdk` pone el patrón completo: el input es un `combobox` con `aria-expanded`/`aria-controls`, la lista es un `listbox` y el ítem activo se sigue con `aria-activedescendant` — no se escribe ARIA a mano. `CommandEmpty` es el estado vacío del propio listbox: cmdk fija `role=\"presentation\"` en su Empty (después del spread, así que no se puede sobrescribir por props), lo que deja el listbox sin hijos válidos (`aria-required-children`). El componente lee `useCommandState` y, cuando no hay resultados, renderiza el mensaje como **opción deshabilitada** — contenido válido del listbox, anunciado y saltado por las flechas. `Command` acepta `label` (por defecto **\"Sugerencias\"**), que es el nombre accesible del listbox y del input vía `aria-labelledby`: sin él cmdk impone `\"Suggestions\"` en inglés. `CommandDialog` exige nombre: monta `DialogTitle`/`DialogDescription` con `sr-only` por defecto (`title`/`description` configurables) para no romper `aria-dialog-name`. El input **necesita nombre accesible**: pásale `aria-label` o envuélvelo en un `Command label`.",
+      "Reglas": "R1 (roles del patrón combobox/listbox), R10 (iconos del componente), R11, R16 (animación del diálogo por `data-state`), R17 (scrim desde tokens).",
+      "Checklist": "- [ ] `Cmd/Ctrl+K` abre, `Esc` cierra y el foco vuelve al disparador del consumidor.\n- [ ] Escribir filtra; flechas mueven la selección; `Enter` ejecuta `onSelect`.\n- [ ] Sin resultados se anuncia `CommandEmpty` y el listbox no queda vacío sin mensaje.\n- [ ] Cada `CommandItem` que ejecuta una acción es un `<button>`/`div` con `role=\"option\"` de cmdk y texto visible: nunca solo un icono."
+    }
+  },
   "crud": {
     "name": "crud",
     "type": "registry:block",
@@ -784,6 +837,54 @@
       "Checklist": "- [ ] Click en label enfoca el control.\n- [ ] Screen reader lee el error vía `aria-describedby`.\n- [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids."
     }
   },
+  "form": {
+    "name": "form",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/form.tsx"
+    ],
+    "dependencies": [
+      "react-hook-form",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils",
+      "label"
+    ],
+    "surface": "**Nivel 0** (formulario). No dibuja superficie propia: `FormItem` es `grid gap-1.5` y el control lo pone el consumidor (`Input`, `Textarea`, `Select`, `RadioGroup`…).",
+    "api": "`Form` (= `FormProvider` de React Hook Form), `Field` (`control`, `name`, `render`, `rules` — el binder; **no** se llama `FormField` porque ese nombre ya es el wrapper presentacional de `form-field`, ver Reglas), `FormItem`, `FormLabel`, `FormControl` (`asChild` con `Slot`), `FormDescription`, `FormMessage`, `useFormField` (hook de escape: `id`, `formItemId`, `formDescriptionId`, `formMessageId`, `error`).",
+    "anatomy": "`data-slot=\"form-item\"` > `data-slot=\"form-label\"` + `data-slot=\"form-control\"` + `data-slot=\"form-description\"` + `data-slot=\"form-message\"`. La misma `form-message` que usa `form-field`, distinguible por `id` y por `role`.",
+    "structure": "",
+    "rules": "R2 (`destructive` con su par), R7, R9, R11, R25 (`role=\"alert\"` para el error). **No duplica el vocabulario de `form-field`**: ese item es el wrapper presentacional (sin librería de formularios); este es el binding a React Hook Form. Si el formulario no usa RHF, usa `form-field`; si usa RHF, usa `form`.",
+    "states": "**Estados & A11y:** Los ids salen de `useId()` y se cablean solos: `FormLabel.htmlFor = formItemId`, `FormControl.id = formItemId`, y `aria-describedby` incluye la descripción y, si hay error, el mensaje. `aria-invalid` se activa con el error del resolver. `FormMessage` es `role=\"alert\"`: el error se anuncia al aparecer sin que el consumidor escriba `aria-live`. `data-error` en la label tiñe el texto de `destructive` (estado por atributo, R9).",
+    "a11y": "Los ids salen de `useId()` y se cablean solos: `FormLabel.htmlFor = formItemId`, `FormControl.id = formItemId`, y `aria-describedby` incluye la descripción y, si hay error, el mensaje. `aria-invalid` se activa con el error del resolver. `FormMessage` es `role=\"alert\"`: el error se anuncia al aparecer sin que el consumidor escriba `aria-live`. `data-error` en la label tiñe el texto de `destructive` (estado por atributo, R9).",
+    "checklist": [
+      "El error aparece con `role=\"alert\"` y `aria-describedby` apunta al mensaje.",
+      "`FormControl asChild` funciona con `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` y `Switch`.",
+      "Con zod: `zodResolver` del consumidor; el componente no impone librería de validación (solo RHF).",
+      "Reset/`setError` de RHF actualizan label y mensaje sin re-render manual."
+    ],
+    "slots": [
+      "form-item",
+      "form-label",
+      "form-control",
+      "form-description",
+      "form-message"
+    ],
+    "raw": "# Contrato: form\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/form.tsx` · **Deps:** `react-hook-form`, `@radix-ui/react-slot` · **RegDeps:** `utils`, `label`\n- **Superficie:** **Nivel 0** (formulario). No dibuja superficie propia: `FormItem` es `grid gap-1.5` y el control lo pone el consumidor (`Input`, `Textarea`, `Select`, `RadioGroup`…).\n- **API:** `Form` (= `FormProvider` de React Hook Form), `Field` (`control`, `name`, `render`, `rules` — el binder; **no** se llama `FormField` porque ese nombre ya es el wrapper presentacional de `form-field`, ver Reglas), `FormItem`, `FormLabel`, `FormControl` (`asChild` con `Slot`), `FormDescription`, `FormMessage`, `useFormField` (hook de escape: `id`, `formItemId`, `formDescriptionId`, `formMessageId`, `error`).\n- **Anatomía:** `data-slot=\"form-item\"` > `data-slot=\"form-label\"` + `data-slot=\"form-control\"` + `data-slot=\"form-description\"` + `data-slot=\"form-message\"`. La misma `form-message` que usa `form-field`, distinguible por `id` y por `role`.\n- **Estados & A11y:** Los ids salen de `useId()` y se cablean solos: `FormLabel.htmlFor = formItemId`, `FormControl.id = formItemId`, y `aria-describedby` incluye la descripción y, si hay error, el mensaje. `aria-invalid` se activa con el error del resolver. `FormMessage` es `role=\"alert\"`: el error se anuncia al aparecer sin que el consumidor escriba `aria-live`. `data-error` en la label tiñe el texto de `destructive` (estado por atributo, R9).\n- **Reglas:** R2 (`destructive` con su par), R7, R9, R11, R25 (`role=\"alert\"` para el error). **No duplica el vocabulario de `form-field`**: ese item es el wrapper presentacional (sin librería de formularios); este es el binding a React Hook Form. Si el formulario no usa RHF, usa `form-field`; si usa RHF, usa `form`.\n- **Checklist:**\n  - [ ] El error aparece con `role=\"alert\"` y `aria-describedby` apunta al mensaje.\n  - [ ] `FormControl asChild` funciona con `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` y `Switch`.\n  - [ ] Con zod: `zodResolver` del consumidor; el componente no impone librería de validación (solo RHF).\n  - [ ] Reset/`setError` de RHF actualizan label y mensaje sin re-render manual.\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/form.tsx`",
+      "Deps": "`react-hook-form`, `@radix-ui/react-slot`",
+      "RegDeps": "`utils`, `label`",
+      "Superficie": "**Nivel 0** (formulario). No dibuja superficie propia: `FormItem` es `grid gap-1.5` y el control lo pone el consumidor (`Input`, `Textarea`, `Select`, `RadioGroup`…).",
+      "API": "`Form` (= `FormProvider` de React Hook Form), `Field` (`control`, `name`, `render`, `rules` — el binder; **no** se llama `FormField` porque ese nombre ya es el wrapper presentacional de `form-field`, ver Reglas), `FormItem`, `FormLabel`, `FormControl` (`asChild` con `Slot`), `FormDescription`, `FormMessage`, `useFormField` (hook de escape: `id`, `formItemId`, `formDescriptionId`, `formMessageId`, `error`).",
+      "Anatomía": "`data-slot=\"form-item\"` > `data-slot=\"form-label\"` + `data-slot=\"form-control\"` + `data-slot=\"form-description\"` + `data-slot=\"form-message\"`. La misma `form-message` que usa `form-field`, distinguible por `id` y por `role`.",
+      "Estados & A11y": "Los ids salen de `useId()` y se cablean solos: `FormLabel.htmlFor = formItemId`, `FormControl.id = formItemId`, y `aria-describedby` incluye la descripción y, si hay error, el mensaje. `aria-invalid` se activa con el error del resolver. `FormMessage` es `role=\"alert\"`: el error se anuncia al aparecer sin que el consumidor escriba `aria-live`. `data-error` en la label tiñe el texto de `destructive` (estado por atributo, R9).",
+      "Reglas": "R2 (`destructive` con su par), R7, R9, R11, R25 (`role=\"alert\"` para el error). **No duplica el vocabulario de `form-field`**: ese item es el wrapper presentacional (sin librería de formularios); este es el binding a React Hook Form. Si el formulario no usa RHF, usa `form-field`; si usa RHF, usa `form`.",
+      "Checklist": "- [ ] El error aparece con `role=\"alert\"` y `aria-describedby` apunta al mensaje.\n- [ ] `FormControl asChild` funciona con `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` y `Switch`.\n- [ ] Con zod: `zodResolver` del consumidor; el componente no impone librería de validación (solo RHF).\n- [ ] Reset/`setError` de RHF actualizan label y mensaje sin re-render manual."
+    }
+  },
   "input-group": {
     "name": "input-group",
     "type": "registry:ui",
@@ -982,6 +1083,55 @@
       "Empty": "- Sin selección: \"Selecciona un elemento\".\n- Sin items: empty genérico.\n- Sin resultados de búsqueda: empty con CTA para limpiar.",
       "Responsive": "en móvil las regiones se apilan; la lista tiene altura limitada.",
       "Checklist": "- [ ] La selección es deep-linkable mediante el adaptador del consumidor.\n- [ ] La búsqueda no confunde empty con error.\n- [ ] El detalle no se desmonta al filtrar la lista.\n- [ ] Sin selección siempre aparece el Empty obligatorio.\n- [ ] `renderItem` aloja filas ricas sin tocar el block; seleccionado muestra `--accent` + barra izquierda también con fila custom.\n- [ ] Sin `listTitle` no hay header (retrocompatible); chip = `listCount` o total de items."
+    }
+  },
+  "navigation-menu": {
+    "name": "navigation-menu",
+    "type": "registry:ui",
+    "files": [
+      "components/ui/navigation-menu.tsx"
+    ],
+    "dependencies": [
+      "@radix-ui/react-navigation-menu",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "surface": "**Nivel 1–2**: el `Viewport` es una superficie flotante (`rounded-lg border bg-popover shadow-md`) que reposiciona el contenido activo bajo el trigger; el root se queda en `z-(--z-sticky)` y el viewport/indicator suben a `z-(--z-popover)` (R15).",
+    "api": "`NavigationMenu` (= `Root`, `value`/`defaultValue`/`onValueChange`, `delayDuration`, `viewport`), `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger` (chevron del componente, R10), `NavigationMenuContent`, `NavigationMenuLink` (acepta `asChild`), `NavigationMenuIndicator`, `NavigationMenuViewport` (montado por el root; exportado para casos manuales), `navigationMenuTriggerStyle` (CVA, contrato R12).",
+    "anatomy": "`data-slot=\"navigation-menu\"` > `data-slot=\"navigation-menu-list\"` > `data-slot=\"navigation-menu-trigger\"` + `data-slot=\"navigation-menu-content\"`; `data-slot=\"navigation-menu-viewport-wrapper\"` > `data-slot=\"navigation-menu-viewport\"`; `data-slot=\"navigation-menu-indicator\"`.",
+    "structure": "",
+    "rules": "R9, R10, R11, R12 (`navigationMenuTriggerStyle`), R15, R16, R29 (sticky: el consumidor hereda el z-tier). `aria-label` por defecto es **\"Navegación principal\"** (Radix trae `\"Main\"`, en inglés y repetido en cada instancia): dos menús en la misma página necesitan etiquetas distintas o axe marca `landmark-unique`.",
+    "states": "**Estados & A11y:** La semántica la pone Radix: `role=\"navigation\"` implícito del `<nav>` del consumidor, `aria-expanded`/`aria-controls` en el trigger, apertura con flechas y cierre con `Esc` devolviendo el foco al trigger. Typeahead: escribir salta al ítem. El contenido abierto se mide y se mueve al `Viewport` por `--radix-navigation-menu-viewport-*`, así que la animación es por `data-[motion]` y `data-[state]` (R16) con `motion-reduce:animate-none`.",
+    "a11y": "La semántica la pone Radix: `role=\"navigation\"` implícito del `<nav>` del consumidor, `aria-expanded`/`aria-controls` en el trigger, apertura con flechas y cierre con `Esc` devolviendo el foco al trigger. Typeahead: escribir salta al ítem. El contenido abierto se mide y se mueve al `Viewport` por `--radix-navigation-menu-viewport-*`, así que la animación es por `data-[motion]` y `data-[state]` (R16) con `motion-reduce:animate-none`.",
+    "checklist": [
+      "`Tab` recorre triggers y, dentro del contenido abierto, sus enlaces; `Esc` cierra y devuelve el foco al trigger.",
+      "Flechas izquierda/derecha cambian de trigger; abajo entra en el contenido.",
+      "En móvil (`viewport={false}`) el contenido se apila y sigue siendo alcanzable con teclado.",
+      "Nunca se usa para acciones: es navegación, así que cada hoja es un `<a>` (`NavigationMenuLink asChild`)."
+    ],
+    "slots": [
+      "navigation-menu",
+      "navigation-menu-list",
+      "navigation-menu-trigger",
+      "navigation-menu-content",
+      "navigation-menu-viewport-wrapper",
+      "navigation-menu-viewport",
+      "navigation-menu-indicator"
+    ],
+    "raw": "# Contrato: navigation-menu\n- **Tipo:** `registry:ui` · **Archivo:** `components/ui/navigation-menu.tsx` · **Deps:** `@radix-ui/react-navigation-menu`, `lucide-react` · **RegDeps:** `utils`\n- **Superficie:** **Nivel 1–2**: el `Viewport` es una superficie flotante (`rounded-lg border bg-popover shadow-md`) que reposiciona el contenido activo bajo el trigger; el root se queda en `z-(--z-sticky)` y el viewport/indicator suben a `z-(--z-popover)` (R15).\n- **API:** `NavigationMenu` (= `Root`, `value`/`defaultValue`/`onValueChange`, `delayDuration`, `viewport`), `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger` (chevron del componente, R10), `NavigationMenuContent`, `NavigationMenuLink` (acepta `asChild`), `NavigationMenuIndicator`, `NavigationMenuViewport` (montado por el root; exportado para casos manuales), `navigationMenuTriggerStyle` (CVA, contrato R12).\n- **Anatomía:** `data-slot=\"navigation-menu\"` > `data-slot=\"navigation-menu-list\"` > `data-slot=\"navigation-menu-trigger\"` + `data-slot=\"navigation-menu-content\"`; `data-slot=\"navigation-menu-viewport-wrapper\"` > `data-slot=\"navigation-menu-viewport\"`; `data-slot=\"navigation-menu-indicator\"`.\n- **Estados & A11y:** La semántica la pone Radix: `role=\"navigation\"` implícito del `<nav>` del consumidor, `aria-expanded`/`aria-controls` en el trigger, apertura con flechas y cierre con `Esc` devolviendo el foco al trigger. Typeahead: escribir salta al ítem. El contenido abierto se mide y se mueve al `Viewport` por `--radix-navigation-menu-viewport-*`, así que la animación es por `data-[motion]` y `data-[state]` (R16) con `motion-reduce:animate-none`.\n- **Reglas:** R9, R10, R11, R12 (`navigationMenuTriggerStyle`), R15, R16, R29 (sticky: el consumidor hereda el z-tier). `aria-label` por defecto es **\"Navegación principal\"** (Radix trae `\"Main\"`, en inglés y repetido en cada instancia): dos menús en la misma página necesitan etiquetas distintas o axe marca `landmark-unique`.\n- **Checklist:**\n  - [ ] `Tab` recorre triggers y, dentro del contenido abierto, sus enlaces; `Esc` cierra y devuelve el foco al trigger.\n  - [ ] Flechas izquierda/derecha cambian de trigger; abajo entra en el contenido.\n  - [ ] En móvil (`viewport={false}`) el contenido se apila y sigue siendo alcanzable con teclado.\n  - [ ] Nunca se usa para acciones: es navegación, así que cada hoja es un `<a>` (`NavigationMenuLink asChild`).\n",
+    "fields": {
+      "Tipo": "`registry:ui`",
+      "Archivo": "`components/ui/navigation-menu.tsx`",
+      "Deps": "`@radix-ui/react-navigation-menu`, `lucide-react`",
+      "RegDeps": "`utils`",
+      "Superficie": "**Nivel 1–2**: el `Viewport` es una superficie flotante (`rounded-lg border bg-popover shadow-md`) que reposiciona el contenido activo bajo el trigger; el root se queda en `z-(--z-sticky)` y el viewport/indicator suben a `z-(--z-popover)` (R15).",
+      "API": "`NavigationMenu` (= `Root`, `value`/`defaultValue`/`onValueChange`, `delayDuration`, `viewport`), `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger` (chevron del componente, R10), `NavigationMenuContent`, `NavigationMenuLink` (acepta `asChild`), `NavigationMenuIndicator`, `NavigationMenuViewport` (montado por el root; exportado para casos manuales), `navigationMenuTriggerStyle` (CVA, contrato R12).",
+      "Anatomía": "`data-slot=\"navigation-menu\"` > `data-slot=\"navigation-menu-list\"` > `data-slot=\"navigation-menu-trigger\"` + `data-slot=\"navigation-menu-content\"`; `data-slot=\"navigation-menu-viewport-wrapper\"` > `data-slot=\"navigation-menu-viewport\"`; `data-slot=\"navigation-menu-indicator\"`.",
+      "Estados & A11y": "La semántica la pone Radix: `role=\"navigation\"` implícito del `<nav>` del consumidor, `aria-expanded`/`aria-controls` en el trigger, apertura con flechas y cierre con `Esc` devolviendo el foco al trigger. Typeahead: escribir salta al ítem. El contenido abierto se mide y se mueve al `Viewport` por `--radix-navigation-menu-viewport-*`, así que la animación es por `data-[motion]` y `data-[state]` (R16) con `motion-reduce:animate-none`.",
+      "Reglas": "R9, R10, R11, R12 (`navigationMenuTriggerStyle`), R15, R16, R29 (sticky: el consumidor hereda el z-tier). `aria-label` por defecto es **\"Navegación principal\"** (Radix trae `\"Main\"`, en inglés y repetido en cada instancia): dos menús en la misma página necesitan etiquetas distintas o axe marca `landmark-unique`.",
+      "Checklist": "- [ ] `Tab` recorre triggers y, dentro del contenido abierto, sus enlaces; `Esc` cierra y devuelve el foco al trigger.\n- [ ] Flechas izquierda/derecha cambian de trigger; abajo entra en el contenido.\n- [ ] En móvil (`viewport={false}`) el contenido se apila y sigue siendo alcanzable con teclado.\n- [ ] Nunca se usa para acciones: es navegación, así que cada hoja es un `<a>` (`NavigationMenuLink asChild`)."
     }
   },
   "page": {
