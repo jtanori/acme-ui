@@ -141,18 +141,19 @@
       "input",
       "button",
       "separator",
-      "checkbox"
+      "checkbox",
+      "alert"
     ],
     "surface": "",
-    "api": "`mode?`, `errors?`, `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`\"left\"` default | `\"center\"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).",
+    "api": "`mode?`, `errors?` (por campo), `formError?` (a nivel de formulario, `Alert variant=\"destructive\"`), `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`\"left\"` default | `\"center\"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).",
     "anatomy": "",
     "structure": "",
     "rules": "",
-    "states": "**Estados de formulario:** errores mediante `FormField` + `aria-invalid`.",
+    "states": "**Estados de formulario:** errores por campo mediante `FormField` + `aria-invalid`; un error del servidor (credenciales, OAuth, rate limit) se muestra **una vez** sobre el formulario con `Alert variant=\"destructive\"` (`role=\"alert\"`): no se reparte por campos que no lo causaron.",
     "a11y": "",
     "checklist": [
       "Login y registro share el mismo marco visual.",
-      "Errores se anuncian mediante el wiring de `FormField`.",
+      "Errores por campo se anuncian mediante el wiring de `FormField`; `formError` se anuncia una sola vez y desaparece al reintentar.",
       "Fila Recordarme + forgot visible solo en login; providers 2-up con divider \"o continúa con\".",
       "Onboarding evita avanzar con `total = 0`.",
       "El último paso cambia el CTA a \"Finalizar\"."
@@ -162,14 +163,14 @@
       "Tipo": "`registry:block`",
       "Archivo": "`blocks/auth/page.tsx`",
       "Target": "`components/auth-block.tsx`",
-      "RegDeps": "`card`, `form-field`, `input`, `button`, `separator`, `checkbox`",
+      "RegDeps": "`card`, `form-field`, `input`, `button`, `separator`, `checkbox`, `alert`",
       "Componentes": "`AuthBlock`: login y registro; `OnboardingBlock`: flujo multi-paso.",
-      "API": "`mode?`, `errors?`, `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`\"left\"` default | `\"center\"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).",
-      "Estados de formulario": "errores mediante `FormField` + `aria-invalid`.",
+      "API": "`mode?`, `errors?` (por campo), `formError?` (a nivel de formulario, `Alert variant=\"destructive\"`), `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`\"left\"` default | `\"center\"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).",
+      "Estados de formulario": "errores por campo mediante `FormField` + `aria-invalid`; un error del servidor (credenciales, OAuth, rate limit) se muestra **una vez** sobre el formulario con `Alert variant=\"destructive\"` (`role=\"alert\"`): no se reparte por campos que no lo causaron.",
       "Pending": "`Button loading` + `aria-busy`.",
       "OAuth": "iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee (no-go, §15 auditoría). Toggle de visibilidad de contraseña: composición wrapper hasta FU1 `InputGroup` (#77).",
       "Onboarding": "progreso accesible con `role=\"progressbar\"`.",
-      "Checklist": "- [ ] Login y registro share el mismo marco visual.\n- [ ] Errores se anuncian mediante el wiring de `FormField`.\n- [ ] Fila Recordarme + forgot visible solo en login; providers 2-up con divider \"o continúa con\".\n- [ ] Onboarding evita avanzar con `total = 0`.\n- [ ] El último paso cambia el CTA a \"Finalizar\"."
+      "Checklist": "- [ ] Login y registro share el mismo marco visual.\n- [ ] Errores por campo se anuncian mediante el wiring de `FormField`; `formError` se anuncia una sola vez y desaparece al reintentar.\n- [ ] Fila Recordarme + forgot visible solo en login; providers 2-up con divider \"o continúa con\".\n- [ ] Onboarding evita avanzar con `total = 0`.\n- [ ] El último paso cambia el CTA a \"Finalizar\"."
     }
   },
   "avatar": {
@@ -521,18 +522,18 @@
       "badge",
       "checkbox",
       "skeleton",
-      "tabs",
+      "toggle-group",
       "avatar"
     ],
     "surface": "",
     "api": "",
     "anatomy": "",
-    "structure": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + Tabs segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).",
-    "rules": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **Tabs segmented** (sin Select ni dropdown de rol). Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.",
+    "structure": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).",
+    "rules": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **`ToggleGroup type=\"single\"`** (sin Select ni dropdown de rol). No son pestañas: no hay `tabpanel`, así que el filtro expone `role=\"radio\"` + `aria-checked` con roving tabindex en vez de prometer un panel que no existe. Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.",
     "states": "",
     "a11y": "",
     "checklist": [
-      "Toolbar dentro de la card; Tabs segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.",
+      "Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.",
       "Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).",
       "Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.",
       "Paginación: \"Mostrando X–Y de Z\" + Anterior/números/Siguiente con `aria-current` en la página activa.",
@@ -542,10 +543,10 @@
     "fields": {
       "Tipo": "`registry:block`",
       "Archivos": "`blocks/crud/{page,users-table}.tsx`",
-      "RegDeps": "`page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`, `tabs`, `avatar`",
-      "Estructura": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + Tabs segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).",
-      "Reglas": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **Tabs segmented** (sin Select ni dropdown de rol). Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.",
-      "Checklist": "- [ ] Toolbar dentro de la card; Tabs segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.\n- [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).\n- [ ] Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.\n- [ ] Paginación: \"Mostrando X–Y de Z\" + Anterior/números/Siguiente con `aria-current` en la página activa.\n- [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; demo sembrada no arranca vacía."
+      "RegDeps": "`page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`, `toggle-group`, `avatar`",
+      "Estructura": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).",
+      "Reglas": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **`ToggleGroup type=\"single\"`** (sin Select ni dropdown de rol). No son pestañas: no hay `tabpanel`, así que el filtro expone `role=\"radio\"` + `aria-checked` con roving tabindex en vez de prometer un panel que no existe. Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.",
+      "Checklist": "- [ ] Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.\n- [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).\n- [ ] Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.\n- [ ] Paginación: \"Mostrando X–Y de Z\" + Anterior/números/Siguiente con `aria-current` en la página activa.\n- [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; demo sembrada no arranca vacía."
     }
   },
   "dashboard": {
@@ -562,12 +563,14 @@
       "button",
       "data-state",
       "skeleton",
-      "table"
+      "table",
+      "progress",
+      "scroll-area"
     ],
     "surface": "",
-    "api": "`data` (`kpis[].icon?`, `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`.",
+    "api": "`data` (`kpis[].icon?`, `kpis[].goal?` (`{current,target,label?}` → `Progress` + texto), `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`.",
     "anatomy": "",
-    "structure": "- `PageContainer` + `PageHeader`.\n- Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`. Cada KPI: label muted + `icon?` top-right; valor tabular con **delta sólido inline** (`rounded-full`, flecha).\n- Gráfica \"Ingresos mensuales\" (año muted en `CardAction`): **rampa secuencial single-hue** (opacity steps de `primary`, nunca `chart-1..5`), labels de eje y baseline.\n- Actividad reciente: dot por `tone`, título/meta y `time` relativo a la derecha; `CardAction` \"Ver todo\" si hay `onActivityViewAll`.\n- Región opcional \"Últimas facturas\" (solo si `invoices[]`): Factura (mono) / Cliente / Estado (pill sólido `rounded-full`) / Fecha / Importe mono right; header muted \"N recientes\".",
+    "structure": "- `PageContainer` + `PageHeader`.\n- Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`. Cada KPI: label muted + `icon?` top-right; valor tabular con **delta sólido inline** (`rounded-full`, flecha). Con `goal?` la tarjeta añade `Progress` a lo ancho y el par `actual de meta` en texto monoespaciado tabular: la barra no sustituye al número.\n- Gráfica \"Ingresos mensuales\" (año muted en `CardAction`): **rampa secuencial single-hue** (opacity steps de `primary`, nunca `chart-1..5`), labels de eje y baseline.\n- Actividad reciente: dot por `tone`, título/meta y `time` relativo a la derecha, dentro de un `ScrollArea` de alto fijo (`h-72`) para que un feed largo no empuje las facturas; `CardAction` \"Ver todo\" si hay `onActivityViewAll`.\n- Región opcional \"Últimas facturas\" (solo si `invoices[]`): Factura (mono) / Cliente / Estado (pill sólido `rounded-full`) / Fecha / Importe mono right; header muted \"N recientes\".",
     "rules": "",
     "states": "hereda `pending > error > empty > success` mediante `DataState`.",
     "a11y": "",
@@ -576,20 +579,22 @@
       "Error incluye retry cuando `onRetry` está disponible.",
       "Empty puede sobrescribirse desde el consumidor.",
       "KPI y badges funcionan en light/dark; delta inline no rompe el tabular del valor.",
-      "Chart usa rampa secuencial + labels (sin ciclo `chart-*`); sin `invoices` la región no renderiza."
+      "Con `goal` la barra tiene nombre accesible y el porcentaje nunca pasa de 100 cuando `current > target`.",
+      "Chart usa rampa secuencial + labels (sin ciclo `chart-*`); sin `invoices` la región no renderiza.",
+      "El feed de actividad se recorre con teclado (el viewport del `ScrollArea` es enfocable) y no corta el `CardAction`."
     ],
     "slots": [],
     "fields": {
       "Tipo": "`registry:block`",
       "Archivo": "`blocks/dashboard/page.tsx`",
       "Target": "`components/dashboard-block.tsx`",
-      "RegDeps": "`page`, `card`, `badge`, `button`, `data-state`, `skeleton`, `table`",
-      "Estructura": "- `PageContainer` + `PageHeader`.\n- Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`. Cada KPI: label muted + `icon?` top-right; valor tabular con **delta sólido inline** (`rounded-full`, flecha).\n- Gráfica \"Ingresos mensuales\" (año muted en `CardAction`): **rampa secuencial single-hue** (opacity steps de `primary`, nunca `chart-1..5`), labels de eje y baseline.\n- Actividad reciente: dot por `tone`, título/meta y `time` relativo a la derecha; `CardAction` \"Ver todo\" si hay `onActivityViewAll`.\n- Región opcional \"Últimas facturas\" (solo si `invoices[]`): Factura (mono) / Cliente / Estado (pill sólido `rounded-full`) / Fecha / Importe mono right; header muted \"N recientes\".",
-      "API": "`data` (`kpis[].icon?`, `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`.",
+      "RegDeps": "`page`, `card`, `badge`, `button`, `data-state`, `skeleton`, `table`, `progress`, `scroll-area`",
+      "Estructura": "- `PageContainer` + `PageHeader`.\n- Grid KPI: 1 columna → 2 en `sm` → 4 en `xl`. Cada KPI: label muted + `icon?` top-right; valor tabular con **delta sólido inline** (`rounded-full`, flecha). Con `goal?` la tarjeta añade `Progress` a lo ancho y el par `actual de meta` en texto monoespaciado tabular: la barra no sustituye al número.\n- Gráfica \"Ingresos mensuales\" (año muted en `CardAction`): **rampa secuencial single-hue** (opacity steps de `primary`, nunca `chart-1..5`), labels de eje y baseline.\n- Actividad reciente: dot por `tone`, título/meta y `time` relativo a la derecha, dentro de un `ScrollArea` de alto fijo (`h-72`) para que un feed largo no empuje las facturas; `CardAction` \"Ver todo\" si hay `onActivityViewAll`.\n- Región opcional \"Últimas facturas\" (solo si `invoices[]`): Factura (mono) / Cliente / Estado (pill sólido `rounded-full`) / Fecha / Importe mono right; header muted \"N recientes\".",
+      "API": "`data` (`kpis[].icon?`, `kpis[].goal?` (`{current,target,label?}` → `Progress` + texto), `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`.",
       "Estados": "hereda `pending > error > empty > success` mediante `DataState`.",
       "Skeleton": "replica la geometría de KPI, gráfica, actividad y facturas (R24).",
       "Responsive": "las gráficas y feed de actividad se apilan en pantallas pequeñas.",
-      "Checklist": "- [ ] Pending muestra skeletons con geometría equivalente (incl. facturas si aplica región).\n- [ ] Error incluye retry cuando `onRetry` está disponible.\n- [ ] Empty puede sobrescribirse desde el consumidor.\n- [ ] KPI y badges funcionan en light/dark; delta inline no rompe el tabular del valor.\n- [ ] Chart usa rampa secuencial + labels (sin ciclo `chart-*`); sin `invoices` la región no renderiza."
+      "Checklist": "- [ ] Pending muestra skeletons con geometría equivalente (incl. facturas si aplica región).\n- [ ] Error incluye retry cuando `onRetry` está disponible.\n- [ ] Empty puede sobrescribirse desde el consumidor.\n- [ ] KPI y badges funcionan en light/dark; delta inline no rompe el tabular del valor.\n- [ ] Con `goal` la barra tiene nombre accesible y el porcentaje nunca pasa de 100 cuando `current > target`.\n- [ ] Chart usa rampa secuencial + labels (sin ciclo `chart-*`); sin `invoices` la región no renderiza.\n- [ ] El feed de actividad se recorre con teclado (el viewport del `ScrollArea` es enfocable) y no corta el `CardAction`."
     }
   },
   "data-state": {
@@ -1489,16 +1494,17 @@
       "utils"
     ],
     "surface": "**Nivel 0** (contenedor). El componente no dibuja superficie propia: pone el viewport y una barra fina (`bg-border`) que respeta el tema.",
-    "api": "`ScrollArea` (props de Radix: `type`, `scrollHideDelay`, `dir`), `ScrollBar` (`orientation`).",
-    "anatomy": "`data-slot=\"scroll-area\"` > `data-slot=\"scroll-area-viewport\"` (enfocable, `focus-visible` ring) + `data-slot=\"scroll-area-scrollbar\"` > `data-slot=\"scroll-area-thumb\"`.",
+    "api": "`ScrollArea` (props de Radix: `type`, `scrollHideDelay`, `dir`; `orientation?: \"vertical\" | \"horizontal\" | \"both\"`, default `vertical`) y `ScrollBar` (`orientation`) para casos a medida.",
+    "anatomy": "`data-slot=\"scroll-area\"` > `data-slot=\"scroll-area-viewport\"` (enfocable, `focus-visible` ring) + una `data-slot=\"scroll-area-scrollbar\"` por eje visible (`data-orientation` vertical/horizontal) > `data-slot=\"scroll-area-thumb\"`.",
     "structure": "",
     "rules": "R11, R16 (barra con transición, `motion-reduce:transition-none`), R27 (el contenedor declara su alto explícito; sin altura, no hay scroll), R30.",
     "states": "**Estados & A11y:** Con `type=\"auto\"` o `\"scroll\"` el viewport entra en el orden de tabulación y muestra anillo de foco: es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`). El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir=\"rtl\"` del documento.",
     "a11y": "Con `type=\"auto\"` o `\"scroll\"` el viewport entra en el orden de tabulación y muestra anillo de foco: es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`). El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir=\"rtl\"` del documento.",
     "checklist": [
-      "El contenedor tiene una altura/máximo explícito; si no, el viewport crece y no hay scroll.",
+      "El contenedor tiene un **alto definido** (`h-72`, `h-(--x)`), no solo `max-h-*`: el viewport resuelve `height: 100%` contra un alto indefinido y termina creciendo, así que el contenido se recorta sin scroll.",
       "Se alcanza con `Tab` y las flechas/`PageDown` desplazan.",
-      "La barra es visible en light y dark y no tapa contenido (no es `position: absolute` sobre texto sin padding)."
+      "La barra es visible en light y dark y no tapa contenido (no es `position: absolute` sobre texto sin padding).",
+      "La barra horizontal solo existe si el contenido desborda a lo ancho: declara `orientation=\"horizontal\"` o `\"both\"` en vez de anidar un `ScrollBar` dentro del viewport."
     ],
     "slots": [
       "scroll-area",
@@ -1512,11 +1518,11 @@
       "Deps": "`@radix-ui/react-scroll-area`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 0** (contenedor). El componente no dibuja superficie propia: pone el viewport y una barra fina (`bg-border`) que respeta el tema.",
-      "API": "`ScrollArea` (props de Radix: `type`, `scrollHideDelay`, `dir`), `ScrollBar` (`orientation`).",
-      "Anatomía": "`data-slot=\"scroll-area\"` > `data-slot=\"scroll-area-viewport\"` (enfocable, `focus-visible` ring) + `data-slot=\"scroll-area-scrollbar\"` > `data-slot=\"scroll-area-thumb\"`.",
+      "API": "`ScrollArea` (props de Radix: `type`, `scrollHideDelay`, `dir`; `orientation?: \"vertical\" | \"horizontal\" | \"both\"`, default `vertical`) y `ScrollBar` (`orientation`) para casos a medida.",
+      "Anatomía": "`data-slot=\"scroll-area\"` > `data-slot=\"scroll-area-viewport\"` (enfocable, `focus-visible` ring) + una `data-slot=\"scroll-area-scrollbar\"` por eje visible (`data-orientation` vertical/horizontal) > `data-slot=\"scroll-area-thumb\"`.",
       "Estados & A11y": "Con `type=\"auto\"` o `\"scroll\"` el viewport entra en el orden de tabulación y muestra anillo de foco: es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`). El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir=\"rtl\"` del documento.",
       "Reglas": "R11, R16 (barra con transición, `motion-reduce:transition-none`), R27 (el contenedor declara su alto explícito; sin altura, no hay scroll), R30.",
-      "Checklist": "- [ ] El contenedor tiene una altura/máximo explícito; si no, el viewport crece y no hay scroll.\n- [ ] Se alcanza con `Tab` y las flechas/`PageDown` desplazan.\n- [ ] La barra es visible en light y dark y no tapa contenido (no es `position: absolute` sobre texto sin padding)."
+      "Checklist": "- [ ] El contenedor tiene un **alto definido** (`h-72`, `h-(--x)`), no solo `max-h-*`: el viewport resuelve `height: 100%` contra un alto indefinido y termina creciendo, así que el contenido se recorta sin scroll.\n- [ ] Se alcanza con `Tab` y las flechas/`PageDown` desplazan.\n- [ ] La barra es visible en light y dark y no tapa contenido (no es `position: absolute` sobre texto sin padding).\n- [ ] La barra horizontal solo existe si el contenido desborda a lo ancho: declara `orientation=\"horizontal\"` o `\"both\"` en vez de anidar un `ScrollBar` dentro del viewport."
     }
   },
   "select": {
@@ -1615,10 +1621,13 @@
       "alert-dialog",
       "avatar",
       "switch",
-      "badge"
+      "badge",
+      "toggle-group",
+      "slider",
+      "progress"
     ],
     "surface": "",
-    "api": "`initialValues` (`name`, `description`, `email?`, `role?`, `billingEmail?`, `notifications?`, `appearance?`), `onSave`, `onDelete?`, `sections?` (reemplaza el modelo por defecto), `onAvatarChange?`, `onAvatarRemove?`, `dangerTint?` (default true).",
+    "api": "`initialValues` (`name`, `description`, `email?`, `role?`, `billingEmail?`, `notifications?`, `appearance?`, `density?` 0–100 con default 50), `onSave`, `onDelete?`, `sections?` (reemplaza el modelo por defecto), `onAvatarChange?`, `onAvatarRemove?`, `dangerTint?` (default true).",
     "anatomy": "",
     "structure": "navegación por anclas con activo (`bg-accent` + `aria-current`) y scrollspy (`IntersectionObserver`) + secciones Card + SaveBar.",
     "rules": "",
@@ -1626,7 +1635,8 @@
     "a11y": "",
     "checklist": [
       "Descartar restaura los últimos valores guardados.",
-      "SaveBar no aparece en estado limpio; cambiar un `Switch` o el tema sí lo muestra.",
+      "SaveBar no aparece en estado limpio; cambiar un `Switch`, el tema o la densidad sí lo muestra.",
+      "El `ToggleGroup` de tema no permite deseleccionar (siempre hay un tema activo) y conserva la miniatura dentro del item.",
       "Guardado muestra `Button loading`.",
       "Nav marca la sección activa con `aria-current` al hacer scroll/click.",
       "La acción destructiva nunca se ejecuta sin confirmación."
@@ -1636,14 +1646,14 @@
       "Tipo": "`registry:block`",
       "Archivo": "`blocks/settings/page.tsx`",
       "Target": "`components/settings-block.tsx`",
-      "RegDeps": "`page`, `card`, `form-field`, `input`, `textarea`, `button`, `alert-dialog`, `avatar`, `switch`, `badge`",
+      "RegDeps": "`page`, `card`, `form-field`, `input`, `textarea`, `button`, `alert-dialog`, `avatar`, `switch`, `badge`, `toggle-group`, `slider`, `progress`",
       "Estructura": "navegación por anclas con activo (`bg-accent` + `aria-current`) y scrollspy (`IntersectionObserver`) + secciones Card + SaveBar.",
-      "API": "`initialValues` (`name`, `description`, `email?`, `role?`, `billingEmail?`, `notifications?`, `appearance?`), `onSave`, `onDelete?`, `sections?` (reemplaza el modelo por defecto), `onAvatarChange?`, `onAvatarRemove?`, `dangerTint?` (default true).",
-      "Modelo por defecto": "Perfil (avatar + Nombre/Correo/Rol/Bio), Cuenta, Notificaciones (3 `Switch` con descripción), Apariencia (theme picker: tarjetas Claro/Oscuro/Sistema con preview, `aria-pressed`, ring `primary` al seleccionar), Facturación (plan + email) y Zona de peligro si hay `onDelete`.",
+      "API": "`initialValues` (`name`, `description`, `email?`, `role?`, `billingEmail?`, `notifications?`, `appearance?`, `density?` 0–100 con default 50), `onSave`, `onDelete?`, `sections?` (reemplaza el modelo por defecto), `onAvatarChange?`, `onAvatarRemove?`, `dangerTint?` (default true).",
+      "Modelo por defecto": "Perfil (avatar + Nombre/Correo/Rol/Bio), Cuenta, Notificaciones (3 `Switch` con descripción), Apariencia (`ToggleGroup type=\"single\"` con las tarjetas Claro/Oscuro/Sistema —la miniatura vive dentro de cada item— y `Slider` de densidad con el porcentaje en texto), Facturación (plan + `Progress` de almacenamiento + email) y Zona de peligro si hay `onDelete`.",
       "SaveBar": "sticky inferior y visible solamente cuando hay cambios (dirty compara valores completos, incluidas notificaciones y apariencia). La vista estática con botón \"Guardar\" siempre visible es desviación del render, no SPEC.",
       "Danger zone": "opcional, renderizada solamente si `onDelete` está presente; superficie `bg-destructive/10` salvo `dangerTint={false}`.",
       "Confirmación destructiva": "obligatoria mediante `AlertDialog`.",
-      "Checklist": "- [ ] Descartar restaura los últimos valores guardados.\n- [ ] SaveBar no aparece en estado limpio; cambiar un `Switch` o el tema sí lo muestra.\n- [ ] Guardado muestra `Button loading`.\n- [ ] Nav marca la sección activa con `aria-current` al hacer scroll/click.\n- [ ] La acción destructiva nunca se ejecuta sin confirmación."
+      "Checklist": "- [ ] Descartar restaura los últimos valores guardados.\n- [ ] SaveBar no aparece en estado limpio; cambiar un `Switch`, el tema o la densidad sí lo muestra.\n- [ ] El `ToggleGroup` de tema no permite deseleccionar (siempre hay un tema activo) y conserva la miniatura dentro del item.\n- [ ] Guardado muestra `Button loading`.\n- [ ] Nav marca la sección activa con `aria-current` al hacer scroll/click.\n- [ ] La acción destructiva nunca se ejecuta sin confirmación."
     }
   },
   "sheet": {
@@ -1824,7 +1834,7 @@
       "utils"
     ],
     "surface": "**Nivel 0**. Pista `h-1.5` `bg-muted` con relleno `bg-primary` y thumb circular `size-4` con `border-2 border-primary`. Sin sombra ni degradado: el valor se lee por posición y por `aria-valuenow`.",
-    "api": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb.",
+    "api": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.",
     "anatomy": "`data-slot=\"slider\"`, `data-slot=\"slider-track\"`, `data-slot=\"slider-range\"`, `data-slot=\"slider-thumb\"` (uno por valor). Radix emite `role=\"slider\"` con `aria-valuemin`/`max`/`now` por thumb.",
     "structure": "",
     "rules": "R1 (control real), R4, R5, R11, R23.",
@@ -1847,7 +1857,7 @@
       "Deps": "`@radix-ui/react-slider`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 0**. Pista `h-1.5` `bg-muted` con relleno `bg-primary` y thumb circular `size-4` con `border-2 border-primary`. Sin sombra ni degradado: el valor se lee por posición y por `aria-valuenow`.",
-      "API": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb.",
+      "API": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.",
       "Anatomía": "`data-slot=\"slider\"`, `data-slot=\"slider-track\"`, `data-slot=\"slider-range\"`, `data-slot=\"slider-thumb\"` (uno por valor). Radix emite `role=\"slider\"` con `aria-valuemin`/`max`/`now` por thumb.",
       "Estados & A11y": "El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).",
       "Reglas": "R1 (control real), R4, R5, R11, R23.",

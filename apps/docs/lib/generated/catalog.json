@@ -529,7 +529,9 @@
             "button",
             "data-state",
             "skeleton",
-            "table"
+            "table",
+            "progress",
+            "scroll-area"
           ]
         },
         {
@@ -549,7 +551,7 @@
             "badge",
             "checkbox",
             "skeleton",
-            "tabs",
+            "toggle-group",
             "avatar"
           ]
         },
@@ -591,7 +593,10 @@
             "alert-dialog",
             "avatar",
             "switch",
-            "badge"
+            "badge",
+            "toggle-group",
+            "slider",
+            "progress"
           ]
         },
         {
@@ -605,7 +610,8 @@
             "input",
             "button",
             "separator",
-            "checkbox"
+            "checkbox",
+            "alert"
           ]
         },
         {

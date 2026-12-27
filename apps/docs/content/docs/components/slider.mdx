@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/slider
 
 ## API
 
-`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb.
+`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.
 
 ## Anatomía
 

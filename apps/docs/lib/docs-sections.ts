@@ -97,6 +97,7 @@ export const KITCHEN_SINK_SECTIONS: Record<string, readonly KitchenSinkSectionMe
   "forms-actions": [
     { id: "actions-and-feedback", number: 1, title: "Actions and feedback", tag: "c01-actions" },
     { id: "forms-and-validation", number: 2, title: "Forms and validation", tag: "c02-forms" },
+    { id: "toggles-y-sliders", number: 3, title: "Toggles y sliders", tag: "c03-toggles" },
   ],
   overlays: [
     { id: "popover", number: 1, title: "Popover", tag: "c01-popover" },
@@ -106,6 +107,7 @@ export const KITCHEN_SINK_SECTIONS: Record<string, readonly KitchenSinkSectionMe
     { id: "dropdown-menu", number: 5, title: "DropdownMenu", tag: "c05-dropdown-menu" },
     { id: "sheet", number: 6, title: "Sheet", tag: "c06-sheet" },
     { id: "sonner", number: 7, title: "Sonner", tag: "c07-sonner" },
+    { id: "alert-y-progress", number: 8, title: "Alert y progress", tag: "c08-alert-progress" },
   ],
   "data-navigation": [
     { id: "breadcrumb", number: 1, title: "Breadcrumb", tag: "c01-breadcrumb" },
@@ -117,6 +119,7 @@ export const KITCHEN_SINK_SECTIONS: Record<string, readonly KitchenSinkSectionMe
     { id: "tabs", number: 7, title: "Tabs", tag: "c07-tabs" },
     { id: "page", number: 8, title: "Page", tag: "c08-page" },
     { id: "sidebar", number: 9, title: "Sidebar", tag: "c09-sidebar" },
+    { id: "scroll-area", number: 10, title: "ScrollArea", tag: "c10-scroll-area" },
   ],
 };
 

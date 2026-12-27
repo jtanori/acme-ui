@@ -10,7 +10,7 @@ export interface SliderProps extends React.ComponentProps<typeof SliderPrimitive
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
   SliderProps
->(({ className, value, defaultValue, thumbLabels, "aria-label": ariaLabel, ...props }, ref) => {
+>(({ className, value, defaultValue, thumbLabels, "aria-label": ariaLabel, "aria-describedby": ariaDescribedBy, ...props }, ref) => {
   // One thumb per value: Radix needs the count up front, and a single thumb is
   // the common case.
   const thumbCount = (value ?? defaultValue ?? [0]).length;
@@ -41,6 +41,9 @@ const Slider = React.forwardRef<
           aria-label={
             thumbLabels?.[index] ?? (thumbCount === 1 ? ariaLabel : undefined) ?? `Valor ${index + 1}`
           }
+          // El foco vive en el thumb, así que la descripción también: en el root
+          // no la anunciaría ningún lector.
+          aria-describedby={ariaDescribedBy}
           className={cn(
             "block size-4 rounded-full border-2 border-primary bg-background shadow-sm transition-colors",
             "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",

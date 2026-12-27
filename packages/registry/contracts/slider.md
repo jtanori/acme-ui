@@ -1,7 +1,7 @@
 # Contrato: slider
 - **Tipo:** `registry:ui` · **Archivo:** `components/ui/slider.tsx` · **Deps:** `@radix-ui/react-slider` · **RegDeps:** `utils`
 - **Superficie:** **Nivel 0**. Pista `h-1.5` `bg-muted` con relleno `bg-primary` y thumb circular `size-4` con `border-2 border-primary`. Sin sombra ni degradado: el valor se lee por posición y por `aria-valuenow`.
-- **API:** `Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb.
+- **API:** `Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.
 - **Anatomía:** `data-slot="slider"`, `data-slot="slider-track"`, `data-slot="slider-range"`, `data-slot="slider-thumb"` (uno por valor). Radix emite `role="slider"` con `aria-valuemin`/`max`/`now` por thumb.
 - **Estados & A11y:** El thumb es un `role="slider"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).
 - **Reglas:** R1 (control real), R4, R5, R11, R23.

@@ -198,6 +198,23 @@ try {
     kitchenSinkOverlaysHtml.includes('id="dropdown-menu"') &&
       kitchenSinkOverlaysHtml.includes("c05-dropdown-menu")
   );
+  check(
+    "GET /docs/kitchen-sink/overlays includes the Alert + Progress section",
+    kitchenSinkOverlaysHtml.includes('id="alert-y-progress"') &&
+      kitchenSinkOverlaysHtml.includes("c08-alert-progress") &&
+      kitchenSinkOverlaysHtml.includes('data-slot="alert"') &&
+      kitchenSinkOverlaysHtml.includes('data-slot="progress"') &&
+      kitchenSinkOverlaysHtml.includes('role="progressbar"') &&
+      kitchenSinkOverlaysHtml.includes('data-state="indeterminate"')
+  );
+  check(
+    "GET /docs/kitchen-sink/forms-actions includes the toggles + sliders section",
+    kitchenSinkFormsHtml.includes('id="toggles-y-sliders"') &&
+      kitchenSinkFormsHtml.includes("c03-toggles") &&
+      kitchenSinkFormsHtml.includes('data-slot="toggle-group"') &&
+      kitchenSinkFormsHtml.includes('aria-pressed=') &&
+      kitchenSinkFormsHtml.includes('data-slot="slider-thumb"')
+  );
 
   const kitchenSinkDataHtml = await (
     await fetch(`${base}/docs/kitchen-sink/data-navigation`)
@@ -207,6 +224,13 @@ try {
     ["card", "empty", "error-state", "page", "sidebar"].every((id) =>
       kitchenSinkDataHtml.includes(`id="${id}"`)
     )
+  );
+  check(
+    "GET /docs/kitchen-sink/data-navigation includes the ScrollArea section",
+    kitchenSinkDataHtml.includes('id="scroll-area"') &&
+      kitchenSinkDataHtml.includes("c10-scroll-area") &&
+      kitchenSinkDataHtml.includes('data-slot="scroll-area"') &&
+      kitchenSinkDataHtml.includes('data-slot="scroll-area-viewport"')
   );
 
   check(

@@ -123,10 +123,24 @@ export const MOCK_SETTINGS = {
 /* ── Block-shaped datasets (demos render the registry blocks, §17.11) ──── */
 
 export const MOCK_DASHBOARD_KPIS = [
-  { id: "revenue", label: "Ingresos", value: "$48,290", delta: 12, icon: DollarSign },
+  {
+    id: "revenue",
+    label: "Ingresos",
+    value: "$48,290",
+    delta: 12,
+    icon: DollarSign,
+    goal: { current: 48, target: 60, label: "k USD" },
+  },
   { id: "users", label: "Usuarios activos", value: "2,145", delta: 8, icon: Users },
   { id: "churn", label: "Tasa de cancelación", value: "2.3%", delta: -1, icon: UserMinus },
-  { id: "tickets", label: "Tickets abiertos", value: "18", delta: -4, icon: Ticket },
+  {
+    id: "tickets",
+    label: "Tickets resueltos",
+    value: "90",
+    delta: 6,
+    icon: Ticket,
+    goal: { current: 90, target: 120, label: "meta del mes" },
+  },
 ];
 
 export const MOCK_DASHBOARD_SERIES = [
@@ -150,6 +164,9 @@ export const MOCK_DASHBOARD_ACTIVITY = [
   { id: "d3", title: "Factura vencida", meta: "Soylent · INV-0037", tone: "destructive" as const, time: "hace 1h" },
   { id: "d4", title: "Nuevo usuario invitado", meta: "Equipo Core", tone: "info" as const, time: "hace 2h" },
   { id: "d5", title: "Renovación de plan", meta: "Stark Industries · Enterprise", tone: "muted" as const, time: "hace 5h" },
+  { id: "d6", title: "Exportación completada", meta: "Facturas Q4 · 1.240 filas", tone: "success" as const, time: "hace 7h" },
+  { id: "d7", title: "Límite de almacenamiento", meta: "92 % de la cuota del plan", tone: "warning" as const, time: "hace 9h" },
+  { id: "d8", title: "Acceso revocado", meta: "Initech · 2 usuarios", tone: "destructive" as const, time: "ayer" },
 ];
 
 export const MOCK_DASHBOARD_INVOICES = [
@@ -346,6 +363,7 @@ export const MOCK_SETTINGS_VALUES = {
   billingEmail: "billing@acme.corp",
   notifications: { emailUpdates: true, mentions: true, weeklyDigest: false },
   appearance: "light" as const,
+  density: 40,
 };
 
 export const MOCK_FIRST_PROJECT = {

@@ -1,11 +1,12 @@
 # Contrato: scroll-area
 - **Tipo:** `registry:ui` · **Archivo:** `components/ui/scroll-area.tsx` · **Deps:** `@radix-ui/react-scroll-area` · **RegDeps:** `utils`
 - **Superficie:** **Nivel 0** (contenedor). El componente no dibuja superficie propia: pone el viewport y una barra fina (`bg-border`) que respeta el tema.
-- **API:** `ScrollArea` (props de Radix: `type`, `scrollHideDelay`, `dir`), `ScrollBar` (`orientation`).
-- **Anatomía:** `data-slot="scroll-area"` > `data-slot="scroll-area-viewport"` (enfocable, `focus-visible` ring) + `data-slot="scroll-area-scrollbar"` > `data-slot="scroll-area-thumb"`.
+- **API:** `ScrollArea` (props de Radix: `type`, `scrollHideDelay`, `dir`; `orientation?: "vertical" | "horizontal" | "both"`, default `vertical`) y `ScrollBar` (`orientation`) para casos a medida.
+- **Anatomía:** `data-slot="scroll-area"` > `data-slot="scroll-area-viewport"` (enfocable, `focus-visible` ring) + una `data-slot="scroll-area-scrollbar"` por eje visible (`data-orientation` vertical/horizontal) > `data-slot="scroll-area-thumb"`.
 - **Estados & A11y:** Con `type="auto"` o `"scroll"` el viewport entra en el orden de tabulación y muestra anillo de foco: es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`). El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir="rtl"` del documento.
 - **Reglas:** R11, R16 (barra con transición, `motion-reduce:transition-none`), R27 (el contenedor declara su alto explícito; sin altura, no hay scroll), R30.
 - **Checklist:**
-  - [ ] El contenedor tiene una altura/máximo explícito; si no, el viewport crece y no hay scroll.
+  - [ ] El contenedor tiene un **alto definido** (`h-72`, `h-(--x)`), no solo `max-h-*`: el viewport resuelve `height: 100%` contra un alto indefinido y termina creciendo, así que el contenido se recorta sin scroll.
   - [ ] Se alcanza con `Tab` y las flechas/`PageDown` desplazan.
   - [ ] La barra es visible en light y dark y no tapa contenido (no es `position: absolute` sobre texto sin padding).
+  - [ ] La barra horizontal solo existe si el contenido desborda a lo ancho: declara `orientation="horizontal"` o `"both"` en vez de anidar un `ScrollBar` dentro del viewport.

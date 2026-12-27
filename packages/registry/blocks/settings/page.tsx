@@ -19,7 +19,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Progress } from "@/components/ui/progress";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Badge } from "@/components/ui/badge";
 import {
   AlertDialog,
@@ -32,7 +35,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Check } from "lucide-react";
 
 export type SettingsAppearance = "light" | "dark" | "system";
 
@@ -50,6 +52,8 @@ export type SettingsValues = {
   billingEmail?: string;
   notifications?: SettingsNotifications;
   appearance?: SettingsAppearance;
+  /** Densidad vertical de la interfaz en porcentaje (0–100). Default: 50. */
+  density?: number;
 };
 
 /** Consumer-provided section replacing the default model (nav + card). */
@@ -109,6 +113,7 @@ export function SettingsBlock({
     ...(values.notifications ?? {}),
   };
   const appearance: SettingsAppearance = values.appearance ?? "light";
+  const density = values.density ?? 50;
 
   const updateNotifications = (patch: Partial<SettingsNotifications>) => {
     setValues((current) => ({
@@ -293,29 +298,45 @@ export function SettingsBlock({
       label: "Apariencia",
       description: "Tema visual de la interfaz.",
       content: (
-        <div className="grid gap-3 sm:grid-cols-3" role="group" aria-label="Tema de apariencia">
-          {appearanceOptions.map((option) => {
-            const selected = appearance === option.value;
-            return (
-              <button
+        <div className="grid gap-5">
+          <ToggleGroup
+            type="single"
+            value={appearance}
+            onValueChange={(next) => {
+              if (!next) return;
+              setValues({ ...values, appearance: next as SettingsAppearance });
+            }}
+            variant="outline"
+            aria-label="Tema de apariencia"
+            className="grid gap-3 sm:grid-cols-3"
+          >
+            {appearanceOptions.map((option) => (
+              <ToggleGroupItem
                 key={option.value}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setValues({ ...values, appearance: option.value })}
-                className={`relative rounded-lg border p-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none ${
-                  selected
-                    ? "border-primary ring-2 ring-primary"
-                    : "border-border hover:border-primary/50"
-                }`}
+                value={option.value}
+                className="h-auto flex-col items-stretch justify-start gap-2 p-3 text-left"
               >
                 {appearancePreviews[option.value]}
-                <span className="mt-2 block text-sm font-medium">{option.label}</span>
-                {selected ? (
-                  <Check aria-hidden="true" className="absolute top-2 right-2 size-4 text-primary" />
-                ) : null}
-              </button>
-            );
-          })}
+                <span className="block text-sm font-medium">{option.label}</span>
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <FormField
+            label="Densidad de la interfaz"
+            hint="Cuánto espacio vertical deja cada fila de las tablas y listas."
+          >
+            <div className="grid gap-2">
+              <Slider
+                value={[density]}
+                onValueChange={([next]) => setValues({ ...values, density: next })}
+                min={0}
+                max={100}
+                step={10}
+                aria-label="Densidad de la interfaz"
+              />
+              <span className="text-xs text-muted-foreground tabular-nums">{density}% de densidad</span>
+            </div>
+          </FormField>
         </div>
       ),
     },
@@ -331,6 +352,16 @@ export function SettingsBlock({
               <p className="text-xs text-muted-foreground">Renovación mensual · 48 usuarios</p>
             </div>
             <Badge>Pro</Badge>
+          </div>
+          <div className="grid gap-2 rounded-lg border p-4">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-medium">Almacenamiento</span>
+              <span className="tabular-nums text-muted-foreground">6,4 GB de 10 GB</span>
+            </div>
+            <Progress value={64} aria-label="Almacenamiento del plan: 6,4 GB de 10 GB (64%)" />
+            <p className="text-xs text-muted-foreground">
+              Los archivos adjuntos de los últimos 90 días cuentan para la cuota.
+            </p>
           </div>
           <FormField label="Email de facturación">
             <Input

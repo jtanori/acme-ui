@@ -640,7 +640,7 @@
         "badge",
         "checkbox",
         "skeleton",
-        "tabs",
+        "toggle-group",
         "avatar"
       ],
       "files": [
@@ -665,7 +665,7 @@
       "title": "Dashboard",
       "description": "Grid de KPIs, gráfico secuencial y actividad reciente con estados sistémicos.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["page", "card", "badge", "button", "data-state", "skeleton", "table"],
+      "registryDependencies": ["page", "card", "badge", "button", "data-state", "skeleton", "table", "progress", "scroll-area"],
       "files": [
         { "path": "blocks/dashboard/page.tsx", "type": "registry:component", "target": "components/dashboard-block.tsx" }
       ]
@@ -697,7 +697,7 @@
       "title": "Settings",
       "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["page", "card", "form-field", "input", "textarea", "button", "alert-dialog", "avatar", "switch", "badge"],
+      "registryDependencies": ["page", "card", "form-field", "input", "textarea", "button", "alert-dialog", "avatar", "switch", "badge", "toggle-group", "slider", "progress"],
       "files": [
         { "path": "blocks/settings/page.tsx", "type": "registry:component", "target": "components/settings-block.tsx" }
       ]
@@ -707,7 +707,7 @@
       "type": "registry:block",
       "title": "Auth and Onboarding",
       "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
-      "registryDependencies": ["card", "form-field", "input", "button", "separator", "checkbox"],
+      "registryDependencies": ["card", "form-field", "input", "button", "separator", "checkbox", "alert"],
       "files": [
         { "path": "blocks/auth/page.tsx", "type": "registry:component", "target": "components/auth-block.tsx" }
       ]

@@ -2,10 +2,18 @@ import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import { cn } from "@/lib/utils";
 
+export interface ScrollAreaProps extends React.ComponentProps<typeof ScrollAreaPrimitive.Root> {
+  /**
+   * Ejes con barra visible. Por defecto solo vertical: una barra horizontal
+   * innecesaria invita a un scroll que no existe.
+   */
+  orientation?: "vertical" | "horizontal" | "both";
+}
+
 const ScrollArea = React.forwardRef<
   React.ElementRef<typeof ScrollAreaPrimitive.Root>,
-  React.ComponentProps<typeof ScrollAreaPrimitive.Root>
->(({ className, children, ...props }, ref) => (
+  ScrollAreaProps
+>(({ className, children, orientation = "vertical", ...props }, ref) => (
   <ScrollAreaPrimitive.Root
     ref={ref}
     data-slot="scroll-area"
@@ -21,7 +29,10 @@ const ScrollArea = React.forwardRef<
     >
       {children}
     </ScrollAreaPrimitive.Viewport>
-    <ScrollBar />
+    {orientation === "vertical" || orientation === "both" ? <ScrollBar /> : null}
+    {orientation === "horizontal" || orientation === "both" ? (
+      <ScrollBar orientation="horizontal" />
+    ) : null}
     <ScrollAreaPrimitive.Corner />
   </ScrollAreaPrimitive.Root>
 ));
