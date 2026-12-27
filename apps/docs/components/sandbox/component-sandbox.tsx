@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { Skeleton } from "@/components/ui/skeleton";
 import { SANDBOX_DEFINITIONS } from "./definitions";
 import type { SandboxControl, SandboxPropValue, SandboxProps } from "./types";
 
@@ -256,7 +257,10 @@ export function ComponentSandbox({
 
       <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         {hasControls ? (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border bg-muted/30 px-4 py-3">
+          <div
+            data-sandbox-controls="true"
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border bg-muted/30 px-4 py-3"
+          >
             <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />
               Controles
@@ -281,11 +285,20 @@ export function ComponentSandbox({
                 sandboxTheme === "dark" ? "dark" : ""
               }`}
             >
-              {definition ? (
-                definition.render(props, updateProp)
-              ) : (
-                <ComponentDemo name={selected} />
-              )}
+              <React.Suspense
+                fallback={
+                  <div aria-hidden="true" className="grid w-full max-w-xs gap-2">
+                    <Skeleton className="h-5 w-40" />
+                    <Skeleton className="h-24 w-full" />
+                  </div>
+                }
+              >
+                {definition ? (
+                  definition.render(props, updateProp)
+                ) : (
+                  <ComponentDemo name={selected} />
+                )}
+              </React.Suspense>
             </div>
           ) : (
             <div className="flex min-h-64 flex-1 flex-col">

@@ -316,6 +316,27 @@ try {
       )
   );
 
+  const allUiItems = JSON.parse(
+    readFileSync(path.resolve("packages/registry/registry.json"), "utf8")
+  ).items.filter((item) => item.type === "registry:ui");
+  const missingSandboxControls = [];
+  for (const item of allUiItems) {
+    const res = await fetch(`${base}/docs/components/${item.name}`);
+    const html = await res.text();
+    if (
+      res.status !== 200 ||
+      !html.includes('data-sandbox-controls="true"') ||
+      html.includes("Este componente no expone controles")
+    ) {
+      missingSandboxControls.push(item.name);
+    }
+  }
+  check(
+    `all ${allUiItems.length} UI component pages expose sandbox controls`,
+    missingSandboxControls.length === 0,
+    missingSandboxControls.join(", ")
+  );
+
   const standaloneShellHtml = await (await fetch(`${base}/docs/blocks/crud`)).text();
   const blockDocHtml = await (await fetch(`${base}/docs/blocks/crud/docs`)).text();
   const blockSections = ["demo", "instalacion", "estructura", "reglas", "checklist", "api-props", "a11y"];

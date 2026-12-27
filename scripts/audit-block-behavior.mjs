@@ -421,6 +421,21 @@ check("error-state: retry control is observable", async (page) => {
   assert((await retryButton.getAttribute("aria-busy")) === "true", "ErrorState retry did not enter retrying state");
 });
 
+check("sandbox: extra component controls update preview and generated code", async (page) => {
+  await page.goto(`${base}/docs/components/toggle`, { waitUntil: "networkidle", timeout: 60000 });
+  const preview = page.locator('[data-sandbox-theme] [data-slot="toggle"]');
+  await preview.waitFor({ state: "visible", timeout: 60000 });
+  assert(!(await preview.isDisabled()), "toggle preview did not start enabled");
+  await page.getByRole("switch", { name: "Deshabilitado" }).click();
+  await page.waitForFunction(() => {
+    const toggle = document.querySelector('[data-sandbox-theme] [data-slot="toggle"]');
+    return Boolean(toggle && toggle.hasAttribute("disabled"));
+  });
+  await page.getByRole("button", { name: "Código", exact: true }).click();
+  const code = await page.locator("pre code").innerText();
+  assert(code.includes("disabled"), "generated code did not reflect the disabled control");
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
