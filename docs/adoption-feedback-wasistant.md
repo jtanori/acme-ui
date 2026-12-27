@@ -43,6 +43,7 @@ Estado de la revisión del handoff de Wasistant contra ACME-UI `main` (`6839df5`
 - **#190** — `public-pages`: labels de navegación y prefijos de meta configurables (i18n EN).
 - **#191** — `Badge` soft: decidir `rounded-full` vs `rounded-md` y documentar override.
 - **#192** — investigación de performance (no relacionada con bloqueo del handoff; seguimiento independiente).
+- **#196** — convención de copy/mensajes por componente y guía de i18n (`docs/i18n.md`); migración troceada en #199–#203.
 
 ## Breaking changes / migración
 

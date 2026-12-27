@@ -119,6 +119,7 @@ try {
     ["/docs/adoption", "Adopción"],
     ["/docs/agents", "Plantillas para agentes"],
     ["/docs/guides/data-table", "Receta: data-table avanzada"],
+    ["/docs/guides/i18n", "Guía de copy e i18n"],
     ["/docs/tokens", "Escala tipográfica"],
     ["/docs/rules", "Catálogo interactivo"],
     ["/docs/surfaces", "Visualizador de superficies"],
@@ -351,6 +352,19 @@ try {
       dataTableRecipeHtml.includes('href="/docs/components/data-state"') &&
       tableComponentHtml.includes('href="/docs/guides/data-table"') &&
       paginationComponentHtml.includes('href="/docs/guides/data-table"')
+  );
+
+  const i18nGuideHtml = await (await fetch(`${base}/docs/guides/i18n`)).text();
+  const adoptionHtml = await (await fetch(`${base}/docs/adoption`)).text();
+  check(
+    "GET /docs/guides/i18n is published and linked from adoption",
+    i18nGuideHtml.includes("Guía de copy e i18n") &&
+      i18nGuideHtml.includes("next-intl") &&
+      i18nGuideHtml.includes("react-i18next") &&
+      i18nGuideHtml.includes("defaultComboboxMessages") &&
+      i18nGuideHtml.includes("#199") &&
+      i18nGuideHtml.includes("#203") &&
+      adoptionHtml.includes('href="/docs/guides/i18n"')
   );
 
   const standaloneShellHtml = await (await fetch(`${base}/docs/blocks/crud`)).text();

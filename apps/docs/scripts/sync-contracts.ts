@@ -570,6 +570,7 @@ ${sections.join("\n")}`;
     ecosystem: [
       { name: "agents", title: "Agentes IA", href: "/docs/agents" },
       { name: "data-table", title: "Receta: data-table avanzada", href: "/docs/guides/data-table" },
+      { name: "i18n", title: "Guía: copy e i18n", href: "/docs/guides/i18n" },
       { name: "distribution", title: "Distribución", href: "/docs/distribution" },
       { name: "migration", title: "Migración", href: "/docs/migration" },
       { name: "changelog", title: "Changelog", href: "/docs/changelog" },
