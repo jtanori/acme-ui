@@ -551,6 +551,7 @@ try {
   const healthRegistryData = JSON.parse(readFileSync(path.resolve("packages/registry/registry.json"), "utf8"));
   const healthSiteData = JSON.parse(readFileSync(path.resolve("apps/docs/lib/generated/site.json"), "utf8"));
   const healthDocsPackage = JSON.parse(readFileSync(path.resolve("apps/docs/package.json"), "utf8"));
+  const generatedRulesData = JSON.parse(readFileSync(path.resolve("apps/docs/lib/generated/rules.json"), "utf8"));
   check("GET /api/health -> 200 JSON", healthRes.status === 200 && health?.status === "ok");
   check(
     "GET /api/health reports canonical contractsVersion",
@@ -599,6 +600,72 @@ try {
   check("/r/button.json body parses and has name=button", (() => {
     try { return JSON.parse(regBody).name === "button"; } catch { return false; }
   })());
+
+  const publicRegistryFiles = ["index.json", "contracts.json", "tokens.json", "rules.json"];
+  const publicRegistryBodies = {};
+  for (const file of publicRegistryFiles) {
+    const res = await fetch(`${base}/r/${file}`);
+    const body = await res.text();
+    let parsed = null;
+    try {
+      parsed = JSON.parse(body);
+    } catch {
+      parsed = null;
+    }
+    const h = res.headers;
+    check(`GET /r/${file} -> 200 JSON`, res.status === 200 && parsed !== null);
+    check(
+      `/r/${file} CORS + cache`,
+      h.get("access-control-allow-origin") === "*" &&
+        (h.get("cache-control") || "").includes("max-age=3600")
+    );
+    publicRegistryBodies[file] = parsed;
+  }
+
+  const publicIndex = publicRegistryBodies["index.json"];
+  check(
+    "/r/index.json exposes enriched metadata for every registry item",
+    Array.isArray(publicIndex) &&
+      publicIndex.length === healthRegistryData.items.length &&
+      publicIndex.every((item, index) => {
+        const source = healthRegistryData.items[index];
+        return (
+          item.name === source.name &&
+          item.type === source.type &&
+          typeof item.title === "string" &&
+          typeof item.description === "string" &&
+          Array.isArray(item.files) &&
+          item.files.length === source.files.length &&
+          Array.isArray(item.registryDependencies ?? []) &&
+          (item.registryDependencies ?? []).every((dep) => dep.startsWith("@acme/"))
+        );
+      }),
+    `expected ${healthRegistryData.items.length} enriched entries`
+  );
+
+  const publicContracts = publicRegistryBodies["contracts.json"];
+  check(
+    "/r/contracts.json exposes component contracts",
+    Boolean(publicContracts && typeof publicContracts.button?.api === "string" && publicContracts.button.api.length > 0)
+  );
+  const publicTokens = publicRegistryBodies["tokens.json"];
+  check(
+    "/r/tokens.json exposes light/dark tokens",
+    Boolean(
+      publicTokens?.light?.["scrim"] &&
+        publicTokens.light["primary-soft-foreground"] &&
+        publicTokens.dark?.["scrim"]
+    )
+  );
+  const publicRules = publicRegistryBodies["rules.json"];
+  check(
+    "/r/rules.json exposes all SPEC rules",
+    Boolean(
+      publicRules &&
+        publicRules.count === generatedRulesData.count &&
+        publicRules.rules?.length === generatedRulesData.rules.length
+    )
+  );
   check("spawned server process stayed alive", !serverExited);
 } catch (err) {
   failures += 1;

@@ -10,9 +10,9 @@
     "sync-data": "tsx scripts/sync-docs-data.ts",
     "sync-contracts": "tsx scripts/sync-contracts.ts",
     "sync:all": "pnpm sync && pnpm sync-data && pnpm sync-contracts",
-    "build:registry-to-public": "tsx ../../packages/registry/scripts/build-registry.ts --out-dir ./public/r",
-    "predev": "pnpm build:registry-to-public && pnpm sync:all",
-    "prebuild": "pnpm build:registry-to-public && pnpm sync:all",
+    "build:registry-to-public": "tsx ../../packages/registry/scripts/build-registry.ts --out-dir ./public/r --with-generated",
+    "predev": "pnpm sync:all && pnpm build:registry-to-public",
+    "prebuild": "pnpm sync:all && pnpm build:registry-to-public",
     "check:types": "tsc --noEmit",
     "check:blocks-types": "tsc -p tsconfig.blocks.json --noEmit",
     "check": "pnpm check:types"

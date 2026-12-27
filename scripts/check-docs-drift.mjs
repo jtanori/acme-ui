@@ -27,6 +27,7 @@ console.log("  → regenerating docs artifacts (sync + sync-data + sync-contract
 run("pnpm --filter docs sync");
 run("pnpm --filter docs sync-data");
 run("pnpm --filter docs sync-contracts");
+run("pnpm --filter docs build:registry-to-public");
 
 // 1) consumer-zero component parity
 const registryUi = "packages/registry/components/ui";
@@ -105,6 +106,32 @@ for (const dir of ["apps/docs/content/docs/components", "apps/docs/content/docs/
   }
 }
 if (scannedMdx > 0) pass(`${scannedMdx} generated component/block MDX files have no empty ## sections`);
+
+// 4) public registry machine-readable artifacts match canonical sources
+const publicRegistryDir = "apps/docs/public/r";
+const registryJson = JSON.parse(readFileSync("packages/registry/registry.json", "utf8"));
+const publicIndexPath = join(publicRegistryDir, "index.json");
+if (!existsSync(publicIndexPath)) {
+  bad("apps/docs/public/r/index.json missing after public registry build");
+} else {
+  const publicIndex = JSON.parse(readFileSync(publicIndexPath, "utf8"));
+  const items = registryJson.items ?? [];
+  const matches =
+    Array.isArray(publicIndex) &&
+    publicIndex.length === items.length &&
+    publicIndex.every((entry, index) => entry.name === items[index].name && entry.type === items[index].type);
+  if (matches) pass(`public registry index matches registry.json (${items.length} items)`);
+  else bad("public registry index drifted from registry.json");
+}
+for (const file of ["contracts.json", "tokens.json", "rules.json"]) {
+  const source = join("apps/docs/lib/generated", file);
+  const target = join(publicRegistryDir, file);
+  if (!existsSync(target) || readFileSync(source, "utf8") !== readFileSync(target, "utf8")) {
+    bad(`public registry ${file} drifted from generated source`);
+  } else {
+    pass(`public registry ${file} matches generated source`);
+  }
+}
 
 try {
   execSync(`git diff --quiet -- ${trackedGenerated.join(" ")}`, { stdio: "pipe" });
