@@ -4,9 +4,12 @@
 > esta lista. Si falta uno, el PR no se fusiona.
 >
 > **Qué verifica el CI automáticamente:** `pnpm verify` (`scripts/verify.sh`)
-> corre `docs sync` consumer-zero, typecheck, build + validación del registry,
-> contrast check (R5), style audit, token leakage audit strict, build de docs
-> (57 páginas + registry público), route smoke y `scripts/audit-system.mjs`.
+> corre docs sync consumer-zero, workflow checks, import boundaries, typecheck,
+> blocks typecheck, build + validación del registry, consumer fixture Vite/React,
+> contrast check (R5) + theme contract, docs drift, counts derivados,
+> style audit, token leakage audit strict, build de docs (páginas del catálogo
+> + registry público), route smoke, block behavior, a11y (axe), bundle budget,
+> secret scan, dependency audit y `scripts/audit-system.mjs`.
 > El resto de esta lista es checklist del PR
 > (ver `.github/PULL_REQUEST_TEMPLATE.md`, enforced por
 > `.github/workflows/pr-scope.yml` cuando esté activo).
@@ -41,17 +44,16 @@
 - [ ] `pnpm check:types` sin errores.
 - [ ] `pnpm check:blocks-types` typechequea todos los archivos de
       `packages/registry/blocks` sin errores.
-- [ ] `pnpm check:registry` sin errores (57 items, sin ciclos).
+- [ ] `pnpm check:registry` sin errores (sin ciclos; el conteo canónico vive en `packages/registry/registry.json`).
 - [ ] `pnpm check:contrast` sin errores.
 - [ ] `pnpm check:tokens` (`node scripts/audit-token-leakage.mjs --strict`) sin
       clases arbitrarias `[...]` ni fracciones fuera del grid 4px en docs/landing.
-- [ ] `pnpm --filter docs build` genera las 57 páginas sin errores.
+- [ ] `pnpm --filter docs build` genera todas las páginas del catálogo sin errores.
 - [ ] `node scripts/audit-system.mjs` en 100% (inventario dinámico desde
       `packages/registry/registry.json`; el reporte por defecto
       `scripts/audit-report.json` está ignorado por git, usar `--out <path>` o
       `AUDIT_REPORT_PATH` para otra ruta).
-- [ ] Cuando existan (issues #5/#9): `node scripts/audit-styles.mjs` y
-      `node scripts/check-docs-drift.mjs` en verde.
+- [ ] `node scripts/audit-styles.mjs` y `node scripts/check-docs-drift.mjs` en verde.
 - [ ] `node scripts/audit-a11y.mjs` en **0 violaciones** (axe-core, todas las
       rutas del catálogo, light + dark). Ambas corridas son parte de
       `pnpm verify`; requiere un Chromium (`pnpm exec playwright install
