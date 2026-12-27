@@ -23,11 +23,11 @@ npx shadcn@latest add @acme/scroll-area
 
 ## Anatomía
 
-`data-slot="scroll-area"` > `data-slot="scroll-area-viewport"` (enfocable, `focus-visible` ring) + una `data-slot="scroll-area-scrollbar"` por eje visible (`data-orientation` vertical/horizontal) > `data-slot="scroll-area-thumb"`.
+`data-slot="scroll-area"` > `data-slot="scroll-area-viewport"` (enfocable, `focus-visible` ring inset para que el `overflow-hidden` del root no recorte el foco) + una `data-slot="scroll-area-scrollbar"` por eje visible (`data-orientation` vertical/horizontal) > `data-slot="scroll-area-thumb"`.
 
 ## Estados & A11y
 
-Con `type="auto"` o `"scroll"` el viewport entra en el orden de tabulación y muestra anillo de foco: es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`). El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir="rtl"` del documento.
+Con `type="auto"` o `"scroll"` el viewport entra en el orden de tabulación y muestra anillo de foco inset (`focus-visible:ring-inset`): es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`), sin que el `overflow-hidden` del root recorte el anillo en los lados. El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir="rtl"` del documento.
 
 ## Reglas
 

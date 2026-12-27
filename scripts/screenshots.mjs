@@ -220,13 +220,56 @@ function probeFocus(index) {
   const after = pick(cs);
   const changed = Object.keys(before).filter((k) => before[k] !== after[k]);
 
-  // ring extent, used only to flag likely clipping (reported, never asserted)
+  // ring extent, used only to flag likely clipping (reported, never asserted).
+  // Outline width only counts when outline-style is painted; inset box-shadows
+  // (Tailwind `ring-inset`) stay inside the border box and cannot bleed out.
   const px = (v) => Number.parseFloat(v) || 0;
-  const shadowLengths = (cs.boxShadow.match(/-?\d+(\.\d+)?px/g) || []).map((n) => Math.abs(Number.parseFloat(n)));
-  const ring = Math.max(
-    px(cs.outlineWidth) + Math.max(0, px(cs.outlineOffset)),
-    shadowLengths.length >= 4 ? shadowLengths[2] + shadowLengths[3] : 0,
-  );
+  const splitShadows = (boxShadow) => {
+    if (!boxShadow || boxShadow === "none") return [];
+    const shadows = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < boxShadow.length; i++) {
+      const ch = boxShadow[i];
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      else if (ch === "," && depth === 0) {
+        shadows.push(boxShadow.slice(start, i));
+        start = i + 1;
+      }
+    }
+    shadows.push(boxShadow.slice(start));
+    return shadows;
+  };
+  // Only shadows added by focus count: elevation (shadow-sm/lg) is already in
+  // the baseline and is not a focus ring. Inset rings stay inside the border box.
+  const shadowExtent = (afterBoxShadow, beforeBoxShadow) => {
+    const baseline = new Map();
+    for (const shadow of splitShadows(beforeBoxShadow)) {
+      baseline.set(shadow, (baseline.get(shadow) ?? 0) + 1);
+    }
+    let extent = 0;
+    for (const shadow of splitShadows(afterBoxShadow)) {
+      const remaining = baseline.get(shadow) ?? 0;
+      if (remaining > 0) {
+        baseline.set(shadow, remaining - 1);
+        continue;
+      }
+      if (/\binset\b/.test(shadow)) continue;
+      const lengths = (shadow.match(/-?\d+(\.\d+)?px/g) || []).map((n) => Math.abs(Number.parseFloat(n)));
+      if (lengths.length >= 4) extent = Math.max(extent, lengths[2] + lengths[3]);
+    }
+    return extent;
+  };
+  const outlineChanged =
+    before.outlineStyle !== after.outlineStyle ||
+    before.outlineWidth !== after.outlineWidth ||
+    before.outlineOffset !== after.outlineOffset;
+  const outlineExtent =
+    !outlineChanged || cs.outlineStyle === "none"
+      ? 0
+      : px(cs.outlineWidth) + Math.max(0, px(cs.outlineOffset));
+  const ring = Math.max(outlineExtent, shadowExtent(cs.boxShadow, before.boxShadow));
   const rect = el.getBoundingClientRect();
   const ringBox = {
     top: rect.top - ring,

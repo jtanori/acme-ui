@@ -44,7 +44,7 @@ export function SurfaceVisualizer() {
             key={lvl.level}
             type="button"
             onClick={() => setActive(lvl.level)}
-            className={`rounded-xl p-4 text-left transition-all ${lvl.className} ${
+            className={`rounded-xl p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${lvl.className} ${
               active === lvl.level ? "ring-2 ring-ring ring-offset-2 ring-offset-background" : ""
             }`}
           >
