@@ -1,19 +1,6 @@
 "use client";
 
 import * as React from "react";
-import {
-  PageContainer,
-  PageDescription,
-  PageHeader,
-  PageTitle,
-} from "@/components/ui/page";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,6 +11,7 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Badge } from "@/components/ui/badge";
+import { SettingsLayout, type SettingsLayoutSection } from "@/components/ui/settings-layout";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -57,13 +45,7 @@ export type SettingsValues = {
 };
 
 /** Consumer-provided section replacing the default model (nav + card). */
-export type SettingsSection = {
-  id: string;
-  label: string;
-  description?: string;
-  content: React.ReactNode;
-  danger?: boolean;
-};
+export type SettingsSection = SettingsLayoutSection;
 
 type SettingsBlockProps = {
   initialValues: SettingsValues;
@@ -104,7 +86,6 @@ export function SettingsBlock({
   const [values, setValues] = React.useState(initialValues);
   const [savedValues, setSavedValues] = React.useState(initialValues);
   const [saving, setSaving] = React.useState(false);
-  const [activeSection, setActiveSection] = React.useState<string | undefined>(undefined);
 
   const isDirty = JSON.stringify(values) !== JSON.stringify(savedValues);
 
@@ -408,31 +389,6 @@ export function SettingsBlock({
   const renderedSections: SettingsSection[] =
     sections ?? [...defaultSections, ...(dangerSection ? [dangerSection] : [])];
 
-  const sectionIdsKey = renderedSections.map((section) => section.id).join(",");
-
-  React.useEffect(() => {
-    const ids = sectionIdsKey.split(",").filter(Boolean);
-    if (ids.length === 0) return;
-    setActiveSection((current) => current ?? ids[0]);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, [sectionIdsKey]);
-
   async function save() {
     setSaving(true);
     try {
@@ -444,72 +400,15 @@ export function SettingsBlock({
   }
 
   return (
-    <PageContainer className="max-w-4xl">
-      <PageHeader>
-        <div>
-          <PageTitle>Configuración</PageTitle>
-          <PageDescription>Gestiona la información general del workspace.</PageDescription>
-        </div>
-      </PageHeader>
-
-      <div className="grid gap-8 md:grid-cols-[10rem_1fr]">
-        <nav aria-label="Secciones" className="flex gap-1 self-start md:sticky md:top-6 md:flex-col">
-          {renderedSections.map((section) => {
-            const active = activeSection === section.id;
-            return (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                aria-current={active ? "true" : undefined}
-                onClick={() => setActiveSection(section.id)}
-                className={
-                  active
-                    ? "rounded-md bg-accent px-3 py-2 text-sm font-medium text-foreground"
-                    : "rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-                }
-              >
-                {section.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="grid min-w-0 gap-6">
-          {renderedSections.map((section) => (
-            <Card
-              key={section.id}
-              id={section.id}
-              className={
-                section.danger
-                  ? `scroll-mt-6 border-destructive/40${dangerTint ? " bg-destructive/10" : ""}`
-                  : "scroll-mt-6"
-              }
-            >
-              <CardHeader>
-                <CardTitle className={section.danger ? "text-destructive" : undefined}>
-                  {section.label}
-                </CardTitle>
-                {section.description ? (
-                  <CardDescription>{section.description}</CardDescription>
-                ) : null}
-              </CardHeader>
-              <CardContent>{section.content}</CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      {isDirty && (
-        <div className="sticky bottom-0 z-(--z-sticky) -mx-6 mt-2 flex items-center justify-end gap-2 border-t bg-background/80 px-6 py-3 backdrop-blur-sm">
-          <span className="mr-auto text-sm text-muted-foreground">Cambios sin guardar</span>
-          <Button variant="ghost" size="sm" onClick={() => setValues(savedValues)}>
-            Descartar
-          </Button>
-          <Button size="sm" loading={saving} onClick={save}>
-            Guardar cambios
-          </Button>
-        </div>
-      )}
-    </PageContainer>
+    <SettingsLayout
+      title="Configuración"
+      description="Gestiona la información general del workspace."
+      sections={renderedSections}
+      dirty={isDirty}
+      saving={saving}
+      onSave={save}
+      onDiscard={() => setValues(savedValues)}
+      dangerTint={dangerTint}
+    />
   );
 }

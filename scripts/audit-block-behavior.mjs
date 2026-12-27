@@ -202,6 +202,23 @@ check("crud: pure block renders and docs URL adapter still filters", async (page
   assert((await page.getByText("Lucía Fernández").count()) === 0, "crud docs URL adapter did not filter rows");
 });
 
+check("settings-layout: dirty/save/discard are consumer-controlled", async (page) => {
+  await page.goto(`${base}/docs/components/settings-layout`, { waitUntil: "networkidle", timeout: 60000 });
+  const input = page.getByLabel("Nombre del workspace");
+  const savebar = page.locator('[data-slot="settings-layout-savebar"]');
+  await input.waitFor({ state: "visible" });
+  await input.fill("Acme Renamed");
+  await savebar.waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Descartar" }).click();
+  assert((await input.inputValue()) === "Acme Studio", "discard did not restore the saved value");
+
+  await input.fill("Acme Renamed");
+  await page.getByRole("button", { name: "Guardar cambios" }).click();
+  await savebar.waitFor({ state: "hidden" });
+  assert((await input.inputValue()) === "Acme Renamed", "save did not persist the new value");
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();

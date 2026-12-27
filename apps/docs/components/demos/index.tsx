@@ -1116,6 +1116,9 @@ const SliderDemo = dynamic(() => import("./slider-demo").then((mod) => mod.Slide
 const ProgressDemo = dynamic(() => import("./progress-demo").then((mod) => mod.ProgressDemo));
 const AlertDemo = dynamic(() => import("./alert-demo").then((mod) => mod.AlertDemo));
 const ScrollAreaDemo = dynamic(() => import("./scroll-area-demo").then((mod) => mod.ScrollAreaDemo));
+const SettingsLayoutDemo = dynamic(() =>
+  import("./settings-layout-demo").then((mod) => mod.SettingsLayoutDemo)
+);
 
 const DEMOS: Record<string, React.ComponentType> = {
   spinner: SpinnerDemo,
@@ -1162,6 +1165,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   progress: ProgressDemo,
   alert: AlertDemo,
   "scroll-area": ScrollAreaDemo,
+  "settings-layout": SettingsLayoutDemo,
 };
 
 export function ComponentDemo({ name }: { name: string }) {

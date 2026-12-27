@@ -1,8 +1,8 @@
 {
   "version": 1,
   "totals": {
-    "items": 57,
-    "ui": 44,
+    "items": 58,
+    "ui": 45,
     "blocks": 11
   },
   "sections": [
@@ -491,9 +491,21 @@
             "@acme/tooltip",
             "@acme/separator"
           ]
+        },
+        {
+          "name": "settings-layout",
+          "title": "Settings Layout",
+          "description": "Layout reutilizable de configuración: navegación por anclas con scrollspy, cards por sección y SaveBar sticky controlada.",
+          "href": "/docs/components/settings-layout",
+          "registryDependencies": [
+            "@acme/utils",
+            "@acme/page",
+            "@acme/card",
+            "@acme/button"
+          ]
         }
       ],
-      "count": 15
+      "count": 16
     },
     {
       "id": "blocks",
@@ -584,8 +596,7 @@
           "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
           "href": "/docs/blocks/settings/docs",
           "registryDependencies": [
-            "@acme/page",
-            "@acme/card",
+            "@acme/settings-layout",
             "@acme/form-field",
             "@acme/input",
             "@acme/textarea",
