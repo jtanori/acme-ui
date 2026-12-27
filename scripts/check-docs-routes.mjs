@@ -831,13 +831,18 @@ try {
       const customPrompt = await (await fetch(`${customBase}/agent/prompts/build-page.md`)).text();
       check(
         "/agent templates use NEXT_PUBLIC_REGISTRY_URL at runtime without double slash",
-        customRules.includes("https://registry.example.test/llms.txt") &&
+        customRules.includes("Registry base: `https://registry.example.test`") &&
+          customRules.includes("https://registry.example.test/llms.txt") &&
           customRules.includes("https://registry.example.test/r/index.json") &&
           customRules.includes("npx shadcn@latest add https://registry.example.test/r/theme-base.json") &&
           customPrompt.includes("https://registry.example.test/llms.txt") &&
+          customPrompt.includes("npx shadcn@latest add https://registry.example.test/r/theme-base.json") &&
           !customRules.includes("https://registry.example.test//") &&
           !customPrompt.includes("https://registry.example.test//") &&
-          !customRules.includes("https://ui.acme.dev") &&
+          !customRules.includes("__REGISTRY_URL__") &&
+          !customPrompt.includes("__REGISTRY_URL__") &&
+          !customRules.includes("https://ui.acme.dev/llms.txt") &&
+          !customRules.includes("https://ui.acme.dev/r/") &&
           !customPrompt.includes("https://ui.acme.dev")
       );
     } finally {
