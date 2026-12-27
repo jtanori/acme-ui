@@ -326,6 +326,7 @@ export function DataNavigationKitchenSink() {
             </SidebarInset>
           </SidebarProvider>
         </div>
+      </KitchenSinkSection>
 
       <KitchenSinkSection {...meta("data-navigation", 9)}>
         <p className="text-sm text-muted-foreground">
@@ -354,7 +355,6 @@ export function DataNavigationKitchenSink() {
             </div>
           </ScrollArea>
         </div>
-      </KitchenSinkSection>
       </KitchenSinkSection>
     </div>
   );

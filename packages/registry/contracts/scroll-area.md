@@ -6,7 +6,7 @@
 - **Estados & A11y:** Con `type="auto"` o `"scroll"` el viewport entra en el orden de tabulación y muestra anillo de foco: es un **scroll region alcanzable por teclado** (2.1.1) y así lo comprueba `audit-a11y` (axe `scrollable-region-focusable`). El scroll nativo sigue funcionando con rueda, trackpad y teclado. `dir` de Radix respeta `dir="rtl"` del documento.
 - **Reglas:** R11, R16 (barra con transición, `motion-reduce:transition-none`), R27 (el contenedor declara su alto explícito; sin altura, no hay scroll), R30.
 - **Checklist:**
-  - [ ] El contenedor tiene un **alto definido** (`h-72`, `h-[--x]`), no solo `max-h-*`: el viewport resuelve `height: 100%` contra un alto indefinido y termina creciendo, así que el contenido se recorta sin scroll.
+  - [ ] El contenedor tiene un **alto definido** (`h-72`, `h-(--x)`), no solo `max-h-*`: el viewport resuelve `height: 100%` contra un alto indefinido y termina creciendo, así que el contenido se recorta sin scroll.
   - [ ] Se alcanza con `Tab` y las flechas/`PageDown` desplazan.
   - [ ] La barra es visible en light y dark y no tapa contenido (no es `position: absolute` sobre texto sin padding).
   - [ ] La barra horizontal solo existe si el contenido desborda a lo ancho: declara `orientation="horizontal"` o `"both"` en vez de anidar un `ScrollBar` dentro del viewport.

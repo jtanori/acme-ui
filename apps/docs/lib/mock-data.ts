@@ -135,11 +135,11 @@ export const MOCK_DASHBOARD_KPIS = [
   { id: "churn", label: "Tasa de cancelación", value: "2.3%", delta: -1, icon: UserMinus },
   {
     id: "tickets",
-    label: "Tickets abiertos",
-    value: "18",
-    delta: -4,
+    label: "Tickets resueltos",
+    value: "90",
+    delta: 6,
     icon: Ticket,
-    goal: { current: 90, target: 120, label: "resueltos" },
+    goal: { current: 90, target: 120, label: "meta del mes" },
   },
 ];
 

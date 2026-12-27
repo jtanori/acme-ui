@@ -87,6 +87,12 @@ export type DashboardData = {
   chartYear?: number;
 };
 
+/** Porcentaje de una meta; una meta no positiva no tiene avance que medir. */
+function goalPercent(current: number, target: number) {
+  if (target <= 0) return 0;
+  return Math.min(100, Math.max(0, Math.round((current / target) * 100)));
+}
+
 type DashboardBlockProps = {
   data?: DashboardData;
   status?: "pending" | "error" | "success";
@@ -145,15 +151,21 @@ function DashboardSkeleton() {
       </div>
       <div className="grid gap-4 lg:grid-cols-7">
         <Skeleton className="h-72 w-full rounded-xl lg:col-span-4" />
-        <div className="grid gap-4 rounded-xl border bg-card p-6 lg:col-span-3" aria-hidden="true">
+        <div
+          className="grid content-start gap-4 rounded-xl border bg-card p-6 lg:col-span-3"
+          aria-hidden="true"
+        >
           <Skeleton className="h-5 w-32" />
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="flex items-center gap-3">
-              <Skeleton className="size-2 shrink-0 rounded-full" />
-              <Skeleton className="h-4 flex-1" />
-              <Skeleton className="h-4 w-14" />
-            </div>
-          ))}
+          {/* El feed real mide `h-72`; el skeleton reserva el mismo alto. */}
+          <div className="grid min-h-72 content-start gap-4">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="flex items-center gap-3">
+                <Skeleton className="size-2 shrink-0 rounded-full" />
+                <Skeleton className="h-4 flex-1" />
+                <Skeleton className="h-4 w-14" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <Skeleton className="h-56 w-full rounded-xl" />
@@ -218,11 +230,7 @@ export function DashboardBlock({
                         ) : null}
                         {kpi.goal ? (
                           <div className="col-span-full mt-3 grid gap-1">
-                            <Progress
-                              value={Math.min(
-                                100,
-                                Math.round((kpi.goal.current / Math.max(kpi.goal.target, 1)) * 100),
-                              )}
+                            <Progress value={goalPercent(kpi.goal.current, kpi.goal.target)}
                               aria-label={`${kpi.label}: ${kpi.goal.current} de ${kpi.goal.target}${
                                 kpi.goal.label ? ` ${kpi.goal.label}` : ""
                               }`}

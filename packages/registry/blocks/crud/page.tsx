@@ -288,7 +288,7 @@ export function CrudPage({
               />
             </div>
             {/* Filtro de lista, no pestañas: no hay panel que cambiar, así que
-                `ToggleGroup` da el estado (`aria-pressed`) y el roving tabindex
+                `ToggleGroup` da el estado (`role="radio"` + `aria-checked`) y el roving tabindex
                 correctos sin prometer un `tabpanel` que no existe. */}
             <ToggleGroup
               type="single"
