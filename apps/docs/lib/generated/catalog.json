@@ -1,8 +1,8 @@
 {
   "version": 1,
   "totals": {
-    "items": 60,
-    "ui": 46,
+    "items": 61,
+    "ui": 47,
     "blocks": 12
   },
   "sections": [
@@ -205,6 +205,17 @@
           ]
         },
         {
+          "name": "combobox",
+          "title": "Combobox",
+          "description": "Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.",
+          "href": "/docs/components/combobox",
+          "registryDependencies": [
+            "@acme/utils",
+            "@acme/popover",
+            "@acme/spinner"
+          ]
+        },
+        {
           "name": "radio-group",
           "title": "Radio Group",
           "description": "Selección única con roving tabindex y roles nativos (Radix).",
@@ -262,7 +273,7 @@
           ]
         }
       ],
-      "count": 21
+      "count": 22
     },
     {
       "id": "overlays-feedback",

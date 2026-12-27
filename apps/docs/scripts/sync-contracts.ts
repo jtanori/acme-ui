@@ -339,6 +339,7 @@ function main() {
         "input-group",
         "form-field",
         "select",
+        "combobox",
         "radio-group",
         "calendar",
         "form",

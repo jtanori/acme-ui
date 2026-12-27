@@ -20,6 +20,7 @@ const SELECTED_ITEMS = [
   "crud",
   "public-pages",
   "calendar",
+  "combobox",
 ];
 
 function serveRegistry(): Promise<{ url: string; close: () => void }> {
@@ -229,6 +230,7 @@ export default defineConfig({
       "components/crud-block.tsx",
       "components/public-pages-block.tsx",
       "components/ui/calendar.tsx",
+      "components/ui/combobox.tsx",
     ];
     for (const file of expectedFiles) {
       assert(existsSync(join(tmpDir, file)), `${file} was not installed from the local registry`);
@@ -293,6 +295,7 @@ import { AuthBlock } from "@/components/auth-block";
 import { CrudPage } from "@/components/crud-block";
 import { ShellLayout } from "@/components/shell-layout";
 import { Calendar } from "@/components/ui/calendar";
+import { Combobox } from "@/components/ui/combobox";
 import "./src/index.css";
 
 function App() {
@@ -316,6 +319,7 @@ function App() {
         </Sheet>
         <AuthBlock onSubmit={() => {}} />
         <Calendar mode="single" selected={new Date(2026, 11, 27)} />
+        <Combobox options={[{ value: "mx", label: "México" }]} />
         <CrudPage />
       </div>
     </ShellLayout>

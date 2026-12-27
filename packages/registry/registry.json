@@ -462,6 +462,17 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@acme/utils", "@acme/popover", "@acme/spinner"],
+      "files": [
+        { "path": "components/ui/combobox.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",

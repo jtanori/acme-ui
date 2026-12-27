@@ -1,0 +1,71 @@
+---
+title: Combobox
+description: Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.
+---
+
+# Combobox
+
+Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/combobox
+```
+
+## Superficie
+
+tokens semánticos (`border-input`, `bg-popover`, `text-popover-foreground`, `bg-accent`, `text-accent-foreground`, `text-muted-foreground`, `text-destructive`, `ring-ring`); superficie `Popover` Nivel 2 (`z-(--z-popover)`); foco visible heredado del input.
+
+## API
+
+`Combobox` + tipos `ComboboxOption` (`value`, `label`, `description?`, `disabled?`), `ComboboxProps`, `ComboboxFilter`.
+- Selección: `value` / `defaultValue` / `onValueChange` (single-select controlada o no controlada; `""` limpia).
+- Apertura: `open` / `defaultOpen` / `onOpenChange`.
+- Búsqueda/async: `onSearchChange`, `shouldFilter` (default `true`), `filter` (default label/description sin acentos ni mayúsculas).
+- Estados: `loading`, `loadingMessage`, `error`, `emptyMessage`, `placeholder`, `searchPlaceholder`.
+- Formulario: `id`, `name` (hidden input con el valor), `disabled`, `aria-label`, `aria-invalid`, `aria-describedby` y props de `<input>` reenviadas.
+
+## Anatomía
+
+`[data-slot="combobox"]` raíz con `data-open`/`data-disabled`; `[data-slot="combobox-input"]` (`role="combobox"`, `aria-expanded`, `aria-controls`, `aria-haspopup="listbox"`, `aria-autocomplete="list"`, `aria-activedescendant`, `aria-invalid`, `aria-busy`); `[data-slot="combobox-listbox"]` (`role="listbox"`); `[data-slot="combobox-option"]` (`role="option"`, `aria-selected`, `aria-disabled`, `data-selected`, `data-active`); `[data-slot="combobox-loading"]` (`role="status"`); `[data-slot="combobox-error"]` (`role="alert"`); `[data-slot="combobox-empty"]` (opción deshabilitada); `[data-slot="combobox-value"]` hidden input.
+
+## A11y
+
+patrón WAI-ARIA editable combobox + listbox; opciones no enfocables con `aria-activedescendant`; listbox con nombre accesible (`aria-label` del input o "Opciones"); loading/error anunciados; sin controles muertos ni éxito simulado.
+
+## Reglas
+
+R1–R2, R5, R7 (`cn()` al final, `forwardRef`), R8 (spread de props), R13–R15 (`z-(--z-popover)`), R19–R25 (estados honestos y anunciados), R30 (responsive). Sin imports de `next/*`.
+
+## Decisión primitiva vs receta
+
+se registra una primitiva `Combobox` compuesta sobre el `Popover` existente y un listbox propio con patrón WAI-ARIA editable combobox. No se usa `Popover + Command` como receta porque `cmdk@1.1.1` fija `role="combobox"` y `aria-expanded="true"` en su input y no permite controlar el estado expandido ni `aria-activedescendant` desde el trigger; envolverlo produciría semántica duplicada/incorrecta. No añade dependencias npm nuevas.
+
+## Carga, error y vacío
+
+`pending > error > empty > success` en el popup: si `loading` muestra spinner + `loadingMessage` (`role="status"`, input `aria-busy`); si `error` muestra mensaje `role="alert"` enlazado por `aria-describedby` y marca `aria-invalid`; sin coincidencias muestra `emptyMessage` como opción deshabilitada para mantener el listbox con contenido válido; `success` lista opciones filtradas.
+
+## Teclado y foco
+
+foco permanece en el input; `ArrowDown`/`ArrowUp` abren y mueven la opción activa (`aria-activedescendant`, salta deshabilitadas); `Enter` selecciona la activa y cierra; `Escape` cierra sin cambios y conserva foco; `Tab` cierra y deja avanzar el foco; escribir filtra/abre; clic en opción selecciona sin robar foco. `PopoverContent` usa `onOpenAutoFocus`/`onCloseAutoFocus` con `preventDefault()` para no mover el foco fuera del combobox.
+
+## Formulario
+
+compatible con `FormField` (`id`, `aria-invalid`, `aria-describedby` clonados llegan al input); `name` envía el `value` seleccionado mediante hidden input. La validación de campo vive en `FormField`; `error` es el estado de carga de opciones (no reemplaza la validación del formulario).
+
+## Async
+
+el consumidor controla `options`, `loading`, `error` y la búsqueda con `onSearchChange`; no hay fetch interno ni cancelación mágica. Para resultados ya filtrados por servidor, pasar `shouldFilter={false}`.
+
+## Fuera de alcance
+
+multi-select, creatable/tags, virtualization y fetch interno quedan fuera de esta primitiva (multi-select en follow-up).
+
+## Checklist
+
+- [ ] Selección controlada/no controlada y búsqueda actualizan el valor del consumidor.
+- [ ] `ArrowDown`/`ArrowUp`/`Enter`/`Escape`/`Tab` funcionan, saltan deshabilitadas y conservan foco en el input.
+- [ ] Loading, error, vacío y disabled se muestran y anuncian sin romper el listbox.
+- [ ] `id`, `name`, `aria-invalid`, `aria-describedby` funcionan con `FormField`.
+- [ ] `data-slot="combobox"` presente y sin imports de `next/*`.
