@@ -219,6 +219,28 @@ check("settings-layout: dirty/save/discard are consumer-controlled", async (page
   assert((await input.inputValue()) === "Acme Renamed", "save did not persist the new value");
 });
 
+check("public-pages: contact and unsubscribe states are consumer-driven", async (page) => {
+  await page.goto(`${base}/docs/blocks/public-pages/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.getByRole("heading", { name: "Términos del servicio" }).waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Contacto" }).click();
+  await page.getByLabel("Nombre").fill("Ada Lovelace");
+  await page.getByLabel("Correo electrónico").fill("ada@example.com");
+  await page.getByLabel("Mensaje").fill("Consulta de ejemplo");
+  await page.getByRole("button", { name: "Enviar mensaje" }).click();
+  await page.getByRole("status").filter({ hasText: "Mensaje enviado" }).waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Baja" }).click();
+  await page.getByLabel("Correo electrónico").fill("ada@example.com");
+  await page.getByRole("button", { name: "Solicitar baja" }).click();
+  await page.getByRole("button", { name: "Confirmar baja" }).waitFor({ state: "visible" });
+  await page.getByRole("button", { name: "Confirmar baja" }).click();
+  await page
+    .getByRole("status")
+    .filter({ hasText: "Tu baja se procesó correctamente." })
+    .waitFor({ state: "visible" });
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();

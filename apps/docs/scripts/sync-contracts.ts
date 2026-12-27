@@ -432,6 +432,7 @@ ${sections.join("\n")}`;
     "navbar",
     "header",
     "footer",
+    "public-pages",
   ];
   assertPageCoverage(
     "blocks",

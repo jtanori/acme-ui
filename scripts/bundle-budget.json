@@ -1,24 +1,24 @@
 {
   "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note in `notes` saying what the new bytes buy.",
   "default": {
-    "js": 346,
+    "js": 348,
     "css": 20
   },
   "routes": {
     "/docs/components/form": {
-      "js": 388,
+      "js": 389,
       "css": 20
     },
     "/docs/components/slider": {
-      "js": 347,
+      "js": 348,
       "css": 20
     },
     "/docs/components/navigation-menu": {
-      "js": 351,
+      "js": 352,
       "css": 20
     },
     "/docs/kitchen-sink/forms-actions": {
-      "js": 351,
+      "js": 352,
       "css": 20
     },
     "/docs/kitchen-sink/data-navigation": {
@@ -35,6 +35,7 @@
     "2026-12-27 (#148): `/docs/components/form` 385 → 386 kB. El estado controlado de `SidebarProvider` añade ~0.3 kB gzip al chunk compartido que ya carga el sandbox de overlays en esa ruta; el resto de rutas sigue bajo el techo de 345 kB.",
     "2026-12-27 (#149): `/docs/components/slider` 345 → 346 kB. Los contratos/docs de header/navbar/footer añaden ~0.2 kB gzip al chunk compartido que carga esa ruta; el resto sigue bajo el techo.",
     "2026-12-27 (#147): `/docs/components/form` 386 → 387 kB. Los contratos/docs router-neutral de shell/crud añaden ~0.3 kB gzip al chunk compartido que carga esa ruta; el resto sigue bajo el techo.",
-    "2026-12-27 (#150 + #152): techo 345 → 346 kB y excepciones form 387 → 388, slider 346 → 347, navigation-menu 350 → 351, kitchen-sink/forms-actions 350 → 351. `SettingsLayout` + contrato de tema/docs añaden ~0.6–0.9 kB gzip al chunk compartido; command/scroll-area caben en el nuevo techo base."
+    "2026-12-27 (#150 + #152): techo 345 → 346 kB y excepciones form 387 → 388, slider 346 → 347, navigation-menu 350 → 351, kitchen-sink/forms-actions 350 → 351. `SettingsLayout` + contrato de tema/docs añaden ~0.6–0.9 kB gzip al chunk compartido; command/scroll-area caben en el nuevo techo base.",
+    "2026-12-27 (#171): techo 346 → 348 kB y excepciones form 388 → 389, slider 347 → 348, navigation-menu 351 → 352, kitchen-sink/forms-actions 351 → 352. El contrato/demo del block `public-pages` añade ~1 kB gzip al chunk compartido de docs; deuda de code-splitting sigue en #134."
   ]
 }

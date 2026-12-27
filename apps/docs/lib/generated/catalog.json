@@ -1,9 +1,9 @@
 {
   "version": 1,
   "totals": {
-    "items": 58,
+    "items": 59,
     "ui": 45,
-    "blocks": 11
+    "blocks": 12
   },
   "sections": [
     {
@@ -675,9 +675,22 @@
             "@acme/input",
             "@acme/label"
           ]
+        },
+        {
+          "name": "public-pages",
+          "title": "Public Pages",
+          "description": "Páginas públicas simples y configurables: TOS, About, Privacy, Unsubscribe y Contact, con layout compartido y estados consumer-owned.",
+          "href": "/docs/blocks/public-pages/docs",
+          "registryDependencies": [
+            "@acme/utils",
+            "@acme/button",
+            "@acme/form-field",
+            "@acme/input",
+            "@acme/textarea"
+          ]
         }
       ],
-      "count": 11
+      "count": 12
     },
     {
       "id": "kitchen-sinks",

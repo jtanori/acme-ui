@@ -690,6 +690,9 @@ const AuthDemo = dynamic(() => import("./auth-demo").then((mod) => mod.AuthDemo)
 const NavbarDemo = dynamic(() => import("./navbar-demo").then((mod) => mod.NavbarDemo));
 const HeaderDemo = dynamic(() => import("./header-demo").then((mod) => mod.HeaderDemo));
 const FooterDemo = dynamic(() => import("./footer-demo").then((mod) => mod.FooterDemo));
+const PublicPagesDemo = dynamic(() =>
+  import("./public-pages-demo").then((mod) => mod.PublicPagesDemo)
+);
 
 const BLOCK_DEMOS: Record<string, React.ComponentType> = {
   shell: ShellDemo,
@@ -703,6 +706,7 @@ const BLOCK_DEMOS: Record<string, React.ComponentType> = {
   navbar: NavbarDemo,
   header: HeaderDemo,
   footer: FooterDemo,
+  "public-pages": PublicPagesDemo,
 };
 
 export function BlockDemoContent({ name }: { name: string }) {
