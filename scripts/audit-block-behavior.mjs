@@ -184,6 +184,34 @@ check("navbar: brand target is consumer-provided", async (page) => {
   );
 });
 
+check("sidebar: controlled open state works without remount", async (page) => {
+  await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
+  const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
+  await wrapper.waitFor({ state: "visible" });
+  assert(
+    (await wrapper.getAttribute("data-state")) === "expanded",
+    "sidebar did not start expanded"
+  );
+
+  await page.getByRole("switch", { name: "Abierto" }).click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-slot="sidebar-wrapper"]')?.getAttribute("data-state") === "collapsed"
+  );
+  assert(
+    (await wrapper.getAttribute("data-state")) === "collapsed",
+    "controlled open=false did not collapse the sidebar"
+  );
+
+  await page.locator('[data-slot="sidebar-trigger"]:visible').first().click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-slot="sidebar-wrapper"]')?.getAttribute("data-state") === "expanded"
+  );
+  assert(
+    (await wrapper.getAttribute("data-state")) === "expanded",
+    "trigger did not call onOpenChange to expand the controlled sidebar"
+  );
+});
+
 const selected = only && only !== true
   ? checks.filter((item) => String(only).split(",").some((needle) => item.name.includes(needle.trim())))
   : checks;
