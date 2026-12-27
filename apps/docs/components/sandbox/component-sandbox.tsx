@@ -4,7 +4,6 @@ import * as React from "react";
 import { Check, Copy, Moon, SlidersHorizontal, Sun } from "lucide-react";
 import catalogData from "@/lib/generated/catalog.json";
 import tokensData from "@/lib/generated/tokens.json";
-import { ComponentDemo } from "@/components/demos";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -18,6 +17,10 @@ import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SANDBOX_DEFINITIONS } from "./definitions";
 import type { SandboxControl, SandboxPropValue, SandboxProps } from "./types";
+
+const LazyComponentDemo = React.lazy(() =>
+  import("@/components/demos").then((module) => ({ default: module.ComponentDemo }))
+);
 
 interface CatalogItem {
   name: string;
@@ -296,7 +299,7 @@ export function ComponentSandbox({
                 {definition ? (
                   definition.render(props, updateProp)
                 ) : (
-                  <ComponentDemo name={selected} />
+                  <LazyComponentDemo name={selected} />
                 )}
               </React.Suspense>
             </div>
