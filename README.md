@@ -23,6 +23,7 @@ pnpm registry:serve   # snapshot inmutable del registry en :3100 (sin pnpm dev)
 pnpm check:blocks-types # typecheck dedicado de packages/registry/blocks
 pnpm check:tokens     # guardrail estricto de clases arbitrarias / grid 4px
 pnpm verify           # gate único de aceptación (mismos pasos que CI)
+pnpm test:consumer    # fixture Vite/React: instala registry local, typecheck y build
 pnpm build            # build registry + docs
 ```
 

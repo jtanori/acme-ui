@@ -31,7 +31,7 @@
     "changeset": "changeset",
     "version": "changeset version",
     "release": "changeset publish",
-    "test:consumer": "pnpm --filter @acme/registry exec tsx scripts/verify-consumer.ts",
+    "test:consumer": "pnpm build:registry && pnpm --filter @acme/registry exec tsx scripts/verify-consumer.ts",
     "registry:serve": "node scripts/serve-registry.mjs",
     "docs:sync": "pnpm --filter docs sync",
     "docs:sync-data": "pnpm --filter docs sync-data",
