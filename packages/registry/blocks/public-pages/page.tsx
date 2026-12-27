@@ -29,12 +29,18 @@ export type PublicPageMeta = {
 export type PublicPageLayoutProps = {
   brand?: React.ReactNode;
   nav?: PublicPageNavItem[];
+  /** `aria-label` del `<nav>` público; default `"Páginas públicas"`. */
+  navLabel?: string;
   /** Enlaces router-neutral; default `<a>`. */
   linkComponent?: React.ElementType;
   footer?: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
   meta?: PublicPageMeta;
+  /** Prefijos de los metadatos; defaults `"Actualizado:"`, `"Vigente:"`, `"Versión:"`. */
+  metaUpdatedPrefix?: string;
+  metaEffectivePrefix?: string;
+  metaVersionPrefix?: string;
   children: React.ReactNode;
   className?: string;
 };
@@ -42,19 +48,23 @@ export type PublicPageLayoutProps = {
 export function PublicPageLayout({
   brand,
   nav,
+  navLabel = "Páginas públicas",
   linkComponent,
   footer,
   title,
   description,
   meta,
+  metaUpdatedPrefix = "Actualizado:",
+  metaEffectivePrefix = "Vigente:",
+  metaVersionPrefix = "Versión:",
   children,
   className,
 }: PublicPageLayoutProps) {
   const Link = linkComponent ?? "a";
   const metaItems = [
-    meta?.updatedAt ? `Actualizado: ${meta.updatedAt}` : null,
-    meta?.effectiveDate ? `Vigente: ${meta.effectiveDate}` : null,
-    meta?.version ? `Versión: ${meta.version}` : null,
+    meta?.updatedAt ? `${metaUpdatedPrefix} ${meta.updatedAt}` : null,
+    meta?.effectiveDate ? `${metaEffectivePrefix} ${meta.effectiveDate}` : null,
+    meta?.version ? `${metaVersionPrefix} ${meta.version}` : null,
   ].filter((item): item is string => Boolean(item));
 
   return (
@@ -63,7 +73,7 @@ export function PublicPageLayout({
         <div className="mx-auto flex min-h-14 w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           {brand ? <div data-slot="public-pages-brand">{brand}</div> : null}
           {nav && nav.length > 0 ? (
-            <nav aria-label="Páginas públicas" className="flex flex-wrap items-center gap-1">
+            <nav aria-label={navLabel} className="flex flex-wrap items-center gap-1">
               {nav.map((item) => (
                 <Link
                   key={item.id}

@@ -249,6 +249,28 @@ check("public-pages: contact and unsubscribe states are consumer-driven", async 
     .waitFor({ state: "visible" });
 });
 
+check("public-pages: layout labels and meta prefixes are configurable", async (page) => {
+  await page.goto(`${base}/docs/blocks/public-pages/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.getByRole("heading", { name: "Términos del servicio" }).waitFor({ state: "visible" });
+  await page.getByRole("navigation", { name: "Páginas públicas" }).waitFor({ state: "visible" });
+  await page
+    .getByText("Actualizado: 2026-12-27 · Vigente: 2027-01-01 · Versión: 1.0")
+    .waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Ver labels EN" }).click();
+  await page.getByRole("navigation", { name: "Public pages" }).waitFor({ state: "visible" });
+  await page
+    .getByText("Updated: 2026-12-27 · Effective: 2027-01-01 · Version: 1.0")
+    .waitFor({ state: "visible" });
+  await page.getByRole("button", { name: "Terms" }).waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Ver labels ES" }).click();
+  await page.getByRole("navigation", { name: "Páginas públicas" }).waitFor({ state: "visible" });
+  await page
+    .getByText("Actualizado: 2026-12-27 · Vigente: 2027-01-01 · Versión: 1.0")
+    .waitFor({ state: "visible" });
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

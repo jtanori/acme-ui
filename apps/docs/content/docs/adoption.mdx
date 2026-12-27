@@ -88,7 +88,9 @@ estado y datos:
 - **`public-pages`**: `PublicPageLayout`, `PublicDocumentPage`,
   `PublicContactPage` y `PublicUnsubscribePage` reciben contenido, marca,
   entidad, navegación y callbacks del consumidor; no incluyen texto legal ni
-  backend de contacto/bajas.
+  backend de contacto/bajas. El chrome del layout es localizable con `navLabel`
+  y `metaUpdatedPrefix`/`metaEffectivePrefix`/`metaVersionPrefix` (defaults en
+  español; p. ej. `"Public pages"`, `"Updated:"`, `"Effective:"`, `"Version:"`).
 
 Los bloques no deben importar `next/*`; el gate
 `scripts/check-registry-boundaries.mjs` lo verifica.
