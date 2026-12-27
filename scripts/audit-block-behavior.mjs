@@ -438,6 +438,49 @@ check("sandbox: extra component controls update preview and generated code", asy
   assert(code.includes("disabled"), "generated code did not reflect the disabled control");
 });
 
+check("data-table recipe: filter, sort, columns, selection and pagination work", async (page) => {
+  await page.goto(`${base}/docs/guides/data-table`, { waitUntil: "networkidle", timeout: 60000 });
+  const root = page.locator('[data-slot="data-table-demo"]');
+  await root.waitFor({ state: "visible" });
+  const total = page.locator("[data-table-total]");
+  const selected = page.locator("[data-table-selected]");
+  const query = page.locator("[data-table-query]");
+  await page.locator('[data-slot="data-table-demo"] table').waitFor({ state: "visible" });
+  assert((await total.innerText()) === "23", "data-table did not start with all mock rows");
+
+  await page.getByLabel("Buscar facturas").fill("Ana");
+  await page.waitForFunction(() => document.querySelector("[data-table-total]")?.textContent === "3");
+  assert((await query.innerText()).includes("q=Ana"), "filter query was not reflected in server-side params");
+  await page.getByLabel("Buscar facturas").fill("");
+  await page.waitForFunction(() => document.querySelector("[data-table-total]")?.textContent === "23");
+
+  await root.getByRole("button", { name: "Importe" }).click();
+  assert((await root.locator('th[aria-sort="ascending"]').innerText()).includes("Importe"), "first sort click did not set ascending aria-sort");
+  await root.getByRole("button", { name: "Importe" }).click();
+  assert((await root.locator('th[aria-sort="descending"]').innerText()).includes("Importe"), "second sort click did not set descending aria-sort");
+
+  await root.getByRole("button", { name: "Columnas" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Importe" }).click();
+  await page.waitForFunction(() => {
+    const headers = Array.from(document.querySelectorAll('[data-slot="data-table-demo"] th'));
+    return headers.length > 0 && !headers.some((header) => header.textContent?.includes("Importe"));
+  });
+  await page.keyboard.press("Escape");
+
+  await root.locator('tbody [role="checkbox"]').first().click();
+  assert((await selected.innerText()) === "1", "row checkbox did not update selected count");
+  await root.getByRole("button", { name: "Exportar selección" }).click();
+  assert((await page.locator("[data-table-action]").innerText()).includes("Exportar 1 filas"), "bulk action was not observable");
+
+  await page.getByRole("link", { name: "Ir a la página siguiente" }).click();
+  await page.waitForFunction(() => document.querySelector("[data-table-query]")?.textContent?.includes("page=2"));
+
+  await root.getByRole("button", { name: "Error", exact: true }).click();
+  await root.getByRole("alert").waitFor({ state: "visible" });
+  await root.getByRole("button", { name: "Reintentar" }).click();
+  await root.locator("table").waitFor({ state: "visible" });
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
