@@ -169,7 +169,7 @@ const comboboxDefinition: SandboxDefinition = {
     { type: "boolean", key: "disabled", label: "Deshabilitado" },
   ],
   defaultProps: { placeholder: "Elegir país…", loading: false, error: false, disabled: false },
-  render: (props) => <ComboboxPreview key={JSON.stringify(props)} {...props} />,
+  render: (props) => <ComboboxPreview {...props} />,
   generateCode: (props) => {
     const error = asBoolean(props, "error") ? ' error="No se pudieron cargar los países."' : "";
     return `<Combobox\n  options={countries}\n  defaultValue="mx"\n  placeholder=${quote(asString(props, "placeholder", "Elegir país…"))}${boolProp("loading", asBoolean(props, "loading"))}${error}${boolProp("disabled", asBoolean(props, "disabled"))}\n  onValueChange={setCountry}\n/>`;
@@ -415,7 +415,7 @@ const settingsLayoutDefinition: SandboxDefinition = {
     { type: "boolean", key: "saving", label: "Guardando" },
     { type: "boolean", key: "dangerTint", label: "Danger tint" },
   ],
-  defaultProps: { title: "Configuración", dirty: true, saving: false, dangerTint: true },
+  defaultProps: { title: "Configuración", dirty: false, saving: false, dangerTint: true },
   render: (props) => <SettingsLayoutPreview key={JSON.stringify(props)} {...props} />,
   generateCode: (props) =>
     `<SettingsLayout\n  title=${quote(asString(props, "title", "Configuración"))}\n  sections={sections}\n  dirty={${asBoolean(props, "dirty")}}\n  saving={${asBoolean(props, "saving")}}\n  dangerTint={${asBoolean(props, "dangerTint")}}\n  onSave={save}\n  onDiscard={discard}\n/>`,

@@ -281,19 +281,21 @@ check("combobox: keyboard, filtering, selection and async states work", async (p
   assert((await combobox.getAttribute("aria-expanded")) === "false", "Escape did not close the popup");
   assert((await combobox.inputValue()) === "España", "Escape did not restore the selected label");
 
-  await page.getByRole("button", { name: "Cargando" }).click();
+  await page.getByRole("switch", { name: "Cargando" }).click();
   await combobox.click();
   await page.getByRole("status").filter({ hasText: "Cargando opciones" }).waitFor({ state: "visible" });
   assert((await combobox.getAttribute("aria-busy")) === "true", "loading state did not mark aria-busy");
   await combobox.press("Escape");
+  await page.getByRole("switch", { name: "Cargando" }).click();
 
-  await page.getByRole("button", { name: "Error" }).click();
+  await page.getByRole("switch", { name: "Error" }).click();
   await combobox.click();
   await page.getByRole("alert").filter({ hasText: "No se pudieron cargar los países" }).waitFor({ state: "visible" });
   assert((await combobox.getAttribute("aria-invalid")) === "true", "error state did not mark aria-invalid");
   await combobox.press("Escape");
+  await page.getByRole("switch", { name: "Error" }).click();
 
-  await page.getByRole("button", { name: "Deshabilitado" }).click();
+  await page.getByRole("switch", { name: "Deshabilitado" }).click();
   assert(await combobox.isDisabled(), "disabled state did not disable the combobox");
   assert((await value.innerText()) === "es", "selection did not stay consumer-controlled");
 });
@@ -432,7 +434,7 @@ check("sandbox: extra component controls update preview and generated code", asy
     return Boolean(toggle && toggle.hasAttribute("disabled"));
   });
   await page.getByRole("button", { name: "Código", exact: true }).click();
-  const code = await page.locator("pre code").innerText();
+  const code = await page.locator("[data-sandbox-code] code").innerText();
   assert(code.includes("disabled"), "generated code did not reflect the disabled control");
 });
 

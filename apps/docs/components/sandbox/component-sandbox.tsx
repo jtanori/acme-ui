@@ -333,7 +333,10 @@ export function ComponentSandbox({
                       <div key={index}>{index + 1}</div>
                     ))}
                   </div>
-                  <pre className="min-w-0 flex-1 overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground">
+                  <pre
+                    data-sandbox-code="true"
+                    className="min-w-0 flex-1 overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground"
+                  >
                     <code>{code}</code>
                   </pre>
                 </div>
