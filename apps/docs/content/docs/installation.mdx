@@ -58,6 +58,6 @@ En Railway, define `NEXT_PUBLIC_REGISTRY_URL` antes del build/redeploy para actu
 
 ## Solución de problemas
 
-- **Contraste:** si cambias un token, ejecuta `pnpm check:contrast` (R5).
+- **Contraste y tokens:** si cambias un token, ejecuta `pnpm check:contrast` (R5). Para un tema consumidor completo (tokens requeridos + contraste), usa `node scripts/check-theme.mjs tu-tema.css` (o `--light-only`).
 - **Registry privado:** nunca hardcodees el token; usa `${ACME_REGISTRY_TOKEN}`.
 - **URL del registry:** si un comando apunta a un dominio incorrecto, revisa `NEXT_PUBLIC_REGISTRY_URL` en el entorno de build/deploy.
