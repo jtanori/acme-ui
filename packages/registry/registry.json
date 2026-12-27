@@ -33,6 +33,17 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Calendario accesible (react-day-picker v9) con tokens semánticos; selección simple/rango y recetas date-picker/date-time.",
+      "dependencies": ["react-day-picker", "lucide-react"],
+      "registryDependencies": ["@acme/utils", "@acme/button"],
+      "files": [
+        { "path": "components/ui/calendar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

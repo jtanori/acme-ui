@@ -122,6 +122,7 @@ try {
     ["/docs/surfaces", "Visualizador de superficies"],
     ["/docs/components", "Forms &amp; Actions"],
     ["/docs/components/button", "Vista previa"],
+    ["/docs/components/calendar", "Vista previa"],
     ["/docs/components/input-group", "Vista previa"],
     ["/docs/components/spinner", "Vista previa"],
     ["/docs/blocks", "Dashboard"],

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "totals": {
-    "items": 59,
-    "ui": 45,
+    "items": 60,
+    "ui": 46,
     "blocks": 12
   },
   "sections": [
@@ -214,6 +214,16 @@
           ]
         },
         {
+          "name": "calendar",
+          "title": "Calendar",
+          "description": "Calendario accesible (react-day-picker v9) con tokens semánticos; selección simple/rango y recetas date-picker/date-time.",
+          "href": "/docs/components/calendar",
+          "registryDependencies": [
+            "@acme/utils",
+            "@acme/button"
+          ]
+        },
+        {
           "name": "form",
           "title": "Form",
           "description": "Binding de React Hook Form al sistema: ids, aria-invalid y error anunciado sin escribir ARIA a mano.",
@@ -252,7 +262,7 @@
           ]
         }
       ],
-      "count": 20
+      "count": 21
     },
     {
       "id": "overlays-feedback",

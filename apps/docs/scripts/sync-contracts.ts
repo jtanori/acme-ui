@@ -340,6 +340,7 @@ function main() {
         "form-field",
         "select",
         "radio-group",
+        "calendar",
         "form",
         "toggle",
         "toggle-group",

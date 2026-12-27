@@ -19,6 +19,7 @@ const SELECTED_ITEMS = [
   "shell",
   "crud",
   "public-pages",
+  "calendar",
 ];
 
 function serveRegistry(): Promise<{ url: string; close: () => void }> {
@@ -227,6 +228,7 @@ export default defineConfig({
       "components/site-header.tsx",
       "components/crud-block.tsx",
       "components/public-pages-block.tsx",
+      "components/ui/calendar.tsx",
     ];
     for (const file of expectedFiles) {
       assert(existsSync(join(tmpDir, file)), `${file} was not installed from the local registry`);
@@ -290,6 +292,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { AuthBlock } from "@/components/auth-block";
 import { CrudPage } from "@/components/crud-block";
 import { ShellLayout } from "@/components/shell-layout";
+import { Calendar } from "@/components/ui/calendar";
 import "./src/index.css";
 
 function App() {
@@ -312,6 +315,7 @@ function App() {
           <SheetContent><SheetTitle>Demo</SheetTitle></SheetContent>
         </Sheet>
         <AuthBlock onSubmit={() => {}} />
+        <Calendar mode="single" selected={new Date(2026, 11, 27)} />
         <CrudPage />
       </div>
     </ShellLayout>
