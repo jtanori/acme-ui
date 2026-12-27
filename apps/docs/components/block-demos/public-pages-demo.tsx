@@ -10,17 +10,46 @@ import {
 } from "@/components/blocks/public-pages/page";
 
 type DemoPage = "terms" | "about" | "privacy" | "contact" | "unsubscribe";
+type DemoLocale = "es" | "en";
 
-const NAV: PublicPageNavItem[] = [
-  { id: "terms", label: "Términos", href: "#terms" },
-  { id: "about", label: "About", href: "#about" },
-  { id: "privacy", label: "Privacidad", href: "#privacy" },
-  { id: "contact", label: "Contacto", href: "#contact" },
-  { id: "unsubscribe", label: "Baja", href: "#unsubscribe" },
-];
+const NAV: Record<DemoLocale, PublicPageNavItem[]> = {
+  es: [
+    { id: "terms", label: "Términos", href: "#terms" },
+    { id: "about", label: "About", href: "#about" },
+    { id: "privacy", label: "Privacidad", href: "#privacy" },
+    { id: "contact", label: "Contacto", href: "#contact" },
+    { id: "unsubscribe", label: "Baja", href: "#unsubscribe" },
+  ],
+  en: [
+    { id: "terms", label: "Terms", href: "#terms" },
+    { id: "about", label: "About", href: "#about" },
+    { id: "privacy", label: "Privacy", href: "#privacy" },
+    { id: "contact", label: "Contact", href: "#contact" },
+    { id: "unsubscribe", label: "Unsubscribe", href: "#unsubscribe" },
+  ],
+};
+
+const LAYOUT_CHROME: Record<
+  DemoLocale,
+  {
+    navLabel?: string;
+    metaUpdatedPrefix?: string;
+    metaEffectivePrefix?: string;
+    metaVersionPrefix?: string;
+  }
+> = {
+  es: {},
+  en: {
+    navLabel: "Public pages",
+    metaUpdatedPrefix: "Updated:",
+    metaEffectivePrefix: "Effective:",
+    metaVersionPrefix: "Version:",
+  },
+};
 
 export function PublicPagesDemo() {
   const [page, setPage] = React.useState<DemoPage>("terms");
+  const [locale, setLocale] = React.useState<DemoLocale>("es");
   const [contactPending, setContactPending] = React.useState(false);
   const [contactSuccess, setContactSuccess] = React.useState<string | undefined>();
   const [unsubscribeState, setUnsubscribeState] = React.useState<
@@ -41,10 +70,22 @@ export function PublicPagesDemo() {
   );
 
   const layoutProps = {
-    brand: <span className="text-sm font-semibold tracking-tight">Marca de ejemplo</span>,
-    nav: NAV,
+    brand: (
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold tracking-tight">Marca de ejemplo</span>
+        <button
+          type="button"
+          onClick={() => setLocale((current) => (current === "es" ? "en" : "es"))}
+          className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          {locale === "es" ? "Ver labels EN" : "Ver labels ES"}
+        </button>
+      </div>
+    ),
+    nav: NAV[locale],
     linkComponent: DemoLink,
     footer: <span>Pie público de ejemplo · contenido placeholder, no es texto legal real.</span>,
+    ...LAYOUT_CHROME[locale],
   };
 
   if (page === "contact") {
@@ -107,7 +148,7 @@ export function PublicPagesDemo() {
       {...layoutProps}
       title={content[page].title}
       description={content[page].description}
-      meta={{ updatedAt: "2026-12-27", version: "1.0" }}
+      meta={{ updatedAt: "2026-12-27", effectiveDate: "2027-01-01", version: "1.0" }}
       sections={[
         {
           id: "seccion-1",
