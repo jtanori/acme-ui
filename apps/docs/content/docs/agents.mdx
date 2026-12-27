@@ -1,0 +1,34 @@
+---
+title: Agentes IA
+description: Descubrimiento machine-readable y plantillas para que agentes construyan páginas con ACME-UI.
+---
+
+# Agentes IA
+
+ACME-UI publica contexto determinista y plantillas para consumidores externos (Cursor, Claude Code, Windsurf, v0, etc.) sin ejecutar código por ellos.
+
+## Descubrimiento
+
+- [`/llms.txt`](/llms.txt) — catálogo enlazado, reglas R1–R36, tokens, z-tiers, estados R19 y flujo recomendado; generado desde fuentes canónicas.
+- [`/r/index.json`](/r/index.json) — índice enriquecido del registry (`name`, `type`, `title`, `description`, dependencias y archivos).
+- [`/r/contracts.json`](/r/contracts.json), [`/r/tokens.json`](/r/tokens.json) y [`/r/rules.json`](/r/rules.json) — contratos, tokens light/dark y reglas de `SPEC.md`.
+
+La URL base del registry es configurable con `NEXT_PUBLIC_REGISTRY_URL` (fallback `https://ui.acme.dev`); `/llms.txt` y las plantillas resuelven la URL en runtime, sin hornearla en el repo.
+
+## Plantillas para agentes
+
+- [`/agent/agent-rules.md`](/agent/agent-rules.md) — reglas canónicas para copiar como `CLAUDE.md`, `.cursorrules` o `.windsurfrules`: endpoints, instalación, tokens semánticos, elevación/z-tiers, estados R19, bloques disponibles y verificación.
+- [`/agent/prompts/build-page.md`](/agent/prompts/build-page.md) — prompt maestro parametrizado (`[NOMBRE DE LA PÁGINA]`) con descubrir → instalar → construir y checklist de entrega.
+- [`/agent/prompts/discover-tokens.md`](/agent/prompts/discover-tokens.md) — checklist de descubrimiento de tokens para temas.
+- [`/agent/prompts/theme.md`](/agent/prompts/theme.md) — plantilla para generar un tema custom compatible con el contrato.
+
+Copia la plantilla de reglas en la raíz de tu proyecto o pásala como contexto a tu agente; adapta únicamente los placeholders de página/datos. No hay servidor MCP ni instalación automática: el agente ejecuta los comandos en tu repo.
+
+## Flujo recomendado
+
+1. **Descubrir:** leer `/llms.txt`, `/r/index.json` y el contrato del componente/bloque elegido.
+2. **Instalar:** `npx shadcn@latest add @acme/<name>` (o URL `/r/<name>.json`) solo para lo necesario.
+3. **Construir:** tokens semánticos, superficies/z-tiers, estados R19 completos, a11y y datos reales del consumidor.
+4. **Validar:** gates del repo consumidor y revisión de reglas/contratos; ver [Adopción](/docs/adoption).
+
+Ver también [Distribución](/docs/distribution) y [Theming](/docs/theming).
