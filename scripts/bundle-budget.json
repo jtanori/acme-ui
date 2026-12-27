@@ -1,28 +1,32 @@
 {
   "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note in `notes` saying what the new bytes buy.",
   "default": {
-    "js": 348,
+    "js": 349,
     "css": 20
   },
   "routes": {
+    "/docs/components/calendar": {
+      "js": 364,
+      "css": 20
+    },
     "/docs/components/form": {
-      "js": 389,
+      "js": 390,
       "css": 20
     },
     "/docs/components/slider": {
-      "js": 348,
+      "js": 349,
       "css": 20
     },
     "/docs/components/navigation-menu": {
-      "js": 352,
+      "js": 354,
       "css": 20
     },
     "/docs/kitchen-sink/forms-actions": {
-      "js": 352,
+      "js": 354,
       "css": 20
     },
     "/docs/kitchen-sink/data-navigation": {
-      "js": 350,
+      "js": 351,
       "css": 20
     }
   },
@@ -36,6 +40,7 @@
     "2026-12-27 (#149): `/docs/components/slider` 345 → 346 kB. Los contratos/docs de header/navbar/footer añaden ~0.2 kB gzip al chunk compartido que carga esa ruta; el resto sigue bajo el techo.",
     "2026-12-27 (#147): `/docs/components/form` 386 → 387 kB. Los contratos/docs router-neutral de shell/crud añaden ~0.3 kB gzip al chunk compartido que carga esa ruta; el resto sigue bajo el techo.",
     "2026-12-27 (#150 + #152): techo 345 → 346 kB y excepciones form 387 → 388, slider 346 → 347, navigation-menu 350 → 351, kitchen-sink/forms-actions 350 → 351. `SettingsLayout` + contrato de tema/docs añaden ~0.6–0.9 kB gzip al chunk compartido; command/scroll-area caben en el nuevo techo base.",
-    "2026-12-27 (#171): techo 346 → 348 kB y excepciones form 388 → 389, slider 347 → 348, navigation-menu 351 → 352, kitchen-sink/forms-actions 351 → 352. El contrato/demo del block `public-pages` añade ~1 kB gzip al chunk compartido de docs; deuda de code-splitting sigue en #134."
+    "2026-12-27 (#171): techo 346 → 348 kB y excepciones form 388 → 389, slider 347 → 348, navigation-menu 351 → 352, kitchen-sink/forms-actions 351 → 352. El contrato/demo del block `public-pages` añade ~1 kB gzip al chunk compartido de docs; deuda de code-splitting sigue en #134.",
+    "2026-12-27 (#155): techo 348 → 349 kB, nueva excepción `/docs/components/calendar` 364 kB (`react-day-picker` v9 + demo fecha/rango/hora), y reajustes form 389 → 390, slider 348 → 349, navigation-menu 352 → 354, kitchen-sink/forms-actions 352 → 354, data-navigation 350 → 351. El mapa `next/dynamic` de demos suma ~0.6–1.2 kB al chunk compartido y `calendar` paga su dependencia real; la deuda de code-splitting sigue en #134."
   ]
 }
