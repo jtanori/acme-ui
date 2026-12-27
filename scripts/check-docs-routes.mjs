@@ -667,6 +667,15 @@ try {
     )
   );
   check("spawned server process stayed alive", !serverExited);
+
+  for (const [file, needle] of [
+    ["/agent/prompts/discover-tokens.md", "Token discovery prompt"],
+    ["/agent/prompts/theme.md", "Custom theme generation prompt"],
+  ]) {
+    const res = await fetch(`${base}${file}`);
+    const body = await res.text();
+    check(`GET ${file} -> 200`, res.status === 200 && body.includes(needle));
+  }
 } catch (err) {
   failures += 1;
   console.error(`docs route smoke failed: ${err.message}`);
