@@ -1,0 +1,123 @@
+---
+title: Adopción
+description: Cómo adoptar ACME-UI en una aplicación existente: pinning, registry, un solo tema, adapters y frontera entre demo y producción.
+---
+
+# Adopción
+
+Guía operativa para equipos que consumen ACME-UI desde fuera del repo. ACME
+aporta primitivas, bloques y contratos; tu aplicación conserva el dominio, el
+router, el estado y las integraciones.
+
+## 1. Fijar la versión
+
+- Fija un commit de ACME-UI y anota su `contractsVersion` (`SPEC.md`, hoy la
+  versión canónica se genera en `apps/docs/lib/generated/site.json`).
+- Usa ese SHA como revisión de referencia en tu repo y en tu PR de integración.
+- Antes de actualizar, revisa [Migración](/docs/migration) y los changesets:
+  renombrar un `data-slot` o eliminar una variante es breaking (R35).
+
+## 2. Instalar desde el registry
+
+Configura el alias en el `components.json` del consumidor:
+
+```json
+{
+  "registries": {
+    "@acme": {
+      "url": "https://ui.acme.dev/r/{name}.json"
+    }
+  }
+}
+```
+
+Para pruebas locales o entornos sin dominio, usa la URL pública de Railway o un
+snapshot inmutable (ver [Deployment](/docs/deployment)); no apuntes el consumidor
+a `pnpm dev`, que muta archivos generados.
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/button @acme/card @acme/badge @acme/dialog @acme/sheet
+npx shadcn@latest add @acme/auth @acme/settings @acme/shell
+```
+
+- Instala desde el registry; no copies ni edites el código upstream de los
+  componentes.
+- Las `registryDependencies` ya están namespaced (`@acme/<name>`), así que la
+  instalación resuelve transitivas sin proxy.
+- Personaliza con tokens, `className` y wrappers propios (R34), no cambiando
+  archivos de componentes.
+
+## 3. Un solo tema
+
+Mantén **un único tema** como fuente de verdad de tu marca:
+
+- parte de `theme-base` o de un tema custom como
+  `packages/registry/themes/example-brand.css`;
+- declara todos los tokens/mappings requeridos del contrato
+  `packages/tokens/theme-contract.json` (incluidos `--scrim` y los
+  `*-soft-foreground`);
+- valida con `node scripts/check-theme.mjs tu-tema.css` (o `--light-only` si
+  tu producto no soporta dark mode);
+- si añades tokens propios de consumidor, mantenlos separados de los nombres
+  semánticos ACME.
+
+Ver [Theming](/docs/theming) y [Tokens](/docs/tokens) para el contrato completo
+y la regla de contraste R5.
+
+## 4. Adaptar bloques sin acoplarte al router
+
+Los bloques son arquetipos consumer-owned; el consumidor posee navegación,
+estado y datos:
+
+- **`shell`**: pasa `activePath`, `pathname` y `linkComponent` (`next/link`,
+  React Router Link, `<a>`…). No importa `next/*`; el layout se instala como
+  `components/shell-layout.tsx`.
+- **`crud`**: el registry publica `CrudPage` puro. Conecta `search`,
+  `statusFilter` y `page` a tu URL/estado; el wrapper Next de ejemplo vive en
+  `apps/docs/components/block-demos/crud-users-table.tsx`.
+- **`sidebar`**: `SidebarProvider` acepta `open`/`onOpenChange` y
+  `mobileOpen`/`onMobileOpenChange`; en modo controlado tú posees persistencia
+  y efectos.
+- **`settings`**: usa `SettingsLayout` con tus `sections` y estado
+  `dirty`/`saving`/`onSave`/`onDiscard`; `SettingsBlock` conserva el modelo
+  demo por defecto.
+- **`header`/`navbar`/`footer`**: los controles sin handler no se renderizan y
+  no hay éxito simulado; provee acciones, contenido de notificaciones y
+  callbacks reales.
+- **`public-pages`**: `PublicPageLayout`, `PublicDocumentPage`,
+  `PublicContactPage` y `PublicUnsubscribePage` reciben contenido, marca,
+  entidad, navegación y callbacks del consumidor; no incluyen texto legal ni
+  backend de contacto/bajas.
+
+Los bloques no deben importar `next/*`; el gate
+`scripts/check-registry-boundaries.mjs` lo verifica.
+
+## 5. Frontera demo vs producción
+
+- Los datos de los demos (`MOCK_*`, usuarios sembrados, copy legal placeholder)
+  son solo ejemplos: reemplázalos por datos reales.
+- No inventes métricas, disponibilidad, conexiones de WhatsApp ni estados de
+  éxito: si tu API no lo sabe, muestra vacío/desconocido o un estado honesto.
+- Respeta el orden de estados `pending → error → empty → success` y los
+  contratos de accesibilidad de cada componente.
+- El consumidor es responsable del contenido legal aprobado (TOS, privacidad,
+  ARCO, baja), cumplimiento normativo y envío real de correos/notificaciones.
+
+## 6. Actualizar y validar
+
+- Ejecuta el gate de tu app (`pnpm verify` en ACME; el equivalente en tu repo)
+  antes de integrar.
+- Para actualizar ACME, cambia el SHA pineado, reinstala desde el registry y
+  revisa `contractsVersion`/migration notes.
+- Mantén los adapters y wrappers en tu repo: si un bloque necesita un cambio
+  genérico, pídelo upstream; si es específico de tu producto, resuélvelo en tu
+  capa de consumo.
+
+## Referencias
+
+- [Instalación](/docs/installation)
+- [Distribución](/docs/distribution)
+- [Theming](/docs/theming) · [Tokens](/docs/tokens)
+- [Migración](/docs/migration)
+- [Deployment](/docs/deployment)
