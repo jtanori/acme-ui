@@ -164,7 +164,11 @@ try {
     "GET /docs/kitchen-sink/forms-actions has Stitch header and numbered cards",
     kitchenSinkFormsHtml.includes("ACME-UI / Kitchen sink:") &&
       kitchenSinkFormsHtml.includes("Forms &amp; Actions") &&
-      kitchenSinkFormsHtml.includes("15 componentes") &&
+      // The label is derived from the catalogue, so the assertion derives it too:
+      // a hardcoded count turns every new component into a false red here.
+      kitchenSinkFormsHtml.includes(
+        `${catalogData.sections.find((section) => section.id === "forms-actions")?.count} componentes`
+      ) &&
       kitchenSinkFormsHtml.includes(`v${siteData.version}`) &&
       kitchenSinkFormsHtml.includes('id="actions-and-feedback"') &&
       kitchenSinkFormsHtml.includes('id="forms-and-validation"') &&

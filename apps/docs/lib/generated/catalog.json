@@ -1,8 +1,8 @@
 {
   "version": 1,
   "totals": {
-    "items": 41,
-    "ui": 31,
+    "items": 45,
+    "ui": 35,
     "blocks": 8
   },
   "sections": [
@@ -203,9 +203,18 @@
           "registryDependencies": [
             "utils"
           ]
+        },
+        {
+          "name": "radio-group",
+          "title": "Radio Group",
+          "description": "Selección única con roving tabindex y roles nativos (Radix).",
+          "href": "/docs/components/radio-group",
+          "registryDependencies": [
+            "utils"
+          ]
         }
       ],
-      "count": 15
+      "count": 16
     },
     {
       "id": "overlays-feedback",
@@ -284,6 +293,34 @@
       "label": "Data & Navigation",
       "group": "components",
       "items": [
+        {
+          "name": "accordion",
+          "title": "Accordion",
+          "description": "Divulgación apilada con altura animada por data-state y headings semánticos (Radix).",
+          "href": "/docs/components/accordion",
+          "registryDependencies": [
+            "utils"
+          ]
+        },
+        {
+          "name": "collapsible",
+          "title": "Collapsible",
+          "description": "Primitivo de divulgación de un solo panel; el trigger lo decora el consumidor (Radix).",
+          "href": "/docs/components/collapsible",
+          "registryDependencies": [
+            "utils"
+          ]
+        },
+        {
+          "name": "pagination",
+          "title": "Pagination",
+          "description": "Navegación de páginas con aria-current y buttonVariants; los enlaces son enlaces reales.",
+          "href": "/docs/components/pagination",
+          "registryDependencies": [
+            "utils",
+            "button"
+          ]
+        },
         {
           "name": "breadcrumb",
           "title": "Breadcrumb",
@@ -372,7 +409,7 @@
           ]
         }
       ],
-      "count": 9
+      "count": 12
     },
     {
       "id": "blocks",

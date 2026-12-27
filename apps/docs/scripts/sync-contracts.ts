@@ -338,6 +338,7 @@ function main() {
         "input-group",
         "form-field",
         "select",
+        "radio-group",
       ],
     },
     {
@@ -346,7 +347,20 @@ function main() {
     },
     {
       label: "Data & Navigation",
-      names: ["breadcrumb", "card", "empty", "error-state", "data-state", "table", "tabs", "page", "sidebar"],
+      names: [
+        "accordion",
+        "collapsible",
+        "pagination",
+        "breadcrumb",
+        "card",
+        "empty",
+        "error-state",
+        "data-state",
+        "table",
+        "tabs",
+        "page",
+        "sidebar",
+      ],
     },
   ];
   assertPageCoverage("components", componentGroups, uiItems.map((item) => item.name));

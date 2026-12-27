@@ -1,0 +1,11 @@
+# Contrato: radio-group
+- **Tipo:** `registry:ui` · **Archivo:** `components/ui/radio-group.tsx` · **Deps:** `@radix-ui/react-radio-group`, `lucide-react` · **RegDeps:** `utils`
+- **Superficie:** **Nivel 0** (formulario, inline). Grupo en `grid gap-2`; ítem `size-4 rounded-full border border-input`, mismo lenguaje visual que `checkbox`.
+- **API:** `RadioGroup` (props de Radix: `value`/`defaultValue`/`onValueChange`, `orientation`, `loop`, `disabled`), `RadioGroupItem` (`value` obligatorio).
+- **Anatomía:** `data-slot="radio-group"` > `data-slot="radio-group-item"` > `data-slot="radio-group-indicator"` con el punto `Circle` que renderiza el componente (R10).
+- **Estados & A11y:** `role="radiogroup"` en la raíz y `role="radio"` + `aria-checked` en el ítem los pone Radix; flechas mueven la selección y el foco dentro del grupo (roving tabindex). El punto es `aria-hidden` (decorativo): el estado lo anuncia `aria-checked`. `aria-invalid` soportado como `checkbox`, `disabled:opacity-50` con `cursor-not-allowed` (R23: el consumidor explica el motivo). Sin label propio: se asocia con `Label htmlFor` o `FormField`, igual que el resto de controles.
+- **Reglas:** R1 (roles nativos de Radix), R4 (estados sutiles por token), R9 (`data-state`), R10, R11, R23.
+- **Checklist:**
+  - [ ] Cada `RadioGroupItem` tiene `value`; el grupo es el único con `name` implícito de Radix.
+  - [ ] Flechas + `Space` cambian la selección; `Tab` sale del grupo.
+  - [ ] Contraste del punto y del borde en light/dark (`check:contrast`).

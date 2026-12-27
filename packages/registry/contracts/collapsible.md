@@ -1,0 +1,11 @@
+# Contrato: collapsible
+- **Tipo:** `registry:ui` · **Archivo:** `components/ui/collapsible.tsx` · **Deps:** `@radix-ui/react-collapsible` · **RegDeps:** `utils`
+- **Superficie:** **Nivel 0** (inline, sin elevación): el contenedor es del consumidor; el primitivo solo aporta la divulgación.
+- **API:** `Collapsible` (= `Root`, `open`/`defaultOpen`/`onOpenChange`), `CollapsibleTrigger` (acepta `asChild` de Radix), `CollapsibleContent`.
+- **Anatomía:** `data-slot="collapsible-trigger"` y `data-slot="collapsible-content"`; el trigger es la superficie que el consumidor decora (botón, fila de tabla, encabezado).
+- **Estados & A11y:** Radix pone `aria-expanded`/`aria-controls` en el trigger y oculta el contenido cerrado del árbol de accesibilidad (`hidden`). Sin iconos impuestos: el consumidor decide el affordance, el primitivo no añade decoración. Animación por `data-state` con `--animate-collapsible-down/up` (R16) y `motion-reduce:animate-none`.
+- **Reglas:** R7 (`cn()` al final), R8 (ref + spread), R9, R11, R16.
+- **Checklist:**
+  - [ ] `CollapsibleTrigger asChild` funciona con un `<button>` propio sin perder `aria-expanded`.
+  - [ ] El contenido cerrado no es alcanzable por teclado ni por lector de pantalla.
+  - [ ] La altura se anima desde `--radix-collapsible-content-height`; con `motion-reduce` no hay animación.

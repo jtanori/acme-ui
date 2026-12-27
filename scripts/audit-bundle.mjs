@@ -259,6 +259,9 @@ try {
     // allowed to be heavier, explicitly, instead of raising the ceiling for all.
     const ceil10 = (value) => Math.ceil(value / 10) * 10;
     const next = {
+      // Unknown keys (e.g. `notes`) are preserved so --update never erases the
+      // history of why a ceiling moved.
+      ...Object.fromEntries(Object.entries(budgetFile ?? {}).filter(([key]) => !["$comment", "default", "routes"].includes(key))),
       $comment:
         "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). " +
         "Written by `node scripts/audit-bundle.mjs --update` from a production build. " +
