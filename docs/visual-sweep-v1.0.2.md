@@ -170,3 +170,30 @@ contenedor que el teclado nunca enfoca.
   scrollport en el momento de la sonda, su anillo "se recorta" aunque el usuario lo vea
   completo al desplazarse. Los 108 casos de bleed inferior entran en esa categoría y están
   marcados como tales, no como defecto.
+
+## Re-medición #129 — anillo inset en TOC y ScrollArea (2026-12-27)
+
+Evidencia del run manual `screenshots` sobre `fix/129-toc-focus-ring` (commit
+`7b8af6c`, `actions/runs/52134748173`, Chromium 161.0.8219.4):
+
+| Dato | Antes (#103) | Después (#129) |
+| --- | --- | --- |
+| Rutas / page loads | 60 rutas / 120 cargas | 84 rutas / 168 cargas |
+| Interactivos recorridos | 6 186 | 9 480 (4 740 por tema) |
+| Sin indicador de foco | 0 | **0** |
+| Bleed horizontal (izq+dcha / sólo dcha) | 768 + 26 | **0** |
+| Bleed inferior (posición de scroll) | 108 | 186 (93 por tema; sólo vertical) |
+| Riesgo de recorte en previews de componentes | 0 | **0** |
+
+Cambios verificados:
+- links del índice "En esta página" con `focus-visible:ring-inset` en `TableOfContents`;
+- viewport de `ScrollArea` con `focus-visible:ring-inset` (sin offset) para que su
+  `overflow-hidden` no recorte el anillo;
+- botones del visualizador de superficies con foco inset para no rozar el borde del
+  contenedor con `overflow: hidden`.
+
+`scripts/screenshots.mjs` se corrigió para medir el anillo real: no cuenta
+`outline-width` cuando `outline-style: none`, ignora `box-shadow: inset` y sólo mide
+sombras añadidas por el foco (no la elevación `shadow-*` de la línea base). Los 186
+casos restantes son bleed inferior por posición de scroll en `main`, la misma categoría
+fuera de alcance que documentaba #129.
