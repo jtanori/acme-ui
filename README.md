@@ -47,7 +47,9 @@ npx shadcn@latest add https://ui.acme.dev/r/button.json
 
 Endpoints machine-readable: `/llms.txt` (contexto para agentes),
 `/r/index.json` (metadatos enriquecidos), `/r/contracts.json`, `/r/tokens.json`
-y `/r/rules.json`.
+y `/r/rules.json`. Plantillas para consumidores:
+`/agent/agent-rules.md` y `/agent/prompts/build-page.md` (ver
+[Agentes IA](./apps/docs/content/docs/agents.mdx)).
 
 ## Contribuir
 

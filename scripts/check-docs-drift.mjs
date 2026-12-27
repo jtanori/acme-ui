@@ -28,6 +28,7 @@ run("pnpm --filter docs sync");
 run("pnpm --filter docs sync-data");
 run("pnpm --filter docs sync-contracts");
 run("pnpm --filter docs sync-llms");
+run("pnpm --filter docs sync-agent-templates");
 run("pnpm --filter docs build:registry-to-public");
 
 // 1) consumer-zero component parity

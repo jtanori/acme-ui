@@ -117,6 +117,7 @@ try {
     ["/", "ACME-UI"],
     ["/docs", "Getting started"],
     ["/docs/adoption", "Adopción"],
+    ["/docs/agents", "Plantillas para agentes"],
     ["/docs/tokens", "Escala tipográfica"],
     ["/docs/rules", "Catálogo interactivo"],
     ["/docs/surfaces", "Visualizador de superficies"],
@@ -720,6 +721,60 @@ try {
       llmsBody.includes("/r/tokens.json") &&
       llmsBody.includes("/r/contracts.json")
   );
+  check(
+    "/llms.txt links agent templates",
+    llmsBody.includes("/agent/agent-rules.md") &&
+      llmsBody.includes("/agent/prompts/build-page.md") &&
+      llmsBody.includes("/agent/prompts/discover-tokens.md") &&
+      llmsBody.includes("/agent/prompts/theme.md")
+  );
+
+  const rulesTemplateRes = await fetch(`${base}/agent/agent-rules.md`);
+  const rulesTemplateBody = await rulesTemplateRes.text();
+  const rulesTemplateType = (rulesTemplateRes.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  check("GET /agent/agent-rules.md -> 200 markdown", rulesTemplateRes.status === 200 && rulesTemplateType === "text/markdown", rulesTemplateType || "missing");
+  check(
+    "/agent/agent-rules.md includes consumer rules, endpoints, tokens, z-tiers and R19",
+    rulesTemplateBody.includes("CLAUDE.md") &&
+      rulesTemplateBody.includes(".cursorrules") &&
+      rulesTemplateBody.includes(".windsurfrules") &&
+      rulesTemplateBody.includes("https://ui.acme.dev/llms.txt") &&
+      rulesTemplateBody.includes("https://ui.acme.dev/r/index.json") &&
+      rulesTemplateBody.includes("npx shadcn@latest add @acme/button") &&
+      rulesTemplateBody.includes("bg-card") &&
+      rulesTemplateBody.includes("--neutral-") &&
+      rulesTemplateBody.includes("--z-popover") &&
+      rulesTemplateBody.includes("`pending > error > empty > success`")
+  );
+  const missingRulesBlocks = registryItems
+    .filter((item) => item.type === "registry:block")
+    .filter((block) => !rulesTemplateBody.includes(`\`${block.name}\``));
+  check(
+    "/agent/agent-rules.md derives available blocks from registry",
+    missingRulesBlocks.length === 0,
+    missingRulesBlocks.map((block) => block.name).join(", ")
+  );
+  const pagePromptRes = await fetch(`${base}/agent/prompts/build-page.md`);
+  const pagePromptBody = await pagePromptRes.text();
+  const pagePromptType = (pagePromptRes.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  check("GET /agent/prompts/build-page.md -> 200 markdown", pagePromptRes.status === 200 && pagePromptType === "text/markdown", pagePromptType || "missing");
+  check(
+    "/agent/prompts/build-page.md has 3 steps and real block catalog",
+    pagePromptBody.includes("[NOMBRE DE LA PÁGINA]") &&
+      pagePromptBody.includes("## Paso 1 — Descubrimiento") &&
+      pagePromptBody.includes("## Paso 2 — Instalación") &&
+      pagePromptBody.includes("## Paso 3 — Construcción") &&
+      pagePromptBody.includes("https://ui.acme.dev/llms.txt") &&
+      pagePromptBody.includes("npx shadcn@latest add @acme/")
+  );
+  const missingPromptBlocks = registryItems
+    .filter((item) => item.type === "registry:block")
+    .filter((block) => !pagePromptBody.includes(`\`${block.name}\``));
+  check(
+    "/agent/prompts/build-page.md derives blocks from registry",
+    missingPromptBlocks.length === 0,
+    missingPromptBlocks.map((block) => block.name).join(", ")
+  );
   // Runtime env override: NEXT_PUBLIC_REGISTRY_URL custom (with trailing slash)
   // must be normalized and injected into /llms.txt without double slashes.
   {
@@ -771,6 +826,24 @@ try {
           customBody.includes("https://registry.example.test/r/button.json") &&
           !customBody.includes("https://registry.example.test//") &&
           !customBody.includes("https://ui.acme.dev")
+      );
+      const customRules = await (await fetch(`${customBase}/agent/agent-rules.md`)).text();
+      const customPrompt = await (await fetch(`${customBase}/agent/prompts/build-page.md`)).text();
+      check(
+        "/agent templates use NEXT_PUBLIC_REGISTRY_URL at runtime without double slash",
+        customRules.includes("Registry base: `https://registry.example.test`") &&
+          customRules.includes("https://registry.example.test/llms.txt") &&
+          customRules.includes("https://registry.example.test/r/index.json") &&
+          customRules.includes("npx shadcn@latest add https://registry.example.test/r/theme-base.json") &&
+          customPrompt.includes("https://registry.example.test/llms.txt") &&
+          customPrompt.includes("npx shadcn@latest add https://registry.example.test/r/theme-base.json") &&
+          !customRules.includes("https://registry.example.test//") &&
+          !customPrompt.includes("https://registry.example.test//") &&
+          !customRules.includes("__REGISTRY_URL__") &&
+          !customPrompt.includes("__REGISTRY_URL__") &&
+          !customRules.includes("https://ui.acme.dev/llms.txt") &&
+          !customRules.includes("https://ui.acme.dev/r/") &&
+          !customPrompt.includes("https://ui.acme.dev")
       );
     } finally {
       if (!customChild.killed) customChild.kill("SIGTERM");

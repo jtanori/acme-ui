@@ -568,6 +568,7 @@ ${sections.join("\n")}`;
     },
     sections: catalogSections,
     ecosystem: [
+      { name: "agents", title: "Agentes IA", href: "/docs/agents" },
       { name: "distribution", title: "Distribución", href: "/docs/distribution" },
       { name: "migration", title: "Migración", href: "/docs/migration" },
       { name: "changelog", title: "Changelog", href: "/docs/changelog" },

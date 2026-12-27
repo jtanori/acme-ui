@@ -745,6 +745,11 @@
   ],
   "ecosystem": [
     {
+      "name": "agents",
+      "title": "Agentes IA",
+      "href": "/docs/agents"
+    },
+    {
       "name": "distribution",
       "title": "Distribución",
       "href": "/docs/distribution"
