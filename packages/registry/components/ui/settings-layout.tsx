@@ -144,7 +144,10 @@ export function SettingsLayout({
       </div>
 
       {dirty ? (
-        <div className="sticky bottom-0 z-(--z-sticky) -mx-6 mt-2 flex items-center justify-end gap-2 border-t bg-background/80 px-6 py-3 backdrop-blur-sm">
+        <div
+          data-slot="settings-layout-savebar"
+          className="sticky bottom-0 z-(--z-sticky) -mx-6 mt-2 flex items-center justify-end gap-2 border-t bg-background/80 px-6 py-3 backdrop-blur-sm"
+        >
           <span className="mr-auto text-sm text-muted-foreground">{dirtyLabel}</span>
           <Button variant="ghost" size="sm" onClick={onDiscard}>
             {discardLabel}
