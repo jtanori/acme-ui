@@ -34,6 +34,11 @@
       archivos/dependencias.
 - [ ] Si es breaking (renombra `data-slot`, elimina variante): bump de
       `contractsVersion` en `SPEC.md` (R35) + changeset `major`.
+- [ ] Si un componente/bloque añade copy de chrome (texto visible, `aria-label`,
+      `placeholder` o fallback de estado) que el consumidor no pasa por
+      props/children, vive en `defaultXMessages` + contrato y se sobrescribe con
+      `messages` (ver `docs/i18n.md`); si toda la copy es consumer-supplied, no
+      se añade catálogo.
 - [ ] `registryDependencies` completas y sin ciclos: `pnpm check:registry` (R32).
 - [ ] Nunca se editan archivos generados: `apps/docs/components/ui/`,
       `apps/docs/lib/utils.ts`, `apps/docs/app/tokens.generated.css`.

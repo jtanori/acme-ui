@@ -755,6 +755,11 @@
       "href": "/docs/guides/data-table"
     },
     {
+      "name": "i18n",
+      "title": "Guía: copy e i18n",
+      "href": "/docs/guides/i18n"
+    },
+    {
       "name": "distribution",
       "title": "Distribución",
       "href": "/docs/distribution"

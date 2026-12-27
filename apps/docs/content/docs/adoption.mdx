@@ -95,7 +95,23 @@ estado y datos:
 Los bloques no deben importar `next/*`; el gate
 `scripts/check-registry-boundaries.mjs` lo verifica.
 
-## 5. Frontera demo vs producción
+## 5. Copy e i18n
+
+- **ACME-UI posee** la copy de chrome que el componente renderiza sin recibirla
+  del consumidor (labels, placeholders, `aria-label`, estados, labels de acción
+  por defecto, fallbacks propios). Los componentes **no conocen el idioma** ni
+  importan librerías de i18n.
+- **El consumidor posee** el locale, el language switcher, `<html lang dir>`,
+  rutas, formato de fechas/números, contenido, marca, textos legales, errores de
+  servidor y mensajes de validación de su schema.
+- Si toda la copy de un componente llega por `children`/props (`Button`, `Card`,
+  `Input`, `Tabs`…), no necesita catálogo. Sólo los componentes/bloques con copy
+  propia exponen `messages` (defaults ES + overrides) para que tu switcher pase
+  el catálogo del locale activo.
+- Convención completa, inventario y recetas (`next-intl`, `react-i18next`,
+  diccionario plano): [Guía de copy e i18n](/docs/guides/i18n).
+
+## 6. Frontera demo vs producción
 
 - Los datos de los demos (`MOCK_*`, usuarios sembrados, copy legal placeholder)
   son solo ejemplos: reemplázalos por datos reales.
@@ -106,7 +122,7 @@ Los bloques no deben importar `next/*`; el gate
 - El consumidor es responsable del contenido legal aprobado (TOS, privacidad,
   ARCO, baja), cumplimiento normativo y envío real de correos/notificaciones.
 
-## 6. Actualizar y validar
+## 7. Actualizar y validar
 
 - Ejecuta el gate de tu app (`pnpm verify` en ACME; el equivalente en tu repo)
   antes de integrar.
@@ -121,5 +137,6 @@ Los bloques no deben importar `next/*`; el gate
 - [Instalación](/docs/installation)
 - [Distribución](/docs/distribution)
 - [Theming](/docs/theming) · [Tokens](/docs/tokens)
+- [Guía de copy e i18n](/docs/guides/i18n)
 - [Migración](/docs/migration)
 - [Deployment](/docs/deployment)
