@@ -89,43 +89,31 @@ function SidebarProvider({
   // sitio para un panel permanente, y abrirlo taparía el contenido (y en un
   // preview embebido, el overlay se comería todos los clics).
   const [uncontrolledMobileOpen, setUncontrolledMobileOpen] = React.useState(false);
-  const isOpenControlled = openProp !== undefined;
-  const isMobileControlled = mobileOpenProp !== undefined;
-  const open = isOpenControlled ? openProp : uncontrolledOpen;
-  const mobileOpen = isMobileControlled ? mobileOpenProp : uncontrolledMobileOpen;
-  const openRef = React.useRef(open);
-  openRef.current = open;
-  const mobileOpenRef = React.useRef(mobileOpen);
-  mobileOpenRef.current = mobileOpen;
-  const onOpenChangeRef = React.useRef(onOpenChange);
-  onOpenChangeRef.current = onOpenChange;
-  const onMobileOpenChangeRef = React.useRef(onMobileOpenChange);
-  onMobileOpenChangeRef.current = onMobileOpenChange;
+  const open = openProp ?? uncontrolledOpen;
+  const mobileOpen = mobileOpenProp ?? uncontrolledMobileOpen;
   const isMobile = useIsMobile();
   const sidebarId = `sidebar-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const setOpen = React.useCallback(
     (v: boolean | ((v: boolean) => boolean)) => {
-      if (isOpenControlled) {
-        const next = typeof v === "function" ? v(openRef.current) : v;
-        onOpenChangeRef.current?.(next);
+      if (openProp !== undefined) {
+        onOpenChange?.(typeof v === "function" ? v(openProp) : v);
         return;
       }
       // The updater stays pure: it only maps previous state to next state.
       setUncontrolledOpen((prev) => (typeof v === "function" ? v(prev) : v));
     },
-    [isOpenControlled]
+    [openProp, onOpenChange]
   );
   const setMobileOpen = React.useCallback(
     (v: boolean | ((v: boolean) => boolean)) => {
-      if (isMobileControlled) {
-        const next = typeof v === "function" ? v(mobileOpenRef.current) : v;
-        onMobileOpenChangeRef.current?.(next);
+      if (mobileOpenProp !== undefined) {
+        onMobileOpenChange?.(typeof v === "function" ? v(mobileOpenProp) : v);
         return;
       }
       setUncontrolledMobileOpen((prev) => (typeof v === "function" ? v(prev) : v));
     },
-    [isMobileControlled]
+    [mobileOpenProp, onMobileOpenChange]
   );
 
   // Un solo `toggle`, dos estados: el atajo ⌘B y el trigger no tienen que saber
@@ -163,13 +151,13 @@ function SidebarProvider({
   // (`cookies().get("sidebar_state")`) and pass the result as `defaultOpen`.
   // In controlled mode the consumer owns persistence.
   React.useEffect(() => {
-    if (isOpenControlled) return;
+    if (openProp !== undefined) return;
     try {
       document.cookie = `sidebar_state=${open}; path=/; max-age=604800; SameSite=Lax`;
     } catch {
       // Storage unavailable: the sidebar keeps working, it just forgets.
     }
-  }, [open, isOpenControlled]);
+  }, [open, openProp]);
 
   React.useEffect(() => {
     const handler = (e: KeyboardEvent) => {
