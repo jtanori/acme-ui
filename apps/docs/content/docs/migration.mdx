@@ -22,6 +22,11 @@ description: Cómo migrar desde shadcn/ui estándar o CSS plano.
 
 - **Checkbox (`rounded-xs`):** si actualizas solo `checkbox`, actualiza también `theme-base`/`globals.css` para incluir `--radius-xs: 0.25rem`. Sin ese token, Tailwind 4.0/4.1 usa su valor por defecto `0.125rem` (2px) en lugar de 4px.
 
+## Bloques router-neutral (contractsVersion 2.0.0)
+
+- **`crud`**: el item ahora distribuye solo `CrudPage` puro en `components/crud-block.tsx` (tipo `registry:component`). Se eliminaron del registry el entry point Next `UsersPage` y el demo sembrado `users-table.tsx`. Si usabas ese entry point, copia el adapter de URL desde `apps/docs/components/block-demos/crud-users-table.tsx` y conecta `search`/`onSearchChange`, `statusFilter`/`onStatusFilterChange` y `page`/`onPageChange` a tu router.
+- **`shell`**: `AppSidebar` y `SiteHeader` ya no importan `next/navigation`. Pasa `activePath`, `pathname` y `linkComponent` (por ejemplo `next/link` o el Link de tu router) desde el consumidor; `ShellLayout` los reenvía a sidebar/header. El archivo `layout.tsx` del item ahora se instala como componente en `components/shell-layout.tsx` (antes era `registry:page` en `app/(app)/layout.tsx`), para que también funcione fuera de Next.
+
 ## Cambios clave
 
 | shadcn estándar | ACME-UI |

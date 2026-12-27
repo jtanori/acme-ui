@@ -8,6 +8,8 @@ import { MOCK_SETTINGS_VALUES } from "@/lib/mock-data";
 function SettingsDemo() {
   return (
     <ShellLayout
+      activePath="/settings"
+      pathname="/settings"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Ajustes" }],
       }}

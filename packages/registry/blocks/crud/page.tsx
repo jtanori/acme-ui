@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Suspense } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   PageContainer,
   PageHeader,
@@ -83,7 +81,7 @@ type CrudPageProps = {
   /**
    * URL-state adapter (R26): the block emits filter/page changes through
    * these callbacks and never imports a router. Wire them to
-   * `useSearchParams` in the consuming page/demo (see the default export).
+   * `useSearchParams` in the consuming page/demo (see docs example).
    */
   search?: string;
   onSearchChange?: (value: string) => void;
@@ -563,82 +561,5 @@ function EmptyBlock({
         ) : null}
       </Empty>
     </div>
-  );
-}
-
-type CrudPageUrlProps = Omit<
-  CrudPageProps,
-  "search" | "onSearchChange" | "statusFilter" | "onStatusFilterChange" | "page" | "onPageChange"
->;
-
-function isStatusFilter(value: string | null): value is CrudStatusFilter {
-  return value === "all" || value === "active" || value === "inactive" || value === "pending";
-}
-
-/**
- * Page entry point: wires the adapter props to the URL (`?q=&status=&page=`)
- * so filters/search/page survive reload and are shareable (R26).
- */
-function CrudPageWithUrlState(props: CrudPageUrlProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  // Un cambio de filtro dispara dos callbacks (el filtro y el reset de página).
-  // Aplicarlos por separado hace que el segundo `replace` se calcule con los
-  // `searchParams` todavía viejos y revierta el primero, así que los parches se
-  // acumulan y se escriben una sola vez por tick.
-  const pendingPatch = React.useRef<Record<string, string | null>>({});
-  const flushScheduled = React.useRef(false);
-  const searchParamsRef = React.useRef(searchParams);
-  searchParamsRef.current = searchParams;
-
-  const updateParams = (patch: Record<string, string | null>) => {
-    pendingPatch.current = { ...pendingPatch.current, ...patch };
-    if (flushScheduled.current) return;
-    flushScheduled.current = true;
-    queueMicrotask(() => {
-      flushScheduled.current = false;
-      const merged = pendingPatch.current;
-      pendingPatch.current = {};
-      const next = new URLSearchParams(searchParamsRef.current.toString());
-      for (const [key, value] of Object.entries(merged)) {
-        if (value === null || value === "") next.delete(key);
-        else next.set(key, value);
-      }
-      const qs = next.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-    });
-  };
-
-  const statusParam = searchParams.get("status");
-  const pageParam = Number(searchParams.get("page") ?? "1");
-
-  return (
-    <CrudPage
-      {...props}
-      search={searchParams.get("q") ?? ""}
-      onSearchChange={(value) => updateParams({ q: value || null, page: null })}
-      statusFilter={isStatusFilter(statusParam) ? statusParam : "all"}
-      onStatusFilterChange={(value) =>
-        updateParams({ status: value === "all" ? null : value, page: null })
-      }
-      page={Number.isNaN(pageParam) || pageParam < 1 ? 1 : pageParam}
-      onPageChange={(next) => updateParams({ page: next <= 1 ? null : String(next) })}
-    />
-  );
-}
-
-export default function UsersPage(props: CrudPageUrlProps) {
-  return (
-    <Suspense
-      fallback={
-        <PageContainer>
-          <Skeleton className="h-96 w-full rounded-xl" />
-        </PageContainer>
-      }
-    >
-      <CrudPageWithUrlState {...props} />
-    </Suspense>
   );
 }

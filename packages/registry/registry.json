@@ -617,7 +617,7 @@
         "kbd"
       ],
       "files": [
-        { "path": "blocks/shell/layout.tsx", "type": "registry:page", "target": "app/(app)/layout.tsx" },
+        { "path": "blocks/shell/layout.tsx", "type": "registry:component", "target": "components/shell-layout.tsx" },
         { "path": "blocks/shell/app-sidebar.tsx", "type": "registry:component", "target": "components/app-sidebar.tsx" },
         { "path": "blocks/shell/site-header.tsx", "type": "registry:component", "target": "components/site-header.tsx" }
       ]
@@ -626,7 +626,7 @@
       "name": "crud",
       "type": "registry:block",
       "title": "CRUD Data Grid",
-      "description": "Arquetipo CRUD con filtros en URL, tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
+      "description": "Arquetipo CRUD con filtros y paginación por adapter props (la URL/estado los posee el consumidor), tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "page",
@@ -644,8 +644,7 @@
         "avatar"
       ],
       "files": [
-        { "path": "blocks/crud/page.tsx", "type": "registry:page", "target": "app/(app)/users/page.tsx" },
-        { "path": "blocks/crud/users-table.tsx", "type": "registry:component", "target": "components/users-table.tsx" }
+        { "path": "blocks/crud/page.tsx", "type": "registry:component", "target": "components/crud-block.tsx" }
       ]
     },
     {

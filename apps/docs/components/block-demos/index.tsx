@@ -55,6 +55,8 @@ import {
 function ShellDemo() {
   return (
     <ShellLayout
+      activePath="/dashboard"
+      pathname="/dashboard"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Panel" }],
       }}
@@ -172,6 +174,8 @@ function EmptyFirstDemo() {
 
   return (
     <ShellLayout
+      activePath="/projects"
+      pathname="/projects"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Proyectos" }],
       }}
@@ -373,6 +377,8 @@ function MasterDetailDemoInner() {
 
   return (
     <ShellLayout
+      activePath="/invoices"
+      pathname="/invoices"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Facturas" }],
       }}
@@ -441,6 +447,8 @@ function ThreeColumnDemo() {
   return (
     <ShellLayout
       defaultOpen={false}
+      activePath="/messages"
+      pathname="/messages"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Mensajes" }],
       }}

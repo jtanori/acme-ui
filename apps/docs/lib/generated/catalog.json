@@ -537,7 +537,7 @@
         {
           "name": "crud",
           "title": "CRUD Data Grid",
-          "description": "Arquetipo CRUD con filtros en URL, tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
+          "description": "Arquetipo CRUD con filtros y paginación por adapter props (la URL/estado los posee el consumidor), tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
           "href": "/docs/blocks/crud/docs",
           "registryDependencies": [
             "page",

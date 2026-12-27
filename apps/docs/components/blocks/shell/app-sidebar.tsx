@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import {
   Sidebar,
   SidebarHeader,
@@ -77,15 +76,27 @@ type AppSidebarProps = {
   groups?: ShellNavGroup[];
   user?: ShellUser;
   userMenuItems?: ShellUserMenuEntry[];
+  /** Ruta activa provista por el consumidor (el bloque no conoce el router). */
+  activePath?: string;
+  /** Componente de enlace del consumidor (`next/link`, React Router Link, etc.); default `<a>`. */
+  linkComponent?: React.ElementType;
 };
+
+function isItemActive(activePath: string, url: string): boolean {
+  if (!activePath) return false;
+  if (url === "/") return activePath === "/";
+  return activePath === url || activePath.startsWith(`${url}/`);
+}
 
 export function AppSidebar({
   brand,
   groups = defaultGroups,
   user = defaultUser,
   userMenuItems = defaultUserMenuItems,
+  activePath = "",
+  linkComponent,
 }: AppSidebarProps = {}) {
-  const pathname = usePathname();
+  const Link = linkComponent ?? "a";
   return (
     <Sidebar>
       <SidebarHeader>
@@ -105,10 +116,10 @@ export function AppSidebar({
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton
                     asChild
-                    isActive={pathname.startsWith(item.url)}
+                    isActive={isItemActive(activePath, item.url)}
                     tooltip={item.title}
                   >
-                    <a href={item.url} className="flex items-center gap-2">
+                    <Link href={item.url} className="flex items-center gap-2">
                       <item.icon className="size-4" />
                       <span className="group-data-[state=collapsed]:hidden">{item.title}</span>
                       {item.badge && (
@@ -119,7 +130,7 @@ export function AppSidebar({
                           {item.badge}
                         </Badge>
                       )}
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

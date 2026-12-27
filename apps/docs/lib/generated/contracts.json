@@ -507,8 +507,7 @@
     "name": "crud",
     "type": "registry:block",
     "files": [
-      "blocks/crud/page.tsx",
-      "blocks/crud/users-table.tsx"
+      "blocks/crud/page.tsx"
     ],
     "dependencies": [],
     "registryDependencies": [
@@ -529,25 +528,26 @@
     "surface": "",
     "api": "",
     "anatomy": "",
-    "structure": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).",
+    "structure": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. El bloque exporta `CrudPage` puro (y tipos `CrudUser`/`CrudStatusFilter`); no incluye entry point Next ni datos sembrados. El wrapper de URL (`?q=&status=&page=`), el adapter de router y el demo sembrado viven en `apps/docs/components/block-demos/` como ejemplo de consumidor.",
     "rules": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **`ToggleGroup type=\"single\"`** (sin Select ni dropdown de rol). No son pestañas: no hay `tabpanel`, así que el filtro expone `role=\"radio\"` + `aria-checked` con roving tabindex en vez de prometer un panel que no existe. Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.",
     "states": "",
     "a11y": "",
     "checklist": [
-      "Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.",
+      "Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y el consumidor cablea `search`/`statusFilter`/`page` a su URL (el ejemplo de docs muestra el adapter Next).",
       "Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).",
       "Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.",
       "Paginación: \"Mostrando X–Y de Z\" + Anterior/números/Siguiente con `aria-current` en la página activa.",
-      "Borrar exige confirmación en `AlertDialog`; empty dual según R20; demo sembrada no arranca vacía."
+      "Borrar exige confirmación en `AlertDialog`; empty dual según R20; el demo sembrado de docs no arranca vacío."
     ],
     "slots": [],
     "fields": {
       "Tipo": "`registry:block`",
-      "Archivos": "`blocks/crud/{page,users-table}.tsx`",
+      "Archivos": "`blocks/crud/page.tsx`",
+      "Target": "`components/crud-block.tsx`",
       "RegDeps": "`page`, `table`, `data-state`, `button`, `input`, `dropdown-menu`, `alert-dialog`, `empty`, `badge`, `checkbox`, `skeleton`, `toggle-group`, `avatar`",
-      "Estructura": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).",
+      "Estructura": "`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. El bloque exporta `CrudPage` puro (y tipos `CrudUser`/`CrudStatusFilter`); no incluye entry point Next ni datos sembrados. El wrapper de URL (`?q=&status=&page=`), el adapter de router y el demo sembrado viven en `apps/docs/components/block-demos/` como ejemplo de consumidor.",
       "Reglas": "R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; sin resultados de filtro → CTA limpiar filtros), R26 (el block emite `search`/`statusFilter`/`page` por adapter props —**nunca importa router**— y el consumidor los refleja en URL; cambiar filtro resetea página a 1), R28, R30 (toolbar overflow y adaptación móvil). Bulk bar = **Nivel 2 flotante** (popover tier `z-(--z-popover)`, `shadow-md`, `fixed bottom-6` centrado; variante inline = composición del consumidor, no default de SPEC §7). Único mecanismo de filtro por estado: **`ToggleGroup type=\"single\"`** (sin Select ni dropdown de rol). No son pestañas: no hay `tabpanel`, así que el filtro expone `role=\"radio\"` + `aria-checked` con roving tabindex en vez de prometer un panel que no existe. Filas: avatar-iniciales derivado del nombre, email muted, status pill sólido `rounded-full`, monto opcional (`showAmount`) mono right.",
-      "Checklist": "- [ ] Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.\n- [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).\n- [ ] Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.\n- [ ] Paginación: \"Mostrando X–Y de Z\" + Anterior/números/Siguiente con `aria-current` en la página activa.\n- [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; demo sembrada no arranca vacía."
+      "Checklist": "- [ ] Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y el consumidor cablea `search`/`statusFilter`/`page` a su URL (el ejemplo de docs muestra el adapter Next).\n- [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).\n- [ ] Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.\n- [ ] Paginación: \"Mostrando X–Y de Z\" + Anterior/números/Siguiente con `aria-current` en la página activa.\n- [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; el demo sembrado de docs no arranca vacío."
     }
   },
   "dashboard": {
@@ -1726,7 +1726,7 @@
     "api": "",
     "anatomy": "",
     "structure": "`SidebarProvider > flex h-svh w-full overflow-hidden > AppSidebar + SidebarInset > SiteHeader(sticky z-header bg-background/80 backdrop-blur-sm) + main(flex-1 overflow-auto)`.",
-    "rules": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven: `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`, `defaultOpen?`, `open?`, `onOpenChange?`, `mobileOpen?`, `onMobileOpenChange?` para el estado inicial/controlado del `SidebarProvider`, `className?` para la raíz — default shell full-viewport; el `main` es columna flex para componer blocks `flex-1`). Defaults retrocompatibles con el comportamiento previo.",
+    "rules": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven y router-neutral (sin imports de `next/*`): `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores, `activePath?`, `linkComponent?`; `isActive` compara `activePath` por ruta exacta/prefijo de segmento; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `pathname?` para `defaultCrumbs` si no se pasan migas, `linkComponent?`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`, `activePath?`, `pathname?`, `linkComponent?`, `defaultOpen?`, `open?`/`onOpenChange?`/`mobileOpen?`/`onMobileOpenChange?` para el estado inicial/controlado del `SidebarProvider`, `className?` para la raíz — default shell full-viewport; el `main` es columna flex para componer blocks `flex-1`). Defaults retrocompatibles con el comportamiento previo; el consumidor pasa `next/link`, React Router Link o `<a>` vía `linkComponent` y el path activo desde su router.",
     "states": "",
     "a11y": "",
     "checklist": [
@@ -1740,7 +1740,7 @@
       "Archivos": "`blocks/shell/{layout,app-sidebar,site-header}.tsx`",
       "RegDeps": "`sidebar`, `breadcrumb`, `button`, `separator`, `avatar`, `badge`, `dropdown-menu`, `page`, `kbd`",
       "Estructura": "`SidebarProvider > flex h-svh w-full overflow-hidden > AppSidebar + SidebarInset > SiteHeader(sticky z-header bg-background/80 backdrop-blur-sm) + main(flex-1 overflow-auto)`.",
-      "Reglas": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven: `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`, `defaultOpen?`, `open?`, `onOpenChange?`, `mobileOpen?`, `onMobileOpenChange?` para el estado inicial/controlado del `SidebarProvider`, `className?` para la raíz — default shell full-viewport; el `main` es columna flex para componer blocks `flex-1`). Defaults retrocompatibles con el comportamiento previo.",
+      "Reglas": "R27 (cero doble scrollbar), R29 (header sticky con blur y borde), R30 (offcanvas móvil). API data-driven y router-neutral (sin imports de `next/*`): `AppSidebar` (`brand`, `groups[]` con items `{title, url, icon, badge?}`, `user`, `userMenuItems[]` incl. separadores, `activePath?`, `linkComponent?`; `isActive` compara `activePath` por ruta exacta/prefijo de segmento; footer = tarjeta de usuario `Avatar` + nombre/email + `ChevronsUpDown` con `DropdownMenu`); `SiteHeader` (`breadcrumbs[]`, `pathname?` para `defaultCrumbs` si no se pasan migas, `linkComponent?`, `searchLabel`, `onSearchClick`, `actions`; trigger de búsqueda con icono leading y `KbdGroup ⌘K` a la derecha); `ShellLayout` (`sidebarProps`, `headerProps`, `activePath?`, `pathname?`, `linkComponent?`, `defaultOpen?`, `open?`/`onOpenChange?`/`mobileOpen?`/`onMobileOpenChange?` para el estado inicial/controlado del `SidebarProvider`, `className?` para la raíz — default shell full-viewport; el `main` es columna flex para componer blocks `flex-1`). Defaults retrocompatibles con el comportamiento previo; el consumidor pasa `next/link`, React Router Link o `<a>` vía `linkComponent` y el path activo desde su router.",
       "Checklist": "- [ ] Solo `main` y `SidebarContent` hacen scroll.\n- [ ] Breadcrumbs reflejan ruta.\n- [ ] Header mantiene contraste al hacer scroll bajo contenido."
     }
   },

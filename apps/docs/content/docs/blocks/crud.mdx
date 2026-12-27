@@ -1,11 +1,11 @@
 ---
 title: CRUD Data Grid
-description: Arquetipo CRUD con filtros en URL, tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.
+description: Arquetipo CRUD con filtros y paginación por adapter props (la URL/estado los posee el consumidor), tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.
 ---
 
 # CRUD Data Grid
 
-Arquetipo CRUD con filtros en URL, tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.
+Arquetipo CRUD con filtros y paginación por adapter props (la URL/estado los posee el consumidor), tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.
 
 ## Instalación
 
@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/crud
 
 ## Estructura
 
-`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. Entry point por defecto (`UsersPage`): cablea los adapter props a la URL con `useSearchParams` (`?q=&status=&page=`). `UsersTable` es el demo sembrado (mock rows + mutaciones en memoria; `showAmount`).
+`PageContainer > PageHeader + Card(Toolbar dentro de la card: búsqueda con icono leading + ToggleGroup segmented de estado · Table con DataState + paginación footer) + BulkActionBar(flotante Nivel 2 bottom-center) + AlertDialog(confirmación destructiva)`. El bloque exporta `CrudPage` puro (y tipos `CrudUser`/`CrudStatusFilter`); no incluye entry point Next ni datos sembrados. El wrapper de URL (`?q=&status=&page=`), el adapter de router y el demo sembrado viven en `apps/docs/components/block-demos/` como ejemplo de consumidor.
 
 ## Reglas
 
@@ -23,8 +23,8 @@ R19 (máquina de estados completa), R20 (Empty dual: sin datos → CTA crear; si
 
 ## Checklist
 
-- [ ] Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y la URL refleja `q`/`status`/`page` tras el cableado del entry point.
+- [ ] Toolbar dentro de la card; el `ToggleGroup` segmentado filtra estado y el consumidor cablea `search`/`statusFilter`/`page` a su URL (el ejemplo de docs muestra el adapter Next).
 - [ ] Selección múltiple con `Checkbox` indeterminate en header de tabla (por página visible).
 - [ ] Bulk bar flota en tier popover **sin layout shift**; Archivar/Limpiar limpian la selección, Eliminar abre `AlertDialog`.
 - [ ] Paginación: "Mostrando X–Y de Z" + Anterior/números/Siguiente con `aria-current` en la página activa.
-- [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; demo sembrada no arranca vacía.
+- [ ] Borrar exige confirmación en `AlertDialog`; empty dual según R20; el demo sembrado de docs no arranca vacío.
