@@ -241,6 +241,55 @@ check("public-pages: contact and unsubscribe states are consumer-driven", async 
     .waitFor({ state: "visible" });
 });
 
+check("combobox: keyboard, filtering, selection and async states work", async (page) => {
+  await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
+  const combobox = page.getByRole("combobox", { name: "País" });
+  const value = page.locator("[data-combobox-value]");
+  const search = page.locator("[data-combobox-search]");
+  await combobox.waitFor({ state: "visible" });
+  assert((await combobox.inputValue()) === "México", "combobox did not start with the controlled label");
+
+  await combobox.focus();
+  await page.locator('[data-slot="combobox-listbox"]').waitFor({ state: "visible" });
+  assert((await combobox.getAttribute("aria-expanded")) === "true", "combobox did not expose expanded state");
+  const initialActive = await combobox.getAttribute("aria-activedescendant");
+  assert(Boolean(initialActive), "combobox did not set aria-activedescendant on open");
+
+  await combobox.press("ArrowDown");
+  const nextActive = await combobox.getAttribute("aria-activedescendant");
+  assert(nextActive && nextActive !== initialActive, "ArrowDown did not move the active option");
+  await combobox.press("Enter");
+  await page.waitForFunction(
+    () => document.querySelector("[data-combobox-value]")?.textContent === "es"
+  );
+  assert((await combobox.inputValue()) === "España", "Enter did not select the active option");
+  assert((await combobox.getAttribute("aria-expanded")) === "false", "selection did not close the popup");
+
+  await combobox.focus();
+  await combobox.fill("zzz");
+  await page.locator('[data-slot="combobox-empty"]').waitFor({ state: "visible" });
+  assert((await search.innerText()) === "zzz", "onSearchChange did not report the query");
+  await combobox.press("Escape");
+  assert((await combobox.getAttribute("aria-expanded")) === "false", "Escape did not close the popup");
+  assert((await combobox.inputValue()) === "España", "Escape did not restore the selected label");
+
+  await page.getByRole("button", { name: "Cargando" }).click();
+  await combobox.click();
+  await page.getByRole("status").filter({ hasText: "Cargando opciones" }).waitFor({ state: "visible" });
+  assert((await combobox.getAttribute("aria-busy")) === "true", "loading state did not mark aria-busy");
+  await combobox.press("Escape");
+
+  await page.getByRole("button", { name: "Error" }).click();
+  await combobox.click();
+  await page.getByRole("alert").filter({ hasText: "No se pudieron cargar los países" }).waitFor({ state: "visible" });
+  assert((await combobox.getAttribute("aria-invalid")) === "true", "error state did not mark aria-invalid");
+  await combobox.press("Escape");
+
+  await page.getByRole("button", { name: "Deshabilitado" }).click();
+  assert(await combobox.isDisabled(), "disabled state did not disable the combobox");
+  assert((await value.innerText()) === "es", "selection did not stay consumer-controlled");
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
