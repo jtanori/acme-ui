@@ -327,7 +327,7 @@ const sidebarDefinition: SandboxDefinition = {
     { type: "boolean", key: "open", label: "Abierto" },
   ],
   defaultProps: { brand: "Acme", open: true },
-  render: (props) => {
+  render: (props, update) => {
     const open = asBoolean(props, "open");
     // Two layout facts drive this composition, both verified in the browser:
     // 1. `Sidebar` is `position: fixed` on desktop, so the box needs
@@ -346,9 +346,7 @@ const sidebarDefinition: SandboxDefinition = {
         className="relative h-64 w-72 max-w-full overflow-hidden rounded-xl border border-border"
         style={{ contain: "layout" }}
       >
-        {/* SidebarProvider owns its open state today (registry issue #121), so the
-            control remounts it rather than pretending it is controlled. */}
-        <SidebarProvider key={open ? "open" : "closed"} defaultOpen={open}>
+        <SidebarProvider open={open} onOpenChange={(next) => update("open", next)}>
           {/* En móvil el drawer arranca cerrado y su trigger vive dentro del panel,
               así que el preview necesita un abridor fuera: sin él el demo quedaría
               muerto por debajo de 768px (#143). */}
@@ -388,7 +386,7 @@ const sidebarDefinition: SandboxDefinition = {
   generateCode: (props) => {
     const brand = asString(props, "brand", "Acme");
     const open = asBoolean(props, "open");
-    return `<SidebarProvider defaultOpen={${open}}>\n  {/* Abridor del drawer: en móvil el panel arranca cerrado. */}\n  <SidebarTrigger className="md:hidden" />\n  <Sidebar>\n    <SidebarHeader className="flex-row items-center gap-2">\n      <span className="text-sm font-semibold">${brand}</span>\n      <SidebarTrigger className="ml-auto" />\n    </SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>General</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive tooltip="Panel">\n              <Search /> <span className=\"group-data-[state=collapsed]:hidden\">Panel</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n</SidebarProvider>`;
+    return `// Estado controlado por el consumidor\nconst [open, setOpen] = React.useState(${open});\n\n<SidebarProvider open={open} onOpenChange={setOpen}>\n  {/* Abridor del drawer: en móvil el panel arranca cerrado. */}\n  <SidebarTrigger className="md:hidden" />\n  <Sidebar>\n    <SidebarHeader className="flex-row items-center gap-2">\n      <span className="text-sm font-semibold">${brand}</span>\n      <SidebarTrigger className="ml-auto" />\n    </SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>General</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive tooltip="Panel">\n              <Search /> <span className="group-data-[state=collapsed]:hidden">Panel</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n</SidebarProvider>`;
   },
 };
 
