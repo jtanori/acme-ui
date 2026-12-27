@@ -1,7 +1,7 @@
 "use client";
 
 import { ShellLayout } from "@/components/blocks/shell/layout";
-import { UsersTable } from "@/components/blocks/crud/users-table";
+import { UsersTable } from "./crud-users-table";
 
 import { DemoBar, DemoNote, searchIconNote } from "./shared";
 
@@ -9,6 +9,8 @@ import { DemoBar, DemoNote, searchIconNote } from "./shared";
 function CrudDemo() {
   return (
     <ShellLayout
+      activePath="/users"
+      pathname="/users"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Usuarios" }],
       }}

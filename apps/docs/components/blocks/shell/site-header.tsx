@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -23,6 +22,9 @@ export type ShellCrumb = {
 
 type SiteHeaderProps = {
   breadcrumbs?: ShellCrumb[];
+  /** Ruta actual provista por el consumidor; se usa solo si no se pasan `breadcrumbs`. */
+  pathname?: string;
+  linkComponent?: React.ElementType;
   searchLabel?: string;
   onSearchClick?: () => void;
   actions?: React.ReactNode;
@@ -40,11 +42,13 @@ function defaultCrumbs(pathname: string): ShellCrumb[] {
 
 export function SiteHeader({
   breadcrumbs,
+  pathname = "",
+  linkComponent,
   searchLabel = "Buscar…",
   onSearchClick,
   actions,
 }: SiteHeaderProps = {}) {
-  const pathname = usePathname();
+  const Link = linkComponent ?? "a";
   const crumbs = breadcrumbs ?? defaultCrumbs(pathname);
   return (
     <header className="sticky top-0 z-(--z-header) flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm">
@@ -62,7 +66,7 @@ export function SiteHeader({
                     <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                   ) : (
                     <BreadcrumbLink asChild>
-                      <a href={crumb.href}>{crumb.label}</a>
+                      <Link href={crumb.href}>{crumb.label}</Link>
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>

@@ -22,6 +22,9 @@ pnpm --filter docs sync
 step "workflow checks (docs/templates/ruleset/gate parity)"
 bash scripts/check-workflow.sh
 
+step "registry import boundaries (no next/*)"
+node scripts/check-registry-boundaries.mjs
+
 step "typecheck"
 pnpm check:types
 

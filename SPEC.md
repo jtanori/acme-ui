@@ -1,6 +1,6 @@
 # ACME-UI · Design System Specification
 
-> **contractsVersion:** 1.0.0
+> **contractsVersion:** 2.0.0
 > **Esquema:** shadcn registry v1 (compatible)
 > **Estado:** estable · **Temas:** light + dark
 > Este documento es la fuente de verdad. Si el código contradice la spec, el código está mal.

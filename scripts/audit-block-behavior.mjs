@@ -184,6 +184,24 @@ check("navbar: brand target is consumer-provided", async (page) => {
   );
 });
 
+check("shell: active route is consumer-provided and links are router-neutral", async (page) => {
+  await page.goto(`${base}/docs/blocks/shell/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  const active = page.locator('[data-slot="sidebar-menu-button"][data-active="true"]').first();
+  await active.waitFor({ state: "visible" });
+  assert((await active.innerText()).includes("Panel"), "shell active nav item did not follow activePath");
+  assert((await active.getAttribute("href")) === "/dashboard", "shell nav link did not use the consumer link target");
+});
+
+check("crud: pure block renders and docs URL adapter still filters", async (page) => {
+  await page.goto(`${base}/docs/blocks/crud/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.getByText("Lucía Fernández").waitFor({ state: "visible" });
+  const search = page.getByPlaceholder(/Buscar/i).first();
+  await search.fill("Marco");
+  await page.waitForFunction(() => window.location.search.includes("q=Marco"));
+  await page.getByText("Marco Ruiz").waitFor({ state: "visible" });
+  assert((await page.getByText("Lucía Fernández").count()) === 0, "crud docs URL adapter did not filter rows");
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();

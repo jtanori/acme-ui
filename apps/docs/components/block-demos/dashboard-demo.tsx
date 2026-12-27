@@ -36,6 +36,8 @@ function DashboardDemo() {
 
   return (
     <ShellLayout
+      activePath="/dashboard"
+      pathname="/dashboard"
       headerProps={{
         breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Panel" }],
       }}

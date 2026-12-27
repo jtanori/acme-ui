@@ -1,11 +1,17 @@
 "use client";
 
 import * as React from "react";
-import UsersPage, { type CrudUser } from "./page";
+import { Suspense } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import { CrudPage, type CrudStatusFilter, type CrudUser } from "@/components/blocks/crud/page";
+import { PageContainer } from "@/components/ui/page";
+import { Skeleton } from "@/components/ui/skeleton";
 
 /**
- * Seeded demo wiring for the CRUD block: mock rows + in-memory mutations.
- * The empty state remains reachable by deleting every row or filtering.
+ * Docs-only Next adapter for the CRUD block: seeded demo rows, in-memory
+ * mutations, and URL state (`?q=&status=&page=`). The registry `crud` item
+ * ships only the pure `CrudPage` component.
  */
 export const seededUsers: CrudUser[] = [
   { id: "u01", name: "Lucía Fernández", email: "lucia.fernandez@acme.com", role: "admin", status: "active", amount: "$4,860" },
@@ -27,6 +33,75 @@ export const seededUsers: CrudUser[] = [
   { id: "u17", name: "Paula Herrero", email: "paula.herrero@acme.com", role: "viewer", status: "active", amount: "$475" },
   { id: "u18", name: "Iván Cordero", email: "ivan.cordero@acme.com", role: "member", status: "inactive", amount: "$390" },
 ];
+
+type CrudPageUrlProps = Omit<
+  React.ComponentProps<typeof CrudPage>,
+  "search" | "onSearchChange" | "statusFilter" | "onStatusFilterChange" | "page" | "onPageChange"
+>;
+
+function isStatusFilter(value: string | null): value is CrudStatusFilter {
+  return value === "all" || value === "active" || value === "inactive" || value === "pending";
+}
+
+function CrudPageWithUrlState(props: CrudPageUrlProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const pendingPatch = React.useRef<Record<string, string | null>>({});
+  const flushScheduled = React.useRef(false);
+  const searchParamsRef = React.useRef(searchParams);
+  searchParamsRef.current = searchParams;
+
+  const updateParams = (patch: Record<string, string | null>) => {
+    pendingPatch.current = { ...pendingPatch.current, ...patch };
+    if (flushScheduled.current) return;
+    flushScheduled.current = true;
+    queueMicrotask(() => {
+      flushScheduled.current = false;
+      const merged = pendingPatch.current;
+      pendingPatch.current = {};
+      const next = new URLSearchParams(searchParamsRef.current.toString());
+      for (const [key, value] of Object.entries(merged)) {
+        if (value === null || value === "") next.delete(key);
+        else next.set(key, value);
+      }
+      const qs = next.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    });
+  };
+
+  const statusParam = searchParams.get("status");
+  const pageParam = Number(searchParams.get("page") ?? "1");
+
+  return (
+    <CrudPage
+      {...props}
+      search={searchParams.get("q") ?? ""}
+      onSearchChange={(value) => updateParams({ q: value || null, page: null })}
+      statusFilter={isStatusFilter(statusParam) ? statusParam : "all"}
+      onStatusFilterChange={(value) =>
+        updateParams({ status: value === "all" ? null : value, page: null })
+      }
+      page={Number.isNaN(pageParam) || pageParam < 1 ? 1 : pageParam}
+      onPageChange={(next) => updateParams({ page: next <= 1 ? null : String(next) })}
+    />
+  );
+}
+
+function UsersPage(props: CrudPageUrlProps) {
+  return (
+    <Suspense
+      fallback={
+        <PageContainer>
+          <Skeleton className="h-96 w-full rounded-xl" />
+        </PageContainer>
+      }
+    >
+      <CrudPageWithUrlState {...props} />
+    </Suspense>
+  );
+}
 
 export function UsersTable() {
   const [users, setUsers] = React.useState<CrudUser[]>(seededUsers);
