@@ -21,10 +21,37 @@ function useIsMobile() {
   return isMobile;
 }
 
+// El bloqueo del `body` se cuenta: dos providers en la misma página (un block
+// dentro de otro, dos previews) no deben pisarse. Cada uno libera lo suyo y el
+// scroll vuelve solo cuando se cierra el último.
+let bodyScrollLocks = 0;
+let bodyOverflowBeforeLock = "";
+
+function lockBodyScroll() {
+  if (bodyScrollLocks === 0) {
+    bodyOverflowBeforeLock = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  bodyScrollLocks += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    bodyScrollLocks -= 1;
+    if (bodyScrollLocks === 0) document.body.style.overflow = bodyOverflowBeforeLock;
+  };
+}
+
 type SidebarContextValue = {
+  /** Estado del sidebar de escritorio. */
   state: "expanded" | "collapsed";
+  /** `open` = expandido en escritorio. En móvil el drawer tiene su propio estado. */
   open: boolean;
   setOpen: (v: boolean | ((v: boolean) => boolean)) => void;
+  /** Drawer móvil. Independiente de `open`: en móvil no hay panel permanente. */
+  mobileOpen: boolean;
+  setMobileOpen: (v: boolean | ((v: boolean) => boolean)) => void;
+  /** Alterna el modo activo: drawer en móvil, colapso en escritorio. */
   toggle: () => void;
   isMobile: boolean;
   /** Id of the panel element, so `SidebarTrigger` can point `aria-controls` at it. */
@@ -40,6 +67,10 @@ function useSidebar() {
 
 function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boolean; children: React.ReactNode }) {
   const [open, setOpenState] = React.useState(defaultOpen);
+  // El drawer arranca cerrado aunque `defaultOpen` sea `true`: en móvil no hay
+  // sitio para un panel permanente, y abrirlo taparía el contenido (y en un
+  // preview embebido, el overlay se comería todos los clics).
+  const [mobileOpen, setMobileOpenState] = React.useState(false);
   const isMobile = useIsMobile();
   const sidebarId = `sidebar-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
@@ -47,7 +78,36 @@ function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boole
   const setOpen = React.useCallback((v: boolean | ((v: boolean) => boolean)) => {
     setOpenState((prev) => (typeof v === "function" ? v(prev) : v));
   }, []);
-  const toggle = React.useCallback(() => setOpen((v) => !v), [setOpen]);
+  const setMobileOpen = React.useCallback((v: boolean | ((v: boolean) => boolean)) => {
+    setMobileOpenState((prev) => (typeof v === "function" ? v(prev) : v));
+  }, []);
+
+  // Un solo `toggle`, dos estados: el atajo ⌘B y el trigger no tienen que saber
+  // en qué modo están.
+  const toggle = React.useCallback(() => {
+    if (isMobile) setMobileOpenState((v) => !v);
+    else setOpenState((v) => !v);
+  }, [isMobile]);
+
+  // Al pasar a escritorio el drawer se cierra: el panel de desktop es estático y
+  // si quedara abierto reaparecería al encoger la ventana de nuevo.
+  React.useEffect(() => {
+    if (!isMobile) setMobileOpenState(false);
+  }, [isMobile]);
+
+  // Drawer abierto = modal: `Esc` cierra y el fondo no scrollea (R27).
+  React.useEffect(() => {
+    if (!isMobile || !mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpenState(false);
+    };
+    const releaseScrollLock = lockBodyScroll();
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      releaseScrollLock();
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMobile, mobileOpen]);
 
   // Persistence is a best-effort side effect, never part of the toggle: a
   // throwing `document.cookie` write (sandboxed iframe, blocked storage) must
@@ -76,21 +136,34 @@ function SidebarProvider({ defaultOpen = true, children }: { defaultOpen?: boole
 
   const state = open ? "expanded" : "collapsed";
   return (
-    <SidebarContext.Provider value={{ state, open, setOpen, toggle, isMobile, sidebarId }}>
+    <SidebarContext.Provider
+      value={{ state, open, setOpen, mobileOpen, setMobileOpen, toggle, isMobile, sidebarId }}
+    >
       <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
     </SidebarContext.Provider>
   );
 }
 
 function Sidebar({ className, children, ...props }: React.ComponentProps<"div">) {
-  const { state, isMobile, open, setOpen, sidebarId } = useSidebar();
+  const { state, isMobile, mobileOpen, setMobileOpen, sidebarId } = useSidebar();
 
   if (isMobile) {
     return (
-      <div className={cn("fixed inset-0 z-(--z-modal) md:hidden", !open && "pointer-events-none")} aria-hidden={!open}>
+      // `inert` en vez de `aria-hidden`: el drawer contiene botones enfocables y
+      // `aria-hidden` sobre contenido enfocable es en sí una violación de a11y.
+      // Cerrado no recibe clics ni foco, y no se anuncia.
+      <div
+        data-slot="sidebar-offcanvas"
+        data-state={mobileOpen ? "open" : "closed"}
+        inert={!mobileOpen}
+        className={cn("fixed inset-0 z-(--z-modal) md:hidden", !mobileOpen && "pointer-events-none")}
+      >
         <div
-          onClick={() => setOpen(false)}
-          className={cn("absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity", open ? "opacity-100" : "opacity-0")}
+          onClick={() => setMobileOpen(false)}
+          className={cn(
+            "absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity",
+            mobileOpen ? "opacity-100" : "opacity-0"
+          )}
         />
         <div
           id={sidebarId}
@@ -98,7 +171,7 @@ function Sidebar({ className, children, ...props }: React.ComponentProps<"div">)
           data-state={state}
           className={cn(
             "absolute inset-y-0 left-0 flex w-(--sidebar-width) flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform duration-200",
-            open ? "translate-x-0" : "-translate-x-full"
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
           )}
         >
           {children}
@@ -192,7 +265,8 @@ function SidebarMenuButton({
 }
 
 function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
-  const { toggle, open, state, sidebarId } = useSidebar();
+  const { toggle, open, mobileOpen, isMobile, state, sidebarId } = useSidebar();
+  const expanded = isMobile ? mobileOpen : open;
   return (
     <Button
       data-slot="sidebar-trigger"
@@ -200,7 +274,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       size="icon"
       className={cn("size-8", className)}
       aria-label="Alternar sidebar"
-      aria-expanded={open}
+      aria-expanded={expanded}
       aria-controls={sidebarId}
       aria-keyshortcuts="Meta+B Control+B"
       data-state={state}

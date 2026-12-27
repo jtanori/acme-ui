@@ -947,7 +947,12 @@ function PageDemo() {
 
 function SidebarDemo() {
   return (
-    <div className="h-64 w-full max-w-md overflow-hidden rounded-xl border border-border">
+    // `contain: layout` hace que este recuadro sea el bloque contenedor del panel
+    // fijo: sin él, en móvil el drawer escapa del demo y tapa la página.
+    <div
+      className="h-64 w-full max-w-md overflow-hidden rounded-xl border border-border"
+      style={{ contain: "layout" }}
+    >
       <SidebarProvider>
         <Sidebar>
           <SidebarHeader>

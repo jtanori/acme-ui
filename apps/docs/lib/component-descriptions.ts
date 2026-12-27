@@ -60,7 +60,7 @@ export const COMPONENT_DETAILED_DESCRIPTIONS: Record<ComponentName, string> = {
   page:
     "Primitivas de layout para arquetipos de página: PageContainer, PageHeader, PageTitle, PageDescription, PageActions y PageToolbar. Estandarizan espaciado, jerarquía y acciones responsivas en las vistas de aplicación.",
   sidebar:
-    "Navegación lateral colapsable a riel de iconos con persistencia en cookie, atajo ⌘B y comportamiento offcanvas en móvil. SidebarMenuButton aplica estado activo y tooltips en modo colapsado.",
+    "Navegación lateral colapsable a riel de iconos con persistencia en cookie, atajo ⌘B y comportamiento offcanvas en móvil. Escritorio y móvil tienen estados separados: el drawer arranca cerrado y el colapso de escritorio se conserva. SidebarMenuButton aplica estado activo y tooltips en modo colapsado.",
   sonner:
     "Sistema de notificaciones transitorias tematizado con tokens Nivel 2 y z-toast. Soporta tipos success, error, warning, info y loading con iconos consistentes, closeButton y apilado de toasts.",
   accordion:
