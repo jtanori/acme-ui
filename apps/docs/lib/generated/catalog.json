@@ -207,7 +207,7 @@
         {
           "name": "combobox",
           "title": "Combobox",
-          "description": "Combobox editable de selección simple con búsqueda, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.",
+          "description": "Combobox editable de selección simple o múltiple con búsqueda, chips removibles, estados loading/error/empty, selección controlada y patrón WAI-ARIA combobox + listbox.",
           "href": "/docs/components/combobox",
           "registryDependencies": [
             "@acme/utils",

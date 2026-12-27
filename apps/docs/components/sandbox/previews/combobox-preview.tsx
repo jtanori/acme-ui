@@ -15,6 +15,7 @@ const COUNTRIES: ComboboxOption[] = [
 export function ComboboxPreview(props: SandboxProps) {
   const [value, setValue] = React.useState("mx");
   const [search, setSearch] = React.useState("");
+  const [multiValues, setMultiValues] = React.useState(["mx", "es"]);
   const loading = asBoolean(props, "loading");
   const error = asBoolean(props, "error");
   return (
@@ -33,6 +34,18 @@ export function ComboboxPreview(props: SandboxProps) {
       <p className="text-xs text-muted-foreground">
         Valor: <code data-combobox-value>{value || "—"}</code> · Búsqueda:{" "}
         <code data-combobox-search>{search || "—"}</code>
+      </p>
+      <Combobox
+        multiple
+        name="markets"
+        options={COUNTRIES}
+        values={multiValues}
+        onValuesChange={setMultiValues}
+        placeholder="Añadir mercado…"
+        aria-label="Mercados"
+      />
+      <p className="text-xs text-muted-foreground">
+        Seleccionados: <code data-combobox-multi-value>{multiValues.join(",") || "—"}</code>
       </p>
     </div>
   );
