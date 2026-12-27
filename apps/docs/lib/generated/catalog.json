@@ -644,6 +644,7 @@
           "description": "Chrome de app autenticada: sidebar toggle, migas, buscador, notificaciones y cuenta.",
           "href": "/docs/blocks/header/docs",
           "registryDependencies": [
+            "utils",
             "avatar",
             "badge",
             "breadcrumb",
@@ -658,6 +659,7 @@
           "description": "Pie de sitio público con columnas de enlaces, alta en boletín accesible y fila legal.",
           "href": "/docs/blocks/footer/docs",
           "registryDependencies": [
+            "utils",
             "button",
             "input",
             "label"

@@ -22,6 +22,7 @@ export function NavbarDemo() {
       </div>
       <div className="overflow-hidden rounded-lg border border-border">
         <NavbarBlock
+          brandHref="#inicio"
           secondaryCta={secondary ? { label: "Ver demo", href: "#demo" } : undefined}
           items={[
             {

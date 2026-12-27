@@ -6,6 +6,7 @@ import { AtSign, Globe, Mail, Rss, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 export type FooterColumn = {
   title: string;
@@ -18,8 +19,9 @@ type FooterBlockProps = {
   columns?: FooterColumn[];
   socials?: Array<{ label: string; href: string; icon?: SocialIcon }>;
   newsletterLabel?: string;
+  newsletterErrorMessage?: string;
   legal?: string;
-  onSubscribe?: (email: string) => void;
+  onSubscribe?: (email: string) => void | Promise<void>;
 };
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
@@ -74,11 +76,34 @@ export function FooterBlock({
     { label: "LinkedIn", href: "#linkedin" },
   ],
   newsletterLabel = "Recibe las novedades",
+  newsletterErrorMessage = "No se pudo completar la suscripción. Inténtalo de nuevo.",
   legal = `© ${new Date().getFullYear()} ACME-UI. Todos los derechos reservados.`,
   onSubscribe,
 }: FooterBlockProps) {
   const [email, setEmail] = React.useState("");
-  const [status, setStatus] = React.useState<"idle" | "done">("idle");
+  const [status, setStatus] = React.useState<"idle" | "pending" | "done" | "error">("idle");
+
+  async function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!onSubscribe) return;
+    setStatus("pending");
+    try {
+      await onSubscribe(email);
+      setStatus("done");
+      setEmail("");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const statusMessage =
+    status === "pending"
+      ? "Enviando…"
+      : status === "done"
+        ? "Listo: revisa tu correo para confirmar."
+        : status === "error"
+          ? newsletterErrorMessage
+          : "Un correo al mes. Sin ruido.";
 
   return (
     <footer data-slot="footer" className="border-t border-border/80 bg-muted/20">
@@ -129,34 +154,42 @@ export function FooterBlock({
         </div>
 
         <div className="mt-10 grid gap-6 border-t border-border pt-6 md:grid-cols-2 md:items-center">
-          <form
-            className="grid gap-2"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onSubscribe?.(email);
-              setStatus("done");
-              setEmail("");
-            }}
-          >
-            <Label htmlFor="footer-newsletter">{newsletterLabel}</Label>
-            <div className="flex max-w-sm items-center gap-2">
-              <Input
-                id="footer-newsletter"
-                type="email"
-                required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="tu@empresa.com"
-                aria-describedby="footer-newsletter-status"
-              />
-              <Button type="submit">Suscribirme</Button>
-            </div>
-            <p id="footer-newsletter-status" role="status" className="text-xs text-muted-foreground">
-              {status === "done" ? "Listo: revisa tu correo para confirmar." : "Un correo al mes. Sin ruido."}
-            </p>
-          </form>
+          {onSubscribe ? (
+            <form className="grid gap-2" onSubmit={handleSubscribe}>
+              <Label htmlFor="footer-newsletter">{newsletterLabel}</Label>
+              <div className="flex max-w-sm items-center gap-2">
+                <Input
+                  id="footer-newsletter"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="tu@empresa.com"
+                  aria-describedby="footer-newsletter-status"
+                  disabled={status === "pending"}
+                />
+                <Button type="submit" loading={status === "pending"}>
+                  Suscribirme
+                </Button>
+              </div>
+              <p
+                id="footer-newsletter-status"
+                role={status === "error" ? "alert" : "status"}
+                className="text-xs text-muted-foreground"
+              >
+                {statusMessage}
+              </p>
+            </form>
+          ) : null}
 
-          <p className="text-xs text-muted-foreground md:text-right">{legal}</p>
+          <p
+            className={cn(
+              "text-xs text-muted-foreground md:text-right",
+              !onSubscribe && "md:col-span-2"
+            )}
+          >
+            {legal}
+          </p>
         </div>
       </div>
     </footer>
