@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import * as React from "react";
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -46,9 +48,6 @@ import { ThreeColumnBlock } from "@/components/blocks/three-column/page";
 import { SettingsBlock } from "@/components/blocks/settings/page";
 import { AuthBlock } from "@/components/blocks/auth/page";
 import { EmptyFirstPage } from "@/components/blocks/empty-first/page";
-import { NavbarBlock } from "@/components/blocks/navbar/page";
-import { AppHeaderBlock } from "@/components/blocks/header/page";
-import { FooterBlock } from "@/components/blocks/footer/page";
 
 import {
   MOCK_CONVERSATION_RESOURCES,
@@ -948,77 +947,11 @@ function AuthDemo() {
     </div>
   );
 }
-
-function NavbarDemo() {
-  const [secondary, setSecondary] = React.useState(true);
-
-  return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button
-          type="button"
-          onClick={() => setSecondary((value) => !value)}
-          aria-pressed={secondary}
-          className="rounded-md border border-border px-2 py-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {secondary ? "Ocultar CTA secundaria" : "Mostrar CTA secundaria"}
-        </button>
-      </div>
-      <div className="overflow-hidden rounded-lg border border-border">
-        <NavbarBlock
-          secondaryCta={secondary ? { label: "Ver demo", href: "#demo" } : undefined}
-          items={[
-            {
-              label: "Producto",
-              links: [
-                { label: "Componentes", href: "#componentes", description: "35 primitivos con contrato" },
-                { label: "Bloques", href: "#bloques", description: "Pantallas completas listas" },
-              ],
-            },
-            { label: "Precios", href: "#precios" },
-          ]}
-        />
-      </div>
-    </div>
-  );
-}
-
-function HeaderDemo() {
-  const [crumbPath, setCrumbPath] = React.useState<"proyectos" | "facturas">("proyectos");
-  const lastCrumb = crumbPath === "proyectos" ? "Proyectos" : "Facturas";
-
-  return (
-    <div className="grid gap-3">
-      <div className="flex items-center gap-2 text-sm">
-        <button
-          type="button"
-          onClick={() => setCrumbPath((value) => (value === "proyectos" ? "facturas" : "proyectos"))}
-          className="rounded-md border border-border px-2 py-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Cambiar ruta
-        </button>
-        <span className="text-xs text-muted-foreground">Migaja actual: {lastCrumb}</span>
-      </div>
-      <div className="overflow-hidden rounded-lg border border-border">
-        <AppHeaderBlock breadcrumbs={[{ label: "Inicio", href: "#" }, { label: lastCrumb }]} />
-      </div>
-    </div>
-  );
-}
-
-function FooterDemo() {
-  return (
-    <div className="overflow-hidden rounded-lg border border-border">
-      <FooterBlock
-        columns={[
-          { title: "Producto", links: [{ label: "Componentes", href: "#componentes" }, { label: "Bloques", href: "#bloques" }] },
-          { title: "Recursos", links: [{ label: "Docs", href: "#docs" }, { label: "Tokens", href: "#tokens" }] },
-          { title: "Empresa", links: [{ label: "Privacidad", href: "#privacidad" }, { label: "Contacto", href: "#contacto" }] },
-        ]}
-      />
-    </div>
-  );
-}
+// Los blocks con dependencias pesadas (NavigationMenu, Sheet, DropdownMenu) van por
+// demanda: el chunk solo lo descarga la página que lo renderiza.
+const NavbarDemo = dynamic(() => import("./navbar-demo").then((mod) => mod.NavbarDemo));
+const HeaderDemo = dynamic(() => import("./header-demo").then((mod) => mod.HeaderDemo));
+const FooterDemo = dynamic(() => import("./footer-demo").then((mod) => mod.FooterDemo));
 
 const BLOCK_DEMOS: Record<string, React.ComponentType> = {
   shell: ShellDemo,
