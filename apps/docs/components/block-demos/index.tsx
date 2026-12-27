@@ -53,17 +53,54 @@ import {
 
 /* ── Shell ─────────────────────────────────────────────────────────────── */
 function ShellDemo() {
+  const [lastAction, setLastAction] = React.useState("Ninguna");
+  const linkComponent = React.useMemo(() => {
+    return function DemoShellLink({
+      href,
+      onClick,
+      children,
+      ...props
+    }: React.ComponentProps<"a">) {
+      return (
+        <a
+          {...props}
+          href={href}
+          onClick={(event) => {
+            event.preventDefault();
+            setLastAction(`Navegar a ${href}`);
+            onClick?.(event);
+          }}
+        >
+          {children}
+        </a>
+      );
+    };
+  }, []);
+
   return (
     <ShellLayout
       activePath="/dashboard"
       pathname="/dashboard"
+      linkComponent={linkComponent}
+      sidebarProps={{
+        user: { name: "Ana Ruiz", email: "ana@example.com", initials: "AR" },
+        userMenuItems: [
+          { type: "item", label: "Ajustes", onSelect: () => setLastAction("Abrir ajustes") },
+          { type: "separator" },
+          { type: "item", label: "Cerrar sesión", onSelect: () => setLastAction("Cerrar sesión") },
+        ],
+      }}
       headerProps={{
-        breadcrumbs: [{ label: "Inicio", href: "#" }, { label: "Panel" }],
+        breadcrumbs: [{ label: "Inicio", href: "/" }, { label: "Panel" }],
+        onSearchClick: () => setLastAction("Abrir búsqueda"),
       }}
     >
-      <div className="grid flex-1 place-items-center p-6">
+      <div className="grid flex-1 place-items-center gap-2 p-6">
         <p className="max-w-md text-center text-sm text-muted-foreground">
           El shell fija el layout (h-svh + overflow-hidden) y solo el main hace scroll (R27).
+        </p>
+        <p className="text-xs text-muted-foreground" data-shell-action>
+          Última acción: {lastAction}
         </p>
       </div>
     </ShellLayout>

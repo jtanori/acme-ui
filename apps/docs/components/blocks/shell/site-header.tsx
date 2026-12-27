@@ -76,21 +76,23 @@ export function SiteHeader({
         </BreadcrumbList>
       </Breadcrumb>
       <div className="ml-auto flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onSearchClick}
-          className="w-52 justify-between font-normal text-muted-foreground"
-        >
-          <span className="flex items-center gap-2">
-            <Search className="size-4" />
-            {searchLabel}
-          </span>
-          <KbdGroup>
-            <Kbd>⌘</Kbd>
-            <Kbd>K</Kbd>
-          </KbdGroup>
-        </Button>
+        {onSearchClick ? (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onSearchClick}
+            className="w-52 justify-between font-normal text-muted-foreground"
+          >
+            <span className="flex items-center gap-2">
+              <Search className="size-4" />
+              {searchLabel}
+            </span>
+            <KbdGroup>
+              <Kbd>⌘</Kbd>
+              <Kbd>K</Kbd>
+            </KbdGroup>
+          </Button>
+        ) : null}
         {actions}
       </div>
     </header>

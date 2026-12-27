@@ -36,23 +36,9 @@ const brand = (
   </span>
 );
 
-const providers = [
-  {
-    id: "github",
-    label: "GitHub",
-    icon: <Code2 aria-hidden="true" className="size-4" />,
-    onClick: () => {},
-  },
-  {
-    id: "google",
-    label: "Google",
-    icon: <Globe aria-hidden="true" className="size-4" />,
-    onClick: () => {},
-  },
-];
-
 function AuthDemo() {
   const [mode, setMode] = React.useState<AuthMode>("login");
+  const [lastAction, setLastAction] = React.useState("Ninguna");
   const [pending, setPending] = React.useState(false);
   const [resending, setResending] = React.useState(false);
   const [errors, setErrors] = React.useState<AuthErrors | undefined>(undefined);
@@ -70,7 +56,23 @@ function AuthDemo() {
     setTerms(false);
     setFormError(undefined);
     setSuccess(undefined);
+    setLastAction("Ninguna");
   };
+
+  const providers = [
+    {
+      id: "github",
+      label: "GitHub",
+      icon: <Code2 aria-hidden="true" className="size-4" />,
+      onClick: () => setLastAction("OAuth GitHub (demo)"),
+    },
+    {
+      id: "google",
+      label: "Google",
+      icon: <Globe aria-hidden="true" className="size-4" />,
+      onClick: () => setLastAction("OAuth Google (demo)"),
+    },
+  ];
 
   const successAction = (
     <Button type="button" variant="outline" className="w-full" onClick={() => switchMode("login")}>
@@ -220,6 +222,9 @@ function AuthDemo() {
             </Button>
           ))}
         </div>
+        <span className="ml-auto text-xs text-muted-foreground" data-auth-action>
+          Última acción: {lastAction}
+        </span>
       </div>
       <AuthBlock
         mode={mode}

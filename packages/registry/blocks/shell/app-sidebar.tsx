@@ -65,11 +65,7 @@ const defaultGroups: ShellNavGroup[] = [
 
 const defaultUser: ShellUser = { name: "Usuario", initials: "AD" };
 
-const defaultUserMenuItems: ShellUserMenuEntry[] = [
-  { type: "item", label: "Ajustes" },
-  { type: "separator" },
-  { type: "item", label: "Cerrar sesión" },
-];
+const defaultUserMenuItems: ShellUserMenuEntry[] = [];
 
 type AppSidebarProps = {
   brand?: React.ReactNode;
@@ -97,6 +93,29 @@ export function AppSidebar({
   linkComponent,
 }: AppSidebarProps = {}) {
   const Link = linkComponent ?? "a";
+  const hasUserMenu = userMenuItems.some(
+    (entry) => entry.type === "item" && typeof entry.onSelect === "function"
+  );
+  const visibleUserMenuItems = userMenuItems.filter(
+    (entry, index, entries) =>
+      entry.type === "item"
+        ? typeof entry.onSelect === "function"
+        : entries.slice(0, index).some((item) => item.type === "item" && typeof item.onSelect === "function") &&
+          entries.slice(index + 1).some((item) => item.type === "item" && typeof item.onSelect === "function")
+  );
+  const identity = (
+    <>
+      <Avatar className="size-8">
+        <AvatarFallback>{user.initials}</AvatarFallback>
+      </Avatar>
+      <span className="grid flex-1 text-left text-sm leading-tight group-data-[state=collapsed]:hidden">
+        <span className="truncate font-medium">{user.name}</span>
+        {user.email && (
+          <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+        )}
+      </span>
+    </>
+  );
   return (
     <Sidebar>
       <SidebarHeader>
@@ -139,36 +158,35 @@ export function AppSidebar({
         ))}
       </SidebarContent>
       <SidebarFooter>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              className="h-auto w-full justify-start gap-2 px-2 py-2 group-data-[state=collapsed]:justify-center"
-            >
-              <Avatar className="size-8">
-                <AvatarFallback>{user.initials}</AvatarFallback>
-              </Avatar>
-              <span className="grid flex-1 text-left text-sm leading-tight group-data-[state=collapsed]:hidden">
-                <span className="truncate font-medium">{user.name}</span>
-                {user.email && (
-                  <span className="truncate text-xs text-muted-foreground">{user.email}</span>
-                )}
-              </span>
-              <ChevronsUpDown className="ml-auto size-4 shrink-0 group-data-[state=collapsed]:hidden" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="min-w-48">
-            {userMenuItems.map((entry, index) =>
-              entry.type === "separator" ? (
-                <DropdownMenuSeparator key={index} />
-              ) : (
-                <DropdownMenuItem key={index} onSelect={entry.onSelect}>
-                  {entry.label}
-                </DropdownMenuItem>
-              )
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {hasUserMenu ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                aria-label={`Cuenta de ${user.name}`}
+                className="h-auto w-full justify-start gap-2 px-2 py-2 group-data-[state=collapsed]:justify-center"
+              >
+                {identity}
+                <ChevronsUpDown className="ml-auto size-4 shrink-0 group-data-[state=collapsed]:hidden" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="min-w-48">
+              {visibleUserMenuItems.map((entry, index) =>
+                entry.type === "separator" ? (
+                  <DropdownMenuSeparator key={index} />
+                ) : (
+                  <DropdownMenuItem key={index} onSelect={entry.onSelect}>
+                    {entry.label}
+                  </DropdownMenuItem>
+                )
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <div className="flex items-center gap-2 px-2 py-2 group-data-[state=collapsed]:justify-center">
+            {identity}
+          </div>
+        )}
       </SidebarFooter>
     </Sidebar>
   );

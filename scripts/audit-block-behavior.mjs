@@ -190,6 +190,14 @@ check("shell: active route is consumer-provided and links are router-neutral", a
   await active.waitFor({ state: "visible" });
   assert((await active.innerText()).includes("Panel"), "shell active nav item did not follow activePath");
   assert((await active.getAttribute("href")) === "/dashboard", "shell nav link did not use the consumer link target");
+  const shellAction = page.locator("[data-shell-action]");
+  await page.getByRole("link", { name: "Usuarios" }).click();
+  assert((await shellAction.innerText()).includes("Navegar a /users"), "shell link adapter did not run consumer navigation");
+  await page.getByRole("button", { name: /Buscar/ }).click();
+  assert((await shellAction.innerText()).includes("Abrir búsqueda"), "shell search affordance is not wired");
+  await page.getByRole("button", { name: "Cuenta de Ana Ruiz" }).click();
+  await page.getByRole("menuitem", { name: "Ajustes" }).click();
+  assert((await shellAction.innerText()).includes("Abrir ajustes"), "shell user menu action is not wired");
 });
 
 check("crud: pure block renders and docs URL adapter still filters", async (page) => {
@@ -300,6 +308,11 @@ check("auth: modes, visibility, errors and consumer states work", async (page) =
     "login forgot-password action is missing with a handler"
   );
   assert((await page.getByRole("button", { name: "GitHub" }).count()) === 1, "active providers did not render");
+  await page.getByRole("button", { name: "GitHub" }).click();
+  assert(
+    (await page.locator("[data-auth-action]").innerText()).includes("OAuth GitHub"),
+    "auth provider onClick is not observable"
+  );
 
   const loginPassword = page.locator('input[name="password"]');
   const showPassword = page.getByRole("button", { name: "Mostrar contraseña" });
@@ -377,6 +390,30 @@ check("auth: modes, visibility, errors and consumer states work", async (page) =
   await page.getByRole("button", { name: "Cambiar contraseña" }).click();
   await page.getByRole("status").filter({ hasText: "Usa tu nueva contraseña" }).waitFor({ state: "visible" });
   assert((await title.innerText()).includes("Contraseña actualizada"), "change-password success title did not render");
+});
+
+check("settings block: avatar and delete actions are observable", async (page) => {
+  await page.goto(`${base}/docs/blocks/settings/embed`, { waitUntil: "networkidle", timeout: 60000 });
+  const action = page.locator("[data-settings-action]");
+  await action.waitFor({ state: "visible" });
+  await page.getByRole("button", { name: "Cambiar avatar" }).click();
+  assert((await action.innerText()).includes("Cambiar avatar"), "avatar change handler did not run");
+  await page.getByRole("button", { name: "Eliminar", exact: true }).click();
+  assert((await action.innerText()).includes("Eliminar avatar"), "avatar remove handler did not run");
+  await page.getByRole("button", { name: "Eliminar workspace" }).click();
+  await page.getByRole("button", { name: "Eliminar definitivamente" }).click();
+  assert((await action.innerText()).includes("Eliminar workspace"), "workspace delete handler did not run after confirmation");
+});
+
+check("error-state: retry buttons are observable", async (page) => {
+  await page.goto(`${base}/docs/components/error-state`, { waitUntil: "networkidle", timeout: 60000 });
+  const retryText = page.locator("[data-error-retry]");
+  await retryText.waitFor({ state: "visible" });
+  const retryButtons = page.locator('[data-slot="error-state"] button');
+  await retryButtons.first().click();
+  assert((await retryText.innerText()) === "Reintentos: 1", "first ErrorState retry did not update demo state");
+  await retryButtons.last().click();
+  assert((await retryText.innerText()) === "Reintentos: 2", "compact ErrorState retry did not update demo state");
 });
 
 check("sidebar: controlled open state works without remount", async (page) => {
