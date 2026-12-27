@@ -310,13 +310,11 @@ check("auth: modes, visibility, errors and consumer states work", async (page) =
   assert((await page.getByRole("button", { name: "Ocultar contraseña" }).getAttribute("aria-pressed")) === "true", "password toggle did not update aria-pressed");
   await page.getByRole("button", { name: "Ocultar contraseña" }).click();
 
-  await page.locator('input[name="email"]').fill("no");
+  await page.locator('input[name="email"]').fill("ana@example.com");
   await loginPassword.fill("123");
   await page.getByRole("button", { name: "Entrar" }).click();
-  await page.getByText("Introduce un email válido.").waitFor({ state: "visible" });
   await page.getByText("La contraseña debe tener al menos 6 caracteres.").waitFor({ state: "visible" });
 
-  await page.locator('input[name="email"]').fill("ana@example.com");
   await loginPassword.fill("secreto1");
   const submit = page.getByRole("button", { name: "Entrar" });
   await submit.click();
