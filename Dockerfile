@@ -13,7 +13,6 @@ WORKDIR /app
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/docs/package.json ./apps/docs/
-COPY packages/tokens/package.json ./packages/tokens/
 COPY packages/registry/package.json ./packages/registry/
 
 RUN pnpm install --frozen-lockfile
@@ -24,13 +23,14 @@ RUN pnpm install --frozen-lockfile
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/docs/node_modules ./apps/docs/node_modules
-COPY --from=deps /app/packages/tokens/node_modules ./packages/tokens/node_modules
 COPY --from=deps /app/packages/registry/node_modules ./packages/registry/node_modules
 
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
+ARG NEXT_PUBLIC_REGISTRY_URL
+ENV NEXT_PUBLIC_REGISTRY_URL=${NEXT_PUBLIC_REGISTRY_URL}
 
 # Compila registry, genera docs data y compila Next.js standalone
 RUN pnpm --filter @acme/registry build

@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+.next
+**/.next
+.git
+.turbo
+.railway
+artifacts
+*.tsbuildinfo
+a11y-report.json
+bundle-report.json
+block-behavior-report.json
+scripts/audit-report.json
+.agent-local.md
+.env
+.env.*

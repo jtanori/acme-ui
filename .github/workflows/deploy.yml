@@ -1,50 +1,29 @@
 name: deploy
 
 on:
-  push:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
-env:
-  RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
-  version:
-    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      version: ${{ steps.changesets.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: "pnpm"
-
-      - run: pnpm install --frozen-lockfile
-
-      - name: Create Release Pull Request or Publish
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          version: pnpm version
-          publish: pnpm release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-
   deploy:
-    needs: version
-    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true'
+    if: |
+      vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
+    env:
+      DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+      RAILWAY_PROJECT_ID: ${{ vars.RAILWAY_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - uses: pnpm/action-setup@v4
 
@@ -54,18 +33,27 @@ jobs:
           cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+
+      - name: Build Docker image (CI validation)
+        run: docker build --build-arg NEXT_PUBLIC_REGISTRY_URL="$DEPLOY_URL" -t "acme-ui-docs:${GITHUB_SHA}" .
 
       - name: Install Railway CLI
         run: npm install -g @railway/cli
 
       - name: Deploy to Railway
-        run: railway up --service acme-ui-docs
+        run: railway up --project "$RAILWAY_PROJECT_ID" --environment production --service acme-ui-docs --ci --message "CI deploy ${GITHUB_SHA}"
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
-      - name: Health Check
+      - name: Health check
         run: |
-          sleep 10
-          curl -f https://ui.acme.dev/api/health || exit 1
-          curl -f https://ui.acme.dev/r/button.json || exit 1
+          test -n "$DEPLOY_URL"
+          for attempt in $(seq 1 18); do
+            if curl -fsS "$DEPLOY_URL/api/health" >/dev/null && curl -fsS "$DEPLOY_URL/r/button.json" >/dev/null; then
+              echo "Healthy at $DEPLOY_URL"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Deploy health check failed at $DEPLOY_URL" >&2
+          exit 1
