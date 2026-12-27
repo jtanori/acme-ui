@@ -1119,6 +1119,7 @@ const ScrollAreaDemo = dynamic(() => import("./scroll-area-demo").then((mod) => 
 const SettingsLayoutDemo = dynamic(() =>
   import("./settings-layout-demo").then((mod) => mod.SettingsLayoutDemo)
 );
+const CalendarDemo = dynamic(() => import("./calendar-demo").then((mod) => mod.CalendarDemo));
 
 const DEMOS: Record<string, React.ComponentType> = {
   spinner: SpinnerDemo,
@@ -1166,6 +1167,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   alert: AlertDemo,
   "scroll-area": ScrollAreaDemo,
   "settings-layout": SettingsLayoutDemo,
+  calendar: CalendarDemo,
 };
 
 export function ComponentDemo({ name }: { name: string }) {
