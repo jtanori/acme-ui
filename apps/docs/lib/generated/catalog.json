@@ -634,12 +634,13 @@
         {
           "name": "auth",
           "title": "Auth and Onboarding",
-          "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
+          "description": "Pantallas de autenticación (login, registro, recuperación, reset, verificación, cambio de contraseña) y onboarding multi-paso con formularios accesibles.",
           "href": "/docs/blocks/auth/docs",
           "registryDependencies": [
             "@acme/card",
             "@acme/form-field",
             "@acme/input",
+            "@acme/input-group",
             "@acme/button",
             "@acme/separator",
             "@acme/checkbox",

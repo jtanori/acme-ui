@@ -129,6 +129,7 @@ try {
     ["/docs/blocks", "Dashboard"],
     ["/docs/blocks/dashboard", "Desktop"],
     ["/docs/blocks/dashboard/docs", "Demo interactiva"],
+    ["/docs/blocks/auth/docs", "Auth and Onboarding"],
     ["/docs/kitchen-sink/foundations", "Escalas de color"],
     ["/docs/kitchen-sink/forms-actions", "Actions and feedback"],
     ["/docs/kitchen-sink/overlays", "DropdownMenu"],

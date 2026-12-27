@@ -1,11 +1,11 @@
 ---
 title: Auth and Onboarding
-description: Login, registro y onboarding multi-paso con formularios accesibles.
+description: Pantallas de autenticación (login, registro, recuperación, reset, verificación, cambio de contraseña) y onboarding multi-paso con formularios accesibles.
 ---
 
 # Auth and Onboarding
 
-Login, registro y onboarding multi-paso con formularios accesibles.
+Pantallas de autenticación (login, registro, recuperación, reset, verificación, cambio de contraseña) y onboarding multi-paso con formularios accesibles.
 
 ## Instalación
 
@@ -15,36 +15,57 @@ npx shadcn@latest add @acme/auth
 
 ## API
 
-`mode?`, `errors?` (por campo), `formError?` (a nivel de formulario, `Alert variant="destructive"`), `isPending?`, `onSubmit`, `providers?[]` (label + icon node + onClick, grilla 2-up; `onOAuth?` legacy de un botón sigue soportado), `brand?` (slot sobre la card), `headerAlign?` (`"left"` default | `"center"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login), `legal?` (slot bajo la card).
+`mode?` (`"login"` default | `"register"` | `"recovery"` | `"reset-password"` | `"verification"` | `"change-password"`), `errors?` (`AuthErrors` por campo), `formError?` (nivel formulario, `Alert variant="destructive"`), `isPending?`, `isResending?`, `onSubmit(values)`, `success?: { title; description?; action? }`, `onResend?`, `providers?[]` (label + icon node + onClick; solo se renderizan los que tienen `onClick`; grilla 2-up; `onOAuth?` legacy), `brand?` (slot sobre la card), `headerAlign?` (`"left"` default | `"center"`), `rememberMe?`/`onRememberMeChange?` + forgot (`forgotPasswordHref?` | `onForgotPassword?`, solo login y solo si existe handler/href), `terms?` (slot en register), `footer?` y `legal?` (slots bajo la card), `defaultValues?: Partial<AuthValues>`, `copy?: Partial<AuthCopy>` (overrides de copy; defaults en español).
 
 ## Componentes
 
-`AuthBlock`: login y registro; `OnboardingBlock`: flujo multi-paso.
+`AuthBlock`: pantallas de autenticación (login, register/signup, recovery, reset-password, verification, change-password); `OnboardingBlock`: flujo multi-paso. Ambos viven en el mismo item `auth`.
+
+## Valores
+
+`AuthValues` mantiene `name`, `email`, `password` y añade opcionales `code?`, `currentPassword?`, `newPassword?`, `confirmPassword?`. En login/register el objeto emitido conserva exactamente `{ name, email, password }`; los campos opcionales solo se incluyen cuando el modo los renderiza. `AuthErrors`, `AuthSuccess`, `AuthCopy`, `AuthProvider`, `AuthMode` y `AuthValues` se exportan.
+
+## Modos
+
+login (email/contraseña + recordarme + forgot + providers); register/signup (nombre/email/contraseña con visibilidad + slot `terms` + legal + providers); recovery (email para solicitar instrucciones; confirmación enviada vía `success` del consumidor); reset-password (nueva contraseña + confirmación, sin autosave ni token inventado); verification (email + código one-time + reenviar solo con `onResend`); change-password (actual/nueva/confirmación con visibilidad). El formulario usa `key={mode}` para no reutilizar estado no controlado entre pantallas.
 
 ## Estados de formulario
 
-errores por campo mediante `FormField` + `aria-invalid`; un error del servidor (credenciales, OAuth, rate limit) se muestra **una vez** sobre el formulario con `Alert variant="destructive"` (`role="alert"`): no se reparte por campos que no lo causaron.
+errores por campo mediante `FormField` + `aria-invalid`; un error del servidor (credenciales, OAuth, rate limit) se muestra **una vez** sobre el formulario con `Alert variant="destructive"` (`role="alert"`): no se reparte por campos que no lo causaron. `success` reemplaza el formulario por un estado `role="status"` con título/descripción/acción consumer-owned; el bloque nunca simula éxito, envío de recuperación ni verificación.
 
 ## Pending
 
-`Button loading` + `aria-busy`.
+`Button loading` + `aria-busy` en submit; `isResending` aplica el mismo estado al botón reenviar. El submit ignora envíos adicionales mientras `isPending`.
+
+## Password visibility
+
+los campos de contraseña usan `InputGroup` + `InputGroupButton` con `aria-label` dinámico ("Mostrar contraseña"/"Ocultar contraseña"), `aria-pressed` e iconos `Eye`/`EyeOff` decorativos (`aria-hidden`). El contexto de `InputGroup` propaga `id`, `aria-invalid` y `aria-describedby` desde `FormField`.
 
 ## OAuth
 
-iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee (no-go, §15 auditoría). El toggle de visibilidad de contraseña se compone con `InputGroup` (ver contrato `input-group`); `AuthBlock` no lo aplica automáticamente.
+iconos de marca (GitHub/Google) son **assets del consumidor** — no existen en el build de lucide-react; el framework no los provee. Solo se muestra el área OAuth en login/register cuando hay providers con `onClick` o `onOAuth`; si no hay handler no se pintan botones muertos.
 
-## Cambio de contraseña
+## Reset y verificación
 
-`AuthBlock` solo cubre login y registro; el flujo de contraseña actual/nueva/confirmación es una composición del consumidor con `FormField`, `Input`/`InputGroup` y `Button`.
+el consumidor controla token, email, código, validación y navegación vía `onSubmit`, `errors`, `defaultValues`, `success`, `footer` y `legal`. `reset-password` no autoguarda ni valida coincidencia de contraseñas por sí solo; `verification` no reenvía ni verifica sin `onResend`/resultado del consumidor.
+
+## Copy / i18n
+
+todos los textos por defecto están en español; `copy` permite sobrescribir títulos, descripciones, CTA y labels de campos/acciones sin editar el archivo (R34). `success.title`/`success.description` los provee el consumidor.
 
 ## Onboarding
 
-progreso accesible con `role="progressbar"`.
+progreso accesible con `role="progressbar"`, sin cambios en este bloque.
+
+## Fuera de alcance
+
+autenticación real, sesión, cookies, OAuth real, envío de emails, verificación/recuperación real, separar `OnboardingBlock` en otro item. Los cambios de este issue son aditivos y no rompen la API existente; no requieren bump de `contractsVersion`.
 
 ## Checklist
 
-- [ ] Login y registro share el mismo marco visual.
+- [ ] Login, register, recovery, reset-password, verification y change-password comparten marco visual y copy por defecto.
 - [ ] Errores por campo se anuncian mediante el wiring de `FormField`; `formError` se anuncia una sola vez y desaparece al reintentar.
-- [ ] Fila Recordarme + forgot visible solo en login; providers 2-up con divider "o continúa con".
-- [ ] Onboarding evita avanzar con `total = 0`.
-- [ ] El último paso cambia el CTA a "Finalizar".
+- [ ] Fila Recordarme + forgot visible solo en login y forgot solo con handler/href; providers 2-up solo con `onClick` y divider "o continúa con".
+- [ ] Toggle de visibilidad de contraseña usa `aria-label` dinámico + `aria-pressed` y conserva el foco.
+- [ ] `isPending` bloquea doble submit y muestra `Button loading`; `isResending` se refleja en reenviar; `success` usa `role="status"` solo cuando el consumidor lo provee.
+- [ ] `OnboardingBlock` evita avanzar con `total = 0` y el último paso cambia el CTA a "Finalizar".

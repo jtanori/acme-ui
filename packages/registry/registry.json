@@ -737,8 +737,9 @@
       "name": "auth",
       "type": "registry:block",
       "title": "Auth and Onboarding",
-      "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
-      "registryDependencies": ["@acme/card", "@acme/form-field", "@acme/input", "@acme/button", "@acme/separator", "@acme/checkbox", "@acme/alert"],
+      "description": "Pantallas de autenticación (login, registro, recuperación, reset, verificación, cambio de contraseña) y onboarding multi-paso con formularios accesibles.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@acme/card", "@acme/form-field", "@acme/input", "@acme/input-group", "@acme/button", "@acme/separator", "@acme/checkbox", "@acme/alert"],
       "files": [
         { "path": "blocks/auth/page.tsx", "type": "registry:component", "target": "components/auth-block.tsx" }
       ]

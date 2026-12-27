@@ -4,107 +4,308 @@ import * as React from "react";
 import { Code2, Globe } from "lucide-react";
 
 import { AuthBlock } from "@/components/blocks/auth/page";
+import type {
+  AuthErrors,
+  AuthMode,
+  AuthSuccess,
+  AuthValues,
+} from "@/components/blocks/auth/page";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 
 import { DemoBar, DemoNote } from "./shared";
 
-/* ── Auth ──────────────────────────────────────────────────────────────── */
+const MODES: Array<{ value: AuthMode; label: string }> = [
+  { value: "login", label: "Login" },
+  { value: "register", label: "Registro" },
+  { value: "recovery", label: "Recuperación" },
+  { value: "reset-password", label: "Reset" },
+  { value: "verification", label: "Verificación" },
+  { value: "change-password", label: "Cambio de contraseña" },
+];
+
+const brand = (
+  <span className="flex items-center gap-2">
+    <span
+      aria-hidden="true"
+      className="flex size-8 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground"
+    >
+      A
+    </span>
+    <span className="text-lg font-semibold">Acme</span>
+  </span>
+);
+
+const providers = [
+  {
+    id: "github",
+    label: "GitHub",
+    icon: <Code2 aria-hidden="true" className="size-4" />,
+    onClick: () => {},
+  },
+  {
+    id: "google",
+    label: "Google",
+    icon: <Globe aria-hidden="true" className="size-4" />,
+    onClick: () => {},
+  },
+];
+
 function AuthDemo() {
+  const [mode, setMode] = React.useState<AuthMode>("login");
   const [pending, setPending] = React.useState(false);
-  const [errors, setErrors] = React.useState<{ email?: string; password?: string } | undefined>(
-    undefined,
-  );
+  const [resending, setResending] = React.useState(false);
+  const [errors, setErrors] = React.useState<AuthErrors | undefined>(undefined);
   const [remember, setRemember] = React.useState(false);
+  const [terms, setTerms] = React.useState(false);
   const [formError, setFormError] = React.useState<string | undefined>(undefined);
+  const [success, setSuccess] = React.useState<AuthSuccess | undefined>(undefined);
+
+  const switchMode = (next: AuthMode) => {
+    setMode(next);
+    setPending(false);
+    setResending(false);
+    setErrors(undefined);
+    setRemember(false);
+    setTerms(false);
+    setFormError(undefined);
+    setSuccess(undefined);
+  };
+
+  const successAction = (
+    <Button type="button" variant="outline" className="w-full" onClick={() => switchMode("login")}>
+      Volver a iniciar sesión
+    </Button>
+  );
+
+  const submit = (values: AuthValues) => {
+    setFormError(undefined);
+    setSuccess(undefined);
+    const next: AuthErrors = {};
+
+    if (mode === "login") {
+      if (!values.email.includes("@")) next.email = "Introduce un email válido.";
+      if (values.password.length < 6) {
+        next.password = "La contraseña debe tener al menos 6 caracteres.";
+      }
+      setErrors(Object.keys(next).length > 0 ? next : undefined);
+      if (Object.keys(next).length > 0) return;
+      setPending(true);
+      window.setTimeout(() => {
+        setPending(false);
+        setFormError(
+          "El correo o la contraseña no coinciden con ninguna cuenta. Quedan 2 intentos.",
+        );
+      }, 900);
+      return;
+    }
+
+    if (mode === "register") {
+      if (values.name.trim().length < 2) next.name = "Introduce tu nombre.";
+      if (!values.email.includes("@")) next.email = "Introduce un email válido.";
+      if (values.password.length < 8) {
+        next.password = "La contraseña debe tener al menos 8 caracteres.";
+      }
+      setErrors(Object.keys(next).length > 0 ? next : undefined);
+      if (Object.keys(next).length > 0) return;
+      if (!terms) {
+        setFormError("Debes aceptar los términos y la política de privacidad.");
+        return;
+      }
+      setPending(true);
+      window.setTimeout(() => {
+        setPending(false);
+        setSuccess({
+          title: "Cuenta creada",
+          description: "Revisa tu correo para verificar tu cuenta.",
+          action: successAction,
+        });
+      }, 900);
+      return;
+    }
+
+    if (mode === "recovery") {
+      if (!values.email.includes("@")) next.email = "Introduce un email válido.";
+      setErrors(Object.keys(next).length > 0 ? next : undefined);
+      if (Object.keys(next).length > 0) return;
+      setSuccess({
+        title: "Revisa tu correo",
+        description: `Enviamos instrucciones de recuperación a ${values.email}.`,
+        action: successAction,
+      });
+      return;
+    }
+
+    if (mode === "reset-password") {
+      if ((values.newPassword ?? "").length < 8) {
+        next.newPassword = "La contraseña debe tener al menos 8 caracteres.";
+      }
+      if (values.confirmPassword !== values.newPassword) {
+        next.confirmPassword = "Las contraseñas no coinciden.";
+      }
+      setErrors(Object.keys(next).length > 0 ? next : undefined);
+      if (Object.keys(next).length > 0) return;
+      setSuccess({
+        title: "Contraseña actualizada",
+        description: "Ya puedes iniciar sesión con tu nueva contraseña.",
+        action: successAction,
+      });
+      return;
+    }
+
+    if (mode === "verification") {
+      if (!values.email.includes("@")) next.email = "Introduce un email válido.";
+      if (!/^\d{6}$/.test(values.code ?? "")) {
+        next.code = "Introduce el código de 6 dígitos.";
+      }
+      setErrors(Object.keys(next).length > 0 ? next : undefined);
+      if (Object.keys(next).length > 0) return;
+      setSuccess({
+        title: "Cuenta verificada",
+        description: "El correo quedó verificado en el resultado del consumidor.",
+        action: successAction,
+      });
+      return;
+    }
+
+    if (mode === "change-password") {
+      if (!values.currentPassword) next.currentPassword = "Introduce tu contraseña actual.";
+      if ((values.newPassword ?? "").length < 8) {
+        next.newPassword = "La contraseña debe tener al menos 8 caracteres.";
+      }
+      if (values.confirmPassword !== values.newPassword) {
+        next.confirmPassword = "Las contraseñas no coinciden.";
+      }
+      setErrors(Object.keys(next).length > 0 ? next : undefined);
+      if (Object.keys(next).length > 0) return;
+      setSuccess({
+        title: "Contraseña actualizada",
+        description: "Usa tu nueva contraseña en el próximo inicio de sesión.",
+        action: successAction,
+      });
+    }
+  };
 
   return (
     <div className="flex h-svh flex-col overflow-auto">
       <DemoBar
         note={
           <DemoNote>
-            <p className="font-medium">OAuth (no-go / FU1) y contraseña (composición)</p>
+            <p className="font-medium">Demo consumer-owned</p>
             <p className="mt-1 text-muted-foreground">
-              Los iconos de marca (GitHub, Google) no existen en el build de
-              lucide-react: son assets del consumidor, por eso el demo usa
-              iconos genéricos. La visibilidad de la contraseña se compone con
-              `InputGroup` (ver contrato `input-group`); `AuthBlock` no lo
-              aplica automáticamente. El cambio de contraseña
-              (actual/nueva/confirmación) es una composición del consumidor,
-              no un modo de `AuthBlock`.
+              Los iconos de marca (GitHub, Google) son assets del consumidor.
+              El demo simula respuestas de servidor y estados de éxito; `AuthBlock`
+              solo los muestra si el consumidor los provee. Los tokens, correos y
+              sesión reales quedan fuera del bloque.
             </p>
           </DemoNote>
         }
       />
+      <div
+        data-slot="auth-demo-modes"
+        className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-background/90 px-3 py-2"
+      >
+        <div role="group" aria-label="Pantallas de autenticación" className="flex flex-wrap gap-1">
+          {MODES.map((item) => (
+            <Button
+              key={item.value}
+              type="button"
+              size="sm"
+              variant={mode === item.value ? "default" : "ghost"}
+              aria-pressed={mode === item.value}
+              className="h-7 px-2 text-xs"
+              onClick={() => switchMode(item.value)}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </div>
+      </div>
       <AuthBlock
-        mode="login"
+        mode={mode}
         errors={errors}
         formError={formError}
         isPending={pending}
-        brand={
-          <span className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="flex size-8 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground"
-            >
-              A
-            </span>
-            <span className="text-lg font-semibold">Acme</span>
-          </span>
-        }
-        providers={[
-          {
-            id: "github",
-            label: "GitHub",
-            icon: <Code2 aria-hidden="true" className="size-4" />,
-            onClick: () => {},
-          },
-          {
-            id: "google",
-            label: "Google",
-            icon: <Globe aria-hidden="true" className="size-4" />,
-            onClick: () => {},
-          },
-        ]}
+        isResending={resending}
+        success={success}
+        brand={brand}
+        providers={providers}
         rememberMe={remember}
         onRememberMeChange={setRemember}
-        onForgotPassword={() => {}}
-        legal={
-          <>
-            Al continuar aceptas nuestros{" "}
-            <a href="#" className="underline underline-offset-2">
-              Términos
-            </a>{" "}
-            y la{" "}
-            <a href="#" className="underline underline-offset-2">
-              Política de privacidad
-            </a>
-            .
-          </>
+        onForgotPassword={() => switchMode("recovery")}
+        defaultValues={mode === "verification" ? { email: "ana@example.com" } : undefined}
+        terms={
+          <label htmlFor="auth-terms" className="flex items-start gap-2">
+            <Checkbox
+              id="auth-terms"
+              checked={terms}
+              onCheckedChange={(checked) => setTerms(checked === true)}
+              className="mt-1"
+            />
+            <span>
+              Acepto los términos y la política de privacidad de la demo.
+            </span>
+          </label>
         }
-        onSubmit={(values) => {
-          const next: { email?: string; password?: string } = {};
-          if (!values.email.includes("@")) {
-            next.email = "Introduce un email válido.";
-          }
-          if (values.password.length < 6) {
-            next.password = "La contraseña debe tener al menos 6 caracteres.";
-          }
-          setErrors(Object.keys(next).length > 0 ? next : undefined);
-          setFormError(undefined);
-          if (Object.keys(next).length === 0) {
-            setPending(true);
-            // Respuesta del servidor: el aviso es del formulario, no de un campo.
-            setTimeout(() => {
-              setPending(false);
-              setFormError(
-                "El correo o la contraseña no coinciden con ninguna cuenta. Quedan 2 intentos.",
-              );
-            }, 1200);
-          }
-        }}
+        footer={
+          mode === "login" ? (
+            <span>
+              ¿No tienes cuenta?{" "}
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                className="h-auto p-0 text-sm"
+                onClick={() => switchMode("register")}
+              >
+                Regístrate
+              </Button>
+            </span>
+          ) : mode === "register" ? (
+            <span>
+              ¿Ya tienes cuenta?{" "}
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                className="h-auto p-0 text-sm"
+                onClick={() => switchMode("login")}
+              >
+                Inicia sesión
+              </Button>
+            </span>
+          ) : (
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              className="h-auto p-0 text-sm"
+              onClick={() => switchMode("login")}
+            >
+              Volver a iniciar sesión
+            </Button>
+          )
+        }
+        legal={
+          <span>
+            Al continuar aceptas los términos y la política de privacidad de la demo.
+          </span>
+        }
+        onSubmit={submit}
+        onResend={
+          mode === "verification"
+            ? () => {
+                setResending(true);
+                window.setTimeout(() => {
+                  setResending(false);
+                  setFormError("No pudimos reenviar el código. Intenta de nuevo.");
+                }, 800);
+              }
+            : undefined
+        }
       />
     </div>
   );
 }
-
 
 export { AuthDemo };

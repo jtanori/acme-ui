@@ -290,6 +290,94 @@ check("combobox: keyboard, filtering, selection and async states work", async (p
   assert((await value.innerText()) === "es", "selection did not stay consumer-controlled");
 });
 
+check("auth: modes, visibility, errors and consumer states work", async (page) => {
+  await page.goto(`${base}/docs/blocks/auth`, { waitUntil: "networkidle", timeout: 60000 });
+  const title = page.locator('[data-slot="card-title"]');
+  await page.locator('[data-slot="auth-form"]').waitFor({ state: "visible" });
+  assert((await title.innerText()).includes("Inicia sesión"), "auth did not start in login mode");
+  assert(
+    (await page.getByRole("button", { name: "¿Olvidaste tu contraseña?" }).count()) === 1,
+    "login forgot-password action is missing with a handler"
+  );
+  assert((await page.getByRole("button", { name: "GitHub" }).count()) === 1, "active providers did not render");
+
+  const loginPassword = page.locator('input[name="password"]');
+  const showPassword = page.getByRole("button", { name: "Mostrar contraseña" });
+  assert((await loginPassword.getAttribute("type")) === "password", "password field did not start masked");
+  assert((await showPassword.getAttribute("aria-pressed")) === "false", "show-password toggle missing aria-pressed=false");
+  await showPassword.click();
+  assert((await loginPassword.getAttribute("type")) === "text", "show-password toggle did not reveal text");
+  assert((await page.getByRole("button", { name: "Ocultar contraseña" }).getAttribute("aria-pressed")) === "true", "password toggle did not update aria-pressed");
+  await page.getByRole("button", { name: "Ocultar contraseña" }).click();
+
+  await page.locator('input[name="email"]').fill("no");
+  await loginPassword.fill("123");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByText("Introduce un email válido.").waitFor({ state: "visible" });
+  await page.getByText("La contraseña debe tener al menos 6 caracteres.").waitFor({ state: "visible" });
+
+  await page.locator('input[name="email"]').fill("ana@example.com");
+  await loginPassword.fill("secreto1");
+  const submit = page.getByRole("button", { name: "Entrar" });
+  await submit.click();
+  assert((await submit.getAttribute("aria-busy")) === "true", "login pending did not mark aria-busy");
+  assert(await submit.isDisabled(), "login pending did not disable the submit button");
+  await page.getByRole("alert").filter({ hasText: "El correo o la contraseña no coinciden" }).waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Registro" }).click();
+  await title.filter({ hasText: "Crea tu cuenta" }).waitFor({ state: "visible" });
+  assert(
+    (await page.getByText("Acepto los términos y la política de privacidad de la demo.").count()) === 1,
+    "register terms slot did not render"
+  );
+
+  await page.getByRole("button", { name: "Recuperación" }).click();
+  await title.filter({ hasText: "Recupera tu contraseña" }).waitFor({ state: "visible" });
+  await page.locator('input[name="email"]').fill("ana@example.com");
+  await page.getByRole("button", { name: "Enviar instrucciones" }).click();
+  const success = page.getByRole("status").filter({ hasText: "Revisa tu correo" });
+  await success.waitFor({ state: "visible" });
+  assert((await success.innerText()).includes("ana@example.com"), "recovery success did not reflect consumer result");
+  await page.getByRole("button", { name: "Volver a iniciar sesión" }).last().click();
+  await title.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Reset" }).click();
+  await title.filter({ hasText: "Restablece tu contraseña" }).waitFor({ state: "visible" });
+  await page.locator('input[name="newPassword"]').fill("abcdefgh");
+  await page.locator('input[name="confirmPassword"]').fill("otra");
+  await page.getByRole("button", { name: "Guardar contraseña" }).click();
+  await page.getByText("Las contraseñas no coinciden.").waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Verificación" }).click();
+  await title.filter({ hasText: "Verifica tu cuenta" }).waitFor({ state: "visible" });
+  assert(
+    (await page.locator('input[name="email"]').inputValue()) === "ana@example.com",
+    "verification defaultValues did not prefill email"
+  );
+  const resend = page.getByRole("button", { name: "Reenviar código" });
+  await resend.click();
+  await page.waitForFunction(
+    () =>
+      Array.from(document.querySelectorAll("button")).some(
+        (button) =>
+          button.textContent?.includes("Reenviar código") &&
+          button.getAttribute("aria-busy") === "true"
+      )
+  );
+  await page.locator('input[name="code"]').fill("123456");
+  await page.getByRole("button", { name: "Verificar cuenta" }).click();
+  await page.getByRole("status").filter({ hasText: "Cuenta verificada" }).waitFor({ state: "visible" });
+
+  await page.getByRole("button", { name: "Volver a iniciar sesión" }).last().click();
+  await page.getByRole("button", { name: "Cambio de contraseña" }).click();
+  await title.filter({ hasText: "Cambia tu contraseña" }).waitFor({ state: "visible" });
+  await page.locator('input[name="currentPassword"]').fill("actual1");
+  await page.locator('input[name="newPassword"]').fill("nueva123");
+  await page.locator('input[name="confirmPassword"]').fill("nueva123");
+  await page.getByRole("button", { name: "Cambiar contraseña" }).click();
+  await page.getByRole("status").filter({ hasText: "Contraseña actualizada" }).waitFor({ state: "visible" });
+});
+
 check("sidebar: controlled open state works without remount", async (page) => {
   await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
   const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
