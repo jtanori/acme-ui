@@ -602,6 +602,72 @@
       "files": [
         { "path": "blocks/auth/page.tsx", "type": "registry:component", "target": "components/auth-block.tsx" }
       ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:block",
+      "title": "Navbar",
+      "description": "Barra de navegación de sitio público: NavigationMenu en desktop, Sheet en móvil y CTA.",
+      "dependencies": [
+      "lucide-react"
+      ],
+      "registryDependencies": [
+      "button",
+      "navigation-menu",
+      "sheet"
+      ],
+      "files": [
+        {
+          "path": "blocks/navbar/page.tsx",
+          "type": "registry:page",
+          "target": "app/(marketing)/_components/navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header",
+      "type": "registry:block",
+      "title": "App Header",
+      "description": "Chrome de app autenticada: sidebar toggle, migas, buscador, notificaciones y cuenta.",
+      "dependencies": [
+      "lucide-react"
+      ],
+      "registryDependencies": [
+      "avatar",
+      "badge",
+      "breadcrumb",
+      "button",
+      "dropdown-menu",
+      "kbd"
+      ],
+      "files": [
+        {
+          "path": "blocks/header/page.tsx",
+          "type": "registry:page",
+          "target": "app/(app)/_components/header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Pie de sitio público con columnas de enlaces, alta en boletín accesible y fila legal.",
+      "dependencies": [
+      "lucide-react"
+      ],
+      "registryDependencies": [
+      "button",
+      "input",
+      "label"
+      ],
+      "files": [
+        {
+          "path": "blocks/footer/page.tsx",
+          "type": "registry:page",
+          "target": "app/(marketing)/_components/footer.tsx"
+        }
+      ]
     }
   ]
 }

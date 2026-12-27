@@ -1,0 +1,190 @@
+"use client";
+
+import * as React from "react";
+import { Menu } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+export type NavbarLink = {
+  label: string;
+  href: string;
+  description?: string;
+};
+
+export type NavbarItem = {
+  label: string;
+  href?: string;
+  links?: NavbarLink[];
+};
+
+type NavbarBlockProps = {
+  brand?: React.ReactNode;
+  items?: NavbarItem[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryCta?: { label: string; href: string };
+  /** `aria-label` de la navegación: dos navbar en una página necesitan nombres distintos. */
+  navLabel?: string;
+};
+
+const DEFAULT_ITEMS: NavbarItem[] = [
+  {
+    label: "Producto",
+    links: [
+      { label: "Componentes", href: "#componentes", description: "35 primitivos con contrato" },
+      { label: "Bloques", href: "#bloques", description: "Pantallas completas listas" },
+      { label: "Tokens", href: "#tokens", description: "OKLCH con contraste verificado" },
+    ],
+  },
+  {
+    label: "Recursos",
+    links: [
+      { label: "Documentación", href: "#docs", description: "Guías y recetas" },
+      { label: "Changelog", href: "#changelog", description: "Qué cambió y por qué" },
+    ],
+  },
+  { label: "Precios", href: "#precios" },
+];
+
+/**
+ * Barra de navegación de un sitio público (marketing): enlaces con submenú en
+ * `NavigationMenu` y una hoja para móvil. Sticky con el z-tier del sistema y
+ * desenfoque (R29); no es el header de una app autenticada (ver block `header`).
+ */
+export function NavbarBlock({
+  brand = "ACME-UI",
+  items = DEFAULT_ITEMS,
+  ctaLabel = "Empezar",
+  ctaHref = "#empezar",
+  secondaryCta,
+  navLabel = "Navegación del sitio",
+}: NavbarBlockProps) {
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
+  return (
+    <header
+      data-slot="navbar"
+      className="sticky top-0 z-(--z-header) w-full border-b border-border/80 bg-background/80 backdrop-blur-md"
+    >
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
+        <a
+          href="#inicio"
+          className="flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <span
+            aria-hidden="true"
+            className="grid size-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
+          >
+            A
+          </span>
+          {brand}
+        </a>
+
+        <div className="hidden md:flex">
+          <NavigationMenu aria-label={navLabel}>
+            <NavigationMenuList>
+              {items.map((item) => (
+                <NavigationMenuItem key={item.label}>
+                  {item.links ? (
+                    <>
+                      <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="grid w-72 gap-1 p-2">
+                          {item.links.map((link) => (
+                            <li key={link.label}>
+                              <NavigationMenuLink
+                                href={link.href}
+                                className="block rounded-md p-2 outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                              >
+                                <span className="text-sm font-medium">{link.label}</span>
+                                {link.description && (
+                                  <span className="block text-xs text-muted-foreground">
+                                    {link.description}
+                                  </span>
+                                )}
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </NavigationMenuContent>
+                    </>
+                  ) : (
+                    <NavigationMenuLink
+                      href={item.href ?? "#"}
+                      className="inline-flex h-9 items-center rounded-md px-3 text-sm font-medium outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      {item.label}
+                    </NavigationMenuLink>
+                  )}
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {secondaryCta && (
+            <Button asChild variant="ghost" className="hidden sm:inline-flex">
+              <a href={secondaryCta.href}>{secondaryCta.label}</a>
+            </Button>
+          )}
+          <Button asChild className="hidden sm:inline-flex">
+            <a href={ctaHref}>{ctaLabel}</a>
+          </Button>
+
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden" aria-label="Abrir menú">
+                <Menu aria-hidden="true" className="size-4" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-72">
+              <SheetHeader>
+                <SheetTitle>{brand}</SheetTitle>
+              </SheetHeader>
+              <nav aria-label={navLabel} className="mt-4 grid gap-4 px-4">
+                {items.map((item) => (
+                  <div key={item.label} className="grid gap-1">
+                    <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                      {item.label}
+                    </span>
+                    {(item.links ?? [{ label: item.label, href: item.href ?? "#" }]).map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="rounded-md px-2 py-1 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+                <Button asChild className="mt-2">
+                  <a href={ctaHref} onClick={() => setMobileOpen(false)}>
+                    {ctaLabel}
+                  </a>
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}

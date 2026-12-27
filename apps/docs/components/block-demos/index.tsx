@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import * as React from "react";
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -945,6 +947,11 @@ function AuthDemo() {
     </div>
   );
 }
+// Los blocks con dependencias pesadas (NavigationMenu, Sheet, DropdownMenu) van por
+// demanda: el chunk solo lo descarga la página que lo renderiza.
+const NavbarDemo = dynamic(() => import("./navbar-demo").then((mod) => mod.NavbarDemo));
+const HeaderDemo = dynamic(() => import("./header-demo").then((mod) => mod.HeaderDemo));
+const FooterDemo = dynamic(() => import("./footer-demo").then((mod) => mod.FooterDemo));
 
 const BLOCK_DEMOS: Record<string, React.ComponentType> = {
   shell: ShellDemo,
@@ -955,6 +962,9 @@ const BLOCK_DEMOS: Record<string, React.ComponentType> = {
   "three-column": ThreeColumnDemo,
   settings: SettingsDemo,
   auth: AuthDemo,
+  navbar: NavbarDemo,
+  header: HeaderDemo,
+  footer: FooterDemo,
 };
 
 export function BlockDemoContent({ name }: { name: string }) {

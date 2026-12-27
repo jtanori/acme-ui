@@ -798,6 +798,47 @@
       "Checklist": "- [ ] `role=\"alert\"` presente.\n- [ ] Contraste de icono destructive sobre `bg-destructive/10` válido en ambos temas.\n- [ ] Botón retry dispara `onRetry`."
     }
   },
+  "footer": {
+    "name": "footer",
+    "type": "registry:block",
+    "files": [
+      "blocks/footer/page.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "input",
+      "label"
+    ],
+    "surface": "",
+    "api": "",
+    "anatomy": "",
+    "structure": "`<footer data-slot=\"footer\">` con `bg-muted/20` y `border-t`: bloque de marca (nombre + resumen + redes), tres columnas de enlaces (`nav` por columna) y fila inferior con formulario de boletín y línea legal.",
+    "rules": "R1 (un `nav` por columna, con `aria-label` igual a su título), R2 (`bg-muted/20` con `text-muted-foreground`), R30. Cierra una página pública; el pie de una app autenticada es una barra mínima y no necesita este block.",
+    "states": "Cada columna es un `<nav aria-label=\"Producto\">` etc., así que los lectores de pantalla listan las columnas por nombre. El boletín es un `<form>` real con `<Label htmlFor>`, `type=\"email\"` + `required` (validación nativa accesible) y un `role=\"status\"` que anuncia el resultado sin mover el foco. Las redes son enlaces con `aria-label` y `aria-hidden` en el icono. `lucide-react` ya no trae iconos de marca (GitHub, X, LinkedIn…), así que `socials[].icon` ofrece un set genérico (`globe`, `mail`, `rss`, `share`, `at`) y, si no se indica, se muestra el nombre abreviado — nunca un hueco vacío.",
+    "a11y": "Cada columna es un `<nav aria-label=\"Producto\">` etc., así que los lectores de pantalla listan las columnas por nombre. El boletín es un `<form>` real con `<Label htmlFor>`, `type=\"email\"` + `required` (validación nativa accesible) y un `role=\"status\"` que anuncia el resultado sin mover el foco. Las redes son enlaces con `aria-label` y `aria-hidden` en el icono. `lucide-react` ya no trae iconos de marca (GitHub, X, LinkedIn…), así que `socials[].icon` ofrece un set genérico (`globe`, `mail`, `rss`, `share`, `at`) y, si no se indica, se muestra el nombre abreviado — nunca un hueco vacío.",
+    "checklist": [
+      "Con teclado: columnas, redes y boletín en orden de lectura; `Enter` envía el formulario.",
+      "El estado del boletín se anuncia (`role=\"status\"`) y no depende solo del color.",
+      "A 320 px las columnas se apilan sin scroll horizontal."
+    ],
+    "slots": [
+      "footer"
+    ],
+    "raw": "# Contrato: footer\n- **Tipo:** `registry:block` · **Archivos:** `blocks/footer/page.tsx` · **Deps:** `lucide-react` · **RegDeps:** `button`, `input`, `label`\n- **Estructura:** `<footer data-slot=\"footer\">` con `bg-muted/20` y `border-t`: bloque de marca (nombre + resumen + redes), tres columnas de enlaces (`nav` por columna) y fila inferior con formulario de boletín y línea legal.\n- **Reglas:** R1 (un `nav` por columna, con `aria-label` igual a su título), R2 (`bg-muted/20` con `text-muted-foreground`), R30. Cierra una página pública; el pie de una app autenticada es una barra mínima y no necesita este block.\n- **A11y:** Cada columna es un `<nav aria-label=\"Producto\">` etc., así que los lectores de pantalla listan las columnas por nombre. El boletín es un `<form>` real con `<Label htmlFor>`, `type=\"email\"` + `required` (validación nativa accesible) y un `role=\"status\"` que anuncia el resultado sin mover el foco. Las redes son enlaces con `aria-label` y `aria-hidden` en el icono. `lucide-react` ya no trae iconos de marca (GitHub, X, LinkedIn…), así que `socials[].icon` ofrece un set genérico (`globe`, `mail`, `rss`, `share`, `at`) y, si no se indica, se muestra el nombre abreviado — nunca un hueco vacío.\n- **Checklist:**\n  - [ ] Con teclado: columnas, redes y boletín en orden de lectura; `Enter` envía el formulario.\n  - [ ] El estado del boletín se anuncia (`role=\"status\"`) y no depende solo del color.\n  - [ ] A 320 px las columnas se apilan sin scroll horizontal.\n",
+    "fields": {
+      "Tipo": "`registry:block`",
+      "Archivos": "`blocks/footer/page.tsx`",
+      "Deps": "`lucide-react`",
+      "RegDeps": "`button`, `input`, `label`",
+      "Estructura": "`<footer data-slot=\"footer\">` con `bg-muted/20` y `border-t`: bloque de marca (nombre + resumen + redes), tres columnas de enlaces (`nav` por columna) y fila inferior con formulario de boletín y línea legal.",
+      "Reglas": "R1 (un `nav` por columna, con `aria-label` igual a su título), R2 (`bg-muted/20` con `text-muted-foreground`), R30. Cierra una página pública; el pie de una app autenticada es una barra mínima y no necesita este block.",
+      "A11y": "Cada columna es un `<nav aria-label=\"Producto\">` etc., así que los lectores de pantalla listan las columnas por nombre. El boletín es un `<form>` real con `<Label htmlFor>`, `type=\"email\"` + `required` (validación nativa accesible) y un `role=\"status\"` que anuncia el resultado sin mover el foco. Las redes son enlaces con `aria-label` y `aria-hidden` en el icono. `lucide-react` ya no trae iconos de marca (GitHub, X, LinkedIn…), así que `socials[].icon` ofrece un set genérico (`globe`, `mail`, `rss`, `share`, `at`) y, si no se indica, se muestra el nombre abreviado — nunca un hueco vacío.",
+      "Checklist": "- [ ] Con teclado: columnas, redes y boletín en orden de lectura; `Enter` envía el formulario.\n- [ ] El estado del boletín se anuncia (`role=\"status\"`) y no depende solo del color.\n- [ ] A 320 px las columnas se apilan sin scroll horizontal."
+    }
+  },
   "form-field": {
     "name": "form-field",
     "type": "registry:ui",
@@ -883,6 +924,51 @@
       "Estados & A11y": "Los ids salen de `useId()` y se cablean solos: `FormLabel.htmlFor = formItemId`, `FormControl.id = formItemId`, y `aria-describedby` incluye la descripción y, si hay error, el mensaje. `aria-invalid` se activa con el error del resolver. `FormMessage` es `role=\"alert\"`: el error se anuncia al aparecer sin que el consumidor escriba `aria-live`. `data-error` en la label tiñe el texto de `destructive` (estado por atributo, R9).",
       "Reglas": "R2 (`destructive` con su par), R7, R9, R11, R25 (`role=\"alert\"` para el error). **No duplica el vocabulario de `form-field`**: ese item es el wrapper presentacional (sin librería de formularios); este es el binding a React Hook Form. Si el formulario no usa RHF, usa `form-field`; si usa RHF, usa `form`.",
       "Checklist": "- [ ] El error aparece con `role=\"alert\"` y `aria-describedby` apunta al mensaje.\n- [ ] `FormControl asChild` funciona con `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` y `Switch`.\n- [ ] Con zod: `zodResolver` del consumidor; el componente no impone librería de validación (solo RHF).\n- [ ] Reset/`setError` de RHF actualizan label y mensaje sin re-render manual."
+    }
+  },
+  "header": {
+    "name": "header",
+    "type": "registry:block",
+    "files": [
+      "blocks/header/page.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "breadcrumb",
+      "button",
+      "dropdown-menu",
+      "kbd"
+    ],
+    "surface": "",
+    "api": "",
+    "anatomy": "",
+    "structure": "`<header data-slot=\"app-header\">` de 56 px en `flex`, sticky con `z-(--z-header)` y blur: disparador del sidebar (`lg:hidden`), `Breadcrumb`, y a la derecha buscador (botón + `Kbd` del atajo), notificaciones (`DropdownMenu` con `Badge` contador) y menú de cuenta (`Avatar` + `DropdownMenu`).",
+    "rules": "R15, R29, R30. Vive en el layout de la app **una sola vez**: no es el navbar de marketing (block `navbar`) ni el `PageHeader` de una página (componente `page`, que va dentro del contenido).",
+    "states": "El `<header>` es el landmark `banner` (uno solo por página). Las migas usan el componente `breadcrumb` (`aria-current=\"page\"` en el último elemento). Cada botón-icono tiene `aria-label` explícito (\"Abrir navegación\", \"Buscar\", \"Notificaciones\", \"Cuenta de {nombre}\"): nunca un icono como único nombre. El contador de notificaciones es un `Badge` dentro del disparador, así que el número llega por el nombre accesible del botón y no como texto suelto.",
+    "a11y": "El `<header>` es el landmark `banner` (uno solo por página). Las migas usan el componente `breadcrumb` (`aria-current=\"page\"` en el último elemento). Cada botón-icono tiene `aria-label` explícito (\"Abrir navegación\", \"Buscar\", \"Notificaciones\", \"Cuenta de {nombre}\"): nunca un icono como único nombre. El contador de notificaciones es un `Badge` dentro del disparador, así que el número llega por el nombre accesible del botón y no como texto suelto.",
+    "checklist": [
+      "`onOpenSidebar` y `onOpenSearch` conectan con el sidebar y el `CommandDialog` de la app; sin ellos los botones siguen siendo enfocables y anunciados.",
+      "Las migas se actualizan por ruta; el último elemento no es enlace (`aria-current=\"page\"`).",
+      "El menú de cuenta se abre con teclado y cierra con `Esc` devolviendo el foco.",
+      "El header no tapa el contenido: el layout reserva su altura (sticky, no fixed)."
+    ],
+    "slots": [
+      "app-header"
+    ],
+    "raw": "# Contrato: header\n- **Tipo:** `registry:block` · **Archivos:** `blocks/header/page.tsx` · **Deps:** `lucide-react` · **RegDeps:** `avatar`, `badge`, `breadcrumb`, `button`, `dropdown-menu`, `kbd`\n- **Estructura:** `<header data-slot=\"app-header\">` de 56 px en `flex`, sticky con `z-(--z-header)` y blur: disparador del sidebar (`lg:hidden`), `Breadcrumb`, y a la derecha buscador (botón + `Kbd` del atajo), notificaciones (`DropdownMenu` con `Badge` contador) y menú de cuenta (`Avatar` + `DropdownMenu`).\n- **Reglas:** R15, R29, R30. Vive en el layout de la app **una sola vez**: no es el navbar de marketing (block `navbar`) ni el `PageHeader` de una página (componente `page`, que va dentro del contenido).\n- **A11y:** El `<header>` es el landmark `banner` (uno solo por página). Las migas usan el componente `breadcrumb` (`aria-current=\"page\"` en el último elemento). Cada botón-icono tiene `aria-label` explícito (\"Abrir navegación\", \"Buscar\", \"Notificaciones\", \"Cuenta de {nombre}\"): nunca un icono como único nombre. El contador de notificaciones es un `Badge` dentro del disparador, así que el número llega por el nombre accesible del botón y no como texto suelto.\n- **Checklist:**\n  - [ ] `onOpenSidebar` y `onOpenSearch` conectan con el sidebar y el `CommandDialog` de la app; sin ellos los botones siguen siendo enfocables y anunciados.\n  - [ ] Las migas se actualizan por ruta; el último elemento no es enlace (`aria-current=\"page\"`).\n  - [ ] El menú de cuenta se abre con teclado y cierra con `Esc` devolviendo el foco.\n  - [ ] El header no tapa el contenido: el layout reserva su altura (sticky, no fixed).\n",
+    "fields": {
+      "Tipo": "`registry:block`",
+      "Archivos": "`blocks/header/page.tsx`",
+      "Deps": "`lucide-react`",
+      "RegDeps": "`avatar`, `badge`, `breadcrumb`, `button`, `dropdown-menu`, `kbd`",
+      "Estructura": "`<header data-slot=\"app-header\">` de 56 px en `flex`, sticky con `z-(--z-header)` y blur: disparador del sidebar (`lg:hidden`), `Breadcrumb`, y a la derecha buscador (botón + `Kbd` del atajo), notificaciones (`DropdownMenu` con `Badge` contador) y menú de cuenta (`Avatar` + `DropdownMenu`).",
+      "Reglas": "R15, R29, R30. Vive en el layout de la app **una sola vez**: no es el navbar de marketing (block `navbar`) ni el `PageHeader` de una página (componente `page`, que va dentro del contenido).",
+      "A11y": "El `<header>` es el landmark `banner` (uno solo por página). Las migas usan el componente `breadcrumb` (`aria-current=\"page\"` en el último elemento). Cada botón-icono tiene `aria-label` explícito (\"Abrir navegación\", \"Buscar\", \"Notificaciones\", \"Cuenta de {nombre}\"): nunca un icono como único nombre. El contador de notificaciones es un `Badge` dentro del disparador, así que el número llega por el nombre accesible del botón y no como texto suelto.",
+      "Checklist": "- [ ] `onOpenSidebar` y `onOpenSearch` conectan con el sidebar y el `CommandDialog` de la app; sin ellos los botones siguen siendo enfocables y anunciados.\n- [ ] Las migas se actualizan por ruta; el último elemento no es enlace (`aria-current=\"page\"`).\n- [ ] El menú de cuenta se abre con teclado y cierra con `Esc` devolviendo el foco.\n- [ ] El header no tapa el contenido: el layout reserva su altura (sticky, no fixed)."
     }
   },
   "input-group": {
@@ -1083,6 +1169,48 @@
       "Empty": "- Sin selección: \"Selecciona un elemento\".\n- Sin items: empty genérico.\n- Sin resultados de búsqueda: empty con CTA para limpiar.",
       "Responsive": "en móvil las regiones se apilan; la lista tiene altura limitada.",
       "Checklist": "- [ ] La selección es deep-linkable mediante el adaptador del consumidor.\n- [ ] La búsqueda no confunde empty con error.\n- [ ] El detalle no se desmonta al filtrar la lista.\n- [ ] Sin selección siempre aparece el Empty obligatorio.\n- [ ] `renderItem` aloja filas ricas sin tocar el block; seleccionado muestra `--accent` + barra izquierda también con fila custom.\n- [ ] Sin `listTitle` no hay header (retrocompatible); chip = `listCount` o total de items."
+    }
+  },
+  "navbar": {
+    "name": "navbar",
+    "type": "registry:block",
+    "files": [
+      "blocks/navbar/page.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "navigation-menu",
+      "sheet"
+    ],
+    "surface": "",
+    "api": "",
+    "anatomy": "",
+    "structure": "`<header data-slot=\"navbar\">` sticky (`top-0 z-(--z-header) bg-background/80 backdrop-blur-md border-b`, R29) > marca + `NavigationMenu` (desktop, `hidden md:flex`) + CTA + `Sheet` lateral para móvil. Los enlaces con submenú se declaran como datos (`items[].links`), no como JSX: el block decide el layout, el consumidor decide el contenido.",
+    "rules": "R15 (el header queda por debajo de overlays, modales y toasts), R29 (sticky con z-tier propio y blur), R30 (adaptación móvil contractual: la navegación no desaparece, pasa a `Sheet`). **No** es el header de una app autenticada (block `header`) ni el encabezado de una página (`PageHeader` del componente `page`).",
+    "states": "El `<header>` es el landmark `banner` de la página (uno solo: no anidar otro `header` de nivel superior). `navLabel` (`aria-label`, por defecto \"Navegación del sitio\") nombra cada navegación: dos navbar en la misma página necesitan nombres distintos o axe marca `landmark-unique`. En móvil el `Sheet` aporta el diálogo con foco atrapado, `Esc` y retorno de foco al disparador (que lleva `aria-label=\"Abrir menú\"`).",
+    "a11y": "El `<header>` es el landmark `banner` de la página (uno solo: no anidar otro `header` de nivel superior). `navLabel` (`aria-label`, por defecto \"Navegación del sitio\") nombra cada navegación: dos navbar en la misma página necesitan nombres distintos o axe marca `landmark-unique`. En móvil el `Sheet` aporta el diálogo con foco atrapado, `Esc` y retorno de foco al disparador (que lleva `aria-label=\"Abrir menú\"`).",
+    "checklist": [
+      "`Tab` recorre marca, enlaces, CTA y disparador móvil; el submenú abre con `Enter`/flechas y cierra con `Esc`.",
+      "En <768 px la navegación aparece en la `Sheet`, con los mismos enlaces y el CTA.",
+      "El CTA no es solo color: texto explícito y foco visible.",
+      "Un solo `banner` en la página (no anidar este block dentro de otro `header`)."
+    ],
+    "slots": [
+      "navbar"
+    ],
+    "raw": "# Contrato: navbar\n- **Tipo:** `registry:block` · **Archivos:** `blocks/navbar/page.tsx` · **Deps:** `lucide-react` · **RegDeps:** `button`, `navigation-menu`, `sheet`\n- **Estructura:** `<header data-slot=\"navbar\">` sticky (`top-0 z-(--z-header) bg-background/80 backdrop-blur-md border-b`, R29) > marca + `NavigationMenu` (desktop, `hidden md:flex`) + CTA + `Sheet` lateral para móvil. Los enlaces con submenú se declaran como datos (`items[].links`), no como JSX: el block decide el layout, el consumidor decide el contenido.\n- **Reglas:** R15 (el header queda por debajo de overlays, modales y toasts), R29 (sticky con z-tier propio y blur), R30 (adaptación móvil contractual: la navegación no desaparece, pasa a `Sheet`). **No** es el header de una app autenticada (block `header`) ni el encabezado de una página (`PageHeader` del componente `page`).\n- **A11y:** El `<header>` es el landmark `banner` de la página (uno solo: no anidar otro `header` de nivel superior). `navLabel` (`aria-label`, por defecto \"Navegación del sitio\") nombra cada navegación: dos navbar en la misma página necesitan nombres distintos o axe marca `landmark-unique`. En móvil el `Sheet` aporta el diálogo con foco atrapado, `Esc` y retorno de foco al disparador (que lleva `aria-label=\"Abrir menú\"`).\n- **Checklist:**\n  - [ ] `Tab` recorre marca, enlaces, CTA y disparador móvil; el submenú abre con `Enter`/flechas y cierra con `Esc`.\n  - [ ] En <768 px la navegación aparece en la `Sheet`, con los mismos enlaces y el CTA.\n  - [ ] El CTA no es solo color: texto explícito y foco visible.\n  - [ ] Un solo `banner` en la página (no anidar este block dentro de otro `header`).\n",
+    "fields": {
+      "Tipo": "`registry:block`",
+      "Archivos": "`blocks/navbar/page.tsx`",
+      "Deps": "`lucide-react`",
+      "RegDeps": "`button`, `navigation-menu`, `sheet`",
+      "Estructura": "`<header data-slot=\"navbar\">` sticky (`top-0 z-(--z-header) bg-background/80 backdrop-blur-md border-b`, R29) > marca + `NavigationMenu` (desktop, `hidden md:flex`) + CTA + `Sheet` lateral para móvil. Los enlaces con submenú se declaran como datos (`items[].links`), no como JSX: el block decide el layout, el consumidor decide el contenido.",
+      "Reglas": "R15 (el header queda por debajo de overlays, modales y toasts), R29 (sticky con z-tier propio y blur), R30 (adaptación móvil contractual: la navegación no desaparece, pasa a `Sheet`). **No** es el header de una app autenticada (block `header`) ni el encabezado de una página (`PageHeader` del componente `page`).",
+      "A11y": "El `<header>` es el landmark `banner` de la página (uno solo: no anidar otro `header` de nivel superior). `navLabel` (`aria-label`, por defecto \"Navegación del sitio\") nombra cada navegación: dos navbar en la misma página necesitan nombres distintos o axe marca `landmark-unique`. En móvil el `Sheet` aporta el diálogo con foco atrapado, `Esc` y retorno de foco al disparador (que lleva `aria-label=\"Abrir menú\"`).",
+      "Checklist": "- [ ] `Tab` recorre marca, enlaces, CTA y disparador móvil; el submenú abre con `Enter`/flechas y cierra con `Esc`.\n- [ ] En <768 px la navegación aparece en la `Sheet`, con los mismos enlaces y el CTA.\n- [ ] El CTA no es solo color: texto explícito y foco visible.\n- [ ] Un solo `banner` en la página (no anidar este block dentro de otro `header`)."
     }
   },
   "navigation-menu": {

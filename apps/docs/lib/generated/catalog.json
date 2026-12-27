@@ -1,9 +1,9 @@
 {
   "version": 1,
   "totals": {
-    "items": 48,
+    "items": 51,
     "ui": 38,
-    "blocks": 8
+    "blocks": 11
   },
   "sections": [
     {
@@ -565,9 +565,45 @@
             "button",
             "card"
           ]
+        },
+        {
+          "name": "navbar",
+          "title": "Navbar",
+          "description": "Barra de navegación de sitio público: NavigationMenu en desktop, Sheet en móvil y CTA.",
+          "href": "/docs/blocks/navbar/docs",
+          "registryDependencies": [
+            "button",
+            "navigation-menu",
+            "sheet"
+          ]
+        },
+        {
+          "name": "header",
+          "title": "App Header",
+          "description": "Chrome de app autenticada: sidebar toggle, migas, buscador, notificaciones y cuenta.",
+          "href": "/docs/blocks/header/docs",
+          "registryDependencies": [
+            "avatar",
+            "badge",
+            "breadcrumb",
+            "button",
+            "dropdown-menu",
+            "kbd"
+          ]
+        },
+        {
+          "name": "footer",
+          "title": "Footer",
+          "description": "Pie de sitio público con columnas de enlaces, alta en boletín accesible y fila legal.",
+          "href": "/docs/blocks/footer/docs",
+          "registryDependencies": [
+            "button",
+            "input",
+            "label"
+          ]
         }
       ],
-      "count": 8
+      "count": 11
     },
     {
       "id": "kitchen-sinks",
