@@ -86,6 +86,30 @@ Then:
 npx shadcn@latest add @acme/button
 ```
 
+## Stable local registry snapshot (pre-Railway / parallel development)
+
+Do not point parallel consumer work at `pnpm dev`: its `predev`/sync mutates
+generated files from the working tree. Build once from a pinned revision and
+serve an immutable copy instead:
+
+```bash
+# In a pinned worktree/checkout:
+git worktree add /tmp/acme-ui-<sha> <sha>
+cd /tmp/acme-ui-<sha>
+pnpm install --frozen-lockfile
+pnpm --filter registry build
+node scripts/serve-registry.mjs \
+  --source packages/registry/dist/r \
+  --out /tmp/acme-ui-registry-<sha> \
+  --port 3100
+```
+
+`scripts/serve-registry.mjs` copies the JSON files into `--out` and serves only
+that snapshot with CORS headers, so later repo edits do not interrupt pulls.
+Point the consumer's `@acme` registry at `http://127.0.0.1:3100/r/{name}.json`.
+Transitive dependencies are namespaced (`@acme/<name>`), so no local proxy is
+needed.
+
 ## Rollback / troubleshooting
 
 - Inspect deployments: `railway deployment list --project ce1b0379-8d2e-4b6d-973c-aceb4fc9af9d --environment production --service acme-ui-docs --json`

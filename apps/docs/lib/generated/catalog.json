@@ -73,8 +73,8 @@
           "description": "Botón con 6 variantes, 4 tamaños, polimorfismo asChild y estado loading integrado.",
           "href": "/docs/components/button",
           "registryDependencies": [
-            "utils",
-            "spinner"
+            "@acme/utils",
+            "@acme/spinner"
           ]
         },
         {
@@ -83,7 +83,7 @@
           "description": "Indicador de carga animado en SVG.",
           "href": "/docs/components/spinner",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -92,7 +92,7 @@
           "description": "Campo de texto de una línea con validación declarativa vía aria-invalid.",
           "href": "/docs/components/input",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -101,7 +101,7 @@
           "description": "Campo de texto multilínea con auto-sizing opcional y validación vía aria-invalid.",
           "href": "/docs/components/textarea",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -110,7 +110,7 @@
           "description": "Etiqueta accesible basada en Radix Label.",
           "href": "/docs/components/label",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -119,7 +119,7 @@
           "description": "Etiqueta de estado con semántica completa (default, secondary, outline, destructive, success, warning, info).",
           "href": "/docs/components/badge",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -128,7 +128,7 @@
           "description": "Imagen de perfil circular con fallback automático.",
           "href": "/docs/components/avatar",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -137,7 +137,7 @@
           "description": "Placeholder geométrico para estados pending (R24).",
           "href": "/docs/components/skeleton",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -146,7 +146,7 @@
           "description": "Divisor horizontal o vertical accesible.",
           "href": "/docs/components/separator",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -155,7 +155,7 @@
           "description": "Casilla de verificación con estado indeterminate y aria-invalid.",
           "href": "/docs/components/checkbox",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -164,7 +164,7 @@
           "description": "Interruptor booleano accesible.",
           "href": "/docs/components/switch",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -173,7 +173,7 @@
           "description": "Indicador tipográfico de atajos de teclado.",
           "href": "/docs/components/kbd",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -182,7 +182,7 @@
           "description": "Campo compuesto con addons leading/trailing para iconos, Kbd y acciones como el toggle de contraseña.",
           "href": "/docs/components/input-group",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -191,8 +191,8 @@
           "description": "Molécula Label + Control + Message con wiring ARIA automático.",
           "href": "/docs/components/form-field",
           "registryDependencies": [
-            "utils",
-            "label"
+            "@acme/utils",
+            "@acme/label"
           ]
         },
         {
@@ -201,7 +201,7 @@
           "description": "Selector desplegable accesible con superficie Nivel 2.",
           "href": "/docs/components/select",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -210,7 +210,7 @@
           "description": "Selección única con roving tabindex y roles nativos (Radix).",
           "href": "/docs/components/radio-group",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -219,8 +219,8 @@
           "description": "Binding de React Hook Form al sistema: ids, aria-invalid y error anunciado sin escribir ARIA a mano.",
           "href": "/docs/components/form",
           "registryDependencies": [
-            "utils",
-            "label"
+            "@acme/utils",
+            "@acme/label"
           ]
         },
         {
@@ -229,7 +229,7 @@
           "description": "Botón de dos estados con aria-pressed y variantes/sizes compartidos con toggle-group.",
           "href": "/docs/components/toggle",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -238,8 +238,8 @@
           "description": "Grupo de toggles simple o múltiple con roving tabindex (Radix).",
           "href": "/docs/components/toggle-group",
           "registryDependencies": [
-            "utils",
-            "toggle"
+            "@acme/utils",
+            "@acme/toggle"
           ]
         },
         {
@@ -248,7 +248,7 @@
           "description": "Rango continuo con uno o varios thumbs, teclado completo y valor anunciado (Radix).",
           "href": "/docs/components/slider",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         }
       ],
@@ -265,7 +265,7 @@
           "description": "Superficie flotante Nivel 2 con animación scale por data-state.",
           "href": "/docs/components/popover",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -274,7 +274,7 @@
           "description": "Superficie flotante Nivel 2 invertida en z-tooltip (80).",
           "href": "/docs/components/tooltip",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -283,7 +283,7 @@
           "description": "Modal Nivel 3 con scrim adaptativo desde tokens y centrado vía translate.",
           "href": "/docs/components/dialog",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -292,8 +292,8 @@
           "description": "Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en cancelar.",
           "href": "/docs/components/alert-dialog",
           "registryDependencies": [
-            "utils",
-            "button"
+            "@acme/utils",
+            "@acme/button"
           ]
         },
         {
@@ -302,7 +302,7 @@
           "description": "Menú contextual Nivel 2 con items, checkboxes, radios, submenús y variante destructive.",
           "href": "/docs/components/dropdown-menu",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -311,7 +311,7 @@
           "description": "Panel lateral/inferior Nivel 3 para filtros, detalles en móvil y formularios secundarios.",
           "href": "/docs/components/sheet",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -320,7 +320,7 @@
           "description": "Sistema de notificaciones transitorias tematizado con tokens Nivel 2 en z-toast.",
           "href": "/docs/components/sonner",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -329,7 +329,7 @@
           "description": "Aviso inline con rol según severidad, icono decorativo y tinte por token.",
           "href": "/docs/components/alert",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -338,7 +338,7 @@
           "description": "Progreso determinado con role=progressbar; indeterminado se resuelve con spinner.",
           "href": "/docs/components/progress",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         }
       ],
@@ -355,7 +355,7 @@
           "description": "Menús de sitio con viewport compartido, teclado completo y animación por data-state (Radix).",
           "href": "/docs/components/navigation-menu",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -364,8 +364,8 @@
           "description": "Paleta de comandos y búsqueda con teclado: combobox + listbox de cmdk, con Dialog opcional.",
           "href": "/docs/components/command",
           "registryDependencies": [
-            "utils",
-            "dialog"
+            "@acme/utils",
+            "@acme/dialog"
           ]
         },
         {
@@ -374,7 +374,7 @@
           "description": "Divulgación apilada con altura animada por data-state y headings semánticos (Radix).",
           "href": "/docs/components/accordion",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -383,7 +383,7 @@
           "description": "Primitivo de divulgación de un solo panel; el trigger lo decora el consumidor (Radix).",
           "href": "/docs/components/collapsible",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -392,8 +392,8 @@
           "description": "Navegación de páginas con aria-current y buttonVariants; los enlaces son enlaces reales.",
           "href": "/docs/components/pagination",
           "registryDependencies": [
-            "utils",
-            "button"
+            "@acme/utils",
+            "@acme/button"
           ]
         },
         {
@@ -402,7 +402,7 @@
           "description": "Contenedor con scroll estilado y viewport alcanzable por teclado (Radix).",
           "href": "/docs/components/scroll-area",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -411,7 +411,7 @@
           "description": "Ruta de navegación jerárquica con ellipsis y soporte asChild.",
           "href": "/docs/components/breadcrumb",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -420,7 +420,7 @@
           "description": "Superficie de contenido Nivel 1 con variante interactive y slot de acción en header.",
           "href": "/docs/components/card",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -429,7 +429,7 @@
           "description": "Familia componible base para todo estado no-content (Empty, ErrorState, NotFound).",
           "href": "/docs/components/empty",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -438,8 +438,8 @@
           "description": "Estado de error compuesto sobre Empty con role=alert y retry obligatorio (R22).",
           "href": "/docs/components/error-state",
           "registryDependencies": [
-            "empty",
-            "button"
+            "@acme/empty",
+            "@acme/button"
           ]
         },
         {
@@ -448,9 +448,9 @@
           "description": "Orquestador de la máquina de estados pending > error > empty > success (R19).",
           "href": "/docs/components/data-state",
           "registryDependencies": [
-            "skeleton",
-            "empty",
-            "error-state"
+            "@acme/skeleton",
+            "@acme/empty",
+            "@acme/error-state"
           ]
         },
         {
@@ -459,7 +459,7 @@
           "description": "Tabla Nivel 1 preparada para las 4 recetas de estado en tbody.",
           "href": "/docs/components/table",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -468,7 +468,7 @@
           "description": "Pestañas accesibles con micro-superficie activa.",
           "href": "/docs/components/tabs",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -477,7 +477,7 @@
           "description": "Contenedor y cabecera estandarizada para todos los arquetipos de página.",
           "href": "/docs/components/page",
           "registryDependencies": [
-            "utils"
+            "@acme/utils"
           ]
         },
         {
@@ -486,10 +486,10 @@
           "description": "Navegación lateral colapsable a riel de iconos, persistencia cookie, ⌘B y offcanvas móvil.",
           "href": "/docs/components/sidebar",
           "registryDependencies": [
-            "utils",
-            "button",
-            "tooltip",
-            "separator"
+            "@acme/utils",
+            "@acme/button",
+            "@acme/tooltip",
+            "@acme/separator"
           ]
         }
       ],
@@ -506,15 +506,15 @@
           "description": "Arquetipo Dashboard/Shell con sidebar colapsable, header sticky con breadcrumbs y regiones de scroll explícitas.",
           "href": "/docs/blocks/shell/docs",
           "registryDependencies": [
-            "sidebar",
-            "breadcrumb",
-            "button",
-            "separator",
-            "avatar",
-            "badge",
-            "dropdown-menu",
-            "page",
-            "kbd"
+            "@acme/sidebar",
+            "@acme/breadcrumb",
+            "@acme/button",
+            "@acme/separator",
+            "@acme/avatar",
+            "@acme/badge",
+            "@acme/dropdown-menu",
+            "@acme/page",
+            "@acme/kbd"
           ]
         },
         {
@@ -523,15 +523,15 @@
           "description": "Grid de KPIs, gráfico secuencial y actividad reciente con estados sistémicos.",
           "href": "/docs/blocks/dashboard/docs",
           "registryDependencies": [
-            "page",
-            "card",
-            "badge",
-            "button",
-            "data-state",
-            "skeleton",
-            "table",
-            "progress",
-            "scroll-area"
+            "@acme/page",
+            "@acme/card",
+            "@acme/badge",
+            "@acme/button",
+            "@acme/data-state",
+            "@acme/skeleton",
+            "@acme/table",
+            "@acme/progress",
+            "@acme/scroll-area"
           ]
         },
         {
@@ -540,19 +540,19 @@
           "description": "Arquetipo CRUD con filtros y paginación por adapter props (la URL/estado los posee el consumidor), tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
           "href": "/docs/blocks/crud/docs",
           "registryDependencies": [
-            "page",
-            "table",
-            "data-state",
-            "button",
-            "input",
-            "dropdown-menu",
-            "alert-dialog",
-            "empty",
-            "badge",
-            "checkbox",
-            "skeleton",
-            "toggle-group",
-            "avatar"
+            "@acme/page",
+            "@acme/table",
+            "@acme/data-state",
+            "@acme/button",
+            "@acme/input",
+            "@acme/dropdown-menu",
+            "@acme/alert-dialog",
+            "@acme/empty",
+            "@acme/badge",
+            "@acme/checkbox",
+            "@acme/skeleton",
+            "@acme/toggle-group",
+            "@acme/avatar"
           ]
         },
         {
@@ -561,12 +561,12 @@
           "description": "Lista con búsqueda y panel de detalle, con selección controlada y estados completos.",
           "href": "/docs/blocks/master-detail/docs",
           "registryDependencies": [
-            "data-state",
-            "skeleton",
-            "empty",
-            "input",
-            "button",
-            "badge"
+            "@acme/data-state",
+            "@acme/skeleton",
+            "@acme/empty",
+            "@acme/input",
+            "@acme/button",
+            "@acme/badge"
           ]
         },
         {
@@ -575,7 +575,7 @@
           "description": "Master-detail con resources sidebar para email, chat, clientes o facturas.",
           "href": "/docs/blocks/three-column/docs",
           "registryDependencies": [
-            "master-detail"
+            "@acme/master-detail"
           ]
         },
         {
@@ -584,19 +584,19 @@
           "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
           "href": "/docs/blocks/settings/docs",
           "registryDependencies": [
-            "page",
-            "card",
-            "form-field",
-            "input",
-            "textarea",
-            "button",
-            "alert-dialog",
-            "avatar",
-            "switch",
-            "badge",
-            "toggle-group",
-            "slider",
-            "progress"
+            "@acme/page",
+            "@acme/card",
+            "@acme/form-field",
+            "@acme/input",
+            "@acme/textarea",
+            "@acme/button",
+            "@acme/alert-dialog",
+            "@acme/avatar",
+            "@acme/switch",
+            "@acme/badge",
+            "@acme/toggle-group",
+            "@acme/slider",
+            "@acme/progress"
           ]
         },
         {
@@ -605,13 +605,13 @@
           "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
           "href": "/docs/blocks/auth/docs",
           "registryDependencies": [
-            "card",
-            "form-field",
-            "input",
-            "button",
-            "separator",
-            "checkbox",
-            "alert"
+            "@acme/card",
+            "@acme/form-field",
+            "@acme/input",
+            "@acme/button",
+            "@acme/separator",
+            "@acme/checkbox",
+            "@acme/alert"
           ]
         },
         {
@@ -620,11 +620,11 @@
           "description": "Arquetipo de primer uso con DataState a nivel página y Empty centrado con CTAs primaria y secundaria.",
           "href": "/docs/blocks/empty-first/docs",
           "registryDependencies": [
-            "page",
-            "data-state",
-            "empty",
-            "button",
-            "card"
+            "@acme/page",
+            "@acme/data-state",
+            "@acme/empty",
+            "@acme/button",
+            "@acme/card"
           ]
         },
         {
@@ -633,9 +633,9 @@
           "description": "Barra de navegación de sitio público: NavigationMenu en desktop, Sheet en móvil y CTA.",
           "href": "/docs/blocks/navbar/docs",
           "registryDependencies": [
-            "button",
-            "navigation-menu",
-            "sheet"
+            "@acme/button",
+            "@acme/navigation-menu",
+            "@acme/sheet"
           ]
         },
         {
@@ -644,13 +644,13 @@
           "description": "Chrome de app autenticada: sidebar toggle, migas, buscador, notificaciones y cuenta.",
           "href": "/docs/blocks/header/docs",
           "registryDependencies": [
-            "utils",
-            "avatar",
-            "badge",
-            "breadcrumb",
-            "button",
-            "dropdown-menu",
-            "kbd"
+            "@acme/utils",
+            "@acme/avatar",
+            "@acme/badge",
+            "@acme/breadcrumb",
+            "@acme/button",
+            "@acme/dropdown-menu",
+            "@acme/kbd"
           ]
         },
         {
@@ -659,10 +659,10 @@
           "description": "Pie de sitio público con columnas de enlaces, alta en boletín accesible y fila legal.",
           "href": "/docs/blocks/footer/docs",
           "registryDependencies": [
-            "utils",
-            "button",
-            "input",
-            "label"
+            "@acme/utils",
+            "@acme/button",
+            "@acme/input",
+            "@acme/label"
           ]
         }
       ],

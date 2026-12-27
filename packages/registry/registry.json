@@ -27,7 +27,7 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Indicador de carga animado en SVG.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/spinner.tsx", "type": "registry:ui" }
       ]
@@ -38,7 +38,7 @@
       "title": "Button",
       "description": "Botón con 6 variantes, 4 tamaños, polimorfismo asChild y estado loading integrado.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
-      "registryDependencies": ["utils", "spinner"],
+      "registryDependencies": ["@acme/utils", "@acme/spinner"],
       "files": [
         { "path": "components/ui/button.tsx", "type": "registry:ui" }
       ]
@@ -48,7 +48,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Campo de texto de una línea con validación declarativa vía aria-invalid.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/input.tsx", "type": "registry:ui" }
       ]
@@ -58,7 +58,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Campo de texto multilínea con auto-sizing opcional y validación vía aria-invalid.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/textarea.tsx", "type": "registry:ui" }
       ]
@@ -69,7 +69,7 @@
       "title": "Label",
       "description": "Etiqueta accesible basada en Radix Label.",
       "dependencies": ["@radix-ui/react-label"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/label.tsx", "type": "registry:ui" }
       ]
@@ -80,7 +80,7 @@
       "title": "Badge",
       "description": "Etiqueta de estado con semántica completa (default, secondary, outline, destructive, success, warning, info).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/badge.tsx", "type": "registry:ui" }
       ]
@@ -91,7 +91,7 @@
       "title": "Avatar",
       "description": "Imagen de perfil circular con fallback automático.",
       "dependencies": ["@radix-ui/react-avatar"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/avatar.tsx", "type": "registry:ui" }
       ]
@@ -101,7 +101,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Placeholder geométrico para estados pending (R24).",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/skeleton.tsx", "type": "registry:ui" }
       ]
@@ -112,7 +112,7 @@
       "title": "Separator",
       "description": "Divisor horizontal o vertical accesible.",
       "dependencies": ["@radix-ui/react-separator"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/separator.tsx", "type": "registry:ui" }
       ]
@@ -123,7 +123,7 @@
       "title": "Checkbox",
       "description": "Casilla de verificación con estado indeterminate y aria-invalid.",
       "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/checkbox.tsx", "type": "registry:ui" }
       ]
@@ -134,7 +134,7 @@
       "title": "Switch",
       "description": "Interruptor booleano accesible.",
       "dependencies": ["@radix-ui/react-switch"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/switch.tsx", "type": "registry:ui" }
       ]
@@ -145,7 +145,7 @@
       "title": "Kbd",
       "description": "Indicador tipográfico de atajos de teclado.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/kbd.tsx", "type": "registry:ui" }
       ]
@@ -156,7 +156,7 @@
       "title": "InputGroup",
       "description": "Campo compuesto con addons leading/trailing para iconos, Kbd y acciones como el toggle de contraseña.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/input-group.tsx", "type": "registry:ui" }
       ]
@@ -166,7 +166,7 @@
       "type": "registry:ui",
       "title": "FormField",
       "description": "Molécula Label + Control + Message con wiring ARIA automático.",
-      "registryDependencies": ["utils", "label"],
+      "registryDependencies": ["@acme/utils", "@acme/label"],
       "files": [
         { "path": "components/ui/form-field.tsx", "type": "registry:ui" }
       ]
@@ -177,7 +177,7 @@
       "title": "Select",
       "description": "Selector desplegable accesible con superficie Nivel 2.",
       "dependencies": ["@radix-ui/react-select", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/select.tsx", "type": "registry:ui" }
       ]
@@ -188,7 +188,7 @@
       "title": "Breadcrumb",
       "description": "Ruta de navegación jerárquica con ellipsis y soporte asChild.",
       "dependencies": ["@radix-ui/react-slot", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/breadcrumb.tsx", "type": "registry:ui" }
       ]
@@ -199,7 +199,7 @@
       "title": "Card",
       "description": "Superficie de contenido Nivel 1 con variante interactive y slot de acción en header.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/card.tsx", "type": "registry:ui" }
       ]
@@ -210,7 +210,7 @@
       "title": "Popover",
       "description": "Superficie flotante Nivel 2 con animación scale por data-state.",
       "dependencies": ["@radix-ui/react-popover"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/popover.tsx", "type": "registry:ui" }
       ]
@@ -221,7 +221,7 @@
       "title": "Tooltip",
       "description": "Superficie flotante Nivel 2 invertida en z-tooltip (80).",
       "dependencies": ["@radix-ui/react-tooltip"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/tooltip.tsx", "type": "registry:ui" }
       ]
@@ -232,7 +232,7 @@
       "title": "Dialog",
       "description": "Modal Nivel 3 con scrim adaptativo desde tokens y centrado vía translate.",
       "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/dialog.tsx", "type": "registry:ui" }
       ]
@@ -243,7 +243,7 @@
       "title": "AlertDialog",
       "description": "Diálogo de confirmación crítica Nivel 3 (role=alertdialog) con foco seguro en cancelar.",
       "dependencies": ["@radix-ui/react-alert-dialog", "class-variance-authority"],
-      "registryDependencies": ["utils", "button"],
+      "registryDependencies": ["@acme/utils", "@acme/button"],
       "files": [
         { "path": "components/ui/alert-dialog.tsx", "type": "registry:ui" }
       ]
@@ -254,7 +254,7 @@
       "title": "DropdownMenu",
       "description": "Menú contextual Nivel 2 con items, checkboxes, radios, submenús y variante destructive.",
       "dependencies": ["@radix-ui/react-dropdown-menu", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/dropdown-menu.tsx", "type": "registry:ui" }
       ]
@@ -265,7 +265,7 @@
       "title": "Sheet",
       "description": "Panel lateral/inferior Nivel 3 para filtros, detalles en móvil y formularios secundarios.",
       "dependencies": ["@radix-ui/react-dialog", "class-variance-authority", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/sheet.tsx", "type": "registry:ui" }
       ]
@@ -276,7 +276,7 @@
       "title": "Empty",
       "description": "Familia componible base para todo estado no-content (Empty, ErrorState, NotFound).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/empty.tsx", "type": "registry:ui" }
       ]
@@ -287,7 +287,7 @@
       "title": "ErrorState",
       "description": "Estado de error compuesto sobre Empty con role=alert y retry obligatorio (R22).",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["empty", "button"],
+      "registryDependencies": ["@acme/empty", "@acme/button"],
       "files": [
         { "path": "components/ui/error-state.tsx", "type": "registry:ui" }
       ]
@@ -298,7 +298,7 @@
       "title": "DataState",
       "description": "Orquestador de la máquina de estados pending > error > empty > success (R19).",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["skeleton", "empty", "error-state"],
+      "registryDependencies": ["@acme/skeleton", "@acme/empty", "@acme/error-state"],
       "files": [
         { "path": "components/ui/data-state.tsx", "type": "registry:ui" }
       ]
@@ -308,7 +308,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "Tabla Nivel 1 preparada para las 4 recetas de estado en tbody.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/table.tsx", "type": "registry:ui" }
       ]
@@ -319,7 +319,7 @@
       "title": "Tabs",
       "description": "Pestañas accesibles con micro-superficie activa.",
       "dependencies": ["@radix-ui/react-tabs", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/tabs.tsx", "type": "registry:ui" }
       ]
@@ -329,7 +329,7 @@
       "type": "registry:ui",
       "title": "Page Primitives",
       "description": "Contenedor y cabecera estandarizada para todos los arquetipos de página.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/page.tsx", "type": "registry:ui" }
       ]
@@ -340,7 +340,7 @@
       "title": "Sidebar",
       "description": "Navegación lateral colapsable a riel de iconos, persistencia cookie, ⌘B y offcanvas móvil.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "lucide-react"],
-      "registryDependencies": ["utils", "button", "tooltip", "separator"],
+      "registryDependencies": ["@acme/utils", "@acme/button", "@acme/tooltip", "@acme/separator"],
       "files": [
         { "path": "components/ui/sidebar.tsx", "type": "registry:ui" }
       ]
@@ -351,7 +351,7 @@
       "title": "Toaster (Sonner)",
       "description": "Sistema de notificaciones transitorias tematizado con tokens Nivel 2 en z-toast.",
       "dependencies": ["sonner", "lucide-react"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["@acme/utils"],
       "files": [
         { "path": "components/ui/sonner.tsx", "type": "registry:ui" }
       ]
@@ -366,7 +366,7 @@
       "lucide-react"
     ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
     ],
       "files": [
         {
@@ -384,7 +384,7 @@
       "@radix-ui/react-collapsible"
     ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
     ],
       "files": [
         {
@@ -403,7 +403,7 @@
       "lucide-react"
     ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
     ],
       "files": [
         {
@@ -421,8 +421,8 @@
       "lucide-react"
     ],
       "registryDependencies": [
-      "utils",
-      "button"
+      "@acme/utils",
+      "@acme/button"
     ],
       "files": [
         {
@@ -441,7 +441,7 @@
       "lucide-react"
       ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
       ],
       "files": [
         {
@@ -460,8 +460,8 @@
       "lucide-react"
       ],
       "registryDependencies": [
-      "utils",
-      "dialog"
+      "@acme/utils",
+      "@acme/dialog"
       ],
       "files": [
         {
@@ -480,8 +480,8 @@
       "@radix-ui/react-slot"
       ],
       "registryDependencies": [
-      "utils",
-      "label"
+      "@acme/utils",
+      "@acme/label"
       ],
       "files": [
         {
@@ -499,7 +499,7 @@
       "@radix-ui/react-toggle"
       ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
       ],
       "files": [
         {
@@ -517,8 +517,8 @@
       "@radix-ui/react-toggle-group"
       ],
       "registryDependencies": [
-      "utils",
-      "toggle"
+      "@acme/utils",
+      "@acme/toggle"
       ],
       "files": [
         {
@@ -536,7 +536,7 @@
       "@radix-ui/react-slider"
       ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
       ],
       "files": [
         {
@@ -554,7 +554,7 @@
       "@radix-ui/react-progress"
       ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
       ],
       "files": [
         {
@@ -572,7 +572,7 @@
       "lucide-react"
       ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
       ],
       "files": [
         {
@@ -590,7 +590,7 @@
       "@radix-ui/react-scroll-area"
       ],
       "registryDependencies": [
-      "utils"
+      "@acme/utils"
       ],
       "files": [
         {
@@ -606,15 +606,15 @@
       "description": "Arquetipo Dashboard/Shell con sidebar colapsable, header sticky con breadcrumbs y regiones de scroll explícitas.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
-        "sidebar",
-        "breadcrumb",
-        "button",
-        "separator",
-        "avatar",
-        "badge",
-        "dropdown-menu",
-        "page",
-        "kbd"
+        "@acme/sidebar",
+        "@acme/breadcrumb",
+        "@acme/button",
+        "@acme/separator",
+        "@acme/avatar",
+        "@acme/badge",
+        "@acme/dropdown-menu",
+        "@acme/page",
+        "@acme/kbd"
       ],
       "files": [
         { "path": "blocks/shell/layout.tsx", "type": "registry:component", "target": "components/shell-layout.tsx" },
@@ -629,19 +629,19 @@
       "description": "Arquetipo CRUD con filtros y paginación por adapter props (la URL/estado los posee el consumidor), tabla con estados completos, empty dual, barra de acciones en lote y confirmación AlertDialog.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
-        "page",
-        "table",
-        "data-state",
-        "button",
-        "input",
-        "dropdown-menu",
-        "alert-dialog",
-        "empty",
-        "badge",
-        "checkbox",
-        "skeleton",
-        "toggle-group",
-        "avatar"
+        "@acme/page",
+        "@acme/table",
+        "@acme/data-state",
+        "@acme/button",
+        "@acme/input",
+        "@acme/dropdown-menu",
+        "@acme/alert-dialog",
+        "@acme/empty",
+        "@acme/badge",
+        "@acme/checkbox",
+        "@acme/skeleton",
+        "@acme/toggle-group",
+        "@acme/avatar"
       ],
       "files": [
         { "path": "blocks/crud/page.tsx", "type": "registry:component", "target": "components/crud-block.tsx" }
@@ -653,7 +653,7 @@
       "title": "Empty-First Page",
       "description": "Arquetipo de primer uso con DataState a nivel página y Empty centrado con CTAs primaria y secundaria.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["page", "data-state", "empty", "button", "card"],
+      "registryDependencies": ["@acme/page", "@acme/data-state", "@acme/empty", "@acme/button", "@acme/card"],
       "files": [
         { "path": "blocks/empty-first/page.tsx", "type": "registry:page", "target": "app/(app)/projects/page.tsx" }
       ]
@@ -664,7 +664,7 @@
       "title": "Dashboard",
       "description": "Grid de KPIs, gráfico secuencial y actividad reciente con estados sistémicos.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["page", "card", "badge", "button", "data-state", "skeleton", "table", "progress", "scroll-area"],
+      "registryDependencies": ["@acme/page", "@acme/card", "@acme/badge", "@acme/button", "@acme/data-state", "@acme/skeleton", "@acme/table", "@acme/progress", "@acme/scroll-area"],
       "files": [
         { "path": "blocks/dashboard/page.tsx", "type": "registry:component", "target": "components/dashboard-block.tsx" }
       ]
@@ -675,7 +675,7 @@
       "title": "Master Detail",
       "description": "Lista con búsqueda y panel de detalle, con selección controlada y estados completos.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["data-state", "skeleton", "empty", "input", "button", "badge"],
+      "registryDependencies": ["@acme/data-state", "@acme/skeleton", "@acme/empty", "@acme/input", "@acme/button", "@acme/badge"],
       "files": [
         { "path": "blocks/master-detail/page.tsx", "type": "registry:component", "target": "components/master-detail-block.tsx" }
       ]
@@ -685,7 +685,7 @@
       "type": "registry:block",
       "title": "Three Column",
       "description": "Master-detail con resources sidebar para email, chat, clientes o facturas.",
-      "registryDependencies": ["master-detail"],
+      "registryDependencies": ["@acme/master-detail"],
       "files": [
         { "path": "blocks/three-column/page.tsx", "type": "registry:component", "target": "components/three-column-block.tsx" }
       ]
@@ -696,7 +696,7 @@
       "title": "Settings",
       "description": "Configuración multi-sección con SaveBar sticky y zona de peligro confirmada.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["page", "card", "form-field", "input", "textarea", "button", "alert-dialog", "avatar", "switch", "badge", "toggle-group", "slider", "progress"],
+      "registryDependencies": ["@acme/page", "@acme/card", "@acme/form-field", "@acme/input", "@acme/textarea", "@acme/button", "@acme/alert-dialog", "@acme/avatar", "@acme/switch", "@acme/badge", "@acme/toggle-group", "@acme/slider", "@acme/progress"],
       "files": [
         { "path": "blocks/settings/page.tsx", "type": "registry:component", "target": "components/settings-block.tsx" }
       ]
@@ -706,7 +706,7 @@
       "type": "registry:block",
       "title": "Auth and Onboarding",
       "description": "Login, registro y onboarding multi-paso con formularios accesibles.",
-      "registryDependencies": ["card", "form-field", "input", "button", "separator", "checkbox", "alert"],
+      "registryDependencies": ["@acme/card", "@acme/form-field", "@acme/input", "@acme/button", "@acme/separator", "@acme/checkbox", "@acme/alert"],
       "files": [
         { "path": "blocks/auth/page.tsx", "type": "registry:component", "target": "components/auth-block.tsx" }
       ]
@@ -720,9 +720,9 @@
       "lucide-react"
       ],
       "registryDependencies": [
-      "button",
-      "navigation-menu",
-      "sheet"
+      "@acme/button",
+      "@acme/navigation-menu",
+      "@acme/sheet"
       ],
       "files": [
         {
@@ -741,13 +741,13 @@
       "lucide-react"
       ],
       "registryDependencies": [
-      "utils",
-      "avatar",
-      "badge",
-      "breadcrumb",
-      "button",
-      "dropdown-menu",
-      "kbd"
+      "@acme/utils",
+      "@acme/avatar",
+      "@acme/badge",
+      "@acme/breadcrumb",
+      "@acme/button",
+      "@acme/dropdown-menu",
+      "@acme/kbd"
       ],
       "files": [
         {
@@ -766,10 +766,10 @@
       "lucide-react"
       ],
       "registryDependencies": [
-      "utils",
-      "button",
-      "input",
-      "label"
+      "@acme/utils",
+      "@acme/button",
+      "@acme/input",
+      "@acme/label"
       ],
       "files": [
         {

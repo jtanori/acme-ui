@@ -19,6 +19,7 @@ pnpm dev
 ```bash
 pnpm dev              # docs + hot reload
 pnpm dev:registry     # registry en :3001 (para test cross-proyecto)
+pnpm registry:serve   # snapshot inmutable del registry en :3100 (sin pnpm dev)
 pnpm check:blocks-types # typecheck dedicado de packages/registry/blocks
 pnpm check:tokens     # guardrail estricto de clases arbitrarias / grid 4px
 pnpm verify           # gate único de aceptación (mismos pasos que CI)

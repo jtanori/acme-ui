@@ -51,7 +51,7 @@ async function main() {
 
   try {
     // Init project
-    execSync(`cd ${tmpDir} && pnpm init -y`, { stdio: "pipe" });
+    execSync(`cd ${tmpDir} && npm init -y`, { stdio: "pipe" });
     execSync(`cd ${tmpDir} && pnpm add -D tailwindcss @tailwindcss/postcss postcss autoprefixer`, { stdio: "pipe" });
 
     // components.json
@@ -68,6 +68,28 @@ async function main() {
       }
     };
     writeFileSync(join(tmpDir, "components.json"), JSON.stringify(componentsJson, null, 2));
+    writeFileSync(
+      join(tmpDir, "tsconfig.json"),
+      JSON.stringify(
+        {
+          compilerOptions: {
+            target: "ES2020",
+            lib: ["ES2020", "DOM", "DOM.Iterable"],
+            module: "ESNext",
+            moduleResolution: "Bundler",
+            jsx: "react-jsx",
+            strict: true,
+            baseUrl: ".",
+            paths: { "@/*": ["./*"] },
+            skipLibCheck: true,
+            noEmit: true,
+          },
+          include: ["**/*.ts", "**/*.tsx"],
+        },
+        null,
+        2
+      )
+    );
 
     // Install theme-base
     console.log("Installing theme-base...");
@@ -85,6 +107,15 @@ async function main() {
     if (!exists(spinnerPath)) throw new Error("spinner.tsx not installed");
     if (!exists(utilsPath)) throw new Error("utils.ts not installed");
     console.log("✓ button + spinner + utils installed");
+
+    // Install auth block (transitive dependencies must resolve through @acme/*)
+    console.log("Installing auth block...");
+    execSync(`cd ${tmpDir} && npx shadcn@latest add --yes @acme/auth`, { stdio: "inherit" });
+    const authPath = join(tmpDir, "components", "auth-block.tsx");
+    const authAlertPath = join(tmpDir, "components", "ui", "alert.tsx");
+    if (!exists(authPath)) throw new Error("auth-block.tsx not installed");
+    if (!exists(authAlertPath)) throw new Error("alert.tsx (auth transitive dependency) not installed");
+    console.log("✓ auth + transitive dependencies installed");
 
     // Install dashboard block (drags full tree)
     console.log("Installing dashboard block...");
