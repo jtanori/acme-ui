@@ -339,6 +339,7 @@ function main() {
         "form-field",
         "select",
         "radio-group",
+        "form",
       ],
     },
     {
@@ -348,6 +349,8 @@ function main() {
     {
       label: "Data & Navigation",
       names: [
+        "navigation-menu",
+        "command",
         "accordion",
         "collapsible",
         "pagination",

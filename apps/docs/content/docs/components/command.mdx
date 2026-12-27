@@ -1,0 +1,45 @@
+---
+title: Command
+description: Paleta de comandos y búsqueda con teclado: combobox + listbox de cmdk, con Dialog opcional.
+---
+
+# Command
+
+Paleta de comandos y búsqueda con teclado: combobox + listbox de cmdk, con Dialog opcional.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/command
+```
+
+## Superficie
+
+**Nivel 2** dentro de `CommandDialog` (el `Dialog` aporta `z-(--z-modal)` y el scrim de tokens, R17); como `Command` suelto es una superficie plana `bg-popover` sin elevación propia.
+
+## API
+
+`Command` (props de `cmdk`: `label`, `loop`, `shouldFilter`, `filter`), `CommandDialog` (`open`/`onOpenChange`, `title`, `description`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` (`value`, `onSelect`, `keywords`), `CommandSeparator`, `CommandShortcut`, `CommandSelectedIcon`.
+
+## Anatomía
+
+`data-slot="command"` > `data-slot="command-input-wrapper"` > `data-slot="command-input"`; `data-slot="command-list"` > `data-slot="command-group"` > `data-slot="command-item"`; `data-slot="command-empty"`, `data-slot="command-separator"`, `data-slot="command-shortcut"`.
+
+## Estados & A11y
+
+`cmdk` pone el patrón completo: el input es un `combobox` con `aria-expanded`/`aria-controls`, la lista es un `listbox` y el ítem activo se sigue con `aria-activedescendant` — no se escribe ARIA a mano. `CommandEmpty` es el estado vacío del propio listbox: cmdk fija `role="presentation"` en su Empty (después del spread, así que no se puede sobrescribir por props), lo que deja el listbox sin hijos válidos (`aria-required-children`). El componente lee `useCommandState` y, cuando no hay resultados, renderiza el mensaje como **opción deshabilitada** — contenido válido del listbox, anunciado y saltado por las flechas. `Command` acepta `label` (por defecto **"Sugerencias"**), que es el nombre accesible del listbox y del input vía `aria-labelledby`: sin él cmdk impone `"Suggestions"` en inglés. `CommandDialog` exige nombre: monta `DialogTitle`/`DialogDescription` con `sr-only` por defecto (`title`/`description` configurables) para no romper `aria-dialog-name`. El input **necesita nombre accesible**: pásale `aria-label` o envuélvelo en un `Command label`.
+
+## Reglas
+
+R1 (roles del patrón combobox/listbox), R10 (iconos del componente), R11, R16 (animación del diálogo por `data-state`), R17 (scrim desde tokens).
+
+## Nota de implementación
+
+`CommandSeparator` es decorativo (`role="presentation"` + `aria-hidden`): `role="separator"` como hijo directo de un `listbox` no es válido (axe `aria-required-children`) y la estructura ya la da `role="group"`. Conserva el comportamiento de cmdk de ocultarse mientras se filtra (`alwaysRender` lo desactiva).
+
+## Checklist
+
+- [ ] `Cmd/Ctrl+K` abre, `Esc` cierra y el foco vuelve al disparador del consumidor.
+- [ ] Escribir filtra; flechas mueven la selección; `Enter` ejecuta `onSelect`.
+- [ ] Sin resultados se anuncia `CommandEmpty` y el listbox no queda vacío sin mensaje.
+- [ ] Cada `CommandItem` que ejecuta una acción es un `<button>`/`div` con `role="option"` de cmdk y texto visible: nunca solo un icono.

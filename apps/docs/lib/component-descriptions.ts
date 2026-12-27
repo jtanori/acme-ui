@@ -71,4 +71,10 @@ export const COMPONENT_DETAILED_DESCRIPTIONS: Record<ComponentName, string> = {
     "Selección única entre opciones visibles donde el usuario necesita comparar antes de elegir. Radix aporta el patrón completo de teclado (flechas dentro del grupo, Tab fuera) y el rol radiogroup; el punto se marca por aria-checked, no por color, y comparte el vocabulario visual de Checkbox.",
   pagination:
     "Navegación entre páginas de un listado, con la página actual anunciada por aria-current además del estilo y enlaces reales para que la URL siga siendo el estado (R26). Reutiliza buttonVariants en vez de definir su propio padding, y permite nombrar cada navegación para distinguir varias paginaciones en la misma vista.",
+  "navigation-menu":
+    "Navegación de sitio con submenús: un viewport compartido se reposiciona bajo el trigger activo en vez de abrir un panel por ítem, y Radix aporta el teclado completo (flechas, typeahead, Esc con retorno de foco). Úsalo para la estructura de navegación de un producto; para acciones usa DropdownMenu y para un menú de selección simple, Select.",
+  command:
+    "Paleta de comandos sobre cmdk: búsqueda con teclado, agrupación y estado vacío anunciado. El primitivo trae el patrón combobox + listbox completo (aria-activedescendant incluido), así que el consumidor solo declara grupos e ítems; dentro de CommandDialog añade el atajo global de la app.",
+  form:
+    "El binding entre React Hook Form y el sistema visual: reparte ids, marca aria-invalid y anuncia el error sin que el consumidor escriba ARIA ni repita el cableado por campo. No sustituye a form-field — ese es el wrapper presentacional sin librería —, y la validación (zod, yup, la que sea) la elige el consumidor.",
 };

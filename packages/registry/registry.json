@@ -432,6 +432,65 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Menús de sitio con viewport compartido, teclado completo y animación por data-state (Radix).",
+      "dependencies": [
+      "@radix-ui/react-navigation-menu",
+      "lucide-react"
+      ],
+      "registryDependencies": [
+      "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Paleta de comandos y búsqueda con teclado: combobox + listbox de cmdk, con Dialog opcional.",
+      "dependencies": [
+      "cmdk",
+      "lucide-react"
+      ],
+      "registryDependencies": [
+      "utils",
+      "dialog"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Binding de React Hook Form al sistema: ids, aria-invalid y error anunciado sin escribir ARIA a mano.",
+      "dependencies": [
+      "react-hook-form",
+      "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [
+      "utils",
+      "label"
+      ],
+      "files": [
+        {
+          "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shell",
       "type": "registry:block",
       "title": "App Shell",

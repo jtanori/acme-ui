@@ -33,7 +33,10 @@ export type ComponentName =
   | "accordion"
   | "collapsible"
   | "pagination"
-  | "radio-group";
+  | "radio-group"
+  | "navigation-menu"
+  | "command"
+  | "form";
 
 export interface ComponentApplicability {
   hasVariants: boolean;
@@ -301,12 +304,40 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     statesInfo:
       'Table no tiene variantes/estados propios; las filas usan data-state="selected" y el estado vacío se compone con DataState/Empty.',
   },
-  accordion: {
+  "navigation-menu": {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    statesInfo:
+      "Cerrado, abierto (con el viewport reposicionado) y en móvil apilado con `viewport={false}`. El trigger anuncia `aria-expanded` y el contenido se monta bajo demanda.",
+  },
+  command: {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
+    statesInfo:
+      "Lista completa, filtrada, sin resultados (`CommandEmpty`) e ítem activo por `aria-activedescendant`. Dentro de `CommandDialog` hereda los estados del diálogo.",
+  },
+  form: {
     hasVariants: false,
     hasSizes: false,
     hasStates: true,
     variantsMatrix: false,
     statesMatrix: true,
+    statesInfo:
+      "Válido, con error del resolver (`role=\"alert\"` + `aria-invalid`), con descripción persistente y deshabilitado durante el envío (`isSubmitting`).",
+  },
+
+  accordion: {
+    hasVariants: false,
+    hasSizes: false,
+    hasStates: true,
+    variantsMatrix: false,
+    statesMatrix: false,
     statesInfo:
       "Cerrado, abierto, deshabilitado y apertura múltiple (`type=\"multiple\"`). El estado vive en `data-state` y el chevron rota con `group-data-[state=open]`.",
   },
@@ -315,7 +346,7 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     hasSizes: false,
     hasStates: true,
     variantsMatrix: false,
-    statesMatrix: true,
+    statesMatrix: false,
     statesInfo:
       "Cerrado y abierto, controlado o no controlado. El trigger no impone decoración: el consumidor decide el affordance y el contenido cerrado sale del árbol de accesibilidad.",
   },
@@ -335,7 +366,7 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     hasSizes: false,
     hasStates: true,
     variantsMatrix: false,
-    statesMatrix: true,
+    statesMatrix: false,
     statesInfo:
       "Sin marcar, marcado, deshabilitado y `aria-invalid`, con el mismo par de tokens que `checkbox`.",
   },

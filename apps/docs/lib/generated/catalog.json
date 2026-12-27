@@ -1,8 +1,8 @@
 {
   "version": 1,
   "totals": {
-    "items": 45,
-    "ui": 35,
+    "items": 48,
+    "ui": 38,
     "blocks": 8
   },
   "sections": [
@@ -212,9 +212,19 @@
           "registryDependencies": [
             "utils"
           ]
+        },
+        {
+          "name": "form",
+          "title": "Form",
+          "description": "Binding de React Hook Form al sistema: ids, aria-invalid y error anunciado sin escribir ARIA a mano.",
+          "href": "/docs/components/form",
+          "registryDependencies": [
+            "utils",
+            "label"
+          ]
         }
       ],
-      "count": 16
+      "count": 17
     },
     {
       "id": "overlays-feedback",
@@ -293,6 +303,25 @@
       "label": "Data & Navigation",
       "group": "components",
       "items": [
+        {
+          "name": "navigation-menu",
+          "title": "Navigation Menu",
+          "description": "Menús de sitio con viewport compartido, teclado completo y animación por data-state (Radix).",
+          "href": "/docs/components/navigation-menu",
+          "registryDependencies": [
+            "utils"
+          ]
+        },
+        {
+          "name": "command",
+          "title": "Command",
+          "description": "Paleta de comandos y búsqueda con teclado: combobox + listbox de cmdk, con Dialog opcional.",
+          "href": "/docs/components/command",
+          "registryDependencies": [
+            "utils",
+            "dialog"
+          ]
+        },
         {
           "name": "accordion",
           "title": "Accordion",
@@ -409,7 +438,7 @@
           ]
         }
       ],
-      "count": 12
+      "count": 14
     },
     {
       "id": "blocks",

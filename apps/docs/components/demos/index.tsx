@@ -105,6 +105,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import dynamic from "next/dynamic";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Pagination,
@@ -1096,6 +1097,15 @@ function PaginationDemo() {
   );
 }
 
+// Demos whose dependencies are heavy (Radix menu, cmdk, React Hook Form + zod) live
+// in their own module: the chunk is requested only by the page that renders it, and
+// `ssr` stays on so the docs page still ships the markup the a11y sweep audits.
+const FormDemo = dynamic(() => import("./form-demo").then((mod) => mod.FormDemo));
+const NavigationMenuDemo = dynamic(() =>
+  import("./navigation-menu-demo").then((mod) => mod.NavigationMenuDemo)
+);
+const CommandDemo = dynamic(() => import("./command-demo").then((mod) => mod.CommandDemo));
+
 const DEMOS: Record<string, React.ComponentType> = {
   spinner: SpinnerDemo,
   button: ButtonDemo,
@@ -1132,6 +1142,9 @@ const DEMOS: Record<string, React.ComponentType> = {
   collapsible: CollapsibleDemo,
   "radio-group": RadioGroupDemo,
   pagination: PaginationDemo,
+  "navigation-menu": NavigationMenuDemo,
+  command: CommandDemo,
+  form: FormDemo,
 };
 
 export function ComponentDemo({ name }: { name: string }) {
