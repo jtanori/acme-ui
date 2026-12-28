@@ -15,29 +15,22 @@ usuario copia el prompt y se lo entrega a su agente; ACME-UI no ejecuta prompts.
 1. Lee [Empezar con agentes](/docs/agents) y `/llms.txt`.
 2. Copia las reglas de `/agent/agent-rules.md` en tu proyecto (o pásalas como
    contexto a tu agente).
-3. Elige un escenario de abajo y sigue su guía/prompt.
+3. Elige un escenario de abajo, lee su guía y copia su prompt.
 4. Valida en tu app (`typecheck`, `build`, teclado/foco, responsive, axe).
 
-## Escenarios iniciales
+## Escenarios
 
-Estas son las bases disponibles hoy; las guías paso a paso y prompts copiables
-por escenario se publicarán en las siguientes iteraciones (#209):
-
-- **Landing pública** con navbar, hero/secciones y footer —
-  [Navbar](/docs/blocks/navbar/docs) · [Footer](/docs/blocks/footer/docs).
-- **App autenticada + dashboard** — [App Shell](/docs/blocks/shell/docs) ·
-  [Dashboard](/docs/blocks/dashboard/docs).
-- **CRUD / admin** con tabla, filtros, selección y paginación —
-  [CRUD](/docs/blocks/crud/docs) · [Receta data-table](/docs/guides/data-table).
-- **Settings** con secciones y save bar — [Settings](/docs/blocks/settings/docs).
-- **Auth y onboarding** — [Auth](/docs/blocks/auth/docs).
-- **Páginas públicas** legales/contacto/baja —
-  [Public pages](/docs/blocks/public-pages/docs).
+- **[Landing page pública](/docs/agents/guides/landing-page)** — Landing pública con navbar, hero, secciones de contenido y footer usando bloques y componentes ACME-UI. · [Prompt](/agent/prompts/landing-page.md)
+- **[App autenticada + dashboard](/docs/agents/guides/app-dashboard)** — Shell de aplicación con sidebar/header y dashboard de KPIs, gráfica y actividad usando bloques ACME-UI. · [Prompt](/agent/prompts/app-dashboard.md)
+- **[CRUD / admin con data table](/docs/agents/guides/crud-admin)** — Panel CRUD con búsqueda, filtros, selección múltiple, acciones masivas, paginación server-side y estados completos. · [Prompt](/agent/prompts/crud-admin.md)
+- **[Settings / configuración](/docs/agents/guides/settings)** — Página de configuración con secciones, navegación por anclas, save bar sticky y zona de peligro confirmada. · [Prompt](/agent/prompts/settings.md)
+- **[Auth y onboarding](/docs/agents/guides/auth-onboarding)** — Flujo de acceso (login, registro, recuperación, verificación, cambio de contraseña) con AuthBlock y estados accesibles. · [Prompt](/agent/prompts/auth-onboarding.md)
+- **[Páginas públicas legales/contacto/baja](/docs/agents/guides/public-pages)** — Páginas públicas simples: TOS, About, Privacy, Contact y Unsubscribe con layout compartido y estados consumer-owned. · [Prompt](/agent/prompts/public-pages.md)
 
 ## Reglas y prompts
 
 - [Prompts y reglas](/docs/agents/prompts) — plantillas, endpoints y cómo
   pasarlos a tu agente.
-- [Guía de copy e i18n](/docs/guides/i18n) — si tu app necesita localizar copy.
+- [Receta data-table](/docs/guides/data-table) · [Guía de copy e i18n](/docs/guides/i18n).
 - [Adopción](/docs/adoption) — pinning, registry, tema único y frontera
   consumidor.

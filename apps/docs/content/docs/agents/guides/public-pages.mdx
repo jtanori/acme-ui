@@ -1,0 +1,102 @@
+---
+title: "Páginas públicas legales/contacto/baja"
+description: "Páginas públicas simples: TOS, About, Privacy, Contact y Unsubscribe con layout compartido y estados consumer-owned."
+---
+
+# Páginas públicas legales/contacto/baja
+
+Páginas públicas simples: TOS, About, Privacy, Contact y Unsubscribe con layout compartido y estados consumer-owned.
+
+## Objetivo
+
+Construir las páginas públicas de [NOMBRE DE LA PÁGINA] (legales, about, contacto y baja) con ACME-UI.
+
+## Cuándo usarlo
+
+- Necesitas páginas legales o informativas con layout compartido.
+- Necesitas contacto y baja de correos con estados controlados por tu backend.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/public-pages @acme/button @acme/form-field @acme/input @acme/textarea
+```
+
+## Antes de construir
+
+- /llms.txt
+- /agent/agent-rules.md
+- /docs/blocks/public-pages/docs
+- /docs/guides/i18n
+- /r/contracts.json
+
+## Bloques y componentes
+
+- **Bloques:** `public-pages`
+- **Componentes:** `button`, `form-field`, `input`, `textarea`
+
+## Especificación
+
+- PublicPageLayout/PublicDocumentPage para TOS, About y Privacy con secciones y contenido legal aprobado por mí; navLabel y prefijos de meta configurables.
+- PublicContactPage con onSubmit real a mi backend, estados pending/error/success y sin simular envío.
+- PublicUnsubscribePage con estados idle/loading/valid/invalid/expired/success/error controlados por mi backend; sin revelar si un email existe.
+- Si necesito EN/otro idioma, pasa copy/messages y el language switcher de mi app (ver /docs/guides/i18n).
+
+## Reglas ACME
+
+- Tokens semánticos y superficies ACME; un solo h1 por página; formularios con FormField.
+- El consumidor posee contenido legal, entidad, contacto y acciones; no inventes textos legales.
+- Router-neutral: usa linkComponent/href de mi router; no asumas Next.js.
+- No edites el bloque upstream (R34); personaliza por props/messages/wrappers.
+
+## Criterios de aceptación
+
+- [ ] `typecheck` y `build` pasan; TOS/About/Privacy renderizan con navegación real.
+- [ ] Contact no simula envío y muestra error/success del consumidor.
+- [ ] Unsubscribe maneja todos los estados sin éxito/email falso.
+- [ ] axe sin violaciones en claro y oscuro; foco visible y teclado completo.
+
+## Pitfalls
+
+- No inventes texto legal ni marca por defecto.
+- No simules éxito de contacto/baja.
+- No enlaces páginas inexistentes en la navegación pública.
+
+## Prompt copiable
+
+Copia el prompt desde [`/agent/prompts/public-pages.md`](/agent/prompts/public-pages.md) o directamente de aquí:
+
+```markdown
+# Objetivo
+Construye las páginas públicas de [NOMBRE DE LA PÁGINA] (legales, about, contacto y baja) con ACME-UI.
+
+# Contexto del consumidor
+Sin notas adicionales.
+
+# Antes de empezar
+Lee https://ui.acme.dev/llms.txt, https://ui.acme.dev/agent/agent-rules.md, /docs/blocks/public-pages/docs y /docs/guides/i18n. Consulta los contratos en https://ui.acme.dev/r/contracts.json.
+
+# Instalación
+- npx shadcn@latest add @acme/theme-base
+- npx shadcn@latest add @acme/public-pages @acme/button @acme/form-field @acme/input @acme/textarea
+Si el namespace @acme no está configurado, usa https://ui.acme.dev/r/<name>.json.
+
+# Especificación
+- PublicPageLayout/PublicDocumentPage para TOS, About y Privacy con secciones y contenido legal aprobado por mí; navLabel y prefijos de meta configurables.
+- PublicContactPage con onSubmit real a mi backend, estados pending/error/success y sin simular envío.
+- PublicUnsubscribePage con estados idle/loading/valid/invalid/expired/success/error controlados por mi backend; sin revelar si un email existe.
+- Si necesito EN/otro idioma, pasa copy/messages y el language switcher de mi app (ver /docs/guides/i18n).
+
+# Reglas
+- Tokens semánticos y superficies ACME; un solo h1 por página; formularios con FormField.
+- El consumidor posee contenido legal, entidad, contacto y acciones; no inventes textos legales.
+- Router-neutral: usa linkComponent/href de mi router; no asumas Next.js.
+- No edites el bloque upstream (R34); personaliza por props/messages/wrappers.
+
+# Aceptación
+- typecheck y build pasan; TOS/About/Privacy renderizan con navegación real.
+- Contact no simula envío y muestra error/success del consumidor.
+- Unsubscribe maneja todos los estados sin éxito/email falso.
+- axe sin violaciones en claro y oscuro; foco visible y teclado completo.
+```

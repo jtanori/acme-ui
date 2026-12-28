@@ -45,12 +45,42 @@
           "href": "/docs/agents/guides"
         },
         {
+          "name": "agents-landing-page",
+          "title": "Landing page pública",
+          "href": "/docs/agents/guides/landing-page"
+        },
+        {
+          "name": "agents-app-dashboard",
+          "title": "App autenticada + dashboard",
+          "href": "/docs/agents/guides/app-dashboard"
+        },
+        {
+          "name": "agents-crud-admin",
+          "title": "CRUD / admin con data table",
+          "href": "/docs/agents/guides/crud-admin"
+        },
+        {
+          "name": "agents-settings",
+          "title": "Settings / configuración",
+          "href": "/docs/agents/guides/settings"
+        },
+        {
+          "name": "agents-auth-onboarding",
+          "title": "Auth y onboarding",
+          "href": "/docs/agents/guides/auth-onboarding"
+        },
+        {
+          "name": "agents-public-pages",
+          "title": "Páginas públicas legales/contacto/baja",
+          "href": "/docs/agents/guides/public-pages"
+        },
+        {
           "name": "agents-prompts",
           "title": "Prompts y reglas",
           "href": "/docs/agents/prompts"
         }
       ],
-      "count": 2
+      "count": 8
     },
     {
       "id": "foundations",

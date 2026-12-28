@@ -1,0 +1,102 @@
+---
+title: "CRUD / admin con data table"
+description: "Panel CRUD con búsqueda, filtros, selección múltiple, acciones masivas, paginación server-side y estados completos."
+---
+
+# CRUD / admin con data table
+
+Panel CRUD con búsqueda, filtros, selección múltiple, acciones masivas, paginación server-side y estados completos.
+
+## Objetivo
+
+Construir un panel de administración CRUD para [NOMBRE DE LA PÁGINA] con búsqueda, filtro por estado, selección múltiple, acciones masivas y paginación server-side.
+
+## Cuándo usarlo
+
+- Necesitas listar y gestionar una entidad con filtros y paginación.
+- Quieres estados completos y una tabla accesible con acciones masivas.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/crud @acme/table @acme/pagination @acme/checkbox @acme/dropdown-menu @acme/data-state @acme/empty @acme/alert-dialog
+```
+
+## Antes de construir
+
+- /llms.txt
+- /agent/agent-rules.md
+- /docs/guides/data-table
+- /docs/blocks/crud/docs
+- /r/contracts.json
+
+## Bloques y componentes
+
+- **Bloques:** `crud`
+- **Componentes:** `table`, `pagination`, `checkbox`, `dropdown-menu`, `data-state`, `empty`, `alert-dialog`
+
+## Especificación
+
+- Usa CrudPage o compón la receta data-table; conecta búsqueda, filtro de estado y página a la URL/estado de mi router (no estado local escondido).
+- Define un adapter params -> &#123; rows, total &#125; que llame a mi API real; no uses datos mock ni simules éxito.
+- Estados obligatorios en orden: pending (Skeleton con geometría), error (ErrorState con retry), empty (distinguir sin datos vs sin resultados de filtro) y success.
+- Selección por IDs, checkbox indeterminate en header, barra de acciones masivas real y confirmación destructiva con AlertDialog.
+- Paginación con Pagination y aria-current; labels en español salvo que pida copy localizable (messages).
+
+## Reglas ACME
+
+- Tokens semánticos y superficies ACME; nada de hex ni clases arbitrarias.
+- R19/R20/R26/R28; a11y completa (teclado, foco, aria-labels con nombre).
+- No edites componentes/bloques upstream (R34); adapta datos/columnas por props.
+
+## Criterios de aceptación
+
+- [ ] `typecheck` y `build` pasan; búsqueda/filtro resetean página a 1.
+- [ ] Empty por filtro ofrece limpiar filtros; empty real ofrece crear.
+- [ ] La URL refleja q, status y page; recarga/atrás restauran estado.
+- [ ] axe sin violaciones y foco visible en todos los controles.
+
+## Pitfalls
+
+- No filtres u ordenes solo la página visible en cliente si la paginación es server-side.
+- No uses confirmaciones nativas ni borres sin AlertDialog.
+- No dejes datos mock en producción.
+
+## Prompt copiable
+
+Copia el prompt desde [`/agent/prompts/crud-admin.md`](/agent/prompts/crud-admin.md) o directamente de aquí:
+
+```markdown
+# Objetivo
+Construye un panel de administración CRUD para [NOMBRE DE LA PÁGINA] con búsqueda, filtro por estado, selección múltiple, acciones masivas y paginación server-side.
+
+# Contexto del consumidor
+Sin notas adicionales.
+
+# Antes de empezar
+Lee https://ui.acme.dev/llms.txt, https://ui.acme.dev/agent/agent-rules.md y /docs/guides/data-table. Consulta los contratos de crud, table, pagination, checkbox, dropdown-menu, data-state, alert-dialog y empty en https://ui.acme.dev/r/contracts.json.
+
+# Instalación
+- npx shadcn@latest add @acme/theme-base
+- npx shadcn@latest add @acme/crud @acme/table @acme/pagination @acme/checkbox @acme/dropdown-menu @acme/data-state @acme/empty @acme/alert-dialog
+Si el namespace @acme no está configurado, usa https://ui.acme.dev/r/<name>.json.
+
+# Especificación
+- Usa CrudPage o compón la receta data-table; conecta búsqueda, filtro de estado y página a la URL/estado de mi router (no estado local escondido).
+- Define un adapter params -> { rows, total } que llame a mi API real; no uses datos mock ni simules éxito.
+- Estados obligatorios en orden: pending (Skeleton con geometría), error (ErrorState con retry), empty (distinguir sin datos vs sin resultados de filtro) y success.
+- Selección por IDs, checkbox indeterminate en header, barra de acciones masivas real y confirmación destructiva con AlertDialog.
+- Paginación con Pagination y aria-current; labels en español salvo que pida copy localizable (messages).
+
+# Reglas
+- Tokens semánticos y superficies ACME; nada de hex ni clases arbitrarias.
+- R19/R20/R26/R28; a11y completa (teclado, foco, aria-labels con nombre).
+- No edites componentes/bloques upstream (R34); adapta datos/columnas por props.
+
+# Aceptación
+- typecheck y build pasan; búsqueda/filtro resetean página a 1.
+- Empty por filtro ofrece limpiar filtros; empty real ofrece crear.
+- La URL refleja q, status y page; recarga/atrás restauran estado.
+- axe sin violaciones y foco visible en todos los controles.
+```

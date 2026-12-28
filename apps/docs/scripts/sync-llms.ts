@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
 
+import { AGENT_SCENARIOS } from "../lib/agent-scenarios";
+
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const DOCS_DIR = join(ROOT, "apps", "docs");
 const GENERATED_DIR = join(DOCS_DIR, "lib", "generated");
@@ -179,6 +181,17 @@ const lines: string[] = [
   "- `/agent/prompts/build-page.md` — prompt maestro paramétrico (`[NOMBRE DE LA PÁGINA]`) con descubrir → instalar → construir.",
   "- `/agent/prompts/discover-tokens.md` — checklist de descubrimiento de tokens.",
   "- `/agent/prompts/theme.md` — plantilla de tema custom compatible con el contrato.",
+  "",
+  "## Guías por escenario para agentes",
+  "",
+  "- `/docs/agents` — punto de entrada (Empezar con agentes).",
+  "- `/docs/agents/guides` — índice de guías por objetivo de producto.",
+  ...AGENT_SCENARIOS.map(
+    (scenario) =>
+      `- \`/docs/agents/guides/${scenario.id}\` — ${scenario.title}: ${scenario.summary} · prompt \`/agent/prompts/${scenario.id}.md\``
+  ),
+  "- `/docs/guides/data-table` — receta avanzada de tabla con estados, filtros, selección y paginación.",
+  "- `/docs/guides/i18n` — guía de copy/i18n y frontera consumidor.",
   "",
   "## Flujo recomendado para agentes",
   "",

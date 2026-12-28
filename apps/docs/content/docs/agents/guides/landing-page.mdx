@@ -1,0 +1,103 @@
+---
+title: "Landing page pública"
+description: "Landing pública con navbar, hero, secciones de contenido y footer usando bloques y componentes ACME-UI."
+---
+
+# Landing page pública
+
+Landing pública con navbar, hero, secciones de contenido y footer usando bloques y componentes ACME-UI.
+
+## Objetivo
+
+Construir una landing page pública para [NOMBRE DE LA PÁGINA] con ACME-UI, profesional en claro y oscuro, responsive y accesible.
+
+## Cuándo usarlo
+
+- Necesitas una página de marketing o presentación de producto.
+- Quieres navbar + hero + secciones + footer con navegación y CTAs reales.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/navbar @acme/footer @acme/button @acme/card @acme/badge
+```
+
+## Antes de construir
+
+- /llms.txt
+- /agent/agent-rules.md
+- /docs/blocks/navbar/docs
+- /docs/blocks/footer/docs
+- /r/contracts.json
+
+## Bloques y componentes
+
+- **Bloques:** `navbar`, `footer`
+- **Componentes:** `button`, `card`, `badge`
+
+## Especificación
+
+- Navbar sticky con marca, enlaces de navegación y CTA principal; adapta los enlaces a las rutas reales de mi app y usa mi componente de enlace si existe.
+- Hero con titular, subtítulo, CTA primaria/secundaria y bloque visual; el hero puede ser composición propia con tokens.
+- 3–4 secciones de contenido (features, prueba social o pricing) usando Card.
+- Footer con columnas de enlaces y fila legal; pasa mi marca y contenido real (no dejes textos demo de ACME-UI).
+
+## Reglas ACME
+
+- Solo tokens semánticos (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`…); nada de hex/primitivas.
+- Superficies Nivel 1 (`Card`), foco visible y z-tiers del sistema.
+- No edites componentes/bloques upstream; personaliza con props, `className` y wrappers propios (R34).
+- No inventes testimonios, métricas ni logos: usa placeholders claramente marcados o datos que yo proporcione.
+
+## Criterios de aceptación
+
+- [ ] `typecheck` y `build` pasan.
+- [ ] Navbar móvil abre/cierra con teclado y foco visible.
+- [ ] Contraste correcto en claro y oscuro; axe sin violaciones en la página.
+- [ ] Sin textos demo de ACME-UI ni enlaces `#` en CTAs/navegación principal.
+
+## Pitfalls
+
+- No dejes los enlaces demo del navbar/footer apuntando a `#`.
+- No sustituyas los bloques por markup paralelo sin justificarlo.
+- No uses colores hardcodeados para el hero o el gradiente.
+
+## Prompt copiable
+
+Copia el prompt desde [`/agent/prompts/landing-page.md`](/agent/prompts/landing-page.md) o directamente de aquí:
+
+```markdown
+# Objetivo
+Construye una landing page pública para [NOMBRE DE LA PÁGINA] usando ACME-UI. Debe verse profesional en claro y oscuro, ser responsive y accesible.
+
+# Contexto del consumidor
+Sin notas adicionales.
+
+# Antes de empezar
+Lee https://ui.acme.dev/llms.txt y https://ui.acme.dev/agent/agent-rules.md. Consulta los contratos de navbar, footer, button, card y badge en https://ui.acme.dev/r/contracts.json y su documentación en /docs/blocks/navbar/docs y /docs/blocks/footer/docs.
+
+# Instalación
+- npx shadcn@latest add @acme/theme-base
+- npx shadcn@latest add @acme/navbar @acme/footer @acme/button @acme/card @acme/badge
+Si el namespace @acme no está configurado, usa https://ui.acme.dev/r/<name>.json.
+
+# Especificación
+- Navbar sticky con marca, enlaces de navegación y CTA principal; adapta los enlaces a las rutas reales de mi app y usa mi componente de enlace si existe.
+- Hero con titular, subtítulo, CTA primaria/secundaria y un bloque visual.
+- 3–4 secciones de contenido (features, prueba social o pricing) con Card.
+- Footer con columnas de enlaces y fila legal; pasa mi marca y contenido real (no dejes textos demo de ACME-UI).
+- Si mi app ya tiene router, respeta su navegación; no asumas Next.js.
+
+# Reglas
+- Solo tokens semánticos (bg-background, bg-card, text-foreground, text-muted-foreground, border-border, etc.); nada de hex/primitivas.
+- Superficies Nivel 1 (Card) y foco visible; z-tiers del sistema.
+- No edites componentes/bloques upstream; personaliza con props, className y wrappers propios (R34).
+- No inventes testimonios, métricas ni logos: usa placeholders claramente marcados o datos que yo proporcione.
+
+# Aceptación
+- typecheck y build pasan.
+- Navbar móvil abre/cierra con teclado y foco visible.
+- Contraste correcto en claro y oscuro; axe sin violaciones en la página.
+- Sin textos demo de ACME-UI ni enlaces # en CTAs/navegación principal.
+```
