@@ -3,9 +3,16 @@
 import * as React from "react";
 
 import { AuthBlock } from "@/components/blocks/auth/page";
+import { DashboardBlock } from "@/components/blocks/dashboard/page";
 import { FooterBlock } from "@/components/blocks/footer/page";
 import { AppHeaderBlock } from "@/components/blocks/header/page";
+import { MasterDetailBlock } from "@/components/blocks/master-detail/page";
 import { NavbarBlock } from "@/components/blocks/navbar/page";
+import {
+  PublicContactPage,
+  PublicPageLayout,
+  PublicUnsubscribePage,
+} from "@/components/blocks/public-pages/page";
 import { AppSidebar } from "@/components/blocks/shell/app-sidebar";
 import { SiteHeader } from "@/components/blocks/shell/site-header";
 import { Button } from "@/components/ui/button";
@@ -41,10 +48,59 @@ const EN = {
     searchLabel: "Search…",
     account: "Account of {name}",
   },
+  publicPages: {
+    navLabel: "Public pages",
+    metaUpdatedPrefix: "Updated:",
+    metaEffectivePrefix: "Effective:",
+    metaVersionPrefix: "Version:",
+    contactNameLabel: "Name",
+    contactEmailLabel: "Email",
+    contactMessageLabel: "Message",
+    contactSubmitLabel: "Send message",
+    unsubscribeEmailLabel: "Email",
+    unsubscribeSubmitLabel: "Request removal",
+    unsubscribeConfirmLabel: "Confirm removal",
+    unsubscribeConfirmPrompt: "Confirm you want to stop receiving these emails.",
+    unsubscribeInvalidMessage: "This removal link is invalid.",
+    unsubscribeExpiredMessage: "This removal link expired. Request a new one.",
+    unsubscribeSuccessMessage: "Your removal was processed successfully.",
+    unsubscribeErrorMessage: "We could not process the request. Please try again.",
+  },
+  masterDetail: {
+    searchPlaceholder: "Search…",
+    searchLabel: "Search items",
+    emptyResultsTitle: "No results",
+    emptyResultsDescription: "No items for «{query}».",
+    clearSearch: "Clear search",
+    selectItem: "Select an item",
+    selectItemDescription: "Choose an item from the list to see its details.",
+  },
+  dashboard: {
+    pageTitle: "Overview",
+    pageDescription: "Team activity summary.",
+    monthLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    chartTitle: "Monthly revenue",
+    chartPeriodsLabel: "{title}: {count} periods",
+    goalLabel: "{label}: {current} of {target}",
+    goalProgress: "{current} of {target}",
+    activityTitle: "Recent activity",
+    viewAll: "View all",
+    invoicesTitle: "Latest invoices",
+    recentInvoices: "{count} recent",
+    tableInvoice: "Invoice",
+    tableCustomer: "Customer",
+    tableStatus: "Status",
+    tableDate: "Date",
+    tableAmount: "Amount",
+    statusPaid: "Paid",
+    statusPending: "Pending",
+    statusOverdue: "Overdue",
+  },
 };
 
 export function I18nBlockMessagesDemo() {
   const [english, setEnglish] = React.useState(false);
+  const [showDashboard, setShowDashboard] = React.useState(false);
 
   return (
     <div data-i18n-block-demo className="grid gap-4 rounded-xl border border-border bg-card p-4">
@@ -114,6 +170,59 @@ export function I18nBlockMessagesDemo() {
             messages={english ? EN.shell : undefined}
           />
         </SidebarProvider>
+      </div>
+
+      <div data-i18n-public-pages className="grid gap-4 rounded-lg border border-border p-3">
+        <PublicPageLayout
+          nav={[{ id: "contact", label: "Contacto", href: "#contact" }]}
+          meta={{ updatedAt: "2026-12-27" }}
+          messages={english ? EN.publicPages : undefined}
+        >
+          <p className="text-sm">Contenido</p>
+        </PublicPageLayout>
+        <PublicContactPage
+          onSubmit={() => undefined}
+          messages={english ? EN.publicPages : undefined}
+        />
+        <PublicUnsubscribePage
+          state="valid"
+          onConfirm={() => undefined}
+          messages={english ? EN.publicPages : undefined}
+        />
+      </div>
+
+      <div data-i18n-master-detail className="h-72 overflow-hidden rounded-lg border border-border">
+        <MasterDetailBlock
+          items={[{ id: "a", title: "Item A" }]}
+          onSelect={() => undefined}
+          renderDetail={(item) => <p className="text-sm">Detalle de {item.title}</p>}
+          messages={english ? EN.masterDetail : undefined}
+        />
+      </div>
+
+      <div className="grid gap-2 rounded-lg border border-border p-3">
+        <div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => setShowDashboard((value) => !value)}
+          >
+            {showDashboard ? "Ocultar dashboard" : "Probar dashboard"}
+          </Button>
+        </div>
+        {showDashboard ? (
+          <div data-i18n-dashboard>
+            <DashboardBlock
+              data={{
+                kpis: [],
+                series: [{ label: "X", value: 10 }],
+                activity: [],
+              }}
+              messages={english ? EN.dashboard : undefined}
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );

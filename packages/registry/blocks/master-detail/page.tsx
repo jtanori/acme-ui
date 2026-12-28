@@ -14,6 +14,31 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MousePointerClick, Search } from "lucide-react";
+import { formatMessage } from "@/lib/utils";
+
+export type MasterDetailMessages = {
+  searchPlaceholder: string;
+  searchLabel: string;
+  emptyResultsTitle: string;
+  emptyResultsDescription: string;
+  clearSearch: string;
+  selectItem: string;
+  selectItemDescription: string;
+};
+
+export const defaultMasterDetailMessages: MasterDetailMessages = {
+  searchPlaceholder: "Buscar…",
+  searchLabel: "Buscar elementos",
+  emptyResultsTitle: "Sin resultados",
+  emptyResultsDescription: "No hay elementos para «{query}».",
+  clearSearch: "Limpiar búsqueda",
+  selectItem: "Selecciona un elemento",
+  selectItemDescription: "Elige un elemento de la lista para ver su detalle.",
+};
+
+function resolveMasterDetailMessages(messages?: Partial<MasterDetailMessages>): MasterDetailMessages {
+  return { ...defaultMasterDetailMessages, ...messages };
+}
 
 export type MasterDetailItem = {
   id: string;
@@ -44,6 +69,7 @@ export type MasterDetailBlockProps<T extends MasterDetailItem> = {
    * rows render `title` + `meta`.
    */
   renderItem?: (item: T, state: MasterDetailRenderItemState) => React.ReactNode;
+  messages?: Partial<MasterDetailMessages>;
 };
 
 export function MasterDetailBlock<T extends MasterDetailItem>({
@@ -57,7 +83,9 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
   listCount,
   listHeaderAction,
   renderItem,
+  messages,
 }: MasterDetailBlockProps<T>) {
+  const t = resolveMasterDetailMessages(messages);
   const [query, setQuery] = React.useState("");
   const selected = items?.find((item) => item.id === selectedId);
 
@@ -93,8 +121,8 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar…"
-              aria-label="Buscar elementos"
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchLabel}
               className="pl-9"
             />
           </div>
@@ -115,11 +143,13 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
             empty={
               query ? (
                 <Empty className="border-0">
-                  <EmptyTitle>Sin resultados</EmptyTitle>
-                  <EmptyDescription>No hay elementos para «{query}».</EmptyDescription>
+                  <EmptyTitle>{t.emptyResultsTitle}</EmptyTitle>
+                  <EmptyDescription>
+                    {formatMessage(t.emptyResultsDescription, { query })}
+                  </EmptyDescription>
                   <EmptyContent>
                     <Button variant="outline" size="sm" onClick={() => setQuery("")}>
-                      Limpiar búsqueda
+                      {t.clearSearch}
                     </Button>
                   </EmptyContent>
                 </Empty>
@@ -172,10 +202,8 @@ export function MasterDetailBlock<T extends MasterDetailItem>({
           <div className="grid h-full place-items-center">
             <Empty className="max-w-md border-0">
               <EmptyMedia><MousePointerClick className="size-10" /></EmptyMedia>
-              <EmptyTitle>Selecciona un elemento</EmptyTitle>
-              <EmptyDescription>
-                Elige un elemento de la lista para ver su detalle.
-              </EmptyDescription>
+              <EmptyTitle>{t.selectItem}</EmptyTitle>
+              <EmptyDescription>{t.selectItemDescription}</EmptyDescription>
             </Empty>
           </div>
         )}

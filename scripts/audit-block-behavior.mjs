@@ -444,6 +444,50 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
 });
 
+check("i18n data blocks: public-pages, master-detail and dashboard default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-block-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  const publicPages = demo.locator("[data-i18n-public-pages]");
+  assert((await publicPages.locator('nav[aria-label="Páginas públicas"]').count()) === 1, "public-pages nav default ES");
+  await publicPages.getByText("Actualizado: 2026-12-27").first().waitFor({ state: "visible" });
+  await publicPages.getByLabel("Nombre").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Enviar mensaje" }).waitFor({ state: "visible" });
+  await publicPages.getByText("Confirma que quieres dejar de recibir estos correos.").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Confirmar baja" }).waitFor({ state: "visible" });
+
+  const masterDetail = demo.locator("[data-i18n-master-detail]");
+  const mdSearch = masterDetail.getByRole("textbox", { name: "Buscar elementos" });
+  assert((await mdSearch.getAttribute("placeholder")) === "Buscar…", "master-detail placeholder default ES");
+  await masterDetail.getByText("Selecciona un elemento").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Probar dashboard" }).click();
+  const dashboard = demo.locator("[data-i18n-dashboard]");
+  await dashboard.getByText("Resumen de actividad del equipo.").waitFor({ state: "visible" });
+  await dashboard.getByText("Actividad reciente").waitFor({ state: "visible" });
+  await dashboard.getByText("Ingresos mensuales").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
+  assert((await publicPages.locator('nav[aria-label="Public pages"]').count()) === 1, "public-pages nav override EN");
+  await publicPages.getByText("Updated: 2026-12-27").first().waitFor({ state: "visible" });
+  await publicPages.getByLabel("Name").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Send message" }).waitFor({ state: "visible" });
+  await publicPages.getByText("Confirm you want to stop receiving these emails.").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Confirm removal" }).waitFor({ state: "visible" });
+
+  const mdSearchEn = masterDetail.getByRole("textbox", { name: "Search items" });
+  assert((await mdSearchEn.getAttribute("placeholder")) === "Search…", "master-detail placeholder override EN");
+  await masterDetail.getByText("Select an item").waitFor({ state: "visible" });
+
+  await dashboard.getByText("Team activity summary.").waitFor({ state: "visible" });
+  await dashboard.getByText("Recent activity").waitFor({ state: "visible" });
+  await dashboard.getByText("Monthly revenue").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
+  assert((await publicPages.locator('nav[aria-label="Páginas públicas"]').count()) === 1, "public-pages nav restored ES");
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

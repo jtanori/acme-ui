@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/dashboard
 
 ## API
 
-`data` (`kpis[].icon?`, `kpis[].goal?` (`{current,target,label?}` → `Progress` + texto), `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`.
+`data` (`kpis[].icon?`, `kpis[].goal?` (`{current,target,label?}` → `Progress` + texto), `series: {label,value}[]` — `number[]` legacy aceptado con label de mes por índice, `activity[].tone?` + `activity[].time?`, `invoices?[]`, `chartTitle?`, `chartYear?`), `status`, `onRetry`, `empty`, `onActivityViewAll`, `messages?: Partial<DashboardMessages>` (`pageTitle`, `pageDescription`, `monthLabels: string[]` serializable, `chartTitle`, `chartPeriodsLabel` `"{title}: {count} periodos"`, `goalLabel`, `goalProgress`, `activityTitle`, `viewAll`, `invoicesTitle`, `recentInvoices`, `tableInvoice/Customer/Status/Date/Amount`, `statusPaid/Pending/Overdue`; `defaultDashboardMessages` exportado; `messages.monthLabels` es la única lista serializable del catálogo).
 
 ## Estados
 

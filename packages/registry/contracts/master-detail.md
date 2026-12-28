@@ -1,7 +1,7 @@
 # Contrato: master-detail
 - **Tipo:** `registry:block` · **Archivo:** `blocks/master-detail/page.tsx` · **Target:** `components/master-detail-block.tsx` · **RegDeps:** `data-state`, `skeleton`, `empty`, `input`, `button`, `badge`
 - **Estructura:** lista con list-header opcional (título + chip de conteo + acción) sobre búsqueda con icono leading + panel de detalle.
-- **API genérica:** `items` (con `searchText?` opcional para el haystack), `selectedId`, `onSelect`, `renderDetail`, `renderItem?(item, { selected })`, `listTitle?`, `listCount?`, `listHeaderAction?`, `status`, `onRetry`.
+- **API genérica:** `items` (con `searchText?` opcional para el haystack), `selectedId`, `onSelect`, `renderDetail`, `renderItem?(item, { selected })`, `listTitle?`, `listCount?`, `listHeaderAction?`, `status`, `onRetry`, `messages?: Partial<MasterDetailMessages>` (`searchPlaceholder` `"Buscar…"`, `searchLabel` `"Buscar elementos"`, `emptyResultsTitle` `"Sin resultados"`, `emptyResultsDescription` `"No hay elementos para «{query}»."`, `clearSearch` `"Limpiar búsqueda"`, `selectItem` `"Selecciona un elemento"`, `selectItemDescription` `"Elige un elemento de la lista para ver su detalle."`; `defaultMasterDetailMessages` exportado).
 - **Fila:** el block aporta el `<button>` (`aria-pressed`), el fondo `bg-accent` al seleccionar y la **barra izquierda `primary`**; el contenido lo compone el consumidor vía `renderItem` (default: `title` + `meta`).
 - **Selección:** controlada por el consumidor, derivada de `items` sin filtrar (el detalle no se desmonta al filtrar). El adaptador Next puede guardarla en `?id=...` para cumplir R26.
 - **Empty:**
