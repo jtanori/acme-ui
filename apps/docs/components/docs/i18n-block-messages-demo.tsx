@@ -108,7 +108,11 @@ export function I18nBlockMessagesDemo() {
           />
         </SidebarProvider>
         <SidebarProvider defaultOpen={false}>
-          <AppSidebar user={{ name: "Ada", initials: "AD" }} messages={english ? EN.shell : undefined} />
+          <AppSidebar
+            user={{ name: "Ada", initials: "AD" }}
+            userMenuItems={[{ type: "item", label: "Perfil", onSelect: () => undefined }]}
+            messages={english ? EN.shell : undefined}
+          />
         </SidebarProvider>
       </div>
     </div>

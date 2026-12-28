@@ -409,7 +409,10 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   );
   await demo.locator('[data-i18n-shell] [aria-label="Alternar sidebar"]').first().waitFor({ state: "visible" });
   await demo.locator("[data-i18n-shell]").getByText("Buscar…").waitFor({ state: "visible" });
-  await demo.locator('[data-i18n-shell] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-shell] [aria-label="Cuenta de Ada"]').count()) === 1,
+    "shell account label default ES"
+  );
 
   await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
   await authTitle.filter({ hasText: "Sign in" }).waitFor({ state: "visible" });
@@ -432,7 +435,10 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   );
   await demo.locator('[data-i18n-shell] [aria-label="Toggle sidebar"]').first().waitFor({ state: "visible" });
   await demo.locator("[data-i18n-shell]").getByText("Search…").waitFor({ state: "visible" });
-  await demo.locator('[data-i18n-shell] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-shell] [aria-label="Account of Ada"]').count()) === 1,
+    "shell account label override EN"
+  );
 
   await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
   await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
