@@ -2,7 +2,22 @@ import * as React from "react";
 import { Inbox } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyMedia, EmptyTitle, EmptyDescription } from "@/components/ui/empty";
-import { ErrorState } from "@/components/ui/error-state";
+import {
+  ErrorState,
+  defaultErrorStateMessages,
+  type ErrorStateMessages,
+} from "@/components/ui/error-state";
+
+export type DataStateMessages = ErrorStateMessages & {
+  emptyTitle: string;
+  emptyDescription: string;
+};
+
+export const defaultDataStateMessages: DataStateMessages = {
+  ...defaultErrorStateMessages,
+  emptyTitle: "Sin resultados",
+  emptyDescription: "No hay datos para mostrar todavía.",
+};
 
 type DataStatus = "pending" | "error" | "success";
 
@@ -14,15 +29,17 @@ interface DataStateProps<T> {
   loading?: React.ReactNode;
   error?: React.ReactNode;
   empty?: React.ReactNode;
+  messages?: Partial<DataStateMessages>;
   children: (data: T) => React.ReactNode;
 }
 
-function DefaultEmpty() {
+function DefaultEmpty({ messages }: { messages?: Partial<DataStateMessages> }) {
+  const t = { ...defaultDataStateMessages, ...messages };
   return (
     <Empty>
       <EmptyMedia variant="icon"><Inbox /></EmptyMedia>
-      <EmptyTitle>Sin resultados</EmptyTitle>
-      <EmptyDescription>No hay datos para mostrar todavía.</EmptyDescription>
+      <EmptyTitle>{t.emptyTitle}</EmptyTitle>
+      <EmptyDescription>{t.emptyDescription}</EmptyDescription>
     </Empty>
   );
 }
@@ -35,6 +52,7 @@ function DataState<T>({
   loading,
   error,
   empty,
+  messages,
   children,
 }: DataStateProps<T>) {
   if (status === "pending") {
@@ -47,7 +65,7 @@ function DataState<T>({
   if (status === "error") {
     return (
       <div data-slot="data-state" data-status="error">
-        {error ?? <ErrorState onRetry={onRetry} />}
+        {error ?? <ErrorState onRetry={onRetry} messages={messages} />}
       </div>
     );
   }
@@ -55,7 +73,7 @@ function DataState<T>({
   if (data == null || emptyByDefault || isEmpty?.(data)) {
     return (
       <div data-slot="data-state" data-status="empty">
-        {empty ?? <DefaultEmpty />}
+        {empty ?? <DefaultEmpty messages={messages} />}
       </div>
     );
   }

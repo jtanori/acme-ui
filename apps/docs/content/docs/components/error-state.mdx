@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/error-state
 
 ## API
 
-`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: "default" | "compact"` + props de `<div>`).
+`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: "default" | "compact"`, `messages?: Partial<ErrorStateMessages>` (`title`, `description`, `retryLabel`, `retryingLabel`; defaults ES en `defaultErrorStateMessages`) + props de `<div>`). Las props planas existentes ganan sobre `messages`.
 
 ## Reglas
 
