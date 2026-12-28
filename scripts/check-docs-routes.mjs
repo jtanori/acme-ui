@@ -197,12 +197,16 @@ try {
   const landingHtml = await (await fetch(`${base}/`)).text();
   const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
   check(
-    "GET / shows version and agent prompt generator without Registry en vivo",
+    "GET / shows version and inline agent prompt generator without Registry en vivo",
     normalizedLandingHtml.includes(`v${siteData.version}`) &&
       !normalizedLandingHtml.includes("30 UI · 8 Bloques") &&
       normalizedLandingHtml.includes('data-slot="agent-prompt-generator"') &&
-      normalizedLandingHtml.includes("Generador de prompts") &&
-      !normalizedLandingHtml.includes("Registry en vivo")
+      normalizedLandingHtml.includes('data-inline-page-name') &&
+      normalizedLandingHtml.includes('placeholder="[NOMBRE DE LA PÁGINA]"') &&
+      normalizedLandingHtml.includes('data-inline-scenario') &&
+      normalizedLandingHtml.includes('data-inline-notes') &&
+      !normalizedLandingHtml.includes("Registry en vivo") &&
+      !normalizedLandingHtml.includes("prompt listo para copiar")
   );
   check(
     "GET / shows canonical registry counts",

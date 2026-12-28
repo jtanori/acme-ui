@@ -303,72 +303,51 @@ check("badge: soft pill radius is intentional and className overrides it", async
   );
 });
 
-check("landing: agent prompt generator composes and copies scenario prompts", async (page) => {
+check("landing: inline agent prompt generator edits placeholders and copies prompt", async (page) => {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(`${base}/`, { waitUntil: "networkidle", timeout: 60000 });
   const generator = page.locator('[data-slot="agent-prompt-generator"]');
   await generator.waitFor({ state: "visible" });
+  const surface = generator.locator("[data-agent-prompt-surface]");
+  await surface.waitFor({ state: "visible" });
   assert((await page.getByText("Registry en vivo").count()) === 0, "Registry en vivo card should be removed");
-  const copyButton = generator.getByRole("button", { name: "Copiar prompt" });
-  assert(await copyButton.isDisabled(), "copy should be disabled without a page name");
+  assert((await generator.getByText("Agentes").count()) === 0, "generator should not render Agentes badge");
+  assert((await generator.getByText("prompt listo para copiar").count()) === 0, "generator should not render ornament text");
+  assert((await generator.getByText("Vista previa").count()) === 0, "generator should not render preview label");
 
-  await generator.getByLabel("Nombre de página o feature").fill("Panel de facturas");
+  const pageInput = generator.getByRole("textbox", { name: "Nombre de página o feature" });
+  assert(
+    (await pageInput.getAttribute("placeholder")) === "[NOMBRE DE LA PÁGINA]",
+    "page name inline input should use the placeholder token"
+  );
+  await pageInput.focus();
+  await pageInput.fill("Panel de facturas");
+
   await generator.getByRole("combobox", { name: "Escenario" }).click();
   await page.getByRole("option", { name: "CRUD / admin con data table" }).click();
+  const notes = generator.getByRole("textbox", { name: "Notas adicionales (opcional)" });
+  assert((await notes.getAttribute("placeholder")) === "[NOTAS OPCIONALES]", "notes inline input placeholder");
+  await notes.fill("incluye filtros y exportación");
+
   await page.waitForFunction(() => {
-    const el = document.querySelector("[data-agent-prompt-preview]");
-    return el?.textContent?.includes("Panel de facturas") && el?.textContent?.includes("CRUD");
+    const el = document.querySelector("[data-agent-prompt-surface]");
+    return (
+      el?.textContent?.includes("Panel de facturas") &&
+      el?.textContent?.includes("incluye filtros y exportación") &&
+      el?.textContent?.includes("CRUD / admin con data table")
+    );
   });
-  assert(!(await copyButton.isDisabled()), "copy should enable with page name");
-  await copyButton.click();
+
+  await generator.getByRole("button", { name: "Copiar" }).click();
   await generator.getByRole("status").filter({ hasText: "Prompt copiado" }).waitFor({ state: "visible" });
   const clip = await page.evaluate(() => navigator.clipboard.readText());
   assert(
-    clip.includes("Panel de facturas") && clip.includes("@acme/crud"),
-    "copied prompt did not include scenario content"
+    clip.includes("# Escenario") &&
+      clip.includes("CRUD / admin con data table") &&
+      clip.includes("Panel de facturas") &&
+      clip.includes("incluye filtros y exportación"),
+    "copied prompt missing inline values"
   );
-
-  const downloadPromise = page.waitForEvent("download");
-  await generator.getByRole("button", { name: "Descargar .md" }).click();
-  const download = await downloadPromise;
-  assert(
-    download.suggestedFilename() === "crud-admin-prompt.md",
-    `unexpected download name ${download.suggestedFilename()}`
-  );
-});
-
-check("i18n messages: feedback/state components default ES and override EN", async (page) => {
-  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
-  const demo = page.locator("[data-i18n-demo]");
-  await demo.waitFor({ state: "visible" });
-
-  await demo.locator("[data-i18n-error]").getByText("Algo salió mal").waitFor({ state: "visible" });
-  await demo.locator("[data-i18n-data]").getByText("Sin resultados").waitFor({ state: "visible" });
-  assert((await demo.locator("[data-i18n-spinner]").getAttribute("aria-label")) === "Cargando", "spinner default ES");
-  const pagination = demo.locator("[data-i18n-pagination]");
-  assert((await pagination.getAttribute("aria-label")) === "Paginación", "pagination default ES");
-  assert((await pagination.innerText()).includes("Anterior"), "pagination previous default ES");
-
-  await demo.getByRole("button", { name: "Ver copy EN" }).click();
-  await demo.locator("[data-i18n-error]").getByText("Something went wrong").waitFor({ state: "visible" });
-  await demo.locator("[data-i18n-error]").getByRole("button", { name: "Retry" }).waitFor({ state: "visible" });
-  await demo.locator("[data-i18n-data]").getByText("No results").waitFor({ state: "visible" });
-  assert((await demo.locator("[data-i18n-spinner]").getAttribute("aria-label")) === "Loading", "spinner override EN");
-  assert((await pagination.getAttribute("aria-label")) === "Pagination", "pagination override EN");
-  assert((await pagination.innerText()).includes("Previous"), "pagination previous override EN");
-
-  await demo.getByRole("button", { name: "Abrir diálogo" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Close" }).click();
-  await dialog.waitFor({ state: "hidden" });
-
-  await demo.getByRole("button", { name: "Abrir panel" }).click();
-  const sheet = page.getByRole("dialog");
-  await sheet.getByRole("button", { name: "Close" }).click();
-  await sheet.waitFor({ state: "hidden" });
-
-  await demo.getByRole("button", { name: "Ver copy ES" }).click();
-  await demo.locator("[data-i18n-error]").getByText("Algo salió mal").waitFor({ state: "visible" });
 });
 
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {

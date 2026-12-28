@@ -486,8 +486,9 @@ export function renderAgentPrompt(
   const pageName = options.pageName?.trim() || "[NOMBRE DE LA PÁGINA]";
   const registryUrl = options.registryUrl.replace(/\/+$/, "");
   const notes = options.notes?.trim();
-  return scenario.promptTemplate
+  const body = scenario.promptTemplate
     .replaceAll("{pageName}", pageName)
     .replaceAll("{registryUrl}", registryUrl)
-    .replaceAll("{notes}", notes ? `Notas adicionales: ${notes}` : "Sin notas adicionales.");
+    .replaceAll("{notes}", notes || "Sin notas adicionales.");
+  return `# Escenario\n${scenario.title}\n\n${body}`;
 }
