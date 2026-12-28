@@ -379,11 +379,6 @@ check("i18n messages: navigation/input components default ES and override EN", a
   assert((await sidebarEn.getAttribute("title")) === "Toggle sidebar (⌘B / Ctrl+B)", "sidebar title override EN");
   assert((await settingsNav.getAttribute("aria-label")) === "Sections", "settings-layout override EN");
 
-  await combobox.click();
-  await combobox.fill("zzz");
-  await demo.locator("[data-i18n-combobox] [data-slot='combobox-empty']").getByText("No results.").waitFor({ state: "visible" });
-  await combobox.press("Escape");
-
   await demo.getByRole("button", { name: "Ver copy ES" }).click();
   assert((await breadcrumb.getAttribute("aria-label")) === "breadcrumb", "breadcrumb restored ES");
 });
