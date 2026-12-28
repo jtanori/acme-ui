@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/command
 
 ## API
 
-`Command` (props de `cmdk`: `label`, `loop`, `shouldFilter`, `filter`), `CommandDialog` (`open`/`onOpenChange`, `title`, `description`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` (`value`, `onSelect`, `keywords`), `CommandSeparator`, `CommandShortcut`, `CommandSelectedIcon`.
+`Command` (props de `cmdk`: `label`, `loop`, `shouldFilter`, `filter`; `messages?: Partial<CommandMessages>`), `CommandDialog` (`open`/`onOpenChange`, `title`, `description`, `messages?`), `CommandMessages` (`suggestionsLabel` `"Sugerencias"`, `dialogTitle` `"Paleta de comandos"`, `dialogDescription` `"Busca un comando y ejecútalo con Enter."`; `defaultCommandMessages` exportado), `CommandList` (`label`, `messages?`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` (`value`, `onSelect`, `keywords`), `CommandSeparator`, `CommandShortcut`, `CommandSelectedIcon`.
 
 ## Anatomía
 

@@ -2,7 +2,21 @@
 
 import * as React from "react";
 
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { Combobox } from "@/components/ui/combobox";
 import { DataState } from "@/components/ui/data-state";
 import {
   Dialog,
@@ -28,6 +42,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { SettingsLayout } from "@/components/ui/settings-layout";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Spinner } from "@/components/ui/spinner";
 
 const EN = {
@@ -49,6 +65,21 @@ const EN = {
     nextLabel: "Go to next page",
     ellipsisLabel: "More pages",
   },
+  breadcrumb: { label: "Breadcrumb", showHiddenPath: "Show hidden path", more: "More" },
+  combobox: {
+    placeholder: "Select…",
+    empty: "No results.",
+    loading: "Loading options…",
+    removeValue: "Remove {label}",
+    optionsLabel: "Options",
+  },
+  command: {
+    suggestionsLabel: "Suggestions",
+    dialogTitle: "Command palette",
+    dialogDescription: "Search a command and press Enter.",
+  },
+  sidebar: { toggleLabel: "Toggle sidebar", toggleTitle: "Toggle sidebar (⌘B / Ctrl+B)" },
+  settingsLayout: { sectionsLabel: "Sections" },
 };
 
 export function I18nMessagesDemo() {
@@ -115,6 +146,55 @@ export function I18nMessagesDemo() {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div data-i18n-breadcrumb className="rounded-lg border border-border p-3">
+          <Breadcrumb messages={english ? EN.breadcrumb : undefined}>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Inicio</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbEllipsis />
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
+        <div data-i18n-combobox className="rounded-lg border border-border p-3">
+          <Combobox
+            aria-label="Mercados i18n"
+            multiple
+            defaultValues={["mx"]}
+            options={[
+              { value: "mx", label: "México" },
+              { value: "es", label: "España" },
+            ]}
+            messages={english ? EN.combobox : undefined}
+          />
+        </div>
+        <div data-i18n-command className="rounded-lg border border-border p-3">
+          <Command messages={english ? EN.command : undefined}>
+            <CommandInput aria-label="Buscar comando" />
+            <CommandList>
+              <CommandItem value="uno">Uno</CommandItem>
+            </CommandList>
+          </Command>
+        </div>
+        <div data-i18n-sidebar className="rounded-lg border border-border p-3">
+          <SidebarProvider defaultOpen={false}>
+            <SidebarTrigger messages={english ? EN.sidebar : undefined} />
+          </SidebarProvider>
+        </div>
+      </div>
+
+      <div data-i18n-settings className="rounded-lg border border-border p-3">
+        <SettingsLayout
+          sections={[
+            { id: "general", label: "General", content: <p className="text-sm">Contenido</p> },
+          ]}
+          messages={english ? EN.settingsLayout : undefined}
+        />
       </div>
 
       <div className="flex flex-wrap gap-2">

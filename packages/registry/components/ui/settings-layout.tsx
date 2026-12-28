@@ -17,6 +17,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+export type SettingsLayoutMessages = {
+  sectionsLabel: string;
+};
+
+export const defaultSettingsLayoutMessages: SettingsLayoutMessages = {
+  sectionsLabel: "Secciones",
+};
+
 export type SettingsLayoutSection = {
   id: string;
   label: string;
@@ -39,6 +47,7 @@ export type SettingsLayoutProps = {
   discardLabel?: string;
   dirtyLabel?: string;
   dangerTint?: boolean;
+  messages?: Partial<SettingsLayoutMessages>;
   className?: string;
 };
 
@@ -59,8 +68,10 @@ export function SettingsLayout({
   discardLabel = "Descartar",
   dirtyLabel = "Cambios sin guardar",
   dangerTint = true,
+  messages,
   className,
 }: SettingsLayoutProps) {
+  const t = { ...defaultSettingsLayoutMessages, ...messages };
   const [activeSection, setActiveSection] = React.useState<string | undefined>(undefined);
   const sectionIdsKey = sections.map((section) => section.id).join(",");
 
@@ -97,7 +108,7 @@ export function SettingsLayout({
       ) : null}
 
       <div className="grid gap-8 md:grid-cols-[10rem_1fr]">
-        <nav aria-label="Secciones" className="flex gap-1 self-start md:sticky md:top-6 md:flex-col">
+        <nav aria-label={t.sectionsLabel} className="flex gap-1 self-start md:sticky md:top-6 md:flex-col">
           {sections.map((section) => {
             const active = activeSection === section.id;
             return (

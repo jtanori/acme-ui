@@ -4,37 +4,74 @@ import { Check, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
+export type CommandMessages = {
+  suggestionsLabel: string;
+  dialogTitle: string;
+  dialogDescription: string;
+};
+
+export const defaultCommandMessages: CommandMessages = {
+  suggestionsLabel: "Sugerencias",
+  dialogTitle: "Paleta de comandos",
+  dialogDescription: "Busca un comando y ejecútalo con Enter.",
+};
+
+const CommandMessagesContext = React.createContext<CommandMessages>(defaultCommandMessages);
+
+function resolveCommandMessages(
+  messages?: Partial<CommandMessages>,
+  context: CommandMessages = defaultCommandMessages
+): CommandMessages {
+  return { ...context, ...messages };
+}
+
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
-  React.ComponentProps<typeof CommandPrimitive>
->(({ className, label = "Sugerencias", ...props }, ref) => (
-  <CommandPrimitive
-    ref={ref}
-    label={label}
-    data-slot="command"
-    className={cn(
-      "flex size-full flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground",
-      className
-    )}
-    {...props}
-  />
-));
+  React.ComponentProps<typeof CommandPrimitive> & { messages?: Partial<CommandMessages> }
+>(({ className, label, messages, ...props }, ref) => {
+  const t = resolveCommandMessages(messages);
+  return (
+    <CommandMessagesContext.Provider value={t}>
+      <CommandPrimitive
+        ref={ref}
+        label={label ?? t.suggestionsLabel}
+        data-slot="command"
+        className={cn(
+          "flex size-full flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground",
+          className
+        )}
+        {...props}
+      />
+    </CommandMessagesContext.Provider>
+  );
+});
 Command.displayName = "Command";
 
 function CommandDialog({
-  title = "Paleta de comandos",
-  description = "Busca un comando y ejecútalo con Enter.",
+  title,
+  description,
   children,
+  messages,
   ...props
-}: React.ComponentProps<typeof Dialog> & { title?: string; description?: string }) {
+}: React.ComponentProps<typeof Dialog> & {
+  title?: string;
+  description?: string;
+  messages?: Partial<CommandMessages>;
+}) {
+  const t = resolveCommandMessages(messages);
   return (
     <Dialog {...props}>
       <DialogContent className="overflow-hidden p-0" showCloseButton={false}>
         {/* Title/Description are required by Radix Dialog: without them the
             dialog has no accessible name and axe flags `aria-dialog-name`. */}
-        <DialogTitle className="sr-only">{title}</DialogTitle>
-        <DialogDescription className="sr-only">{description}</DialogDescription>
-        <Command className="[&_[data-slot=command-input-wrapper]]:h-11 [&_[data-slot=command-input-wrapper]]:border-b [&_[data-slot=command-input-wrapper]]:border-border">
+        <DialogTitle className="sr-only">{title ?? t.dialogTitle}</DialogTitle>
+        <DialogDescription className="sr-only">
+          {description ?? t.dialogDescription}
+        </DialogDescription>
+        <Command
+          messages={messages}
+          className="[&_[data-slot=command-input-wrapper]]:h-11 [&_[data-slot=command-input-wrapper]]:border-b [&_[data-slot=command-input-wrapper]]:border-border"
+        >
           {children}
         </Command>
       </DialogContent>
@@ -64,16 +101,20 @@ function CommandInput({
 
 const CommandList = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.List>,
-  React.ComponentProps<typeof CommandPrimitive.List>
->(({ className, label = "Sugerencias", ...props }, ref) => (
-  <CommandPrimitive.List
-    ref={ref}
-    label={label}
-    data-slot="command-list"
-    className={cn("max-h-72 scroll-py-2 overflow-y-auto overflow-x-hidden p-1", className)}
-    {...props}
-  />
-));
+  React.ComponentProps<typeof CommandPrimitive.List> & { messages?: Partial<CommandMessages> }
+>(({ className, label, messages, ...props }, ref) => {
+  const context = React.useContext(CommandMessagesContext);
+  const t = resolveCommandMessages(messages, context);
+  return (
+    <CommandPrimitive.List
+      ref={ref}
+      label={label ?? t.suggestionsLabel}
+      data-slot="command-list"
+      className={cn("max-h-72 scroll-py-2 overflow-y-auto overflow-x-hidden p-1", className)}
+      {...props}
+    />
+  );
+});
 CommandList.displayName = "CommandList";
 
 const CommandEmpty = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(

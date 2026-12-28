@@ -9,6 +9,16 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
+export type SidebarMessages = {
+  toggleLabel: string;
+  toggleTitle: string;
+};
+
+export const defaultSidebarMessages: SidebarMessages = {
+  toggleLabel: "Alternar sidebar",
+  toggleTitle: "Alternar sidebar (⌘B / Ctrl+B)",
+};
+
 function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState(false);
   React.useEffect(() => {
@@ -300,21 +310,29 @@ function SidebarMenuButton({
   return button;
 }
 
-function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
+function SidebarTrigger({
+  className,
+  onClick,
+  messages,
+  "aria-label": ariaLabel,
+  title,
+  ...props
+}: React.ComponentProps<typeof Button> & { messages?: Partial<SidebarMessages> }) {
   const { toggle, open, mobileOpen, isMobile, state, sidebarId } = useSidebar();
   const expanded = isMobile ? mobileOpen : open;
+  const t = { ...defaultSidebarMessages, ...messages };
   return (
     <Button
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
       className={cn("size-8", className)}
-      aria-label="Alternar sidebar"
+      aria-label={ariaLabel ?? t.toggleLabel}
       aria-expanded={expanded}
       aria-controls={sidebarId}
       aria-keyshortcuts="Meta+B Control+B"
       data-state={state}
-      title="Alternar sidebar (⌘B / Ctrl+B)"
+      title={title ?? t.toggleTitle}
       onClick={(e) => { onClick?.(e); toggle(); }}
       {...props}>
       <PanelLeft />
