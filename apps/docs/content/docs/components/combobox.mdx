@@ -19,7 +19,7 @@ tokens semánticos (`border-input`, `bg-popover`, `text-popover-foreground`, `bg
 
 ## API
 
-`Combobox` + tipos `ComboboxOption` (`value`, `label`, `description?`, `disabled?`), `ComboboxProps`, `ComboboxFilter`.
+`Combobox` + tipos `ComboboxOption` (`value`, `label`, `description?`, `disabled?`), `ComboboxProps`, `ComboboxFilter`, `ComboboxMessages` (`placeholder` `"Seleccionar…"`, `empty` `"Sin resultados."`, `loading` `"Cargando opciones…"`, `removeValue` `"Quitar {label}"`, `optionsLabel` `"Opciones"`; `defaultComboboxMessages` exportado) y prop `messages?: Partial<ComboboxMessages>`. Props planas existentes `placeholder`/`emptyMessage`/`loadingMessage` ganan sobre `messages`; `removeValue` usa `formatMessage`; `ariaLabel` explícito gana sobre `optionsLabel`.
 - Selección simple: `value` / `defaultValue` / `onValueChange` (controlada o no controlada; `""` limpia).
 - Selección múltiple: `multiple`, `values` / `defaultValues` (`string[]`) / `onValuesChange`; `value`/`onValueChange` no se mezclan (en `multiple` manda `values`/`defaultValues`).
 - Apertura: `open` / `defaultOpen` / `onOpenChange`.

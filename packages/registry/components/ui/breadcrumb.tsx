@@ -3,8 +3,38 @@ import { Slot } from "@radix-ui/react-slot";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-function Breadcrumb(props: React.ComponentProps<"nav">) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
+export type BreadcrumbMessages = {
+  label: string;
+  showHiddenPath: string;
+  more: string;
+};
+
+export const defaultBreadcrumbMessages: BreadcrumbMessages = {
+  label: "breadcrumb",
+  showHiddenPath: "Mostrar ruta oculta",
+  more: "Más",
+};
+
+const BreadcrumbMessagesContext = React.createContext<BreadcrumbMessages>(defaultBreadcrumbMessages);
+
+function resolveBreadcrumbMessages(
+  messages?: Partial<BreadcrumbMessages>,
+  context: BreadcrumbMessages = defaultBreadcrumbMessages
+): BreadcrumbMessages {
+  return { ...context, ...messages };
+}
+
+function Breadcrumb({
+  messages,
+  "aria-label": ariaLabel,
+  ...props
+}: React.ComponentProps<"nav"> & { messages?: Partial<BreadcrumbMessages> }) {
+  const t = resolveBreadcrumbMessages(messages);
+  return (
+    <BreadcrumbMessagesContext.Provider value={t}>
+      <nav aria-label={ariaLabel ?? t.label} data-slot="breadcrumb" {...props} />
+    </BreadcrumbMessagesContext.Provider>
+  );
 }
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return <ol data-slot="breadcrumb-list" className={cn("flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground", className)} {...props} />;
@@ -33,8 +63,10 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
 }
 const BreadcrumbEllipsis = React.forwardRef<
   HTMLSpanElement,
-  React.ComponentProps<"span"> & { asChild?: boolean }
->(({ className, children, asChild = false, ...props }, ref) => {
+  React.ComponentProps<"span"> & { asChild?: boolean; messages?: Partial<BreadcrumbMessages> }
+>(({ className, children, asChild = false, messages, "aria-label": ariaLabel, ...props }, ref) => {
+  const context = React.useContext(BreadcrumbMessagesContext);
+  const t = resolveBreadcrumbMessages(messages, context);
   if (asChild) {
     // Operable mode: the consumer supplies the single element (typically a
     // <button type="button">) and wraps this in a trigger's asChild.
@@ -42,7 +74,7 @@ const BreadcrumbEllipsis = React.forwardRef<
       <Slot
         ref={ref}
         data-slot="breadcrumb-ellipsis"
-        aria-label="Mostrar ruta oculta"
+        aria-label={ariaLabel ?? t.showHiddenPath}
         className={cn(
           "flex items-center rounded-md px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
           className
@@ -65,7 +97,7 @@ const BreadcrumbEllipsis = React.forwardRef<
       {...props}
     >
       {children ?? <MoreHorizontal aria-hidden="true" />}
-      <span className="sr-only">Más</span>
+      <span className="sr-only">{t.more}</span>
     </span>
   );
 });

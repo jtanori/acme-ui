@@ -353,6 +353,36 @@ check("landing: inline agent prompt generator edits placeholders and copies prom
   );
 });
 
+check("i18n messages: navigation/input components default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  const breadcrumb = demo.locator("[data-i18n-breadcrumb] nav");
+  assert((await breadcrumb.getAttribute("aria-label")) === "breadcrumb", "breadcrumb default ES");
+  const combobox = demo.getByRole("combobox", { name: "Mercados i18n" });
+  assert((await combobox.getAttribute("placeholder")) === "Seleccionar…", "combobox default placeholder ES");
+  await demo.getByRole("button", { name: "Quitar México" }).waitFor({ state: "visible" });
+  const commandList = demo.locator('[data-i18n-command] [data-slot="command-list"]');
+  assert((await commandList.getAttribute("aria-label")) === "Sugerencias", "command default ES");
+  const sidebarTrigger = demo.getByRole("button", { name: "Alternar sidebar" });
+  assert((await sidebarTrigger.getAttribute("title")) === "Alternar sidebar (⌘B / Ctrl+B)", "sidebar title default ES");
+  const settingsNav = demo.locator("[data-i18n-settings] nav").first();
+  assert((await settingsNav.getAttribute("aria-label")) === "Secciones", "settings-layout default ES");
+
+  await demo.getByRole("button", { name: "Ver copy EN" }).click();
+  assert((await breadcrumb.getAttribute("aria-label")) === "Breadcrumb", "breadcrumb override EN");
+  assert((await combobox.getAttribute("placeholder")) === "Select…", "combobox override placeholder EN");
+  await demo.getByRole("button", { name: "Remove México" }).waitFor({ state: "visible" });
+  assert((await commandList.getAttribute("aria-label")) === "Suggestions", "command override EN");
+  const sidebarEn = demo.getByRole("button", { name: "Toggle sidebar" });
+  assert((await sidebarEn.getAttribute("title")) === "Toggle sidebar (⌘B / Ctrl+B)", "sidebar title override EN");
+  assert((await settingsNav.getAttribute("aria-label")) === "Sections", "settings-layout override EN");
+
+  await demo.getByRole("button", { name: "Ver copy ES" }).click();
+  assert((await breadcrumb.getAttribute("aria-label")) === "breadcrumb", "breadcrumb restored ES");
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

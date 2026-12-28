@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/settings-layout
 
 ## API
 
-`title?`, `description?`, `sections: SettingsLayoutSection[]` (`{ id, label, description?, content, danger? }`), `dirty?` (default false), `saving?` (default false), `onSave?`, `onDiscard?`, `saveLabel?` (default "Guardar cambios"), `discardLabel?` (default "Descartar"), `dirtyLabel?` (default "Cambios sin guardar"), `dangerTint?` (default true), `className?` (se fusiona con `cn()` al final).
+`title?`, `description?`, `sections: SettingsLayoutSection[]` (`{ id, label, description?, content, danger? }`), `dirty?` (default false), `saving?` (default false), `onSave?`, `onDiscard?`, `saveLabel?` (default "Guardar cambios"), `discardLabel?` (default "Descartar"), `dirtyLabel?` (default "Cambios sin guardar"), `dangerTint?` (default true), `messages?: Partial<SettingsLayoutMessages>` (`sectionsLabel` `"Secciones"`; `defaultSettingsLayoutMessages` exportado), `className?` (se fusiona con `cn()` al final).
 
 ## Anatomía
 
@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/settings-layout
 
 ## Estados & A11y
 
-SaveBar sticky visible solo con `dirty`; `Button loading={saving}` y `disabled` sin `onSave`/mientras guarda; secciones `danger` usan borde `border-destructive/40` y tinte opcional `bg-destructive/10`. `<nav aria-label="Secciones">` con `aria-current="true"` en la sección activa; scrollspy con `IntersectionObserver` sobre ids de sección; SaveBar con texto visible y botones nativos; foco visible heredado de `Button`.
+SaveBar sticky visible solo con `dirty`; `Button loading={saving}` y `disabled` sin `onSave`/mientras guarda; secciones `danger` usan borde `border-destructive/40` y tinte opcional `bg-destructive/10`. `<nav aria-label={messages?.sectionsLabel ?? "Secciones"}>` con `aria-current="true"` en la sección activa; scrollspy con `IntersectionObserver` sobre ids de sección; SaveBar con texto visible y botones nativos; foco visible heredado de `Button`.
 
 ## Reglas
 
