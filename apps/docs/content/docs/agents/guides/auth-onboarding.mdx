@@ -1,0 +1,98 @@
+---
+title: "Auth y onboarding"
+description: "Flujo de acceso (login, registro, recuperación, verificación, cambio de contraseña) con AuthBlock y estados accesibles."
+---
+
+# Auth y onboarding
+
+Flujo de acceso (login, registro, recuperación, verificación, cambio de contraseña) con AuthBlock y estados accesibles.
+
+## Objetivo
+
+Construir el flujo de acceso de [NOMBRE DE LA PÁGINA]: login, registro, recuperación de contraseña, verificación y cambio de contraseña, con estados accesibles.
+
+## Cuándo usarlo
+
+- Necesitas pantallas de autenticación con formularios accesibles y estados de error.
+- Quieres integrar OAuth solo si tu backend lo soporta.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/auth @acme/button @acme/form-field @acme/input @acme/input-group @acme/alert @acme/checkbox
+```
+
+## Antes de construir
+
+- /llms.txt
+- /agent/agent-rules.md
+- /docs/blocks/auth/docs
+- /docs/components/input-group
+- /r/contracts.json
+
+## Bloques y componentes
+
+- **Bloques:** `auth`
+- **Componentes:** `button`, `form-field`, `input`, `input-group`, `alert`, `checkbox`
+
+## Especificación
+
+- Usa AuthBlock en los modos login/register/recovery/reset-password/verification/change-password; conecta onSubmit a mi API real.
+- Propaga errors/formError de mi backend e isPending; no simules éxito ni sesión. providers solo si mi backend soporta OAuth (label + icon + onClick).
+- Incluye enlaces/recovery/remember-me solo si existen handlers reales; terms y legal con mi contenido legal aprobado.
+- Si mi app ya tiene router, respeta su navegación; no asumas Next.js.
+
+## Reglas ACME
+
+- Tokens semánticos y superficies ACME; estados pending > error > success.
+- Copy por defecto en español; si necesito EN/otro idioma, usa copy/messages y el language switcher de mi app.
+- No edites AuthBlock upstream (R34); personaliza por props/slots/wrappers.
+
+## Criterios de aceptación
+
+- [ ] `typecheck` y `build` pasan; cada modo tiene título, descripción y submit accesibles.
+- [ ] Errores anunciados con role=alert; foco visible; contraseñas con toggle accesible.
+- [ ] Sin credenciales/éxito hardcodeados; axe sin violaciones en claro y oscuro; teclado completo.
+
+## Pitfalls
+
+- No simules login/sesión ni redirects sin backend.
+- No muestres proveedores OAuth sin onClick real.
+- No dejes términos legales de ejemplo en producción.
+
+## Prompt copiable
+
+Copia el prompt desde [`/agent/prompts/auth-onboarding.md`](/agent/prompts/auth-onboarding.md) o directamente de aquí:
+
+```markdown
+# Objetivo
+Construye el flujo de acceso de [NOMBRE DE LA PÁGINA]: login, registro, recuperación de contraseña, verificación y cambio de contraseña, con estados accesibles.
+
+# Contexto del consumidor
+Sin notas adicionales.
+
+# Antes de empezar
+Lee https://ui.acme.dev/llms.txt, https://ui.acme.dev/agent/agent-rules.md y /docs/blocks/auth/docs. Revisa los contratos de auth, form-field, input, input-group, button, alert y checkbox en https://ui.acme.dev/r/contracts.json.
+
+# Instalación
+- npx shadcn@latest add @acme/theme-base
+- npx shadcn@latest add @acme/auth @acme/button @acme/form-field @acme/input @acme/input-group @acme/alert @acme/checkbox
+Si el namespace @acme no está configurado, usa https://ui.acme.dev/r/<name>.json.
+
+# Especificación
+- Usa AuthBlock en los modos login/register/recovery/reset-password/verification/change-password; conecta onSubmit a mi API real.
+- Propaga errors/formError de mi backend e isPending; no simules éxito ni sesión. providers solo si mi backend soporta OAuth (label + icon + onClick).
+- Incluye enlaces/recovery/remember-me solo si existen handlers reales; terms y legal con mi contenido legal aprobado.
+- Si mi app ya tiene router, respeta su navegación; no asumas Next.js.
+
+# Reglas
+- Tokens semánticos y superficies ACME; estados pending > error > success.
+- Copy por defecto en español; si necesito EN/otro idioma, usa copy/messages y el language switcher de mi app.
+- No edites AuthBlock upstream (R34); personaliza por props/slots/wrappers.
+
+# Aceptación
+- typecheck y build pasan; cada modo tiene título, descripción y submit accesibles.
+- Errores anunciados con role=alert; foco visible; contraseñas con toggle accesible.
+- Sin credenciales/éxito hardcodeados; axe sin violaciones en claro y oscuro; teclado completo.
+```

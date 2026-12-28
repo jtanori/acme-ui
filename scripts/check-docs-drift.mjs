@@ -27,6 +27,7 @@ console.log("  → regenerating docs artifacts (sync + sync-data + sync-contract
 run("pnpm --filter docs sync");
 run("pnpm --filter docs sync-data");
 run("pnpm --filter docs sync-contracts");
+run("pnpm --filter docs sync-agent-guides");
 run("pnpm --filter docs sync-llms");
 run("pnpm --filter docs sync-agent-templates");
 run("pnpm --filter docs build:registry-to-public");
@@ -75,6 +76,7 @@ const trackedGenerated = [
   "apps/docs/lib/generated",
   "apps/docs/content/docs/components",
   "apps/docs/content/docs/blocks",
+  "apps/docs/content/docs/agents",
 ];
 
 function emptySections(mdx) {

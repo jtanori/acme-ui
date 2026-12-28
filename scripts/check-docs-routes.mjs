@@ -166,6 +166,34 @@ try {
       agentsCatalogSection?.items.some((item) => item.href === "/docs/agents/prompts") &&
       !catalogData.ecosystem.some((item) => item.href === "/docs/agents")
   );
+  const agentGuideItems = (agentsCatalogSection?.items ?? []).filter((item) =>
+    item.href.startsWith("/docs/agents/guides/")
+  );
+  check(
+    "catalog lists scenario guide pages",
+    agentGuideItems.length >= 6,
+    `got ${agentGuideItems.length}`
+  );
+  for (const item of agentGuideItems) {
+    const guideRes = await fetch(`${base}${item.href}`);
+    const guideHtml = await guideRes.text();
+    const slug = item.href.split("/").pop();
+    const promptRes = await fetch(`${base}/agent/prompts/${slug}.md`);
+    const promptBody = await promptRes.text();
+    const promptType = (promptRes.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    check(
+      `GET ${item.href} + /agent/prompts/${slug}.md`,
+      guideRes.status === 200 &&
+        guideHtml.includes(`<h1`) &&
+        (guideHtml.match(/<h1[\s>]/g) || []).length === 1 &&
+        guideHtml.includes(`/agent/prompts/${slug}.md`) &&
+        promptRes.status === 200 &&
+        promptType === "text/markdown" &&
+        promptBody.includes("# Objetivo") &&
+        promptBody.includes("Aceptación") &&
+        promptBody.includes("https://ui.acme.dev/llms.txt")
+    );
+  }
   const landingHtml = await (await fetch(`${base}/`)).text();
   const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
   check(
@@ -789,7 +817,12 @@ try {
     llmsBody.includes("/agent/agent-rules.md") &&
       llmsBody.includes("/agent/prompts/build-page.md") &&
       llmsBody.includes("/agent/prompts/discover-tokens.md") &&
-      llmsBody.includes("/agent/prompts/theme.md")
+      llmsBody.includes("/agent/prompts/theme.md") &&
+      llmsBody.includes("/docs/agents/guides") &&
+      llmsBody.includes("/docs/agents/guides/landing-page") &&
+      llmsBody.includes("/agent/prompts/landing-page.md") &&
+      llmsBody.includes("/docs/guides/data-table") &&
+      llmsBody.includes("/docs/guides/i18n")
   );
 
   const rulesTemplateRes = await fetch(`${base}/agent/agent-rules.md`);

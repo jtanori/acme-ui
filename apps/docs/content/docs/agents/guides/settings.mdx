@@ -1,0 +1,100 @@
+---
+title: "Settings / configuración"
+description: "Página de configuración con secciones, navegación por anclas, save bar sticky y zona de peligro confirmada."
+---
+
+# Settings / configuración
+
+Página de configuración con secciones, navegación por anclas, save bar sticky y zona de peligro confirmada.
+
+## Objetivo
+
+Construir una página de configuración para [NOMBRE DE LA PÁGINA] con secciones y guardado controlado.
+
+## Cuándo usarlo
+
+- Necesitas editar perfil, notificaciones, apariencia o facturación.
+- Quieres save/discard con cambios sucios y confirmación destructiva.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/settings-layout @acme/settings @acme/form-field @acme/input @acme/textarea @acme/switch @acme/slider @acme/badge @acme/progress
+```
+
+## Antes de construir
+
+- /llms.txt
+- /agent/agent-rules.md
+- /docs/blocks/settings/docs
+- /docs/components/settings-layout
+- /r/contracts.json
+
+## Bloques y componentes
+
+- **Bloques:** `settings`
+- **Componentes:** `settings-layout`, `form-field`, `input`, `textarea`, `switch`, `slider`, `badge`, `progress`
+
+## Especificación
+
+- Usa SettingsBlock con initialValues/onSave reales o SettingsLayout con secciones propias si mi modelo difiere.
+- SaveBar visible solo cuando hay cambios; descartar restaura últimos valores guardados.
+- Zona de peligro solo si existe onDelete y confirmación obligatoria con AlertDialog.
+- Apariencia/densidad/notificaciones controladas por estado consumer; sin persistencia simulada.
+
+## Reglas ACME
+
+- Tokens semánticos y superficies ACME; estados dirty/saving reales.
+- R19/R28/R30; foco visible y teclado en todos los controles.
+- No edites bloques upstream; personaliza con props/sections/wrappers (R34).
+
+## Criterios de aceptación
+
+- [ ] `typecheck` y `build` pasan.
+- [ ] Cambiar un campo muestra SaveBar; descartar restaura; guardar persiste en mi handler.
+- [ ] Zona de peligro pide confirmación y no se muestra sin onDelete.
+- [ ] axe sin violaciones en claro y oscuro.
+
+## Pitfalls
+
+- No dejes valores persistidos en localStorage si mi backend es la fuente de verdad.
+- No muestres SaveBar en estado limpio.
+- No elimines sin confirmación.
+
+## Prompt copiable
+
+Copia el prompt desde [`/agent/prompts/settings.md`](/agent/prompts/settings.md) o directamente de aquí:
+
+```markdown
+# Objetivo
+Construye la página de configuración de [NOMBRE DE LA PÁGINA] con ACME-UI, con secciones y guardado controlado.
+
+# Contexto del consumidor
+Sin notas adicionales.
+
+# Antes de empezar
+Lee https://ui.acme.dev/llms.txt y https://ui.acme.dev/agent/agent-rules.md. Consulta /docs/blocks/settings/docs, /docs/components/settings-layout y los contratos en https://ui.acme.dev/r/contracts.json.
+
+# Instalación
+- npx shadcn@latest add @acme/theme-base
+- npx shadcn@latest add @acme/settings-layout @acme/settings @acme/form-field @acme/input @acme/textarea @acme/switch @acme/slider @acme/badge @acme/progress
+Si el namespace @acme no está configurado, usa https://ui.acme.dev/r/<name>.json.
+
+# Especificación
+- Usa SettingsBlock con initialValues/onSave reales o SettingsLayout con secciones propias si mi modelo difiere.
+- SaveBar visible solo cuando hay cambios; descartar restaura últimos valores guardados.
+- Zona de peligro solo si existe onDelete y confirmación obligatoria con AlertDialog.
+- Apariencia/densidad/notificaciones controladas por estado consumer; sin persistencia simulada.
+
+# Reglas
+- Tokens semánticos y superficies ACME; estados dirty/saving reales.
+- R19/R28/R30; foco visible y teclado en todos los controles.
+- No edites bloques upstream; personaliza con props/sections/wrappers (R34).
+
+# Aceptación
+- typecheck y build pasan.
+- Cambiar un campo muestra SaveBar; descartar restaura; guardar persiste en mi handler.
+- Zona de peligro pide confirmación y no se muestra sin onDelete.
+- axe sin violaciones en claro y oscuro.
+```

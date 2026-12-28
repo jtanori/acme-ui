@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "fs";
 import { join } from "path";
 
+import { AGENT_SCENARIOS } from "../lib/agent-scenarios";
+
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const REGISTRY_DIR = join(ROOT, "packages", "registry");
 const DOCS_DIR = join(ROOT, "apps", "docs");
@@ -506,6 +508,11 @@ ${sections.join("\n")}`;
       group: "agents",
       items: [
         { name: "agents-guides", title: "Guías por escenario", href: "/docs/agents/guides" },
+        ...AGENT_SCENARIOS.map((scenario) => ({
+          name: `agents-${scenario.id}`,
+          title: scenario.title,
+          href: `/docs/agents/guides/${scenario.id}`,
+        })),
         { name: "agents-prompts", title: "Prompts y reglas", href: "/docs/agents/prompts" },
       ],
     },

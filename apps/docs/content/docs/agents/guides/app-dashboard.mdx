@@ -1,0 +1,102 @@
+---
+title: "App autenticada + dashboard"
+description: "Shell de aplicación con sidebar/header y dashboard de KPIs, gráfica y actividad usando bloques ACME-UI."
+---
+
+# App autenticada + dashboard
+
+Shell de aplicación con sidebar/header y dashboard de KPIs, gráfica y actividad usando bloques ACME-UI.
+
+## Objetivo
+
+Construir una app autenticada para [NOMBRE DE LA PÁGINA] con shell de navegación y dashboard de resumen.
+
+## Cuándo usarlo
+
+- Necesitas un área privada con navegación lateral y cabecera sticky.
+- Quieres un dashboard inicial con KPIs, gráfica y actividad reciente.
+
+## Instalación
+
+```bash
+npx shadcn@latest add @acme/theme-base
+npx shadcn@latest add @acme/shell @acme/dashboard @acme/page @acme/data-state @acme/card @acme/badge
+```
+
+## Antes de construir
+
+- /llms.txt
+- /agent/agent-rules.md
+- /docs/blocks/shell/docs
+- /docs/blocks/dashboard/docs
+- /r/contracts.json
+
+## Bloques y componentes
+
+- **Bloques:** `shell`, `dashboard`
+- **Componentes:** `page`, `data-state`, `card`, `badge`, `progress`, `scroll-area`, `skeleton`
+
+## Especificación
+
+- ShellLayout con AppSidebar (grupos/items reales) y SiteHeader (breadcrumbs/ruta activa) usando linkComponent de mi router y activePath real.
+- Dashboard con KPIs, serie mensual, actividad reciente y facturas opcionales; los datos vienen de mi API/estado, no de mocks.
+- Estados pending > error > empty > success con DataState y skeleton que replica geometría.
+- Si mi app ya tiene router/estado, respeta su navegación; no asumas Next.js.
+
+## Reglas ACME
+
+- Tokens semánticos y superficies Nivel 0/1; z-tiers del sistema para header sticky.
+- No simules métricas, actividad ni facturas; usa datos reales o estados vacíos honestos.
+- R27 scroll explícito, R29 sticky con blur/z-tier, R30 adaptación móvil.
+- No edites bloques upstream; adapta por props/wrappers (R34).
+
+## Criterios de aceptación
+
+- [ ] `typecheck` y `build` pasan.
+- [ ] Navegación lateral colapsa/expande y funciona en móvil con foco visible.
+- [ ] Estados pending/error/empty/success visibles y verificables.
+- [ ] axe sin violaciones en claro y oscuro.
+
+## Pitfalls
+
+- No dejes rutas o usuarios demo hardcodeados en el shell.
+- No sustituyas DataState por condicionales ad-hoc sin estados.
+- No uses métricas inventadas para llenar el dashboard.
+
+## Prompt copiable
+
+Copia el prompt desde [`/agent/prompts/app-dashboard.md`](/agent/prompts/app-dashboard.md) o directamente de aquí:
+
+```markdown
+# Objetivo
+Construye el área autenticada de [NOMBRE DE LA PÁGINA] con ACME-UI: shell de navegación + dashboard inicial.
+
+# Contexto del consumidor
+Sin notas adicionales.
+
+# Antes de empezar
+Lee https://ui.acme.dev/llms.txt y https://ui.acme.dev/agent/agent-rules.md. Consulta /docs/blocks/shell/docs, /docs/blocks/dashboard/docs y los contratos en https://ui.acme.dev/r/contracts.json.
+
+# Instalación
+- npx shadcn@latest add @acme/theme-base
+- npx shadcn@latest add @acme/shell @acme/dashboard @acme/page @acme/data-state @acme/card @acme/badge
+Si el namespace @acme no está configurado, usa https://ui.acme.dev/r/<name>.json.
+
+# Especificación
+- ShellLayout con AppSidebar (grupos/items reales) y SiteHeader (breadcrumbs/ruta activa) usando linkComponent de mi router y activePath real.
+- Dashboard con KPIs, serie mensual, actividad reciente y facturas opcionales; los datos vienen de mi API/estado, no de mocks.
+- Estados pending > error > empty > success con DataState y skeleton que replica geometría.
+- Si mi app ya tiene router/estado, respeta su navegación; no asumas Next.js.
+
+# Reglas
+- Tokens semánticos y superficies Nivel 0/1; z-tiers del sistema para header sticky.
+- No simules métricas, actividad ni facturas; usa datos reales o estados vacíos honestos.
+- R27 scroll explícito, R29 sticky con blur/z-tier, R30 adaptación móvil.
+- No edites bloques upstream; adapta por props/wrappers (R34).
+
+# Aceptación
+- typecheck y build pasan.
+- Navegación lateral colapsa/expande y funciona en móvil con foco visible.
+- Estados pending/error/empty/success visibles y verificables.
+- axe sin violaciones en claro y oscuro.
+```
