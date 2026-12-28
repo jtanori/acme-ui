@@ -13,14 +13,13 @@ import {
   Layers,
   LayoutGrid,
   Package,
-  Palette,
   ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AgentPromptGenerator } from "@/components/home/agent-prompt-generator";
 import { DocsSearch } from "@/components/docs/docs-search";
 import { ComponentSandbox } from "@/components/sandbox/component-sandbox";
 import { registryItemUrl } from "@/lib/config";
@@ -42,9 +41,6 @@ const catalog = catalogData as { sections: CatalogSection[]; totals: CatalogTota
 const componentCount = catalog.sections
   .filter((section) => section.group === "components")
   .reduce((total, section) => total + section.count, 0);
-const blockCount = catalog.totals.blocks;
-const itemCount = catalog.totals.items;
-
 const PILLARS = [
   {
     icon: SlidersHorizontal,
@@ -102,7 +98,7 @@ const FEATURED_BLOCKS = [
 export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
   const [copied, setCopied] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
   React.useEffect(() => {
     setMounted(true);
@@ -110,7 +106,6 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
 
   const installCommand = `npx shadcn@latest add ${registryItemUrl("button", registryBaseUrl)}`;
   const embedTheme = resolvedTheme === "dark" ? "dark" : "light";
-  const registryDomain = `${registryBaseUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}/r`;
   const year = new Date().getFullYear();
 
   const copyCommand = async () => {
@@ -250,70 +245,7 @@ export function LandingPage({ registryBaseUrl }: { registryBaseUrl: string }) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative mx-auto w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-lg shadow-black/5">
-                <div className="flex items-center justify-between pb-4 border-b border-border mb-5">
-                  <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-md bg-primary/10 text-primary flex items-center justify-center">
-                      <Package className="size-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs uppercase tracking-wider text-muted-foreground">Registry en vivo</div>
-                      <div className="text-sm font-semibold text-foreground">{registryDomain}</div>
-                      <div className="text-xs text-muted-foreground font-mono">{itemCount} items · listo para instalar</div>
-                    </div>
-                  </div>
-                  <Badge variant="success" className="gap-2 font-medium text-xs">
-                    <span className="size-2 rounded-full bg-current animate-pulse" />
-                    v{siteData.version}
-                  </Badge>
-                </div>
-
-                <div className="grid grid-cols-3 gap-3 mb-5">
-                  <div className="rounded-md border border-border bg-muted/30 p-3">
-                    <div className="text-xs text-muted-foreground">Componentes</div>
-                    <div className="text-sm font-semibold font-mono text-foreground mt-1">{componentCount}</div>
-                  </div>
-                  <div className="rounded-md border border-border bg-muted/30 p-3">
-                    <div className="text-xs text-muted-foreground">Bloques</div>
-                    <div className="text-sm font-semibold font-mono text-foreground mt-1">{blockCount}</div>
-                  </div>
-                  <div className="rounded-md border border-border bg-muted/30 p-3">
-                    <div className="text-xs text-muted-foreground">Items</div>
-                    <div className="text-sm font-semibold font-mono text-foreground mt-1">{itemCount}</div>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <div className="text-sm font-medium text-foreground">Modo oscuro</div>
-                      <div className="text-xs text-muted-foreground">
-                        Aplica el tema a esta página y a las previews en vivo
-                      </div>
-                    </div>
-                    <Switch
-                      checked={mounted && resolvedTheme === "dark"}
-                      disabled={!mounted}
-                      onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-                      aria-label="Modo oscuro"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="size-9 shrink-0 rounded-md bg-primary/10 text-primary flex items-center justify-center">
-                        <Palette className="size-4" />
-                      </div>
-                      <div>
-                        <div className="text-sm font-medium text-foreground">Tokens semánticos OKLCH</div>
-                        <div className="text-xs text-muted-foreground">90 variables por tema, claro y oscuro</div>
-                      </div>
-                    </div>
-                    <Badge variant="secondary" className="text-xs shrink-0">
-                      CSS vars
-                    </Badge>
-                  </div>
-                </div>
-              </div>
+              <AgentPromptGenerator registryBaseUrl={registryBaseUrl} className="mx-auto w-full max-w-md" />
             </div>
           </div>
         </div>

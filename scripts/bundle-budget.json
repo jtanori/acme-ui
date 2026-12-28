@@ -73,12 +73,24 @@
       "js": 326,
       "css": 20
     },
+    "/docs/components/sheet": {
+      "js": 326,
+      "css": 20
+    },
     "/docs/components/sidebar": {
       "js": 326,
       "css": 20
     },
     "/docs/components/slider": {
       "js": 338,
+      "css": 20
+    },
+    "/docs/components/sonner": {
+      "js": 326,
+      "css": 20
+    },
+    "/docs/components/table": {
+      "js": 326,
       "css": 20
     },
     "/docs/components/tabs": {
@@ -132,6 +144,7 @@
     "2026-12-27 (#190): excepciones radio-group 337 → 338, alert-dialog 325 → 326, settings-layout 325 → 326 y kitchen-sink/data-navigation 336 → 337. El contrato/demo de public-pages (navLabel/prefijos de meta + toggle ES/EN) añade ~0.2 kB gzip al chunk compartido de docs; el techo default queda en 325 kB.",
     "2026-12-27 (#191): excepciones calendar 345 → 346, toggle 329 → 330, toggle-group 335 → 336, slider 337 → 338, navigation-menu 342 → 343, command 331 → 332, accordion 335 → 336, pagination 325 → 326 (nueva), kitchen-sink/forms-actions 344 → 345, overlays 331 → 332. Exponer las 6 variantes soft de Badge y el control de radio override en el sandbox de docs suma ~0.4 kB gzip al chunk compartido; el techo default queda en 325 kB.",
     "2026-12-28 (#208): nueva excepción alert 325 → 326 kB. El catálogo de docs suma la sección Agentes + páginas guides/prompts (2 items nuevos) y ~0.1 kB gzip al chunk compartido; el techo default queda en 325 kB.",
-    "2026-12-28 (#209): excepciones input-group 325 → 326 (nueva), dropdown-menu 325 → 326 (nueva), progress 327 → 328, scroll-area 334 → 335, card 325 → 326 (nueva), tabs 325 → 326 (nueva), sidebar 325 → 326 (nueva), kitchen-sink/foundations 326 → 327. Las 6 guías + prompts + catálogo de agentes añaden ~0.1–0.2 kB gzip al chunk compartido de docs; default sigue 325 kB."
+    "2026-12-28 (#209): excepciones input-group 325 → 326 (nueva), dropdown-menu 325 → 326 (nueva), progress 327 → 328, scroll-area 334 → 335, card 325 → 326 (nueva), tabs 325 → 326 (nueva), sidebar 325 → 326 (nueva), kitchen-sink/foundations 326 → 327. Las 6 guías + prompts + catálogo de agentes añaden ~0.1–0.2 kB gzip al chunk compartido de docs; default sigue 325 kB.",
+    "2026-12-28 (#210): nuevas excepciones sheet 325 → 326, sonner 325 → 326 y table 325 → 326 kB. El generador de prompts del hero y su fuente de escenarios añaden ~0.1 kB gzip al chunk compartido de docs; el techo default queda en 325 kB."
   ]
 }
