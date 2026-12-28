@@ -13,6 +13,26 @@ export type FooterColumn = {
   links: Array<{ label: string; href: string }>;
 };
 
+export type FooterMessages = {
+  newsletterLabel: string;
+  newsletterErrorMessage: string;
+  newsletterPlaceholder: string;
+  newsletterSubmit: string;
+  newsletterPending: string;
+  newsletterSuccess: string;
+  newsletterIdle: string;
+};
+
+export const defaultFooterMessages: FooterMessages = {
+  newsletterLabel: "Recibe las novedades",
+  newsletterErrorMessage: "No se pudo completar la suscripción. Inténtalo de nuevo.",
+  newsletterPlaceholder: "tu@empresa.com",
+  newsletterSubmit: "Suscribirme",
+  newsletterPending: "Enviando…",
+  newsletterSuccess: "Listo: revisa tu correo para confirmar.",
+  newsletterIdle: "Un correo al mes. Sin ruido.",
+};
+
 type FooterBlockProps = {
   brand?: string;
   tagline?: string;
@@ -22,6 +42,7 @@ type FooterBlockProps = {
   newsletterErrorMessage?: string;
   legal?: string;
   onSubscribe?: (email: string) => void | Promise<void>;
+  messages?: Partial<FooterMessages>;
   /** Componente de enlace del consumidor (`next/link`, React Router Link…); default `<a>`. */
   linkComponent?: React.ElementType;
 };
@@ -77,13 +98,18 @@ export function FooterBlock({
     { label: "Twitter", href: "#twitter" },
     { label: "LinkedIn", href: "#linkedin" },
   ],
-  newsletterLabel = "Recibe las novedades",
-  newsletterErrorMessage = "No se pudo completar la suscripción. Inténtalo de nuevo.",
+  newsletterLabel,
+  newsletterErrorMessage,
   legal = `© ${new Date().getFullYear()} ACME-UI. Todos los derechos reservados.`,
   onSubscribe,
+  messages,
   linkComponent,
 }: FooterBlockProps) {
   const Link = linkComponent ?? "a";
+  const t = { ...defaultFooterMessages, ...messages };
+  const resolvedNewsletterLabel = newsletterLabel ?? t.newsletterLabel;
+  const resolvedNewsletterErrorMessage =
+    newsletterErrorMessage ?? t.newsletterErrorMessage;
   const [email, setEmail] = React.useState("");
   const [status, setStatus] = React.useState<"idle" | "pending" | "done" | "error">("idle");
 
@@ -102,12 +128,12 @@ export function FooterBlock({
 
   const statusMessage =
     status === "pending"
-      ? "Enviando…"
+      ? t.newsletterPending
       : status === "done"
-        ? "Listo: revisa tu correo para confirmar."
+        ? t.newsletterSuccess
         : status === "error"
-          ? newsletterErrorMessage
-          : "Un correo al mes. Sin ruido.";
+          ? resolvedNewsletterErrorMessage
+          : t.newsletterIdle;
 
   return (
     <footer data-slot="footer" className="border-t border-border/80 bg-muted/20">
@@ -160,7 +186,7 @@ export function FooterBlock({
         <div className="mt-10 grid gap-6 border-t border-border pt-6 md:grid-cols-2 md:items-center">
           {onSubscribe ? (
             <form className="grid gap-2" onSubmit={handleSubscribe}>
-              <Label htmlFor="footer-newsletter">{newsletterLabel}</Label>
+              <Label htmlFor="footer-newsletter">{resolvedNewsletterLabel}</Label>
               <div className="flex max-w-sm items-center gap-2">
                 <Input
                   id="footer-newsletter"
@@ -168,12 +194,12 @@ export function FooterBlock({
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="tu@empresa.com"
+                  placeholder={t.newsletterPlaceholder}
                   aria-describedby="footer-newsletter-status"
                   disabled={status === "pending"}
                 />
                 <Button type="submit" loading={status === "pending"}>
-                  Suscribirme
+                  {t.newsletterSubmit}
                 </Button>
               </div>
               <p

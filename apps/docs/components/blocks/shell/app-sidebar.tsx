@@ -22,6 +22,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { formatMessage } from "@/lib/utils";
+import { resolveShellMessages, type ShellMessages } from "./site-header";
 import {
   ChevronsUpDown,
   LayoutDashboard,
@@ -76,6 +78,7 @@ type AppSidebarProps = {
   activePath?: string;
   /** Componente de enlace del consumidor (`next/link`, React Router Link, etc.); default `<a>`. */
   linkComponent?: React.ElementType;
+  messages?: Partial<ShellMessages>;
 };
 
 function isItemActive(activePath: string, url: string): boolean {
@@ -91,8 +94,10 @@ export function AppSidebar({
   userMenuItems = defaultUserMenuItems,
   activePath = "",
   linkComponent,
+  messages,
 }: AppSidebarProps = {}) {
   const Link = linkComponent ?? "a";
+  const t = resolveShellMessages(messages);
   const hasUserMenu = userMenuItems.some(
     (entry) => entry.type === "item" && typeof entry.onSelect === "function"
   );
@@ -163,7 +168,7 @@ export function AppSidebar({
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                aria-label={`Cuenta de ${user.name}`}
+                aria-label={formatMessage(t.account, { name: user.name })}
                 className="h-auto w-full justify-start gap-2 px-2 py-2 group-data-[state=collapsed]:justify-center"
               >
                 {identity}

@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/navbar
 
 ## Reglas
 
-R15 (el header queda por debajo de overlays, modales y toasts), R29 (sticky con z-tier propio y blur), R30 (adaptación móvil contractual: la navegación no desaparece, pasa a `Sheet`). **No** es el header de una app autenticada (block `header`) ni el encabezado de una página (`PageHeader` del componente `page`). API: `brand?`, `brandHref?` (destino de la marca; default `/`), `items?`, `ctaLabel?`, `ctaHref?`, `secondaryCta?`, `navLabel?`, `linkComponent?` (enlace del consumidor, default `<a>`; router-neutral), `actions?` (slot de controles extra a la derecha, p. ej. búsqueda/tema). `DEFAULT_ITEMS`/CTAs son defaults de demo: el consumidor debe pasar sus destinos reales; no implican navegación real por sí solos.
+R15 (el header queda por debajo de overlays, modales y toasts), R29 (sticky con z-tier propio y blur), R30 (adaptación móvil contractual: la navegación no desaparece, pasa a `Sheet`). **No** es el header de una app autenticada (block `header`) ni el encabezado de una página (`PageHeader` del componente `page`). API: `brand?`, `brandHref?` (destino de la marca; default `/`), `items?`, `ctaLabel?`, `ctaHref?`, `secondaryCta?`, `navLabel?`, `messages?: Partial<NavbarMessages>` (`navLabel` `"Navegación del sitio"`, `openMenu` `"Abrir menú"`; `defaultNavbarMessages` exportado; `navLabel` plano gana), `linkComponent?` (enlace del consumidor, default `<a>`; router-neutral), `actions?` (slot de controles extra a la derecha, p. ej. búsqueda/tema). `DEFAULT_ITEMS`/CTAs son defaults de demo: el consumidor debe pasar sus destinos reales; no implican navegación real por sí solos.
 
 ## A11y
 

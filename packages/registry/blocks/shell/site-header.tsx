@@ -1,7 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import {
+  SidebarTrigger,
+  defaultSidebarMessages,
+  type SidebarMessages,
+} from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import {
   Breadcrumb,
@@ -14,6 +18,23 @@ import {
 import { Button } from "@/components/ui/button";
 import { KbdGroup, Kbd } from "@/components/ui/kbd";
 import { Search } from "lucide-react";
+
+export type ShellMessages = SidebarMessages & {
+  homeCrumb: string;
+  searchLabel: string;
+  account: string;
+};
+
+export const defaultShellMessages: ShellMessages = {
+  ...defaultSidebarMessages,
+  homeCrumb: "Inicio",
+  searchLabel: "Buscar…",
+  account: "Cuenta de {name}",
+};
+
+export function resolveShellMessages(messages?: Partial<ShellMessages>): ShellMessages {
+  return { ...defaultShellMessages, ...messages };
+}
 
 export type ShellCrumb = {
   label: string;
@@ -28,14 +49,15 @@ type SiteHeaderProps = {
   searchLabel?: string;
   onSearchClick?: () => void;
   actions?: React.ReactNode;
+  messages?: Partial<ShellMessages>;
 };
 
-function defaultCrumbs(pathname: string): ShellCrumb[] {
+function defaultCrumbs(pathname: string, homeLabel: string): ShellCrumb[] {
   const segments = pathname.split("/").filter(Boolean);
-  if (segments.length === 0) return [{ label: "Inicio" }];
+  if (segments.length === 0) return [{ label: homeLabel }];
   const last = (segments[segments.length - 1] ?? "").replace(/-/g, " ");
   return [
-    { label: "Inicio", href: "/" },
+    { label: homeLabel, href: "/" },
     { label: last.charAt(0).toUpperCase() + last.slice(1) },
   ];
 }
@@ -44,15 +66,18 @@ export function SiteHeader({
   breadcrumbs,
   pathname = "",
   linkComponent,
-  searchLabel = "Buscar…",
+  searchLabel,
   onSearchClick,
   actions,
+  messages,
 }: SiteHeaderProps = {}) {
   const Link = linkComponent ?? "a";
-  const crumbs = breadcrumbs ?? defaultCrumbs(pathname);
+  const t = resolveShellMessages(messages);
+  const resolvedSearchLabel = searchLabel ?? t.searchLabel;
+  const crumbs = breadcrumbs ?? defaultCrumbs(pathname, t.homeCrumb);
   return (
     <header className="sticky top-0 z-(--z-header) flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm">
-      <SidebarTrigger />
+      <SidebarTrigger messages={messages} />
       <Separator orientation="vertical" className="h-4" />
       <Breadcrumb>
         <BreadcrumbList>
@@ -85,7 +110,7 @@ export function SiteHeader({
           >
             <span className="flex items-center gap-2">
               <Search className="size-4" />
-              {searchLabel}
+              {resolvedSearchLabel}
             </span>
             <KbdGroup>
               <Kbd>⌘</Kbd>
