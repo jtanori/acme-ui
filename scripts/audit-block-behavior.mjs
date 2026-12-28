@@ -303,6 +303,40 @@ check("badge: soft pill radius is intentional and className overrides it", async
   );
 });
 
+check("landing: agent prompt generator composes and copies scenario prompts", async (page) => {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(`${base}/`, { waitUntil: "networkidle", timeout: 60000 });
+  const generator = page.locator('[data-slot="agent-prompt-generator"]');
+  await generator.waitFor({ state: "visible" });
+  assert((await page.getByText("Registry en vivo").count()) === 0, "Registry en vivo card should be removed");
+  const copyButton = generator.getByRole("button", { name: "Copiar prompt" });
+  assert(await copyButton.isDisabled(), "copy should be disabled without a page name");
+
+  await generator.getByLabel("Nombre de página o feature").fill("Panel de facturas");
+  await generator.getByRole("combobox", { name: "Escenario" }).click();
+  await page.getByRole("option", { name: "CRUD / admin con data table" }).click();
+  await page.waitForFunction(() => {
+    const el = document.querySelector("[data-agent-prompt-preview]");
+    return el?.textContent?.includes("Panel de facturas") && el?.textContent?.includes("CRUD");
+  });
+  assert(!(await copyButton.isDisabled()), "copy should enable with page name");
+  await copyButton.click();
+  await generator.getByRole("status").filter({ hasText: "Prompt copiado" }).waitFor({ state: "visible" });
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  assert(
+    clip.includes("Panel de facturas") && clip.includes("@acme/crud"),
+    "copied prompt did not include scenario content"
+  );
+
+  const downloadPromise = page.waitForEvent("download");
+  await generator.getByRole("button", { name: "Descargar .md" }).click();
+  const download = await downloadPromise;
+  assert(
+    download.suggestedFilename() === "crud-admin-prompt.md",
+    `unexpected download name ${download.suggestedFilename()}`
+  );
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

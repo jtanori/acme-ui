@@ -197,14 +197,16 @@ try {
   const landingHtml = await (await fetch(`${base}/`)).text();
   const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
   check(
-    "GET / shows version without counters chip",
+    "GET / shows version and agent prompt generator without Registry en vivo",
     normalizedLandingHtml.includes(`v${siteData.version}`) &&
-      !normalizedLandingHtml.includes("30 UI · 8 Bloques")
+      !normalizedLandingHtml.includes("30 UI · 8 Bloques") &&
+      normalizedLandingHtml.includes('data-slot="agent-prompt-generator"') &&
+      normalizedLandingHtml.includes("Generador de prompts") &&
+      !normalizedLandingHtml.includes("Registry en vivo")
   );
   check(
     "GET / shows canonical registry counts",
-    normalizedLandingHtml.includes(`${catalogData.totals.items} items · listo para instalar`) &&
-      normalizedLandingHtml.includes(`Explorar los ${catalogData.totals.ui} componentes`)
+    normalizedLandingHtml.includes(`Explorar los ${catalogData.totals.ui} componentes`)
   );
   const kitchenSinkFormsHtml = await (await fetch(`${base}/docs/kitchen-sink/forms-actions`)).text();
   check(
