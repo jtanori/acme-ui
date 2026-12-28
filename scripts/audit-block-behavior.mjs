@@ -383,6 +383,54 @@ check("i18n messages: navigation/input components default ES and override EN", a
   assert((await breadcrumb.getAttribute("aria-label")) === "breadcrumb", "breadcrumb restored ES");
 });
 
+check("i18n block messages: chrome blocks default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-block-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  await demo.locator("[data-i18n-auth]").getByRole("heading", { name: "Inicia sesión" }).waitFor({ state: "visible" });
+  await demo.locator('[data-i18n-header] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
+  await demo.getByRole("button", { name: "Abrir navegación" }).waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-navbar] nav[aria-label="Navegación del sitio"]').count()) === 1 &&
+      (await demo.locator('[data-i18n-navbar] button[aria-label="Abrir menú"]').count()) === 1,
+    "navbar default ES"
+  );
+  await demo.locator("[data-i18n-footer]").getByText("Recibe las novedades").waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByRole("button", { name: "Suscribirme" }).waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByText("Un correo al mes. Sin ruido.").waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-footer] input[placeholder="tu@empresa.com"]').count()) === 1,
+    "footer placeholder default ES"
+  );
+  await demo.locator('[data-i18n-shell] [aria-label="Alternar sidebar"]').first().waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-shell]").getByText("Buscar…").waitFor({ state: "visible" });
+  await demo.locator('[data-i18n-shell] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
+  await demo.locator("[data-i18n-auth]").getByRole("heading", { name: "Sign in" }).waitFor({ state: "visible" });
+  await demo.locator('[data-i18n-header] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
+  await demo.getByRole("button", { name: "Open navigation" }).waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-navbar] nav[aria-label="Site navigation"]').count()) === 1 &&
+      (await demo.locator('[data-i18n-navbar] button[aria-label="Open menu"]').count()) === 1,
+    "navbar override EN"
+  );
+  await demo.locator("[data-i18n-footer]").getByText("Get updates").waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByRole("button", { name: "Subscribe" }).waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByText("One email a month. No noise.").waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-footer] input[placeholder="you@company.com"]').count()) === 1,
+    "footer placeholder override EN"
+  );
+  await demo.locator('[data-i18n-shell] [aria-label="Toggle sidebar"]').first().waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-shell]").getByText("Search…").waitFor({ state: "visible" });
+  await demo.locator('[data-i18n-shell] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
+  await demo.locator("[data-i18n-auth]").getByRole("heading", { name: "Inicia sesión" }).waitFor({ state: "visible" });
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

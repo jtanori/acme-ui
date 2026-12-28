@@ -23,7 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { cn } from "@/lib/utils";
+import { cn, formatMessage } from "@/lib/utils";
 
 export type AppHeaderCrumb = { label: string; href?: string };
 
@@ -44,6 +44,22 @@ export type AppHeaderNotifications =
       label?: string;
     };
 
+export type HeaderMessages = {
+  openNavigation: string;
+  search: string;
+  notifications: string;
+  notificationsWithCount: string;
+  account: string;
+};
+
+export const defaultHeaderMessages: HeaderMessages = {
+  openNavigation: "Abrir navegación",
+  search: "Buscar",
+  notifications: "Notificaciones",
+  notificationsWithCount: "{label} ({count})",
+  account: "Cuenta de {name}",
+};
+
 type AppHeaderBlockProps = {
   breadcrumbs?: AppHeaderCrumb[];
   user?: { name: string; email?: string; initials?: string };
@@ -55,6 +71,7 @@ type AppHeaderBlockProps = {
   onOpenSearch?: () => void;
   searchLabel?: string;
   shortcutLabel?: string;
+  messages?: Partial<HeaderMessages>;
   className?: string;
 };
 
@@ -72,10 +89,14 @@ export function AppHeaderBlock({
   userMenuItems,
   onOpenSidebar,
   onOpenSearch,
-  searchLabel = "Buscar",
+  searchLabel,
   shortcutLabel = "⌘K",
+  messages,
   className,
 }: AppHeaderBlockProps) {
+  const t = { ...defaultHeaderMessages, ...messages };
+  const resolvedSearchLabel = searchLabel ?? t.search;
+  const accountLabel = (name: string) => formatMessage(t.account, { name });
   const notificationCount =
     typeof notifications === "number" ? notifications : notifications?.count;
   const notificationContent =
@@ -84,11 +105,14 @@ export function AppHeaderBlock({
       : null;
   const notificationLabel =
     typeof notifications === "object" && notifications !== null
-      ? notifications.label ?? "Notificaciones"
-      : "Notificaciones";
+      ? notifications.label ?? t.notifications
+      : t.notifications;
   const notificationAriaLabel =
     notificationCount && notificationCount > 0
-      ? `${notificationLabel} (${notificationCount})`
+      ? formatMessage(t.notificationsWithCount, {
+          label: notificationLabel,
+          count: notificationCount,
+        })
       : notificationLabel;
   const menuItems =
     userMenuItems?.filter((item) => item === "separator" || item.label.trim().length > 0) ?? [];
@@ -107,7 +131,7 @@ export function AppHeaderBlock({
           variant="ghost"
           size="icon"
           className="lg:hidden"
-          aria-label="Abrir navegación"
+          aria-label={t.openNavigation}
           onClick={onOpenSidebar}
         >
           <Menu aria-hidden="true" className="size-4" />
@@ -144,7 +168,7 @@ export function AppHeaderBlock({
               className="hidden gap-2 text-muted-foreground sm:inline-flex"
             >
               <Search aria-hidden="true" className="size-4" />
-              <span>{searchLabel}</span>
+              <span>{resolvedSearchLabel}</span>
               <KbdGroup>
                 <Kbd>{shortcutLabel}</Kbd>
               </KbdGroup>
@@ -153,7 +177,7 @@ export function AppHeaderBlock({
               variant="ghost"
               size="icon"
               className="sm:hidden"
-              aria-label="Buscar"
+              aria-label={t.search}
               onClick={onOpenSearch}
             >
               <Search aria-hidden="true" className="size-4" />
@@ -214,7 +238,7 @@ export function AppHeaderBlock({
                 variant="ghost"
                 size="icon"
                 className="rounded-full"
-                aria-label={`Cuenta de ${user.name}`}
+                aria-label={accountLabel(user.name)}
               >
                 <Avatar className="size-7">
                   <AvatarFallback className="text-xs">
@@ -255,7 +279,7 @@ export function AppHeaderBlock({
         ) : (
           <span
             role="img"
-            aria-label={`Cuenta de ${user.name}`}
+            aria-label={accountLabel(user.name)}
             className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground"
           >
             <Avatar className="size-7">

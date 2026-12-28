@@ -3,7 +3,7 @@
 import * as React from "react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
-import { SiteHeader } from "./site-header";
+import { SiteHeader, type ShellMessages } from "./site-header";
 
 type ShellLayoutProps = {
   children: React.ReactNode;
@@ -23,6 +23,8 @@ type ShellLayoutProps = {
   /** Controlled mobile drawer state. */
   mobileOpen?: boolean;
   onMobileOpenChange?: (open: boolean) => void;
+  /** Mensajes del shell (se reenvían a header/sidebar). */
+  messages?: Partial<ShellMessages>;
   /** Root layout classes (default: full-viewport app shell). */
   className?: string;
 };
@@ -39,8 +41,11 @@ export function ShellLayout({
   onOpenChange,
   mobileOpen,
   onMobileOpenChange,
+  messages,
   className,
 }: ShellLayoutProps) {
+  const headerMessages = { ...messages, ...headerProps?.messages };
+  const sidebarMessages = { ...messages, ...sidebarProps?.messages };
   return (
     <SidebarProvider
       defaultOpen={defaultOpen}
@@ -50,9 +55,19 @@ export function ShellLayout({
       onMobileOpenChange={onMobileOpenChange}
     >
       <div className={className ?? "flex h-svh w-full overflow-hidden"}>
-        <AppSidebar activePath={activePath} linkComponent={linkComponent} {...sidebarProps} />
+        <AppSidebar
+          activePath={activePath}
+          linkComponent={linkComponent}
+          {...sidebarProps}
+          messages={sidebarMessages}
+        />
         <SidebarInset>
-          <SiteHeader pathname={pathname} linkComponent={linkComponent} {...headerProps} />
+          <SiteHeader
+            pathname={pathname}
+            linkComponent={linkComponent}
+            {...headerProps}
+            messages={headerMessages}
+          />
           <main className="flex min-w-0 flex-1 flex-col overflow-auto">{children}</main>
         </SidebarInset>
       </div>
