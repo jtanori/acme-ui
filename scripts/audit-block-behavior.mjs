@@ -388,7 +388,8 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   const demo = page.locator("[data-i18n-block-demo]");
   await demo.waitFor({ state: "visible" });
 
-  await demo.locator("[data-i18n-auth]").getByRole("heading", { name: "Inicia sesión" }).waitFor({ state: "visible" });
+  const authTitle = demo.locator('[data-i18n-auth] [data-slot="card-title"]');
+  await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
   await demo.locator('[data-i18n-header] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
   await demo.getByRole("button", { name: "Abrir navegación" }).waitFor({ state: "visible" });
   assert(
@@ -408,7 +409,7 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   await demo.locator('[data-i18n-shell] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
 
   await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
-  await demo.locator("[data-i18n-auth]").getByRole("heading", { name: "Sign in" }).waitFor({ state: "visible" });
+  await authTitle.filter({ hasText: "Sign in" }).waitFor({ state: "visible" });
   await demo.locator('[data-i18n-header] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
   await demo.getByRole("button", { name: "Open navigation" }).waitFor({ state: "visible" });
   assert(
@@ -428,7 +429,7 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   await demo.locator('[data-i18n-shell] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
 
   await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
-  await demo.locator("[data-i18n-auth]").getByRole("heading", { name: "Inicia sesión" }).waitFor({ state: "visible" });
+  await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
 });
 
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
