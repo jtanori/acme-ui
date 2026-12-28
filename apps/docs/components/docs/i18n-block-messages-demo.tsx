@@ -170,6 +170,47 @@ export function I18nBlockMessagesDemo() {
           />
         </SidebarProvider>
       </div>
+
+      <div data-i18n-public-pages className="grid gap-4 rounded-lg border border-border p-3">
+        <PublicPageLayout
+          nav={[{ id: "contact", label: "Contacto", href: "#contact" }]}
+          meta={{ updatedAt: "2026-12-27" }}
+          messages={english ? EN.publicPages : undefined}
+        >
+          <p className="text-sm">Contenido</p>
+        </PublicPageLayout>
+        <PublicContactPage
+          title="Contacto"
+          onSubmit={() => undefined}
+          messages={english ? EN.publicPages : undefined}
+        />
+        <PublicUnsubscribePage
+          title="Baja"
+          state="valid"
+          onConfirm={() => undefined}
+          messages={english ? EN.publicPages : undefined}
+        />
+      </div>
+
+      <div data-i18n-master-detail className="h-72 overflow-hidden rounded-lg border border-border">
+        <MasterDetailBlock
+          items={[{ id: "a", title: "Item A" }]}
+          onSelect={() => undefined}
+          renderDetail={(item) => <p className="text-sm">Detalle de {item.title}</p>}
+          messages={english ? EN.masterDetail : undefined}
+        />
+      </div>
+
+      <div data-i18n-dashboard className="rounded-lg border border-border p-3">
+        <DashboardBlock
+          data={{
+            kpis: [],
+            series: [{ label: "X", value: 10 }],
+            activity: [],
+          }}
+          messages={english ? EN.dashboard : undefined}
+        />
+      </div>
     </div>
   );
 }
