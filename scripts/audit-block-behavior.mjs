@@ -331,10 +331,13 @@ check("landing: inline agent prompt generator edits placeholders and copies prom
 
   await page.waitForFunction(() => {
     const el = document.querySelector("[data-agent-prompt-surface]");
+    if (!el) return false;
+    const pageField = el.querySelector("[data-inline-page-name]");
+    const notesField = el.querySelector("[data-inline-notes]");
     return (
-      el?.textContent?.includes("Panel de facturas") &&
-      el?.textContent?.includes("incluye filtros y exportación") &&
-      el?.textContent?.includes("CRUD / admin con data table")
+      pageField?.value === "Panel de facturas" &&
+      notesField?.value === "incluye filtros y exportación" &&
+      el.textContent?.includes("CRUD / admin con data table")
     );
   });
 
