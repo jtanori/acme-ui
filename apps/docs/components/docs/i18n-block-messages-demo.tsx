@@ -3,9 +3,16 @@
 import * as React from "react";
 
 import { AuthBlock } from "@/components/blocks/auth/page";
+import { DashboardBlock } from "@/components/blocks/dashboard/page";
 import { FooterBlock } from "@/components/blocks/footer/page";
 import { AppHeaderBlock } from "@/components/blocks/header/page";
+import { MasterDetailBlock } from "@/components/blocks/master-detail/page";
 import { NavbarBlock } from "@/components/blocks/navbar/page";
+import {
+  PublicContactPage,
+  PublicPageLayout,
+  PublicUnsubscribePage,
+} from "@/components/blocks/public-pages/page";
 import { AppSidebar } from "@/components/blocks/shell/app-sidebar";
 import { SiteHeader } from "@/components/blocks/shell/site-header";
 import { Button } from "@/components/ui/button";
@@ -40,6 +47,54 @@ const EN = {
     homeCrumb: "Home",
     searchLabel: "Search…",
     account: "Account of {name}",
+  },
+  publicPages: {
+    navLabel: "Public pages",
+    metaUpdatedPrefix: "Updated:",
+    metaEffectivePrefix: "Effective:",
+    metaVersionPrefix: "Version:",
+    contactNameLabel: "Name",
+    contactEmailLabel: "Email",
+    contactMessageLabel: "Message",
+    contactSubmitLabel: "Send message",
+    unsubscribeEmailLabel: "Email",
+    unsubscribeSubmitLabel: "Request removal",
+    unsubscribeConfirmLabel: "Confirm removal",
+    unsubscribeConfirmPrompt: "Confirm you want to stop receiving these emails.",
+    unsubscribeInvalidMessage: "This removal link is invalid.",
+    unsubscribeExpiredMessage: "This removal link expired. Request a new one.",
+    unsubscribeSuccessMessage: "Your removal was processed successfully.",
+    unsubscribeErrorMessage: "We could not process the request. Please try again.",
+  },
+  masterDetail: {
+    searchPlaceholder: "Search…",
+    searchLabel: "Search items",
+    emptyResultsTitle: "No results",
+    emptyResultsDescription: "No items for «{query}».",
+    clearSearch: "Clear search",
+    selectItem: "Select an item",
+    selectItemDescription: "Choose an item from the list to see its details.",
+  },
+  dashboard: {
+    pageTitle: "Overview",
+    pageDescription: "Team activity summary.",
+    monthLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    chartTitle: "Monthly revenue",
+    chartPeriodsLabel: "{title}: {count} periods",
+    goalLabel: "{label}: {current} of {target}",
+    goalProgress: "{current} of {target}",
+    activityTitle: "Recent activity",
+    viewAll: "View all",
+    invoicesTitle: "Latest invoices",
+    recentInvoices: "{count} recent",
+    tableInvoice: "Invoice",
+    tableCustomer: "Customer",
+    tableStatus: "Status",
+    tableDate: "Date",
+    tableAmount: "Amount",
+    statusPaid: "Paid",
+    statusPending: "Pending",
+    statusOverdue: "Overdue",
   },
 };
 
