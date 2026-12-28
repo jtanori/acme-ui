@@ -42,6 +42,10 @@ type NavbarBlockProps = {
   secondaryCta?: { label: string; href: string };
   /** `aria-label` de la navegación: dos navbar en una página necesitan nombres distintos. */
   navLabel?: string;
+  /** Componente de enlace del consumidor (`next/link`, React Router Link…); default `<a>`. */
+  linkComponent?: React.ElementType;
+  /** Controles extra a la derecha (búsqueda, tema, etc.). */
+  actions?: React.ReactNode;
 };
 
 const DEFAULT_ITEMS: NavbarItem[] = [
@@ -76,8 +80,11 @@ export function NavbarBlock({
   ctaHref = "#empezar",
   secondaryCta,
   navLabel = "Navegación del sitio",
+  linkComponent,
+  actions,
 }: NavbarBlockProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const Link = linkComponent ?? "a";
 
   return (
     <header
@@ -85,7 +92,7 @@ export function NavbarBlock({
       className="sticky top-0 z-(--z-header) w-full border-b border-border/80 bg-background/80 backdrop-blur-md"
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
-        <a
+        <Link
           href={brandHref}
           className="flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
@@ -96,7 +103,7 @@ export function NavbarBlock({
             A
           </span>
           {brand}
-        </a>
+        </Link>
 
         <div className="hidden md:flex">
           <NavigationMenu aria-label={navLabel}>
@@ -111,15 +118,17 @@ export function NavbarBlock({
                           {item.links.map((link) => (
                             <li key={link.label}>
                               <NavigationMenuLink
-                                href={link.href}
+                                asChild
                                 className="block rounded-md p-2 outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                               >
-                                <span className="text-sm font-medium">{link.label}</span>
-                                {link.description && (
-                                  <span className="block text-xs text-muted-foreground">
-                                    {link.description}
-                                  </span>
-                                )}
+                                <Link href={link.href}>
+                                  <span className="text-sm font-medium">{link.label}</span>
+                                  {link.description && (
+                                    <span className="block text-xs text-muted-foreground">
+                                      {link.description}
+                                    </span>
+                                  )}
+                                </Link>
                               </NavigationMenuLink>
                             </li>
                           ))}
@@ -128,10 +137,10 @@ export function NavbarBlock({
                     </>
                   ) : (
                     <NavigationMenuLink
-                      href={item.href ?? "#"}
+                      asChild
                       className="inline-flex h-9 items-center rounded-md px-3 text-sm font-medium outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
-                      {item.label}
+                      <Link href={item.href ?? "#"}>{item.label}</Link>
                     </NavigationMenuLink>
                   )}
                 </NavigationMenuItem>
@@ -141,13 +150,14 @@ export function NavbarBlock({
         </div>
 
         <div className="flex items-center gap-2">
+          {actions}
           {secondaryCta && (
             <Button asChild variant="ghost" className="hidden sm:inline-flex">
-              <a href={secondaryCta.href}>{secondaryCta.label}</a>
+              <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
             </Button>
           )}
           <Button asChild className="hidden sm:inline-flex">
-            <a href={ctaHref}>{ctaLabel}</a>
+            <Link href={ctaHref}>{ctaLabel}</Link>
           </Button>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -167,21 +177,21 @@ export function NavbarBlock({
                       {item.label}
                     </span>
                     {(item.links ?? [{ label: item.label, href: item.href ?? "#" }]).map((link) => (
-                      <a
+                      <Link
                         key={link.label}
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
                         className="rounded-md px-2 py-1 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 ))}
                 <Button asChild className="mt-2">
-                  <a href={ctaHref} onClick={() => setMobileOpen(false)}>
+                  <Link href={ctaHref} onClick={() => setMobileOpen(false)}>
                     {ctaLabel}
-                  </a>
+                  </Link>
                 </Button>
               </nav>
             </SheetContent>

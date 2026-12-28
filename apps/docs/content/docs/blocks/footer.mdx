@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/footer
 
 ## API
 
-`brand?`, `tagline?`, `columns?`, `socials?`, `newsletterLabel?`, `newsletterErrorMessage?`, `legal?`, `onSubscribe?: (email: string) => void | Promise<void>`. Sin `onSubscribe` no se renderiza el formulario ni se simula éxito; con callback async se muestran estados `idle | pending | done | error`, el botón queda loading/disabled durante pending y el error no limpia el email.
+`brand?`, `tagline?`, `columns?`, `socials?`, `newsletterLabel?`, `newsletterErrorMessage?`, `legal?`, `onSubscribe?: (email: string) => void | Promise<void>`, `linkComponent?` (enlace del consumidor para columnas; default `<a>`; router-neutral). Sin `onSubscribe` no se renderiza el formulario ni se simula éxito; con callback async se muestran estados `idle | pending | done | error`, el botón queda loading/disabled durante pending y el error no limpia el email.
 
 ## Reglas
 

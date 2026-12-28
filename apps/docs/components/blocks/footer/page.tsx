@@ -22,6 +22,8 @@ type FooterBlockProps = {
   newsletterErrorMessage?: string;
   legal?: string;
   onSubscribe?: (email: string) => void | Promise<void>;
+  /** Componente de enlace del consumidor (`next/link`, React Router Link…); default `<a>`. */
+  linkComponent?: React.ElementType;
 };
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
@@ -79,7 +81,9 @@ export function FooterBlock({
   newsletterErrorMessage = "No se pudo completar la suscripción. Inténtalo de nuevo.",
   legal = `© ${new Date().getFullYear()} ACME-UI. Todos los derechos reservados.`,
   onSubscribe,
+  linkComponent,
 }: FooterBlockProps) {
+  const Link = linkComponent ?? "a";
   const [email, setEmail] = React.useState("");
   const [status, setStatus] = React.useState<"idle" | "pending" | "done" | "error">("idle");
 
@@ -140,12 +144,12 @@ export function FooterBlock({
               <ul className="grid gap-2">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
