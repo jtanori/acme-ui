@@ -3,7 +3,21 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import {
+  BookOpen,
+  ChevronRight,
+  FlaskConical,
+  FormInput,
+  LayoutGrid,
+  Layers,
+  PanelsTopLeft,
+  Rocket,
+  SlidersHorizontal,
+  Sparkles,
+  Table2,
+  type LucideIcon,
+} from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 import catalogData from "@/lib/generated/catalog.json";
 
 interface CatalogItem {
@@ -39,16 +53,25 @@ const groups: NavGroup[] = [
     : []),
 ];
 
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  "getting-started": Rocket,
+  agents: Sparkles,
+  foundations: SlidersHorizontal,
+  "forms-actions": FormInput,
+  "overlays-feedback": PanelsTopLeft,
+  "data-navigation": Table2,
+  blocks: LayoutGrid,
+  "kitchen-sinks": FlaskConical,
+  ecosystem: BookOpen,
+};
+
 /**
- * Block docs live at `/docs/blocks/<name>/docs`, while `/docs/blocks/<name>` is
- * the standalone preview of the same block. Both belong to the same sidebar
- * entry, so the `/docs` suffix must not break active state or group expansion.
+ * Block docs live at `/docs/blocks/<name>/docs`, while `/docs/blocks/<name>`
+ * is the standalone preview of the same block. Both belong to the same sidebar
+ * entry, so the `/docs` suffix must not break active state.
  */
 function itemMatchesPath(currentPath: string, href: string): boolean {
   if (currentPath === href) return true;
-  // Block docs live at `/docs/blocks/<name>/docs`, while `/docs/blocks/<name>`
-  // is the standalone preview of the same block. Both belong to the same
-  // sidebar entry, so the `/docs` suffix must not break active state.
   if (href.endsWith("/docs")) {
     return currentPath === href.slice(0, -"/docs".length);
   }
@@ -97,15 +120,10 @@ function initialOpenGroups(pathname: string): Record<string, boolean> {
 
 /**
  * Group expansion is deliberately dumb: each header toggles its own list and
- * nothing else. Earlier revisions closed neighbouring groups to keep the rail
- * short, and because that only ever closed the groups above the clicked one,
- * opening a group above an open one left both open — so a few clicks filled the
- * rail with open groups and looked like "everything expanded at once".
- *
- * There is no persistence either: no localStorage, no cross-instance event. The
- * rail starts each page load with the group that owns the current route open,
- * and keeps whatever the reader opened while navigating client-side (the layout
- * stays mounted). No stored value from an older build can resurrect groups.
+ * nothing else. There is no persistence either: no localStorage, no
+ * cross-instance event. The rail starts each page load with the group that owns
+ * the current route open, and keeps whatever the reader opened while navigating
+ * client-side (the layout stays mounted).
  */
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -114,6 +132,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() =>
     initialOpenGroups(pathname)
   );
+  const activeGroups = activeGroupKeys(pathname);
 
   // Follow the route: the group owning the page is revealed on arrival. Groups
   // the reader opened by hand are left alone.
@@ -138,65 +157,78 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   return (
-    <nav aria-label="Navegación de documentación" className="flex flex-col gap-3">
-      {groups.map((group) => {
+    <nav aria-label="Navegación de documentación" className="flex flex-col">
+      {groups.map((group, groupIndex) => {
         const open = Boolean(openGroups[group.key]);
+        const groupActive = activeGroups.has(group.key);
         const listId = `sidebar-group-${instanceId}-${group.key}`;
+        const GroupIcon = GROUP_ICONS[group.key] ?? BookOpen;
         return (
-          <div
-            key={group.key}
-            data-sidebar-group={group.key}
-            data-state={open ? "open" : "closed"}
-            className="flex flex-col"
-          >
-            <button
-              type="button"
-              data-sidebar-group-toggle={group.key}
-              onClick={() => toggleGroup(group.key)}
-              aria-expanded={open}
-              aria-controls={listId}
-              className="flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          <React.Fragment key={group.key}>
+            {groupIndex > 0 ? <Separator className="my-2" /> : null}
+            <div
+              data-sidebar-group={group.key}
+              data-state={open ? "open" : "closed"}
+              data-active={groupActive ? "true" : undefined}
+              className="flex flex-col"
             >
-              <ChevronRight
-                aria-hidden="true"
-                data-sidebar-chevron="true"
-                className={`pointer-events-none size-4 shrink-0 text-muted-foreground transition-transform ${
-                  open ? "rotate-90" : ""
-                }`}
-              />
-              <span className="pointer-events-none min-w-0 flex-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {group.label}
-              </span>
-              <span className="pointer-events-none rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
-                {group.items.length}
-              </span>
-            </button>
-            <ul
-              id={listId}
-              hidden={!open}
-              className={open ? "mt-1 flex flex-col gap-1" : "hidden"}
-            >
-              {group.items.map((item) => {
-                const active = itemMatchesPath(currentPath, item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      aria-current={active ? "page" : undefined}
-                      className={
-                        active
-                          ? "flex min-h-8 items-center rounded-md bg-primary/10 px-2 py-1 text-sm font-semibold leading-5 text-primary-soft-foreground"
-                          : "flex min-h-8 items-center rounded-md px-2 py-1 text-sm leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                      }
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+              <button
+                type="button"
+                data-sidebar-group-toggle={group.key}
+                onClick={() => toggleGroup(group.key)}
+                aria-expanded={open}
+                aria-controls={listId}
+                className="flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 text-left text-muted-foreground transition-colors hover:bg-accent/60 hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                <span
+                  data-sidebar-group-icon="true"
+                  className="pointer-events-none inline-flex shrink-0 items-center justify-center"
+                >
+                  <GroupIcon aria-hidden="true" className="size-4" />
+                </span>
+                <span
+                  className={`pointer-events-none min-w-0 flex-1 text-xs font-semibold uppercase tracking-wider ${
+                    groupActive ? "text-foreground" : "text-muted-foreground"
+                  }`}
+                >
+                  {group.label}
+                </span>
+                <ChevronRight
+                  aria-hidden="true"
+                  data-sidebar-chevron="true"
+                  className={`pointer-events-none size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none ${
+                    open ? "rotate-90" : ""
+                  }`}
+                />
+              </button>
+              <ul
+                id={listId}
+                hidden={!open}
+                className={open ? "mt-1 flex flex-col gap-1" : "hidden"}
+              >
+                {group.items.map((item) => {
+                  const active = itemMatchesPath(currentPath, item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={active ? "page" : undefined}
+                        data-active={active ? "true" : undefined}
+                        className={
+                          active
+                            ? "flex min-h-8 items-center rounded-md border border-border border-l-2 border-l-primary bg-card px-2 py-1 text-sm font-medium leading-5 text-foreground shadow-sm"
+                            : "flex min-h-8 items-center rounded-md border border-transparent border-l-2 border-l-transparent px-2 py-1 text-sm leading-5 text-muted-foreground transition-colors hover:bg-accent/60 hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                        }
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </React.Fragment>
         );
       })}
     </nav>
