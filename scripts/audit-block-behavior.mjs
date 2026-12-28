@@ -462,6 +462,7 @@ check("i18n data blocks: public-pages, master-detail and dashboard default ES an
   assert((await mdSearch.getAttribute("placeholder")) === "Buscar…", "master-detail placeholder default ES");
   await masterDetail.getByText("Selecciona un elemento").waitFor({ state: "visible" });
 
+  await demo.getByRole("button", { name: "Probar dashboard" }).click();
   const dashboard = demo.locator("[data-i18n-dashboard]");
   await dashboard.getByText("Resumen de actividad del equipo.").waitFor({ state: "visible" });
   await dashboard.getByText("Actividad reciente").waitFor({ state: "visible" });

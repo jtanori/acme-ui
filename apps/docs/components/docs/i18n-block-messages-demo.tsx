@@ -100,6 +100,7 @@ const EN = {
 
 export function I18nBlockMessagesDemo() {
   const [english, setEnglish] = React.useState(false);
+  const [showDashboard, setShowDashboard] = React.useState(false);
 
   return (
     <div data-i18n-block-demo className="grid gap-4 rounded-xl border border-border bg-card p-4">
@@ -180,12 +181,10 @@ export function I18nBlockMessagesDemo() {
           <p className="text-sm">Contenido</p>
         </PublicPageLayout>
         <PublicContactPage
-          title="Contacto"
           onSubmit={() => undefined}
           messages={english ? EN.publicPages : undefined}
         />
         <PublicUnsubscribePage
-          title="Baja"
           state="valid"
           onConfirm={() => undefined}
           messages={english ? EN.publicPages : undefined}
@@ -201,15 +200,29 @@ export function I18nBlockMessagesDemo() {
         />
       </div>
 
-      <div data-i18n-dashboard className="rounded-lg border border-border p-3">
-        <DashboardBlock
-          data={{
-            kpis: [],
-            series: [{ label: "X", value: 10 }],
-            activity: [],
-          }}
-          messages={english ? EN.dashboard : undefined}
-        />
+      <div className="grid gap-2 rounded-lg border border-border p-3">
+        <div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => setShowDashboard((value) => !value)}
+          >
+            {showDashboard ? "Ocultar dashboard" : "Probar dashboard"}
+          </Button>
+        </div>
+        {showDashboard ? (
+          <div data-i18n-dashboard>
+            <DashboardBlock
+              data={{
+                kpis: [],
+                series: [{ label: "X", value: 10 }],
+                activity: [],
+              }}
+              messages={english ? EN.dashboard : undefined}
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );
