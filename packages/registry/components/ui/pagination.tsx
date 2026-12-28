@@ -3,19 +3,52 @@ import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+export type PaginationMessages = {
+  label: string;
+  previous: string;
+  next: string;
+  previousLabel: string;
+  nextLabel: string;
+  ellipsisLabel: string;
+};
+
+export const defaultPaginationMessages: PaginationMessages = {
+  label: "Paginación",
+  previous: "Anterior",
+  next: "Siguiente",
+  previousLabel: "Ir a la página anterior",
+  nextLabel: "Ir a la página siguiente",
+  ellipsisLabel: "Más páginas",
+};
+
+const PaginationMessagesContext = React.createContext<PaginationMessages>(defaultPaginationMessages);
+
+function resolvePaginationMessages(
+  messages?: Partial<PaginationMessages>,
+  context: PaginationMessages = defaultPaginationMessages
+): PaginationMessages {
+  return { ...context, ...messages };
+}
+
 const Pagination = ({
   className,
-  label = "Paginación",
+  label,
+  messages,
   ...props
-}: React.ComponentProps<"nav"> & { label?: string }) => (
-  <nav
-    role="navigation"
-    aria-label={label}
-    data-slot="pagination"
-    className={cn("mx-auto flex w-full justify-center", className)}
-    {...props}
-  />
-);
+}: React.ComponentProps<"nav"> & { label?: string; messages?: Partial<PaginationMessages> }) => {
+  const t = resolvePaginationMessages(messages);
+  return (
+    <PaginationMessagesContext.Provider value={t}>
+      <nav
+        role="navigation"
+        aria-label={label ?? t.label}
+        data-slot="pagination"
+        className={cn("mx-auto flex w-full justify-center", className)}
+        {...props}
+      />
+    </PaginationMessagesContext.Provider>
+  );
+};
 Pagination.displayName = "Pagination";
 
 const PaginationContent = React.forwardRef<HTMLUListElement, React.ComponentProps<"ul">>(
@@ -64,44 +97,67 @@ PaginationLink.displayName = "PaginationLink";
 
 const PaginationPrevious = ({
   className,
+  messages,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) => (
-  <PaginationLink
-    aria-label="Ir a la página anterior"
-    size="default"
-    className={cn("gap-1 pl-2.5", className)}
-    {...props}
-  >
-    <ChevronLeft aria-hidden="true" className="size-4" />
-    <span>Anterior</span>
-  </PaginationLink>
-);
+}: React.ComponentProps<typeof PaginationLink> & { messages?: Partial<PaginationMessages> }) => {
+  const context = React.useContext(PaginationMessagesContext);
+  const t = resolvePaginationMessages(messages, context);
+  const { "aria-label": ariaLabel, ...linkProps } = props;
+  return (
+    <PaginationLink
+      aria-label={ariaLabel ?? t.previousLabel}
+      size="default"
+      className={cn("gap-1 pl-2.5", className)}
+      {...linkProps}
+    >
+      <ChevronLeft aria-hidden="true" className="size-4" />
+      <span>{t.previous}</span>
+    </PaginationLink>
+  );
+};
 PaginationPrevious.displayName = "PaginationPrevious";
 
-const PaginationNext = ({ className, ...props }: React.ComponentProps<typeof PaginationLink>) => (
-  <PaginationLink
-    aria-label="Ir a la página siguiente"
-    size="default"
-    className={cn("gap-1 pr-2.5", className)}
-    {...props}
-  >
-    <span>Siguiente</span>
-    <ChevronRight aria-hidden="true" className="size-4" />
-  </PaginationLink>
-);
+const PaginationNext = ({
+  className,
+  messages,
+  ...props
+}: React.ComponentProps<typeof PaginationLink> & { messages?: Partial<PaginationMessages> }) => {
+  const context = React.useContext(PaginationMessagesContext);
+  const t = resolvePaginationMessages(messages, context);
+  const { "aria-label": ariaLabel, ...linkProps } = props;
+  return (
+    <PaginationLink
+      aria-label={ariaLabel ?? t.nextLabel}
+      size="default"
+      className={cn("gap-1 pr-2.5", className)}
+      {...linkProps}
+    >
+      <span>{t.next}</span>
+      <ChevronRight aria-hidden="true" className="size-4" />
+    </PaginationLink>
+  );
+};
 PaginationNext.displayName = "PaginationNext";
 
-const PaginationEllipsis = ({ className, ...props }: React.ComponentProps<"span">) => (
-  <span
-    aria-hidden="true"
-    data-slot="pagination-ellipsis"
-    className={cn("flex size-9 items-center justify-center", className)}
-    {...props}
-  >
-    <MoreHorizontal className="size-4" />
-    <span className="sr-only">Más páginas</span>
-  </span>
-);
+const PaginationEllipsis = ({
+  className,
+  messages,
+  ...props
+}: React.ComponentProps<"span"> & { messages?: Partial<PaginationMessages> }) => {
+  const context = React.useContext(PaginationMessagesContext);
+  const t = resolvePaginationMessages(messages, context);
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="pagination-ellipsis"
+      className={cn("flex size-9 items-center justify-center", className)}
+      {...props}
+    >
+      <MoreHorizontal className="size-4" />
+      <span className="sr-only">{t.ellipsisLabel}</span>
+    </span>
+  );
+};
 PaginationEllipsis.displayName = "PaginationEllipsis";
 
 export {

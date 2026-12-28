@@ -337,6 +337,40 @@ check("landing: agent prompt generator composes and copies scenario prompts", as
   );
 });
 
+check("i18n messages: feedback/state components default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  await demo.locator("[data-i18n-error]").getByText("Algo salió mal").waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-data]").getByText("Sin resultados").waitFor({ state: "visible" });
+  assert((await demo.locator("[data-i18n-spinner]").getAttribute("aria-label")) === "Cargando", "spinner default ES");
+  const pagination = demo.locator("[data-i18n-pagination]");
+  assert((await pagination.getAttribute("aria-label")) === "Paginación", "pagination default ES");
+  assert((await pagination.innerText()).includes("Anterior"), "pagination previous default ES");
+
+  await demo.getByRole("button", { name: "Ver copy EN" }).click();
+  await demo.locator("[data-i18n-error]").getByText("Something went wrong").waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-error]").getByRole("button", { name: "Retry" }).waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-data]").getByText("No results").waitFor({ state: "visible" });
+  assert((await demo.locator("[data-i18n-spinner]").getAttribute("aria-label")) === "Loading", "spinner override EN");
+  assert((await pagination.getAttribute("aria-label")) === "Pagination", "pagination override EN");
+  assert((await pagination.innerText()).includes("Previous"), "pagination previous override EN");
+
+  await demo.getByRole("button", { name: "Abrir diálogo" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await dialog.waitFor({ state: "hidden" });
+
+  await demo.getByRole("button", { name: "Abrir panel" }).click();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("button", { name: "Close" }).click();
+  await sheet.waitFor({ state: "hidden" });
+
+  await demo.getByRole("button", { name: "Ver copy ES" }).click();
+  await demo.locator("[data-i18n-error]").getByText("Algo salió mal").waitFor({ state: "visible" });
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

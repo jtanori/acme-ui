@@ -732,7 +732,7 @@
       "error-state"
     ],
     "surface": "",
-    "api": "`DataState<T>` (`status: \"pending\" | \"error\" | \"success\"`, `data?: T`, `isEmpty?: (data: T) => boolean`, `onRetry?: () => void`, `loading?: ReactNode`, `error?: ReactNode`, `empty?: ReactNode`, `children: (data: T) => ReactNode`).",
+    "api": "`DataState<T>` (`status: \"pending\" | \"error\" | \"success\"`, `data?: T`, `isEmpty?: (data: T) => boolean`, `onRetry?: () => void`, `loading?: ReactNode`, `error?: ReactNode`, `empty?: ReactNode`, `messages?: Partial<DataStateMessages>` (`ErrorStateMessages` + `emptyTitle` `\"Sin resultados\"`, `emptyDescription` `\"No hay datos para mostrar todavía.\"`; `defaultDataStateMessages` exportado), `children: (data: T) => ReactNode`). El fallback de error pasa `messages` a `ErrorState`; los slots `error`/`empty`/`loading` siguen ganando.",
     "anatomy": "",
     "structure": "",
     "rules": "Orden de resolución inviolable `pending > error > empty > success` (R19). Default `isEmpty`: `Array.isArray(data) && data.length === 0`. Durante refetch con datos previos, el consumidor mantiene `status=\"success\"` (R21).",
@@ -749,7 +749,7 @@
       "Archivo": "`components/ui/data-state.tsx`",
       "Deps": "`lucide-react`",
       "RegDeps": "`skeleton`, `empty`, `error-state`",
-      "API": "`DataState<T>` (`status: \"pending\" | \"error\" | \"success\"`, `data?: T`, `isEmpty?: (data: T) => boolean`, `onRetry?: () => void`, `loading?: ReactNode`, `error?: ReactNode`, `empty?: ReactNode`, `children: (data: T) => ReactNode`).",
+      "API": "`DataState<T>` (`status: \"pending\" | \"error\" | \"success\"`, `data?: T`, `isEmpty?: (data: T) => boolean`, `onRetry?: () => void`, `loading?: ReactNode`, `error?: ReactNode`, `empty?: ReactNode`, `messages?: Partial<DataStateMessages>` (`ErrorStateMessages` + `emptyTitle` `\"Sin resultados\"`, `emptyDescription` `\"No hay datos para mostrar todavía.\"`; `defaultDataStateMessages` exportado), `children: (data: T) => ReactNode`). El fallback de error pasa `messages` a `ErrorState`; los slots `error`/`empty`/`loading` siguen ganando.",
       "Reglas": "Orden de resolución inviolable `pending > error > empty > success` (R19). Default `isEmpty`: `Array.isArray(data) && data.length === 0`. Durante refetch con datos previos, el consumidor mantiene `status=\"success\"` (R21).",
       "Checklist": "- [ ] Error con datos vacíos muestra `error`, nunca `empty`.\n- [ ] `children` recibe `data: T` tipado no-nulo.\n- [ ] Acepta overrides contextuales en `loading`/`error`/`empty`."
     }
@@ -768,7 +768,7 @@
       "utils"
     ],
     "surface": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (R17; `--scrim` velo oscuro 60% light / 70% dark) + Content `z-(--z-modal) w-[calc(100%-2rem)] max-w-120 (480px) rounded-xl border bg-card p-6 shadow-lg`. El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
-    "api": "`Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.",
+    "api": "`Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`, `messages?: Partial<DialogMessages>` con `close` default `\"Cerrar\"`; `defaultDialogMessages` exportado), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.",
     "anatomy": "`data-slot=\"dialog-overlay\"`, `dialog-content`, `dialog-close`, `dialog-header`, `dialog-footer`, `dialog-title`, `dialog-description`.",
     "structure": "",
     "rules": "Centrado exclusivamente con `[translate:-50%_-50%]` para no colisionar con keyframes `scale`. `DialogTitle` obligatorio por a11y (puede ser `sr-only`).",
@@ -788,7 +788,7 @@
       "Deps": "`@radix-ui/react-dialog`, `lucide-react`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (R17; `--scrim` velo oscuro 60% light / 70% dark) + Content `z-(--z-modal) w-[calc(100%-2rem)] max-w-120 (480px) rounded-xl border bg-card p-6 shadow-lg`. El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
-      "API": "`Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.",
+      "API": "`Dialog`, `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogContent` (`showCloseButton?: boolean` default `true`, `messages?: Partial<DialogMessages>` con `close` default `\"Cerrar\"`; `defaultDialogMessages` exportado), `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`.",
       "Anatomía": "`data-slot=\"dialog-overlay\"`, `dialog-content`, `dialog-close`, `dialog-header`, `dialog-footer`, `dialog-title`, `dialog-description`.",
       "Reglas": "Centrado exclusivamente con `[translate:-50%_-50%]` para no colisionar con keyframes `scale`. `DialogTitle` obligatorio por a11y (puede ser `sr-only`).",
       "Checklist": "- [ ] Focus trap activo y restauración de foco al cerrar.\n- [ ] `Popover`/`Select` dentro del `Dialog` queda encima.\n- [ ] Scrim cambia al alternar `.dark`."
@@ -921,7 +921,7 @@
       "button"
     ],
     "surface": "",
-    "api": "`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"` + props de `<div>`).",
+    "api": "`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"`, `messages?: Partial<ErrorStateMessages>` (`title`, `description`, `retryLabel`, `retryingLabel`; defaults ES en `defaultErrorStateMessages`) + props de `<div>`). Las props planas existentes ganan sobre `messages`.",
     "anatomy": "",
     "structure": "",
     "rules": "`onRetry` es obligatorio en todo error recuperable (R22). Se anuncia automáticamente vía `role=\"alert\"` (R25).",
@@ -940,7 +940,7 @@
       "Archivo": "`components/ui/error-state.tsx`",
       "Deps": "`lucide-react`",
       "RegDeps": "`empty`, `button`",
-      "API": "`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"` + props de `<div>`).",
+      "API": "`ErrorState` (`title?: string`, `description?: string`, `code?: string`, `onRetry?: () => void`, `retryLabel?: string`, `retrying?: boolean`, `retryingLabel?: string`, `variant?: \"default\" | \"compact\"`, `messages?: Partial<ErrorStateMessages>` (`title`, `description`, `retryLabel`, `retryingLabel`; defaults ES en `defaultErrorStateMessages`) + props de `<div>`). Las props planas existentes ganan sobre `messages`.",
       "Anatomía (default)": "Compone `Empty` con `data-slot=\"error-state\"`, `role=\"alert\"`, `EmptyMedia variant=\"icon\"` disco `rounded-full bg-destructive/10 text-destructive` + `CircleAlert`, `EmptyTitle`, `EmptyDescription`, chip mono `error-state-code` (`border bg-muted font-mono text-xs`, p. ej. `ERR_TIMEOUT · req_8f2c`) si hay `code`, y botón `outline sm` con `RotateCcw` (con `retrying`: `loading` + `retryingLabel` \"Reintentando…\").",
       "Compacta (`variant=\"compact\"`)": "fila `role=\"alert\"` con `TriangleAlert` size-4 destructivo, título `text-sm font-medium`, `code` mono `text-xs text-muted-foreground` bajo el título y reintento a la derecha — para áreas parciales/tablas.",
       "Reglas": "`onRetry` es obligatorio en todo error recuperable (R22). Se anuncia automáticamente vía `role=\"alert\"` (R25).",
@@ -1452,7 +1452,7 @@
       "button"
     ],
     "surface": "**Nivel 0** (navegación inline). Los enlaces reutilizan `buttonVariants` (`ghost` por defecto, `outline` en la página activa) en vez de inventar una tipografía o un padding propios.",
-    "api": "`Pagination` (`label`, por defecto `\"Paginación\"`), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.",
+    "api": "`Pagination` (`label` default `\"Paginación\"`, `messages?: Partial<PaginationMessages>` con `label`, `previous` `\"Anterior\"`, `next` `\"Siguiente\"`, `previousLabel` `\"Ir a la página anterior\"`, `nextLabel` `\"Ir a la página siguiente\"`, `ellipsisLabel` `\"Más páginas\"`; `defaultPaginationMessages` exportado), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`. `Pagination` provee contexto local a sus subpartes (standalone usa defaults) y cada subparte acepta `messages` propio; `label`/`aria-label` explícitos ganan.",
     "anatomy": "`<nav role=\"navigation\" aria-label data-slot=\"pagination\">` > `data-slot=\"pagination-content\"` (`<ul>`) > `data-slot=\"pagination-item\"` (`<li>`) > `data-slot=\"pagination-link\"` (`<a>`); `data-slot=\"pagination-ellipsis\"`.",
     "structure": "",
     "rules": "R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).",
@@ -1476,7 +1476,7 @@
       "Deps": "`lucide-react`",
       "RegDeps": "`utils`, `button`",
       "Superficie": "**Nivel 0** (navegación inline). Los enlaces reutilizan `buttonVariants` (`ghost` por defecto, `outline` en la página activa) en vez de inventar una tipografía o un padding propios.",
-      "API": "`Pagination` (`label`, por defecto `\"Paginación\"`), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.",
+      "API": "`Pagination` (`label` default `\"Paginación\"`, `messages?: Partial<PaginationMessages>` con `label`, `previous` `\"Anterior\"`, `next` `\"Siguiente\"`, `previousLabel` `\"Ir a la página anterior\"`, `nextLabel` `\"Ir a la página siguiente\"`, `ellipsisLabel` `\"Más páginas\"`; `defaultPaginationMessages` exportado), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`, `size`, props de `<a>`), `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`. `Pagination` provee contexto local a sus subpartes (standalone usa defaults) y cada subparte acepta `messages` propio; `label`/`aria-label` explícitos ganan.",
       "Anatomía": "`<nav role=\"navigation\" aria-label data-slot=\"pagination\">` > `data-slot=\"pagination-content\"` (`<ul>`) > `data-slot=\"pagination-item\"` (`<li>`) > `data-slot=\"pagination-link\"` (`<a>`); `data-slot=\"pagination-ellipsis\"`.",
       "Estados & A11y": "La página activa lleva `aria-current=\"page\"` y `data-active=\"true\"` (estilo `outline`, no un color nuevo). `PaginationPrevious`/`Next` añaden `aria-label` explícito (“Ir a la página anterior/siguiente”) para que el nombre no dependa del icono. `PaginationEllipsis` es decorativo (`aria-hidden`) con texto `sr-only` “Más páginas”. Los enlaces son `<a href>`: navegación real (R26: la página vive en la URL), no botones.",
       "Reglas": "R1 (nav + ul/li semánticos), R12 (`buttonVariants` es contrato), R26 (estado en URL), R29 (si se hace sticky, el consumidor usa los z-tiers).",
@@ -1876,7 +1876,7 @@
       "utils"
     ],
     "surface": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
-    "api": "`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.",
+    "api": "`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`, `messages?: Partial<SheetMessages>` con `close` default `\"Cerrar\"`; `defaultSheetMessages` exportado), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.",
     "anatomy": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-full max-w-100 (400px) border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-full max-w-100 (400px) border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
     "structure": "",
     "rules": "",
@@ -1896,7 +1896,7 @@
       "Deps": "`@radix-ui/react-dialog`, `class-variance-authority`, `lucide-react`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 3** — Overlay `z-(--z-overlay) bg-scrim backdrop-blur-sm` (velo oscuro `--scrim` 60%/70%) + Panel `z-(--z-modal) bg-card border shadow-lg`. `SheetFooter`: `border-t pt-4` + `sticky bottom-0 bg-card` (pie fijo al fondo del panel aunque el contenido haga scroll). El overlay requiere theme-base actualizado (tokens `--scrim`/`--color-scrim`): al actualizar overlays, reinstalar el tema.",
-      "API": "`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.",
+      "API": "`Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent` (`side?: \"right\" | \"left\" | \"top\" | \"bottom\"`, default `\"right\"`, `messages?: Partial<SheetMessages>` con `close` default `\"Cerrar\"`; `defaultSheetMessages` exportado), `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.",
       "Anatomía": "`data-slot=\"sheet-overlay\"`, `sheet-content`, `sheet-close`, `sheet-header`, `sheet-footer`, `sheet-title`, `sheet-description`.\n- `side=\"right\"`: `inset-y-0 right-0 h-full w-full max-w-100 (400px) border-l [--slide-x:100%]`\n- `side=\"left\"`: `inset-y-0 left-0 h-full w-full max-w-100 (400px) border-r [--slide-x:-100%]`\n- `side=\"top\"` / `\"bottom\"`: `inset-x-0 max-h-[85svh] border-b/t [--slide-y:100% / -100%]`",
       "Estados & A11y": "Anima entrada/salida desde el borde correspondiente por `data-state` (keyframes `slide-in/out` parametrizados). Focus trap + `Esc` cierra + botón cerrar con `sr-only`.",
       "Checklist": "- [ ] Los 4 `side` animan desde su borde.\n- [ ] Scroll interno limpio cuando el contenido excede el viewport.\n- [ ] Funciona en móvil sin overflow horizontal."
@@ -2122,7 +2122,7 @@
       "utils"
     ],
     "surface": "",
-    "api": "`Spinner` (`React.ComponentProps<\"svg\">`)",
+    "api": "`Spinner` (`React.ComponentProps<\"svg\">` + `messages?: Partial<SpinnerMessages>` con `loading` default `\"Cargando\"`; `defaultSpinnerMessages` exportado). Un `aria-label` explícito del consumidor gana sobre `messages.loading`.",
     "anatomy": "`<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`, `strokeWidth=3`). Tamaños 12/16/24/32px vía `className` (`size-3|4|6|8`).",
     "structure": "",
     "rules": "",
@@ -2140,7 +2140,7 @@
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/spinner.tsx`",
       "RegDeps": "`utils`",
-      "API": "`Spinner` (`React.ComponentProps<\"svg\">`)",
+      "API": "`Spinner` (`React.ComponentProps<\"svg\">` + `messages?: Partial<SpinnerMessages>` con `loading` default `\"Cargando\"`; `defaultSpinnerMessages` exportado). Un `aria-label` explícito del consumidor gana sobre `messages.loading`.",
       "Anatomía": "`<svg data-slot=\"spinner\">` (`size-4 animate-spin`, `currentColor`, track `opacity-25` + arco `strokeLinecap=\"round\"`, `strokeWidth=3`). Tamaños 12/16/24/32px vía `className` (`size-3|4|6|8`).",
       "A11y": "`role=\"status\"` + `aria-label=\"Cargando\"` por defecto. Cuando vive dentro de un elemento que ya anuncia `aria-busy` (ej. `Button`), el padre pasa `aria-hidden=\"true\"`.",
       "Checklist": "- [ ] Hereda color del padre.\n- [ ] Respeta `prefers-reduced-motion`.\n- [ ] `className` puede sobreescribir tamaño."

@@ -35,6 +35,10 @@ const DataTableDemo = dynamic(
   () => import("./data-table-demo").then((mod) => mod.DataTableDemo),
   { loading: () => <KitchenSinkFallback /> },
 );
+const I18nMessagesDemo = dynamic(
+  () => import("./i18n-messages-demo").then((mod) => mod.I18nMessagesDemo),
+  { loading: () => <KitchenSinkFallback /> },
+);
 
 function KitchenSinkFallback() {
   return (
@@ -126,6 +130,15 @@ export function PageEnhancements({ slug }: { slug: string }) {
       <section className="mt-8">
         <SectionHeading id="demo" title="Demo funcional" />
         <DataTableDemo />
+      </section>
+    );
+  }
+
+  if (slug === "guides/i18n") {
+    return (
+      <section className="mt-8">
+        <SectionHeading id="demo-messages" title="Demo de copy/messages" />
+        <I18nMessagesDemo />
       </section>
     );
   }

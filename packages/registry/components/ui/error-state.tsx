@@ -4,6 +4,20 @@ import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+export type ErrorStateMessages = {
+  title: string;
+  description: string;
+  retryLabel: string;
+  retryingLabel: string;
+};
+
+export const defaultErrorStateMessages: ErrorStateMessages = {
+  title: "Algo salió mal",
+  description: "No pudimos cargar los datos. Inténtalo de nuevo.",
+  retryLabel: "Reintentar",
+  retryingLabel: "Reintentando…",
+};
+
 interface ErrorStateProps extends React.ComponentProps<"div"> {
   title?: string;
   description?: string;
@@ -15,20 +29,27 @@ interface ErrorStateProps extends React.ComponentProps<"div"> {
   retrying?: boolean;
   retryingLabel?: string;
   variant?: "default" | "compact";
+  messages?: Partial<ErrorStateMessages>;
 }
 
 function ErrorState({
-  title = "Algo salió mal",
-  description = "No pudimos cargar los datos. Inténtalo de nuevo.",
+  title,
+  description,
   code,
   onRetry,
-  retryLabel = "Reintentar",
+  retryLabel,
   retrying = false,
-  retryingLabel = "Reintentando…",
+  retryingLabel,
   variant = "default",
+  messages,
   className,
   ...props
 }: ErrorStateProps) {
+  const t = { ...defaultErrorStateMessages, ...messages };
+  const resolvedTitle = title ?? t.title;
+  const resolvedDescription = description ?? t.description;
+  const resolvedRetryLabel = retryLabel ?? t.retryLabel;
+  const resolvedRetryingLabel = retryingLabel ?? t.retryingLabel;
   const retryButton = onRetry && (
     <Button
       variant="outline"
@@ -38,7 +59,7 @@ function ErrorState({
       disabled={retrying || undefined}
     >
       {!retrying && <RotateCcw aria-hidden="true" />}
-      {retrying ? retryingLabel : retryLabel}
+      {retrying ? resolvedRetryingLabel : resolvedRetryLabel}
     </Button>
   );
 
@@ -53,7 +74,7 @@ function ErrorState({
       >
         <TriangleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />
         <div className="min-w-0">
-          <p data-slot="error-state-title" className="text-sm font-medium">{title}</p>
+          <p data-slot="error-state-title" className="text-sm font-medium">{resolvedTitle}</p>
           {code && (
             <p data-slot="error-state-code" className="font-mono text-xs text-muted-foreground">
               {code}
@@ -70,8 +91,8 @@ function ErrorState({
       <EmptyMedia variant="icon" className="rounded-full bg-destructive/10 text-destructive">
         <CircleAlert aria-hidden="true" />
       </EmptyMedia>
-      <EmptyTitle>{title}</EmptyTitle>
-      <EmptyDescription>{description}</EmptyDescription>
+      <EmptyTitle>{resolvedTitle}</EmptyTitle>
+      <EmptyDescription>{resolvedDescription}</EmptyDescription>
       {code && (
         <span
           data-slot="error-state-code"

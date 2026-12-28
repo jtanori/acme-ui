@@ -4,6 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+export type SheetMessages = {
+  close: string;
+};
+
+export const defaultSheetMessages: SheetMessages = {
+  close: "Cerrar",
+};
+
 const Sheet = SheetPrimitive.Root;
 const SheetTrigger = SheetPrimitive.Trigger;
 const SheetClose = SheetPrimitive.Close;
@@ -42,9 +50,12 @@ const sheetVariants = cva(
 
 interface SheetContentProps
   extends React.ComponentProps<typeof SheetPrimitive.Content>,
-    VariantProps<typeof sheetVariants> {}
+    VariantProps<typeof sheetVariants> {
+  messages?: Partial<SheetMessages>;
+}
 
-function SheetContent({ className, side, children, ...props }: SheetContentProps) {
+function SheetContent({ className, side, children, messages, ...props }: SheetContentProps) {
+  const t = { ...defaultSheetMessages, ...messages };
   return (
     <SheetPrimitive.Portal>
       <SheetOverlay />
@@ -60,7 +71,7 @@ function SheetContent({ className, side, children, ...props }: SheetContentProps
           className="absolute right-4 top-4 rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-4"
         >
           <X aria-hidden="true" />
-          <span className="sr-only">Cerrar</span>
+          <span className="sr-only">{t.close}</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPrimitive.Portal>

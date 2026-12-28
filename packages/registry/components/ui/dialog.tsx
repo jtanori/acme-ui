@@ -2,6 +2,14 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
 
+export type DialogMessages = {
+  close: string;
+};
+
+export const defaultDialogMessages: DialogMessages = {
+  close: "Cerrar",
+};
+
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
 const DialogClose = DialogPrimitive.Close;
@@ -27,8 +35,13 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  messages,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  showCloseButton?: boolean;
+  messages?: Partial<DialogMessages>;
+}) {
+  const t = { ...defaultDialogMessages, ...messages };
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
@@ -51,7 +64,7 @@ function DialogContent({
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
-          <span className="sr-only">Cerrar</span>
+          <span className="sr-only">{t.close}</span>
         </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
