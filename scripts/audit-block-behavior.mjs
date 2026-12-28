@@ -391,7 +391,10 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   const authTitle = demo.locator('[data-i18n-auth] [data-slot="card-title"]');
   await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
   await demo.locator('[data-i18n-header] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
-  await demo.getByRole("button", { name: "Abrir navegación" }).waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-header] button[aria-label="Abrir navegación"]').count()) === 1,
+    "header open navigation default ES"
+  );
   assert(
     (await demo.locator('[data-i18n-navbar] nav[aria-label="Navegación del sitio"]').count()) === 1 &&
       (await demo.locator('[data-i18n-navbar] button[aria-label="Abrir menú"]').count()) === 1,
@@ -411,7 +414,10 @@ check("i18n block messages: chrome blocks default ES and override EN", async (pa
   await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
   await authTitle.filter({ hasText: "Sign in" }).waitFor({ state: "visible" });
   await demo.locator('[data-i18n-header] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
-  await demo.getByRole("button", { name: "Open navigation" }).waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-header] button[aria-label="Open navigation"]').count()) === 1,
+    "header open navigation override EN"
+  );
   assert(
     (await demo.locator('[data-i18n-navbar] nav[aria-label="Site navigation"]').count()) === 1 &&
       (await demo.locator('[data-i18n-navbar] button[aria-label="Open menu"]').count()) === 1,
