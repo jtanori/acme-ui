@@ -1,0 +1,43 @@
+---
+title: "Guías por escenario"
+description: "Índice de guías realistas para construir páginas y flujos con ACME-UI usando agentes."
+---
+
+# Guías por escenario
+
+Guías orientadas a **objetivos de producto** (no a un framework concreto). Cada
+guía explica qué instalar, qué leer antes de construir, cómo estructurar la
+pantalla, qué reglas de ACME-UI respetar y cómo verificar el resultado. El
+usuario copia el prompt y se lo entrega a su agente; ACME-UI no ejecuta prompts.
+
+## Empezar
+
+1. Lee [Empezar con agentes](/docs/agents) y `/llms.txt`.
+2. Copia las reglas de `/agent/agent-rules.md` en tu proyecto (o pásalas como
+   contexto a tu agente).
+3. Elige un escenario de abajo y sigue su guía/prompt.
+4. Valida en tu app (`typecheck`, `build`, teclado/foco, responsive, axe).
+
+## Escenarios iniciales
+
+Estas son las bases disponibles hoy; las guías paso a paso y prompts copiables
+por escenario se publicarán en las siguientes iteraciones (#209):
+
+- **Landing pública** con navbar, hero/secciones y footer —
+  [Navbar](/docs/blocks/navbar/docs) · [Footer](/docs/blocks/footer/docs).
+- **App autenticada + dashboard** — [App Shell](/docs/blocks/shell/docs) ·
+  [Dashboard](/docs/blocks/dashboard/docs).
+- **CRUD / admin** con tabla, filtros, selección y paginación —
+  [CRUD](/docs/blocks/crud/docs) · [Receta data-table](/docs/guides/data-table).
+- **Settings** con secciones y save bar — [Settings](/docs/blocks/settings/docs).
+- **Auth y onboarding** — [Auth](/docs/blocks/auth/docs).
+- **Páginas públicas** legales/contacto/baja —
+  [Public pages](/docs/blocks/public-pages/docs).
+
+## Reglas y prompts
+
+- [Prompts y reglas](/docs/agents/prompts) — plantillas, endpoints y cómo
+  pasarlos a tu agente.
+- [Guía de copy e i18n](/docs/guides/i18n) — si tu app necesita localizar copy.
+- [Adopción](/docs/adoption) — pinning, registry, tema único y frontera
+  consumidor.

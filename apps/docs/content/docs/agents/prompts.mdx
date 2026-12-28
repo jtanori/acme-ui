@@ -1,0 +1,44 @@
+---
+title: "Prompts y reglas"
+description: "Plantillas, reglas canónicas y endpoints machine-readable para que agentes construyan con ACME-UI."
+---
+
+# Prompts y reglas
+
+ACME-UI publica contexto determinista y plantillas para agentes externos
+(Cursor, Claude Code, Windsurf, v0, etc.) sin ejecutar código por ellos.
+
+## Reglas y contexto
+
+- [`/agent/agent-rules.md`](/agent/agent-rules.md) — reglas canónicas para copiar
+  como `CLAUDE.md`, `.cursorrules` o `.windsurfrules`.
+- [`/llms.txt`](/llms.txt) — catálogo enlazado, reglas R1–R36, tokens, z-tiers,
+  estados R19 y flujo recomendado; generado desde fuentes canónicas.
+- [`/r/index.json`](/r/index.json) — índice enriquecido del registry.
+- [`/r/contracts.json`](/r/contracts.json), [`/r/tokens.json`](/r/tokens.json) y
+  [`/r/rules.json`](/r/rules.json) — contratos, tokens light/dark y reglas.
+
+## Plantillas de prompt
+
+- [`/agent/prompts/build-page.md`](/agent/prompts/build-page.md) — prompt maestro
+  parametrizado con `[NOMBRE DE LA PÁGINA]` y flujo descubrir → instalar →
+  construir.
+- [`/agent/prompts/discover-tokens.md`](/agent/prompts/discover-tokens.md) —
+  checklist de descubrimiento de tokens para temas.
+- [`/agent/prompts/theme.md`](/agent/prompts/theme.md) — plantilla para generar
+  un tema custom compatible con el contrato.
+
+Las guías por escenario y prompts copiables específicos se publicarán en
+[Guías por escenario](/docs/agents/guides) (#209).
+
+## Cómo usarlos
+
+1. Copia `/agent/agent-rules.md` en la raíz de tu proyecto o pásalo como
+   contexto a tu agente.
+2. Elige una plantilla/escenario y copia el prompt.
+3. El agente lee `/llms.txt`, instala solo lo necesario con
+   `npx shadcn@latest add @acme/<name>` y construye con tus datos reales.
+4. Valida con los gates de tu app y revisa los contratos ante dudas.
+
+No hay servidor MCP ni instalación automática: el agente ejecuta los comandos en
+tu repo. Ver [Empezar con agentes](/docs/agents) y [Adopción](/docs/adoption).

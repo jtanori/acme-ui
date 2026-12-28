@@ -495,8 +495,18 @@ ${sections.join("\n")}`;
       group: "foundations",
       items: [
         { name: "getting-started", title: "Getting started", href: "/docs/getting-started" },
+        { name: "agents", title: "Empezar con agentes", href: "/docs/agents" },
         { name: "installation", title: "Instalación", href: "/docs/installation" },
         { name: "architecture", title: "Arquitectura", href: "/docs/architecture" },
+      ],
+    },
+    {
+      id: "agents",
+      label: "Agentes",
+      group: "agents",
+      items: [
+        { name: "agents-guides", title: "Guías por escenario", href: "/docs/agents/guides" },
+        { name: "agents-prompts", title: "Prompts y reglas", href: "/docs/agents/prompts" },
       ],
     },
     {
@@ -568,7 +578,6 @@ ${sections.join("\n")}`;
     },
     sections: catalogSections,
     ecosystem: [
-      { name: "agents", title: "Agentes IA", href: "/docs/agents" },
       { name: "data-table", title: "Receta: data-table avanzada", href: "/docs/guides/data-table" },
       { name: "i18n", title: "Guía: copy e i18n", href: "/docs/guides/i18n" },
       { name: "distribution", title: "Distribución", href: "/docs/distribution" },

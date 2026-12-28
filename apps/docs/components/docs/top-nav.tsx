@@ -69,6 +69,9 @@ function getBreadcrumbs(pathname: string): Breadcrumb[] {
         { label: item.title },
       ];
     }
+    if (item.group === "agents") {
+      return [{ label: "Agentes", href: "/docs/agents" }, { label: item.title }];
+    }
     return [{ label: "Docs", href: "/docs" }, { label: item.title }];
   }
 

@@ -1,11 +1,18 @@
 ---
-title: Agentes IA
-description: Descubrimiento machine-readable y plantillas para que agentes construyan páginas con ACME-UI.
+title: Empezar con agentes
+description: Punto de entrada agéntico: descubrimiento machine-readable, plantillas y flujo para que agentes construyan páginas con ACME-UI.
 ---
 
-# Agentes IA
+# Empezar con agentes
 
 ACME-UI publica contexto determinista y plantillas para consumidores externos (Cursor, Claude Code, Windsurf, v0, etc.) sin ejecutar código por ellos.
+
+## Flujo rápido
+
+1. Lee [`/llms.txt`](/llms.txt) y copia [`/agent/agent-rules.md`](/agent/agent-rules.md) en tu proyecto (o pásalo como contexto).
+2. Elige un escenario en [Guías por escenario](/docs/agents/guides) o usa una plantilla de [Prompts y reglas](/docs/agents/prompts).
+3. Instala solo lo necesario con `npx shadcn@latest add @acme/<name>`.
+4. Construye con tus datos/estado reales y valida con los gates de tu app.
 
 ## Descubrimiento
 

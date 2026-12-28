@@ -118,6 +118,8 @@ try {
     ["/docs", "Getting started"],
     ["/docs/adoption", "Adopción"],
     ["/docs/agents", "Plantillas para agentes"],
+    ["/docs/agents/guides", "Guías por escenario"],
+    ["/docs/agents/prompts", "Prompts y reglas"],
     ["/docs/guides/data-table", "Receta: data-table avanzada"],
     ["/docs/guides/i18n", "Guía de copy e i18n"],
     ["/docs/tokens", "Escala tipográfica"],
@@ -153,6 +155,16 @@ try {
   );
   const catalogData = JSON.parse(
     readFileSync(path.resolve("apps/docs/lib/generated/catalog.json"), "utf8")
+  );
+  const agentsCatalogSection = catalogData.sections.find((section) => section.id === "agents");
+  check(
+    "catalog puts Empezar con agentes in Getting Started and Agentes group",
+    catalogData.sections
+      .find((section) => section.id === "getting-started")
+      ?.items.some((item) => item.href === "/docs/agents") &&
+      agentsCatalogSection?.items.some((item) => item.href === "/docs/agents/guides") &&
+      agentsCatalogSection?.items.some((item) => item.href === "/docs/agents/prompts") &&
+      !catalogData.ecosystem.some((item) => item.href === "/docs/agents")
   );
   const landingHtml = await (await fetch(`${base}/`)).text();
   const normalizedLandingHtml = landingHtml.replace(/<!--\s*-->/g, "");
@@ -476,7 +488,7 @@ try {
     "GET /docs/tokens has prev/next pagination",
     Boolean(
       tokensPagination &&
-        paginationMatches(tokensPagination[0], "/docs/architecture", "/docs/theming")
+        paginationMatches(tokensPagination[0], "/docs/agents/prompts", "/docs/theming")
     )
   );
   check(
@@ -492,7 +504,7 @@ try {
   const railToggles = (railHtml.match(/data-sidebar-group-toggle="/g) || []).length;
   const railOpenGroups = (railHtml.match(/data-sidebar-group="[^"]+" data-state="open"/g) || []).length;
   const railMissingExpanded = (railHtml.match(/data-sidebar-group-toggle="[^"]+"(?!\s+aria-expanded)/g) || []).length;
-  check("docs rail renders 8 group toggles", railToggles === 8, `got ${railToggles}`);
+  check("docs rail renders 9 group toggles", railToggles === 9, `got ${railToggles}`);
   check("docs rail opens the active group on load", railOpenGroups >= 1, `got ${railOpenGroups}`);
   check(
     "docs rail toggles all expose aria-expanded",
