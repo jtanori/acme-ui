@@ -1,26 +1,45 @@
 import * as React from "react";
 import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { toggleVariants } from "@/components/ui/toggle";
 
 const ToggleGroupContext = React.createContext<{
-  variant?: "default" | "outline";
+  variant?: "segmented" | "outline";
   size?: "sm" | "default" | "lg" | "icon";
 }>({});
+
+const toggleGroupVariants = cva("inline-flex items-center gap-1", {
+  variants: {
+    variant: {
+      // Track segmentado: los items son pastillas dentro de una superficie
+      // atenuada. Es el mismo lenguaje que `TabsList variant="segmented"`.
+      // `w-fit` evita que el track se estire cuando el grupo es hijo de una
+      // rejilla (un segmented control no es una barra).
+      segmented: "w-fit rounded-lg bg-muted p-1",
+      // Items con borde, sueltos, sin track: para filtros y grupos que
+      // conviven con otros controles.
+      outline: "",
+    },
+  },
+  defaultVariants: { variant: "segmented" },
+});
+
+type ToggleGroupVariant = NonNullable<VariantProps<typeof toggleGroupVariants>["variant"]>;
 
 const ToggleGroup = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Root>,
   React.ComponentProps<typeof ToggleGroupPrimitive.Root> & {
-    variant?: "default" | "outline";
+    variant?: ToggleGroupVariant;
     size?: "sm" | "default" | "lg" | "icon";
   }
->(({ className, variant = "default", size = "default", children, ...props }, ref) => (
+>(({ className, variant = "segmented", size = "default", children, ...props }, ref) => (
   <ToggleGroupPrimitive.Root
     ref={ref}
     data-slot="toggle-group"
     data-variant={variant}
     data-size={size}
-    className={cn("inline-flex items-center gap-1", className)}
+    className={cn(toggleGroupVariants({ variant }), className)}
     {...props}
   >
     <ToggleGroupContext.Provider value={{ variant, size }}>{children}</ToggleGroupContext.Provider>
@@ -38,11 +57,14 @@ const ToggleGroupItem = React.forwardRef<
     <ToggleGroupPrimitive.Item
       ref={ref}
       data-slot="toggle-group-item"
-      className={cn(toggleVariants({ variant: context.variant, size: context.size }), className)}
+      className={cn(
+        toggleVariants({ variant: context.variant ?? "segmented", size: context.size }),
+        className
+      )}
       {...props}
     />
   );
 });
 ToggleGroupItem.displayName = "ToggleGroupItem";
 
-export { ToggleGroup, ToggleGroupItem };
+export { ToggleGroup, ToggleGroupItem, toggleGroupVariants };

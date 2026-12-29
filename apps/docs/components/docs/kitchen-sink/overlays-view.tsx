@@ -34,11 +34,8 @@ export function OverlaysKitchenSink() {
 
   return (
     <div className="mt-8 grid gap-6" aria-label="Kitchen sink de overlays and feedback">
-      <KitchenSinkSection {...meta("overlays", 0)}>
-        <p className="text-sm text-muted-foreground">
-          Superficie flotante Nivel 2 con foco atrapado y cierre con Esc.
-        </p>
-        <div className="mt-4">
+      <KitchenSinkSection {...meta("overlays", 0)} description="Superficie flotante Nivel 2 con foco atrapado y cierre con Esc.">
+        <div className="">
           <Popover>
             <PopoverTrigger className={buttonVariants({ variant: "outline" })}>
               <SlidersHorizontal aria-hidden="true" />
@@ -76,10 +73,7 @@ export function OverlaysKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 1)}>
-        <p className="text-sm text-muted-foreground">
-          Tooltip con retardo, flecha y z-tier --z-tooltip en cuatro posiciones.
-        </p>
+      <KitchenSinkSection {...meta("overlays", 1)} description="Tooltip con retardo, flecha y z-tier --z-tooltip en cuatro posiciones.">
         <TooltipProvider delayDuration={150}>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:max-w-sm">
             {(["top", "right", "bottom", "left"] as const).map((side) => (
@@ -94,11 +88,8 @@ export function OverlaysKitchenSink() {
         </TooltipProvider>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 2)}>
-        <p className="text-sm text-muted-foreground">
-          Dialog con scrim, título obligatorio y cierre seguro.
-        </p>
-        <div className="mt-4">
+      <KitchenSinkSection {...meta("overlays", 2)} description="Dialog con scrim, título obligatorio y cierre seguro.">
+        <div className="">
           <Dialog>
             <DialogTrigger className={buttonVariants()}>Abrir diálogo</DialogTrigger>
             <DialogContent>
@@ -118,11 +109,8 @@ export function OverlaysKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 3)}>
-        <p className="text-sm text-muted-foreground">
-          AlertDialog para confirmaciones destructivas con foco inicial en cancelar.
-        </p>
-        <div className="mt-4">
+      <KitchenSinkSection {...meta("overlays", 3)} description="AlertDialog para confirmaciones destructivas con foco inicial en cancelar.">
+        <div className="">
           <AlertDialog>
             <AlertDialogTrigger className={buttonVariants({ variant: "destructive" })}>
               Eliminar proyecto
@@ -143,11 +131,8 @@ export function OverlaysKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 4)}>
-        <p className="text-sm text-muted-foreground">
-          Menú contextual Nivel 2 con etiquetas, separadores y acción destructiva.
-        </p>
-        <div className="mt-4">
+      <KitchenSinkSection {...meta("overlays", 4)} description="Menú contextual Nivel 2 con etiquetas, separadores y acción destructiva.">
+        <div className="">
           <DropdownMenu>
             <DropdownMenuTrigger className={buttonVariants({ variant: "outline" })}>
               <MoreHorizontal aria-hidden="true" className="size-4" />
@@ -164,11 +149,8 @@ export function OverlaysKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 5)}>
-        <p className="text-sm text-muted-foreground">
-          Panel lateral con foco atrapado y cierre con Esc.
-        </p>
-        <div className="mt-4">
+      <KitchenSinkSection {...meta("overlays", 5)} description="Panel lateral con foco atrapado y cierre con Esc.">
+        <div className="">
           <Sheet>
             <SheetTrigger className={buttonVariants({ variant: "outline" })}>Abrir sheet</SheetTrigger>
             <SheetContent side="right">
@@ -195,11 +177,8 @@ export function OverlaysKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 6)}>
-        <p className="text-sm text-muted-foreground">
-          Notificaciones apiladas con Sonner y tokens semánticos.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
+      <KitchenSinkSection {...meta("overlays", 6)} description="Notificaciones apiladas con Sonner y tokens semánticos.">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={showToastStack}>Lanzar pila de toasts</Button>
           <Button
             variant="outline"
@@ -214,12 +193,8 @@ export function OverlaysKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("overlays", 7)}>
-        <p className="text-sm text-muted-foreground">
-          Avisos inline con rol e icono por severidad y barras de progreso determinado e
-          indeterminado. El color nunca es la única señal: cada aviso lleva título, texto e icono.
-        </p>
-        <div className="mt-4 grid gap-6 lg:grid-cols-2">
+      <KitchenSinkSection {...meta("overlays", 7)} description="Avisos inline con rol e icono por severidad y barras de progreso determinado e indeterminado. El color nunca es la única señal: cada aviso lleva título, texto e icono.">
+        <div className="grid gap-6 lg:grid-cols-2">
           <div className="grid gap-3">
             <Alert>
               <AlertTitle>Cambios sin guardar</AlertTitle>

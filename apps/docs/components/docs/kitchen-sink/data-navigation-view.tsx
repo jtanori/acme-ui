@@ -53,7 +53,7 @@ export function DataNavigationKitchenSink() {
 
   return (
     <div className="mt-8 grid gap-6" aria-label="Kitchen sink de data and navigation">
-      <KitchenSinkSection {...meta("data-navigation", 0)}>
+      <KitchenSinkSection {...meta("data-navigation", 0)} description="Ruta de navegación con el último tramo marcado como página actual.">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem><BreadcrumbLink href="/docs">Docs</BreadcrumbLink></BreadcrumbItem>
@@ -65,7 +65,7 @@ export function DataNavigationKitchenSink() {
         </Breadcrumb>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 1)}>
+      <KitchenSinkSection {...meta("data-navigation", 1)} description="Card de contenido y card interactiva, que cambia de borde al pasar el ratón o el foco.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Card>
             <CardHeader>
@@ -92,7 +92,7 @@ export function DataNavigationKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 2)}>
+      <KitchenSinkSection {...meta("data-navigation", 2)} description="Estado vacío con CTA para crear y su variante compacta para paneles estrechos.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Empty>
             <EmptyMedia variant="icon"><Mail className="size-5" /></EmptyMedia>
@@ -110,7 +110,7 @@ export function DataNavigationKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 3)}>
+      <KitchenSinkSection {...meta("data-navigation", 3)} description="Error con reintento obligatorio (R22), en versión grande y compacta con código de diagnóstico.">
         <div className="grid gap-4 sm:grid-cols-2">
           <ErrorState
             title="No se pudieron cargar los datos"
@@ -126,11 +126,8 @@ export function DataNavigationKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 4)}>
-        <p className="text-sm text-muted-foreground">
-          Orden canónico: pending &gt; error &gt; empty &gt; success (R19).
-        </p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <KitchenSinkSection {...meta("data-navigation", 4)} description="Orden canónico: pending &gt; error &gt; empty &gt; success (R19).">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Card>
             <CardHeader><CardTitle className="text-base">Pending</CardTitle></CardHeader>
             <CardContent>
@@ -174,11 +171,8 @@ export function DataNavigationKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 5)}>
+      <KitchenSinkSection {...meta("data-navigation", 5)} description="Tabla con selección, badges de estado y acciones masivas.">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <p className="text-sm text-muted-foreground">
-            Tabla con selección, badges de estado y acciones masivas.
-          </p>
           <Badge variant="secondary" className="font-mono">
             {selected.length} seleccionadas
           </Badge>
@@ -218,7 +212,7 @@ export function DataNavigationKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 6)}>
+      <KitchenSinkSection {...meta("data-navigation", 6)} description="Pestañas segmentadas con su panel de contenido.">
         <Tabs defaultValue="resumen">
           <TabsList>
             <TabsTrigger value="resumen">Resumen</TabsTrigger>
@@ -260,7 +254,7 @@ export function DataNavigationKitchenSink() {
         </Tabs>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 7)}>
+      <KitchenSinkSection {...meta("data-navigation", 7)} description="Anatomía de página: cabecera con acciones y toolbar de búsqueda.">
         <div className="rounded-xl border border-border">
           <PageContainer>
             <PageHeader>
@@ -281,7 +275,7 @@ export function DataNavigationKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 8)}>
+      <KitchenSinkSection {...meta("data-navigation", 8)} description="Sidebar colapsable con grupos, sección activa y conmutación a rail de iconos.">
         {/* `contain: layout` makes this box the containing block for the sidebar's
             fixed panel; without it the panel escapes the card, covers the docs rail
             and takes the viewport height. overflow-hidden alone cannot clip fixed. */}
@@ -290,50 +284,62 @@ export function DataNavigationKitchenSink() {
           style={{ contain: "layout" }}
         >
           <SidebarProvider>
-            <Sidebar>
-              <SidebarHeader>
-                <div className="size-5 rounded-md bg-primary" />
-                <span className="text-sm font-semibold">Acme</span>
-              </SidebarHeader>
-              <SidebarContent>
-                <SidebarGroup>
-                  <SidebarGroupLabel>General</SidebarGroupLabel>
-                  <SidebarMenu>
-                    <SidebarMenuItem>
-                      <SidebarMenuButton isActive>
-                        <SlidersHorizontal className="size-4" />
-                        <span>Panel</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                      <SidebarMenuButton>
-                        <Settings className="size-4" />
-                        <span>Ajustes</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  </SidebarMenu>
-                </SidebarGroup>
-              </SidebarContent>
-            </Sidebar>
-            <SidebarInset>
-              <div className="flex h-full flex-col">
-                <div className="flex h-10 items-center gap-2 border-b border-border px-3">
-                  <SidebarTrigger />
-                  <span className="text-xs text-muted-foreground">Panel de ejemplo</span>
+            {/* `SidebarProvider` no crea ninguna fila: sin este `flex`, el
+                `SidebarInset` se apila DEBAJO del panel fijo y cae fuera de
+                la caja recortada (queda invisible). Es el mismo patrón que
+                el bloque `shell`: `SidebarProvider > flex > Sidebar + Inset`. */}
+            <div className="flex h-full overflow-hidden">
+              <Sidebar>
+                <SidebarHeader>
+                  <div className="size-5 rounded-md bg-primary" />
+                  <span className="text-sm font-semibold">Acme</span>
+                </SidebarHeader>
+                <SidebarContent>
+                  <SidebarGroup>
+                    <SidebarGroupLabel>General</SidebarGroupLabel>
+                    <SidebarMenu>
+                      <SidebarMenuItem>
+                        <SidebarMenuButton isActive>
+                          <SlidersHorizontal className="size-4" />
+                          <span>Panel</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                      <SidebarMenuItem>
+                        <SidebarMenuButton>
+                          <Settings className="size-4" />
+                          <span>Ajustes</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    </SidebarMenu>
+                  </SidebarGroup>
+                </SidebarContent>
+              </Sidebar>
+              <SidebarInset>
+                <div className="flex h-full flex-col">
+                  <div className="flex h-10 items-center gap-2 border-b border-border px-3">
+                    <SidebarTrigger />
+                    <span className="text-xs text-muted-foreground">Panel de ejemplo</span>
+                  </div>
+                  <div className="grid gap-3 p-4">
+                    <div className="rounded-lg border border-border p-3">
+                      <p className="text-xs text-muted-foreground">Ingresos del periodo</p>
+                      <p className="font-mono text-xl font-semibold">€48.230</p>
+                    </div>
+                    <div className="grid gap-2">
+                      <div className="h-8 rounded-md bg-muted" />
+                      <div className="h-8 rounded-md bg-muted" />
+                      <div className="h-8 rounded-md bg-muted" />
+                    </div>
+                  </div>
                 </div>
-                <div className="p-4 text-sm text-muted-foreground">Contenido principal</div>
-              </div>
-            </SidebarInset>
+              </SidebarInset>
+            </div>
           </SidebarProvider>
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("data-navigation", 9)}>
-        <p className="text-sm text-muted-foreground">
-          Contenedor con scroll propio: la barra usa tokens y el viewport entra en el orden de
-          tabulación, así que una lista larga se recorre con teclado aunque no tenga enlaces.
-        </p>
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <KitchenSinkSection {...meta("data-navigation", 9)} description="Contenedor con scroll propio: la barra usa tokens y el viewport entra en el orden de tabulación, así que una lista larga se recorre con teclado aunque no tenga enlaces.">
+        <div className="grid gap-4">
           <ScrollArea className="h-56 rounded-lg border border-border">
             <ul className="grid gap-1 p-3 text-sm">
               {Array.from({ length: 24 }).map((_, index) => (
@@ -343,15 +349,28 @@ export function DataNavigationKitchenSink() {
               ))}
             </ul>
           </ScrollArea>
+          {/* Horizontal a ancho completo: en media columna los chips se
+              cortaban contra el borde y no se leía que la fila tenía más. */}
           <ScrollArea orientation="horizontal" className="rounded-lg border border-border">
             <div className="flex w-max gap-2 p-3">
-              {["tokens", "componentes", "blocks", "patrones", "accesibilidad", "motion", "z-index", "contratos"].map(
-                (tag) => (
-                  <Badge key={tag} variant="outline" className="whitespace-nowrap">
-                    {tag}
-                  </Badge>
-                ),
-              )}
+              {[
+                "tokens",
+                "componentes",
+                "blocks",
+                "patrones",
+                "accesibilidad",
+                "motion",
+                "z-index",
+                "contratos",
+                "superficies",
+                "estados",
+                "tema",
+                "instalación",
+              ].map((tag) => (
+                <Badge key={tag} variant="outline" className="whitespace-nowrap">
+                  {tag}
+                </Badge>
+              ))}
             </div>
           </ScrollArea>
         </div>

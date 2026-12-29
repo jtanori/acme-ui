@@ -42,7 +42,7 @@ const arbitraryPatterns = [
   {
     category: "Radios arbitrarios",
     regex: /rounded(?:-[trblse]{1,2})?-\[\d+px\]/g,
-    hint: "Usar escala de radios: rounded-xs (4px), rounded-sm (6px), rounded-md (8px), rounded-lg (10px), rounded-xl (14px)",
+    hint: "Usar escala de radios: rounded-xs (4px), rounded-sm (6px), rounded-md (8px), rounded-lg (12px), rounded-xl (16px)",
   },
   {
     category: "Tipografía arbitraria",

@@ -1,26 +1,15 @@
 "use client";
 
 import * as React from "react";
-import contractsData from "@/lib/generated/contracts.json";
+import type { ContractInfo } from "@/lib/contracts";
 
-interface ContractInfo {
-  name: string;
-  type: string;
-  files: string[];
-  dependencies: string[];
-  registryDependencies: string[];
-  surface: string;
-  api: string;
-  anatomy: string;
-  slots: string[];
-  states: string;
-  checklist: string[];
-}
-
-const contracts = contractsData as Record<string, ContractInfo>;
-
-export function ContractTable({ component }: { component: string }) {
-  const contract = contracts[component];
+export function ContractTable({
+  component,
+  contract,
+}: {
+  component: string;
+  contract?: ContractInfo | null;
+}) {
   if (!contract) {
     return (
       <p className="my-4 text-sm text-muted-foreground">Sin contrato para «{component}».</p>
