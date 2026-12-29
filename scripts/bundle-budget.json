@@ -5,56 +5,64 @@
     "css": 20
   },
   "routes": {
-    "/docs/components/collapsible": {
+    "/docs/components/combobox": {
       "js": 291,
       "css": 20
     },
-    "/docs/components/command": {
-      "js": 292,
+    "/docs/components/toggle": {
+      "js": 293,
       "css": 20
     },
-    "/docs/kitchen-sink/overlays": {
-      "js": 292,
-      "css": 20
-    },
-    "/docs/components/scroll-area": {
+    "/docs/components/collapsible": {
       "js": 294,
       "css": 20
     },
-    "/docs/components/toggle-group": {
-      "js": 296,
+    "/docs/components/command": {
+      "js": 295,
       "css": 20
     },
-    "/docs/components/accordion": {
-      "js": 296,
+    "/docs/kitchen-sink/overlays": {
+      "js": 295,
       "css": 20
     },
-    "/docs/kitchen-sink/data-navigation": {
+    "/docs/components/scroll-area": {
       "js": 297,
       "css": 20
     },
-    "/docs/components/radio-group": {
-      "js": 298,
+    "/docs/components/toggle-group": {
+      "js": 299,
       "css": 20
     },
-    "/docs/components/slider": {
-      "js": 298,
+    "/docs/components/accordion": {
+      "js": 299,
       "css": 20
     },
-    "/docs/components/form": {
+    "/docs/kitchen-sink/data-navigation": {
       "js": 300,
       "css": 20
     },
-    "/docs/components/navigation-menu": {
+    "/docs/components/radio-group": {
+      "js": 301,
+      "css": 20
+    },
+    "/docs/components/slider": {
+      "js": 301,
+      "css": 20
+    },
+    "/docs/components/form": {
       "js": 303,
       "css": 20
     },
+    "/docs/components/navigation-menu": {
+      "js": 306,
+      "css": 20
+    },
     "/docs/kitchen-sink/forms-actions": {
-      "js": 305,
+      "js": 308,
       "css": 20
     },
     "/docs/components/calendar": {
-      "js": 306,
+      "js": 309,
       "css": 20
     }
   },
@@ -89,6 +97,6 @@
     "2026-12-28 (#201): techo default 328 → 329 kB y excepciones reajustadas al alza. Los catálogos de mensajes de auth/header/navbar/footer/shell añaden ~0.5-0.8 kB gzip al chunk compartido de docs; el presupuesto sigue midiendo por ruta.",
     "2026-12-28 (#202 parte A): techo default 329 → 330 kB y excepciones reajustadas. Catálogos de public-pages/master-detail/dashboard añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
     "2026-12-29 (#226): techo default 330 → 331 kB y excepciones reajustadas. Catálogos de crud/settings/empty-first añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
-    "2026-12-28 (#221): el catálogo de contratos (~235 kB) sale del bundle del cliente. Los componentes `ContractTable`, `A11yNotes` y `DataSlotTable` lo importaban desde un módulo `\"use client\"`, así que los 235 kB de `contracts.json` viajaban al navegador en cada ruta de docs; ahora el contrato se resuelve en el servidor y se pasa por props. Cada ruta de docs pierde ~41 kB gzip (piso 325 → 284 kB) y el techo baja 326 → 290 kB. También se borra `block-install-command.tsx`, que era código muerto y su único efecto era importar ese mismo JSON. La deuda de code-splitting general sigue en #134."
+    "2026-12-28 (#221): el catálogo de contratos (~235 kB) sale del bundle del cliente. Los componentes `ContractTable`, `A11yNotes` y `DataSlotTable` lo importaban desde un módulo `\"use client\"`, así que los 235 kB de `contracts.json` viajaban al navegador en cada ruta de docs; ahora el contrato se resuelve en el servidor y se pasa por props. Cada ruta de docs pierde ~41 kB gzip (piso 325 → 284 kB) y el techo baja 326 → 290 kB. También se borra `block-install-command.tsx`, que era código muerto y su único efecto era importar ese mismo JSON. Con los catálogos de mensajes de #226 (merged encima) el piso queda en 287 kB, dentro del nuevo techo. La deuda de code-splitting general sigue en #134."
   ]
 }
