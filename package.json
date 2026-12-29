@@ -39,7 +39,8 @@
     "sync:all": "pnpm docs:sync && pnpm docs:sync-data",
     "check:counts": "node scripts/check-counts.mjs",
     "audit:a11y": "node scripts/audit-a11y.mjs",
-    "audit:bundle": "node scripts/audit-bundle.mjs"
+    "audit:bundle": "node scripts/audit-bundle.mjs",
+    "check:copy": "node scripts/audit-copy.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",

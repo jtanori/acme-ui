@@ -59,6 +59,9 @@ node scripts/audit-styles.mjs
 step "token leakage audit (strict: arbitrary classes + docs/landing grid)"
 node scripts/audit-token-leakage.mjs --strict
 
+step "copy audit (hardcoded UI copy guardrail)"
+node scripts/audit-copy.mjs
+
 step "build docs (consumer-zero + registry-to-public)"
 pnpm --filter docs build
 
