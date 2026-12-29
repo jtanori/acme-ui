@@ -1,100 +1,60 @@
 {
   "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note in `notes` saying what the new bytes buy.",
   "default": {
-    "js": 326,
+    "js": 290,
     "css": 20
   },
   "routes": {
-    "/docs/components/accordion": {
-      "js": 337,
-      "css": 20
-    },
-    "/docs/components/alert": {
-      "js": 327,
-      "css": 20
-    },
-    "/docs/components/alert-dialog": {
-      "js": 327,
-      "css": 20
-    },
-    "/docs/components/calendar": {
-      "js": 347,
-      "css": 20
-    },
     "/docs/components/collapsible": {
-      "js": 332,
-      "css": 20
-    },
-    "/docs/components/combobox": {
-      "js": 329,
+      "js": 291,
       "css": 20
     },
     "/docs/components/command": {
-      "js": 333,
-      "css": 20
-    },
-    "/docs/components/form": {
-      "js": 341,
-      "css": 20
-    },
-    "/docs/components/input-group": {
-      "js": 327,
-      "css": 20
-    },
-    "/docs/components/navigation-menu": {
-      "js": 344,
-      "css": 20
-    },
-    "/docs/components/pagination": {
-      "js": 327,
-      "css": 20
-    },
-    "/docs/components/progress": {
-      "js": 328,
-      "css": 20
-    },
-    "/docs/components/radio-group": {
-      "js": 339,
-      "css": 20
-    },
-    "/docs/components/scroll-area": {
-      "js": 335,
-      "css": 20
-    },
-    "/docs/components/settings-layout": {
-      "js": 327,
-      "css": 20
-    },
-    "/docs/components/slider": {
-      "js": 339,
-      "css": 20
-    },
-    "/docs/components/tabs": {
-      "js": 327,
-      "css": 20
-    },
-    "/docs/components/toggle": {
-      "js": 331,
-      "css": 20
-    },
-    "/docs/components/toggle-group": {
-      "js": 337,
-      "css": 20
-    },
-    "/docs/kitchen-sink/data-navigation": {
-      "js": 338,
-      "css": 20
-    },
-    "/docs/kitchen-sink/forms-actions": {
-      "js": 346,
-      "css": 20
-    },
-    "/docs/kitchen-sink/foundations": {
-      "js": 328,
+      "js": 292,
       "css": 20
     },
     "/docs/kitchen-sink/overlays": {
-      "js": 333,
+      "js": 292,
+      "css": 20
+    },
+    "/docs/components/scroll-area": {
+      "js": 294,
+      "css": 20
+    },
+    "/docs/components/toggle-group": {
+      "js": 296,
+      "css": 20
+    },
+    "/docs/components/accordion": {
+      "js": 296,
+      "css": 20
+    },
+    "/docs/kitchen-sink/data-navigation": {
+      "js": 297,
+      "css": 20
+    },
+    "/docs/components/radio-group": {
+      "js": 298,
+      "css": 20
+    },
+    "/docs/components/slider": {
+      "js": 298,
+      "css": 20
+    },
+    "/docs/components/form": {
+      "js": 300,
+      "css": 20
+    },
+    "/docs/components/navigation-menu": {
+      "js": 303,
+      "css": 20
+    },
+    "/docs/kitchen-sink/forms-actions": {
+      "js": 305,
+      "css": 20
+    },
+    "/docs/components/calendar": {
+      "js": 306,
       "css": 20
     }
   },
@@ -123,6 +83,7 @@
     "2026-12-28 (#209): excepciones input-group 325 → 326 (nueva), dropdown-menu 325 → 326 (nueva), progress 327 → 328, scroll-area 334 → 335, card 325 → 326 (nueva), tabs 325 → 326 (nueva), sidebar 325 → 326 (nueva), kitchen-sink/foundations 326 → 327. Las 6 guías + prompts + catálogo de agentes añaden ~0.1–0.2 kB gzip al chunk compartido de docs; default sigue 325 kB.",
     "2026-12-28 (#210): nuevas excepciones sheet 325 → 326, sonner 325 → 326 y table 325 → 326 kB. El generador de prompts del hero y su fuente de escenarios añaden ~0.1 kB gzip al chunk compartido de docs; el techo default queda en 325 kB.",
     "2026-12-28 (#206): excepciones tooltip 325 → 326 (nueva), breadcrumb 325 → 326 (nueva), empty 325 → 326 (nueva), collapsible 331 → 332. El dogfooding de la landing y las props linkComponent/actions de navbar/footer añaden ~0.1 kB gzip al chunk compartido de docs; default 325 kB.",
-    "2026-12-28 (#199): techo default 325 → 326 kB y excepciones reajustadas al alza (accordion 337, alert-dialog 327, calendar 347, command 333, form 341, navigation-menu 344, radio-group 339, slider 339, toggle 331, toggle-group 337, kitchen-sink/foundations 328, forms-actions 346, overlays 333, data-navigation 338; nuevas donde aplica). Los catálogos de mensajes de 6 componentes feedback/estado añaden ~0.5 kB gzip al chunk compartido de docs; el presupuesto sigue midiendo por ruta."
+    "2026-12-28 (#199): techo default 325 → 326 kB y excepciones reajustadas al alza (accordion 337, alert-dialog 327, calendar 347, command 333, form 341, navigation-menu 344, radio-group 339, slider 339, toggle 331, toggle-group 337, kitchen-sink/foundations 328, forms-actions 346, overlays 333, data-navigation 338; nuevas donde aplica). Los catálogos de mensajes de 6 componentes feedback/estado añaden ~0.5 kB gzip al chunk compartido de docs; el presupuesto sigue midiendo por ruta.",
+    "2026-12-28 (#221): el catálogo de contratos (~235 kB) sale del bundle del cliente. Los componentes `ContractTable`, `A11yNotes` y `DataSlotTable` lo importaban desde un módulo `\"use client\"`, así que los 235 kB de `contracts.json` viajaban al navegador en cada ruta de docs; ahora el contrato se resuelve en el servidor y se pasa por props. Cada ruta de docs pierde ~41 kB gzip (piso 325 → 284 kB) y el techo baja 326 → 290 kB. También se borra `block-install-command.tsx`, que era código muerto y su único efecto era importar ese mismo JSON. La deuda de code-splitting general sigue en #134."
   ]
 }

@@ -16,6 +16,7 @@ import {
   stripLeadingHeadingAndDescription,
 } from "@/lib/docs-content";
 import { getPrevNext } from "@/lib/docs-navigation";
+import { getContract } from "@/lib/contracts";
 import catalogData from "@/lib/generated/catalog.json";
 
 interface CatalogSection {
@@ -98,6 +99,13 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
       : `/docs/${slugPath}`;
   const { prev, next } = getPrevNext(currentHref);
   const kitchenSinkMeta = isKitchenSink ? KITCHEN_SINK_META[slug[1] ?? ""] : undefined;
+  // El contrato se resuelve en el servidor y viaja por props: el catálogo
+  // completo pesa ~235 kB y no tiene por qué ir en el bundle del navegador.
+  const contract = isComponent
+    ? getContract(slug[1] ?? "")
+    : isBlock
+      ? getContract(slug[1] ?? "")
+      : null;
 
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
@@ -125,12 +133,12 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
         </header>
       )}
       {isComponent ? (
-        <PageEnhancements slug={contentSlugPath} />
+        <PageEnhancements slug={contentSlugPath} contract={contract} />
       ) : isBlock && slug[1] ? (
         <>
           <BlockDemoSection name={slug[1]} />
           <div className="markdown-body mt-10" dangerouslySetInnerHTML={{ __html: body ?? "" }} />
-          <BlockSpecSections name={slug[1]} />
+          <BlockSpecSections name={slug[1]} contract={contract} />
         </>
       ) : isKitchenSink ? (
         <PageEnhancements slug={slugPath} />

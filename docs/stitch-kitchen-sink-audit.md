@@ -138,3 +138,28 @@ reescribe, pero sí corrige dos afirmaciones que ya no son ciertas:
   hidratación real: 3 ítems → viewport de 104 px, `scrollHeight === clientHeight`,
   los tres ítems visibles, sin scroll. El `h-` original se conserva.
 
+
+## 9. Cierre del pase — #221 (verificación final)
+
+Últimos puntos que se cerraron al final del pase, todos verificados sobre la
+build de producción (no sobre SSR):
+
+- **Segmentado coherente.** El `Toggle` segmentado encendía con `bg-card`
+  mientras que `TabsList variant="segmented"` enciende con `bg-background`:
+  dos controles vecinos con dos superficies distintas. Ahora ambos encienden
+  con `bg-background` y el `ToggleGroup` segmentado usa `w-fit` (no se estira).
+- **Fundations sin "Spacing y radios" duplicado.** La sección 5 tenía dos
+  párrafos sin título que se leían como dos secciones más; ahora son
+  `h3` "Spacing" y "Radios" dentro de la única `h2` "Spacing y radios".
+  Además cada `h2` de sección tiene id propio y el `section` lo referencia con
+  `aria-labelledby` (antes apuntaba al propio `section`, que no era un nombre
+  accesible válido).
+- **Contraste de enlaces en prosa.** Con `--muted: neutral-200` el `primary`
+  sobre una superficie atenuada baja a 4.43:1 (mínimo 4.5:1). Los enlaces con
+  `<code>` en la prosa markdown usan ahora `primary-soft-foreground`
+  (5.49:1 en light). `audit-a11y`: 186 cargas, 0 violaciones.
+- **Bundle.** El catálogo de contratos (~235 kB) lo importaban tres
+  componentes `"use client"`, así que viajaba al navegador en cada ruta de
+  docs. Ahora el contrato se resuelve en el servidor y se pasa por props:
+  cada ruta pierde ~41 kB gzip (piso 325 → 284 kB) y el techo de
+  `scripts/bundle-budget.json` baja de 326 a 290 kB.

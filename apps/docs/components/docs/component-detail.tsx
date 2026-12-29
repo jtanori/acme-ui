@@ -14,6 +14,7 @@ import { InstallCommand } from "./install-command";
 import { SectionHeading } from "./section-heading";
 import { StateMatrix } from "./state-matrix";
 import { VariantMatrix } from "./variant-matrix";
+import type { ContractInfo } from "@/lib/contracts";
 
 interface CatalogItem {
   name: string;
@@ -35,7 +36,13 @@ function sectionTitle(id: string): string {
   return COMPONENT_DETAIL_SECTIONS.find((section) => section.id === id)?.title ?? id;
 }
 
-export function ComponentDetail({ name }: { name: string }) {
+export function ComponentDetail({
+  name,
+  contract,
+}: {
+  name: string;
+  contract?: ContractInfo | null;
+}) {
   const item = componentItems.find((candidate) => candidate.name === name);
   const description = item?.description ?? "";
   const detailed =
@@ -91,17 +98,17 @@ export function ComponentDetail({ name }: { name: string }) {
 
       <div>
         <SectionHeading id="api-props" title={sectionTitle("api-props")} />
-        <ContractTable component={name} />
+        <ContractTable component={name} contract={contract} />
       </div>
 
       <div>
         <SectionHeading id="anatomia-y-slots" title={sectionTitle("anatomia-y-slots")} />
-        <DataSlotTable component={name} />
+        <DataSlotTable component={name} contract={contract} />
       </div>
 
       <div>
         <SectionHeading id="a11y" title={sectionTitle("a11y")} />
-        <A11yNotes name={name} />
+        <A11yNotes name={name} contract={contract} />
       </div>
     </section>
   );

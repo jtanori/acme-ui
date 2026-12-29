@@ -216,6 +216,13 @@
     padding: 0.15em 0.35em;
     border-radius: calc(var(--radius) - 4px);
   }
+  /* `primary` sobre `muted` se queda en 4.43:1 (por debajo de 4.5:1) desde
+     que `--muted` es `neutral-200`. Sobre una superficie atenuada el enlace
+     usa el paso `soft-foreground`, que sí cumple (5.49:1 en light). */
+  .markdown-body a code,
+  .markdown-body pre a {
+    color: var(--primary-soft-foreground);
+  }
   .markdown-body pre {
     background: var(--muted);
     color: var(--foreground);

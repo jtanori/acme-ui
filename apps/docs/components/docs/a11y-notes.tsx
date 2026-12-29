@@ -1,19 +1,15 @@
 "use client";
 
 import * as React from "react";
-import contractsData from "@/lib/generated/contracts.json";
+import type { ContractInfo } from "@/lib/contracts";
 
-interface ContractA11y {
-  a11y?: string;
-  states?: string;
-  rules?: string;
-  checklist?: string[];
-}
-
-const contracts = contractsData as Record<string, ContractA11y>;
-
-export function A11yNotes({ name }: { name: string }) {
-  const contract = contracts[name];
+export function A11yNotes({
+  name,
+  contract,
+}: {
+  name: string;
+  contract?: ContractInfo | null;
+}) {
   if (!contract) return null;
 
   return (
