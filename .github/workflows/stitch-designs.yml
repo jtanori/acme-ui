@@ -1,0 +1,83 @@
+name: Stitch designs
+
+# Manually dispatched paid exploration path. Never trigger on push/PR.
+# Launch only when the operator explicitly requests Stitch design generation.
+on:
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: "Optional existing Stitch project ID; blank creates and records a new project"
+        required: false
+        type: string
+      prompts:
+        description: "Prompt numbers or ranges (for example 1 or 0-1)"
+        required: true
+        default: "0-1"
+        type: string
+      device_type:
+        description: "Blank plans desktop-only (1440 px) for now; otherwise DESKTOP, MOBILE, TABLET, or AGNOSTIC for an explicit later pass"
+        required: false
+        default: ""
+        type: string
+      model_id:
+        description: "Optional Stitch model: GEMINI_3_PRO, GEMINI_3_FLASH, GEMINI_3_1_PRO, GEMINI_3_8_FLASH, or GEMINI_3_5_FLASH_LITE"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stitch-designs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  stitch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      STITCH_API_KEY: ${{ secrets.STITCH_API_KEY }}
+      STITCH_PROJECT_ID_INPUT: ${{ inputs.project_id || vars.STITCH_PROJECT_ID }}
+      STITCH_PROMPTS: ${{ inputs.prompts }}
+      STITCH_DEVICE_TYPE: ${{ inputs.device_type }}
+      STITCH_MODEL_ID: ${{ inputs.model_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Fail before dependency installation or any SDK/network operation when
+      # the operator has not supplied the required credential.
+      - name: Require Stitch API key
+        run: |
+          if [ -z "${STITCH_API_KEY:-}" ]; then
+            echo "::error::STITCH_API_KEY secret is required. Set it in GitHub Actions secrets before dispatching this workflow."
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Request and download Stitch designs
+        run: pnpm design:stitch
+
+      - name: Verify Stitch artifact manifest
+        run: test -s artifacts/stitch/manifest.json
+
+      - name: Upload Stitch designs and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stitch-designs
+          path: |
+            artifacts/stitch
+            artifacts/stitch-failed
+          retention-days: 7
+          if-no-files-found: warn

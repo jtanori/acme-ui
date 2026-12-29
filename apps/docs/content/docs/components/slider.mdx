@@ -19,7 +19,7 @@ npx shadcn@latest add @acme/slider
 
 ## API
 
-`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.
+`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` y `aria-errormessage` se reenvían al thumb (que es el elemento enfocable y el único con `role="slider"`): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente. `aria-required` se descarta: `role="slider"` no la admite en WAI-ARIA 1.2.
 
 ## Anatomía
 
@@ -27,14 +27,19 @@ npx shadcn@latest add @acme/slider
 
 ## Estados & A11y
 
-El thumb es un `role="slider"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).
+El thumb es un `role="slider"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` con los selectores `data-[disabled=""]` y `data-[disabled="true"]`: Radix emite `data-disabled=""` en el root, de modo que el selector anterior `data-[disabled=true]:opacity-50` no casaba nunca y el slider deshabilitado se veía activo (R23: el consumidor explica el motivo). Ningún valor de `data-disabled` distinto de "" y "true" (por ejemplo `data-disabled="false"`) debe atenuar el control.
 
 ## Reglas
 
 R1 (control real), R4, R5, R11, R23.
+
+## Obligatoriedad
+
+`role="slider"` solo admite `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`; `aria-required` no está entre ellas (los roles heredados `input` y `range` son abstractos), y el navegador no la expone en el árbol de accesibilidad. El componente declara `__supportsAriaRequired: false` para que `FormField` no inyecte un atributo inerte: la obligatoriedad se comunica con texto visible o con `aria-describedby`.
 
 ## Checklist
 
 - [ ] Cada thumb tiene nombre accesible distinto (`thumbLabels` o `aria-label`).
 - [ ] El valor actual se muestra en texto junto al slider cuando el dato importa.
 - [ ] `step` es coherente con el rango y el valor mostrado no tiene más precisión de la que el control permite.
+- [ ] El estado de error (`aria-invalid`) y su descripción se anuncian desde el thumb, no desde el root.

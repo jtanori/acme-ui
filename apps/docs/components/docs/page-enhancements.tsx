@@ -12,6 +12,7 @@ import { BlockCatalog } from "./block-catalog";
 import { ComponentDetail } from "./component-detail";
 import { SectionHeading } from "./section-heading";
 import { ENHANCEMENT_SECTIONS, type EnhancementSection } from "@/lib/docs-sections";
+import type { ContractInfo } from "@/lib/contracts";
 // Las cuatro vistas de kitchen-sink van por demanda: importadas a mano, sus
 // imports (toggle, slider, alert, progress, scroll-area…) los pagaban las 79
 // rutas de docs; así solo los paga la ruta que los renderiza.
@@ -58,7 +59,13 @@ function headingProps(sections: readonly EnhancementSection[] | undefined, index
   return section ?? { id: `section-${index}`, title: "Sección" };
 }
 
-export function PageEnhancements({ slug }: { slug: string }) {
+export function PageEnhancements({
+  slug,
+  contract,
+}: {
+  slug: string;
+  contract?: ContractInfo | null;
+}) {
   if (slug === "tokens") {
     const sections = ENHANCEMENT_SECTIONS.tokens;
     return (
@@ -156,7 +163,7 @@ export function PageEnhancements({ slug }: { slug: string }) {
   if (slug.startsWith("components/")) {
     const name = slug.split("/")[1];
     if (!name) return null;
-    return <ComponentDetail name={name} />;
+    return <ComponentDetail name={name} contract={contract} />;
   }
 
   return null;

@@ -1,11 +1,12 @@
 # Contrato: toggle
 - **Tipo:** `registry:ui` · **Archivo:** `components/ui/toggle.tsx` · **Deps:** `@radix-ui/react-toggle` · **RegDeps:** `utils`
-- **Superficie:** **Nivel 0**. Variantes `default` (transparente) y `outline` (`border border-input bg-background shadow-sm`); tamaños `sm`, `default`, `lg`, `icon`. Encendido = `bg-accent text-accent-foreground` (estado por atributo, no por color suelto).
+- **Superficie:** **Nivel 0**. Variantes `default` (transparente), `outline` (`border border-input bg-background shadow-sm`) y `segmented` (item de un grupo segmentado: vive sobre un track `bg-muted` y se enciende con una pastilla `bg-background` + `shadow-sm`, el mismo lenguaje que `TabsList variant="segmented"`); tamaños `sm`, `default`, `lg`, `icon`. Encendido = `bg-accent text-accent-foreground` en `default`/`outline` y `bg-background text-foreground` en `segmented` (estado por atributo `data-state`, no por color suelto).
 - **API:** `Toggle` (props de Radix: `pressed`, `defaultPressed`, `onPressedChange`, `disabled`) + `toggleVariants` (CVA, contrato R12).
-- **Anatomía:** `data-slot="toggle"` con `data-state="on" | "off"`.
-- **Estados & A11y:** Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `cursor-not-allowed` (R23: el consumidor explica el motivo).
+- **Anatomía:** `data-slot="toggle"` con `data-state="on" | "off"` y `data-variant` (`default` | `outline` | `segmented`).
+- **Estados & A11y:** Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `pointer-events-none` (R23: el consumidor explica el motivo). El tono de hover y el estado encendido viven en la variante, nunca en la base: así `segmented` no hereda el tinte `accent` de los grupos con borde.
 - **Reglas:** R1 (botón real), R4 (estados sutiles), R9, R11, R12.
 - **Checklist:**
   - [ ] `Space`/`Enter` alternan y se anuncia "pressed"/"not pressed".
   - [ ] Si es solo icono, tiene `aria-label`.
   - [ ] `data-state` es la única fuente del estilo encendido.
+  - [ ] `variant="segmented"` solo se usa dentro de un `ToggleGroup` segmentado.

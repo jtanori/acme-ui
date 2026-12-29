@@ -18,6 +18,7 @@ npx shadcn@latest add @acme/button
 `Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.
 - `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)
 - `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)
+- Todos los tamaños comparten `text-sm`: `sm` reduce la altura, nunca la legibilidad.
 
 ## Anatomía
 
@@ -25,7 +26,7 @@ npx shadcn@latest add @acme/button
 
 ## Estados & A11y
 
-`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy="true"` e inyecta `<Spinner aria-hidden="true" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).
+`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy="true"` e inyecta `<Spinner aria-hidden="true" />`. Un botón en vuelo **no** es un botón deshabilitado: `loading` añade `disabled:opacity-100` para que no se lea como descolorido (el estado ya se comunica con `aria-busy` + spinner). Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).
 
 ## Reglas
 
@@ -35,5 +36,6 @@ npx shadcn@latest add @acme/button
 
 - [ ] Matriz 6×4 renderiza.
 - [ ] `asChild` con `<a>` funciona.
-- [ ] `loading` bloquea clicks y anuncia `aria-busy`.
+- [ ] `loading` bloquea clicks, anuncia `aria-busy` y conserva la opacidad del botón.
+- [ ] `size="sm"` mantiene `text-sm`.
 - [ ] `className` gana (R7).

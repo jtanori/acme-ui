@@ -1,16 +1,15 @@
 "use client";
 
 import * as React from "react";
-import contractsData from "@/lib/generated/contracts.json";
+import type { ContractInfo } from "@/lib/contracts";
 
-interface ContractInfo {
-  slots: string[];
-}
-
-const contracts = contractsData as Record<string, ContractInfo>;
-
-export function DataSlotTable({ component }: { component: string }) {
-  const contract = contracts[component];
+export function DataSlotTable({
+  component,
+  contract,
+}: {
+  component: string;
+  contract?: ContractInfo | null;
+}) {
   if (!contract) return null;
 
   const slots = contract.slots.length > 0 ? contract.slots : [component];

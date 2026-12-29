@@ -23,9 +23,10 @@ npx shadcn@latest add @acme/label
 
 ## Estados & A11y
 
-Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).
+Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=""]:opacity-50 group-data-[disabled="true"]:opacity-50`). El selector de grupo compara **valor**: Radix emite `data-disabled=""`, así que `group-data-[disabled=true]` nunca casaba y la etiqueta de un grupo deshabilitado se quedaba con su opacidad normal; a la inversa, un selector por presencia (`group-data-[disabled]`) atenuaría también un `data-disabled="false"` explícito de un wrapper del consumidor, por lo que se matchean solo los dos valores con los que se marca un control deshabilitado.
 
 ## Checklist
 
 - [ ] Click en label enfoca el control `htmlFor`.
 - [ ] Doble click no selecciona texto accidentalmente.
+- [ ] Una etiqueta habilitada con `data-disabled="false"` no se atenúa.

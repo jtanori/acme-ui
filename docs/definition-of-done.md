@@ -95,7 +95,18 @@
 
 - [ ] El cambio se probó en local con `pnpm dev` (o se explica por qué no aplica).
 - [ ] Si toca UI de docs: evidencia light + dark (captura o descripción de lo
-      verificado; #10 automatizará screenshots).
+      verificado). Las capturas se producen con el workflow `screenshots`, que
+      corre sobre cualquier rama sin mergear y acepta grupos de rutas:
+
+      ```bash
+      gh workflow run screenshots.yml --ref <rama> \
+        -f group=kitchen-sink -f theme=both      # o: docs · components · blocks · changed
+      gh run download <run-id> -n screenshots
+      ```
+
+      Grupos: `all` · `landing` · `docs` · `components` · `blocks` ·
+      `kitchen-sink` · `changed` (sólo las rutas que el diff puede afectar).
+      En local: `node scripts/screenshots.mjs --group <grupo> [--theme light]`.
 - [ ] Si toca a11y: teclado/foco/ARIA revisados.
 - [ ] Si toca despliegue: se indica qué se probó y qué queda pendiente
       (Railway no se prueba en PRs normales).

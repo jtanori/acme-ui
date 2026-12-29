@@ -6,6 +6,8 @@ import type { SandboxProps } from "../types";
 import { asBoolean, asString } from "./shared";
 
 export function TogglePreview(props: SandboxProps) {
+  // `segmented` no se ofrece suelto: el contrato lo reserva para un toggle
+  // dentro de un `ToggleGroup` segmentado (fuera del grupo no hay track).
   const variant = asString(props, "variant", "default") === "outline" ? "outline" : "default";
   const size = asString(props, "size", "default") as "sm" | "default" | "lg";
   return (

@@ -117,3 +117,58 @@ input height 36px and invalid treatment, checkbox geometry/states, switch
 geometry/shortcuts/submenus, tooltip inversion/padding, skeleton colour,
 separator primitive, label behaviour, DataState resolution order (R19),
 z-index tiers, motion tokens, and the 4px spacing grid.
+
+---
+
+## 8. Follow-up aplicado después — issue #221 (pase de coherencia visual)
+
+Este documento es el registro de un pase concreto; lo que vino después no lo
+reescribe, pero sí corrige dos afirmaciones que ya no son ciertas:
+
+- **Radios (fila T8).** La escala pasó de `6/8/10/14` a **`4/6/8/12/16`**
+  (`--radius: 0.75rem`, derivación `xs=4 · sm=-6 · md=-4 · lg=base · xl=+4`)
+  para que el radio baje un paso por nivel de anidamiento. SPEC §4.1 se
+  actualizó en el mismo pase.
+- **Superficies.** El canvas light pasó a `--background: neutral-100` y
+  `--muted: neutral-200`; en dark `--card: neutral-900`, `--popover: neutral-850`
+  y `--sidebar: neutral-900` → Nivel 2 por encima de Nivel 1 (SPEC §4.3).
+- **Select.** El viewport **no** se recortaba: con `h-(--radix-select-trigger-height)`
+  Radix aplica `flex: 1` (`flex-basis: 0`) y `min-height: auto` sobre el
+  viewport, así que la altura la fija el contenido. Medido en el navegador con
+  hidratación real: 3 ítems → viewport de 104 px, `scrollHeight === clientHeight`,
+  los tres ítems visibles, sin scroll. El `h-` original se conserva.
+
+
+## 9. Cierre del pase — #221 (verificación final)
+
+Últimos puntos que se cerraron al final del pase, todos verificados sobre la
+build de producción (no sobre SSR):
+
+- **Segmentado coherente.** El `Toggle` segmentado encendía con `bg-card`
+  mientras que `TabsList variant="segmented"` enciende con `bg-background`:
+  dos controles vecinos con dos superficies distintas. Ahora ambos encienden
+  con `bg-background` y el `ToggleGroup` segmentado usa `w-fit` (no se estira).
+- **Fundations sin "Spacing y radios" duplicado.** La sección 5 tenía dos
+  párrafos sin título que se leían como dos secciones más; ahora son
+  `h3` "Spacing" y "Radios" dentro de la única `h2` "Spacing y radios".
+  Además cada `h2` de sección tiene id propio y el `section` lo referencia con
+  `aria-labelledby` (antes apuntaba al propio `section`, que no era un nombre
+  accesible válido).
+- **Contraste de enlaces en prosa.** Con `--muted: neutral-200` el `primary`
+  sobre una superficie atenuada baja a 4.43:1 (mínimo 4.5:1). Los enlaces con
+  `<code>` en la prosa markdown usan ahora `primary-soft-foreground`
+  (5.49:1 en light). `audit-a11y`: 186 cargas, 0 violaciones.
+- **Bundle.** El catálogo de contratos (~235 kB) lo importaban tres
+  componentes `"use client"`, así que viajaba al navegador en cada ruta de
+  docs. Ahora el contrato se resuelve en el servidor y se pasa por props:
+  cada ruta pierde ~41 kB gzip (piso 325 → 284 kB) y el techo de
+  `scripts/bundle-budget.json` baja de 326 a 290 kB.
+- **Capturas.** La evidencia visual de este pase son las 4 páginas del kitchen
+  sink en light y dark. Se reproducen sin mergear a `main`:
+
+  ```bash
+  gh workflow run screenshots.yml --ref <rama> -f group=kitchen-sink -f theme=both
+  gh run download <run-id> -n screenshots
+  ```
+
+  Referencia completa de grupos e inputs: [docs/screenshots.md](./screenshots.md).
