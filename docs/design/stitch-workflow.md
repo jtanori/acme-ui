@@ -49,7 +49,7 @@ Workflow inputs:
 | Input | Meaning |
 | --- | --- |
 | `project_id` | Optional existing Stitch project ID. Blank creates a new project and records its ID in the manifest before paid generation. |
-| `prompts` | Prompt numbers/ranges, e.g. `1`, `0-1`, `1,2`. Default `0-1`. |
+| `prompts` | Prompt numbers/ranges, e.g. `1`, `0-1`, `1,0`. Default `0-1`. Numbers above `maxPromptNumber` are rejected. |
 | `device_type` | Blank plans desktop-only. `MOBILE`, `TABLET` or `AGNOSTIC` are only for an explicit later pass. |
 | `model_id` | Optional Stitch model (`GEMINI_3_PRO`, `GEMINI_3_FLASH`, `GEMINI_3_1_PRO`, `GEMINI_3_8_FLASH`, `GEMINI_3_5_FLASH_LITE`). |
 
@@ -64,14 +64,19 @@ artifacts/stitch/
   manifest.json                  # project ID, prompt hashes, screen statuses, artifact paths
   html/prompt-01-desktop-<id>.html
   screenshots/prompt-01-desktop-<id>.png
+
+artifacts/stitch-failed/         # only on a failed run; previous artifacts/stitch is preserved
+  manifest.json
 ```
+
+`manifest.json` records the created/reused project ID, SDK version, prompt selection, device mode, model ID, reference asset paths, and per-screen status. It deliberately omits API keys and signed URLs.
+
+A run writes into a staging directory and replaces `artifacts/stitch` only after all screens/assets succeed. If generation or download fails, the previous published outputs remain intact and the failed run's partial diagnostics are moved to `artifacts/stitch-failed/`.
 
 ```bash
 gh run list --workflow stitch-designs.yml --limit 5
 gh run download <run-id> -n stitch-designs
 ```
-
-`manifest.json` records the created/reused project ID, SDK version, prompt selection, device mode, model ID, reference asset paths, and per-screen status. It deliberately omits API keys and signed URLs.
 
 ## Reference images
 
@@ -102,9 +107,11 @@ Keep prompts **one screen/view at a time**, desktop 1440 default, Spanish UI cop
 
 - Missing `STITCH_API_KEY` fails before dependency import/network operation.
 - Invalid prompt range, duplicate prompt, unsupported device or unknown model fails before generation.
-- A `CLARIFICATION_REQUIRED` response is recorded with the question/suggested replies; no automatic retry is attempted.
+- A `CLARIFICATION_REQUIRED` response is recorded with the redacted question/suggested replies; no automatic retry is attempted.
 - A paid generation is recorded (screen ID + status) before asset downloads, so the result is recoverable if a download fails.
-- API keys, bearer tokens and signed URLs are redacted from errors, logs and the manifest.
+- Existing published outputs are preserved until the staged run succeeds; failed runs keep partial diagnostics separately in `artifacts/stitch-failed/`.
+- Non-Stitch download responses are validated against the expected kind (HTML text for `html`, image signature for `image`) before being accepted.
+- API keys, bearer tokens, signed URLs and clarification fields are redacted from errors, logs and the manifest.
 - Stitch generation is an external paid operation; dispatch only when you intend to spend generation credit.
 
 ## Local checks

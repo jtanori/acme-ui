@@ -15,7 +15,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(here, "../..");
 const outputRoot = path.resolve(process.env.STITCH_OUTPUT_DIR ?? path.join(repositoryRoot, "artifacts/stitch"));
 const manifestPath = path.join(outputRoot, "manifest.json");
+const failedOutputRoot = `${outputRoot}-failed`;
 const sdkVersion = "0.4.0";
+let activeManifestPath = manifestPath;
 
 function fail(message) {
   throw new Error(`[stitch] ${message}`);
@@ -80,9 +82,9 @@ async function loadPromptSources() {
     readFile(path.join(repositoryRoot, "design-system/DESIGN.md"), "utf8"),
     readFile(path.join(repositoryRoot, "design-system/STITCH-PROMPTS.md"), "utf8"),
   ]);
-  // Include the unnumbered final-polish heading as a sentinel so the last
-  // numbered prompt does not accidentally absorb that separate section.
-  const headings = [...sequential.matchAll(/^## (?:PROMPT (\d+)\s+—|Final polish prompt).*$/gm)];
+  // Match every level-two heading so the last numbered prompt stops at a
+  // non-prompt section such as `## Future prompts` instead of absorbing it.
+  const headings = [...sequential.matchAll(/^## (?:PROMPT (\d+)\s+—)?.*$/gm)];
   const sources = new Map();
   for (let index = 0; index < headings.length; index += 1) {
     const heading = headings[index];
@@ -142,6 +144,13 @@ export function redactSensitiveText(value, apiKey) {
   return text;
 }
 
+export function redactClarification(clarification, apiKey) {
+  return {
+    question: redactSensitiveText(clarification.question, apiKey),
+    suggestions: clarification.suggestions.map((item) => redactSensitiveText(item, apiKey)),
+  };
+}
+
 export async function writeJsonAtomic(filePath, data) {
   await mkdir(path.dirname(filePath), { recursive: true });
   const tempPath = `${filePath}.tmp-${process.pid}-${Math.random().toString(16).slice(2)}`;
@@ -155,7 +164,35 @@ export async function writeJsonAtomic(filePath, data) {
 }
 
 async function writeArtifact(artifact) {
-  await writeJsonAtomic(manifestPath, artifact);
+  await writeJsonAtomic(activeManifestPath, artifact);
+}
+
+/**
+ * Replace the published output directory with a fully written staging
+ * directory. The previous outputs are restored if the swap fails.
+ */
+export async function publishStagedOutputs(stagingRoot, targetRoot) {
+  const parent = path.dirname(targetRoot);
+  await mkdir(parent, { recursive: true });
+  const backup = path.join(parent, `.${path.basename(targetRoot)}.old-${process.pid}-${Date.now()}`);
+  let backedUp = false;
+  try {
+    await rm(backup, { recursive: true, force: true });
+    try {
+      await rename(targetRoot, backup);
+      backedUp = true;
+    } catch (error) {
+      if (error?.code !== "ENOENT") throw error;
+    }
+    await rename(stagingRoot, targetRoot);
+    if (backedUp) await rm(backup, { recursive: true, force: true }).catch(() => {});
+  } catch (error) {
+    if (backedUp) {
+      await rm(targetRoot, { recursive: true, force: true }).catch(() => {});
+      await rename(backup, targetRoot).catch(() => {});
+    }
+    throw error;
+  }
 }
 
 const STITCH_DOWNLOAD_HOSTS = new Set([
@@ -211,6 +248,27 @@ function hasRefContent(ref) {
 
 function looksLikeHtml(text) {
   return typeof text === "string" && /<[a-z!]/i.test(text);
+}
+
+export function isImageBuffer(buffer) {
+  if (!buffer || buffer.length < 6) return false;
+  const head = buffer.subarray(0, 12);
+  const ascii = (start, end) => head.subarray(start, end).toString("ascii");
+  if (head.length >= 8 && head.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return true;
+  }
+  if (head.length >= 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return true;
+  if (head.length >= 6 && (ascii(0, 6) === "GIF87a" || ascii(0, 6) === "GIF89a")) return true;
+  if (head.length >= 12 && ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return true;
+  return false;
+}
+
+export function assertDownloadKind(kind, buffer, label) {
+  if (kind === "html") {
+    if (!looksLikeHtml(buffer.toString("utf8"))) fail(`${label}: downloaded content is not HTML`);
+  } else if (kind === "image") {
+    if (!isImageBuffer(buffer)) fail(`${label}: downloaded content is not a supported image`);
+  }
 }
 
 function looksBase64(text) {
@@ -305,7 +363,7 @@ export function parseDownloadFileResult(res, kind) {
   return null;
 }
 
-async function downloadFromUrl(url, label, apiKey, fetchImpl = fetch) {
+async function downloadFromUrl(url, label, apiKey, fetchImpl = fetch, kind = "html") {
   if (!url || typeof url !== "string") fail(`${label}: empty download URL`);
   const stitchDownload = isStitchDownloadUrl(url);
   if (stitchDownload && !apiKey) fail(`${label}: STITCH_API_KEY is required for this download URL`);
@@ -347,11 +405,12 @@ async function downloadFromUrl(url, label, apiKey, fetchImpl = fetch) {
     bytes = Buffer.from(await response.arrayBuffer());
   }
   if (bytes.length === 0) fail(`${label}: download was empty`);
+  assertDownloadKind(kind, bytes, label);
   return { bytes: bytes.length, buffer: bytes, contentType: response.headers?.get?.("content-type") ?? "unknown" };
 }
 
-export async function downloadAsset(url, destination, label, apiKey, fetchImpl = fetch) {
-  const downloaded = await downloadFromUrl(url, label, apiKey, fetchImpl);
+export async function downloadAsset(url, destination, label, apiKey, fetchImpl = fetch, kind = "html") {
+  const downloaded = await downloadFromUrl(url, label, apiKey, fetchImpl, kind);
   await mkdir(path.dirname(destination), { recursive: true });
   await writeFile(destination, downloaded.buffer);
   return { bytes: downloaded.bytes, contentType: downloaded.contentType };
@@ -412,6 +471,7 @@ export async function downloadStitchAsset({
   if (file.fileContentBase64) {
     try {
       const buffer = decodeBase64Payload(file.fileContentBase64);
+      assertDownloadKind(kind, buffer, label);
       const bytes = await writeDownloaded(destination, buffer);
       return { bytes, source: "inline:fileContentBase64", mime: file.mimeType || null };
     } catch (error) {
@@ -425,6 +485,7 @@ export async function downloadStitchAsset({
       const parsed = parseDownloadFileResult(raw, kind);
       if (!parsed) throw new Error(`download_file returned no ${kind} content`);
       if (parsed.buffer) {
+        assertDownloadKind(kind, parsed.buffer, label);
         const bytes = await writeDownloaded(destination, parsed.buffer);
         return {
           bytes,
@@ -434,7 +495,7 @@ export async function downloadStitchAsset({
         };
       }
       if (parsed.url) {
-        const fetched = await downloadFromUrl(parsed.url, label, apiKey, fetchImpl);
+        const fetched = await downloadFromUrl(parsed.url, label, apiKey, fetchImpl, kind);
         const bytes = await writeDownloaded(destination, fetched.buffer);
         return {
           bytes,
@@ -451,7 +512,7 @@ export async function downloadStitchAsset({
 
   if (file.downloadUrl) {
     try {
-      const fetched = await downloadFromUrl(file.downloadUrl, label, apiKey, fetchImpl);
+      const fetched = await downloadFromUrl(file.downloadUrl, label, apiKey, fetchImpl, kind);
       const bytes = await writeDownloaded(destination, fetched.buffer);
       return {
         bytes,
@@ -468,7 +529,7 @@ export async function downloadStitchAsset({
     try {
       const fallbackUrl = await urlFallback();
       if (fallbackUrl) {
-        const fetched = await downloadFromUrl(fallbackUrl, label, apiKey, fetchImpl);
+        const fetched = await downloadFromUrl(fallbackUrl, label, apiKey, fetchImpl, kind);
         const bytes = await writeDownloaded(destination, fetched.buffer);
         return {
           bytes,
@@ -507,8 +568,13 @@ async function main() {
   if (missing.length > 0) fail(`missing prompt source(s): ${missing.join(", ")}`);
   const plan = defaultPlan(promptNumbers, requestedDevice, useManifestDevices);
   if (plan.length === 0) fail("the selected prompt plan is empty");
-  await rm(path.join(outputRoot, "html"), { recursive: true, force: true });
-  await rm(path.join(outputRoot, "screenshots"), { recursive: true, force: true });
+  const stagingRoot = path.join(
+    path.dirname(outputRoot),
+    `.${path.basename(outputRoot)}.run-${process.pid}-${Date.now()}`
+  );
+  await mkdir(stagingRoot, { recursive: true });
+  activeManifestPath = path.join(stagingRoot, "manifest.json");
+  let published = false;
 
   const artifact = {
     kind: "stitch-designs",
@@ -561,16 +627,16 @@ async function main() {
       if (!screenId) fail(`prompt ${item.prompt}: generated screen has no ID`);
       const projectId = screen.projectId || generation?.raw?.projectId || project.id || artifact.projectId;
       const base = `prompt-${String(item.prompt).padStart(2, "0")}-${item.device.toLowerCase()}-${safeFilename(screenId)}`;
-      const htmlPath = path.join(outputRoot, "html", `${base}.html`);
-      const imagePath = path.join(outputRoot, "screenshots", `${base}.png`);
+      const htmlPath = path.join(stagingRoot, "html", `${base}.html`);
+      const imagePath = path.join(stagingRoot, "screenshots", `${base}.png`);
       const entry = {
         prompt: item.prompt,
         device: item.device,
         screenId,
         promptSource: source.source,
         promptSha256: source.sha256,
-        html: path.relative(outputRoot, htmlPath),
-        screenshot: path.relative(outputRoot, imagePath),
+        html: path.relative(stagingRoot, htmlPath),
+        screenshot: path.relative(stagingRoot, imagePath),
         status: "generated",
       };
       // Persist the screen id/status before downloading so a paid generation is
@@ -644,13 +710,16 @@ async function main() {
     }
     artifact.status = "completed";
     await writeArtifact(artifact);
+    await publishStagedOutputs(stagingRoot, outputRoot);
+    published = true;
     console.log(`Stitch run complete for project ${artifact.projectId}; manifest: ${path.relative(repositoryRoot, manifestPath)}`);
   } catch (error) {
     const details = stitchErrorDetails(error);
     artifact.status = "failed";
     artifact.error = redactSensitiveText(details.message, apiKey);
-    if (details.clarification) artifact.clarification = details.clarification;
+    if (details.clarification) artifact.clarification = redactClarification(details.clarification, apiKey);
     await writeArtifact(artifact).catch(() => {});
+    if (!published) await publishStagedOutputs(stagingRoot, failedOutputRoot).catch(() => {});
     throw new Error(artifact.error);
   } finally {
     if (client) await client.close().catch(() => {});

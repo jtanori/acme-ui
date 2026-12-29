@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -12,6 +12,8 @@ import {
   parseDeviceType,
   parseDownloadFileResult,
   parsePromptSelection,
+  publishStagedOutputs,
+  redactClarification,
   redactSensitiveText,
   requireApiKey,
   resolveScreenAssets,
@@ -232,6 +234,7 @@ test("writeJsonAtomic replaces manifest atomically without leftover temp files",
 test("downloadStitchAsset falls back to signed URL when download_file fails", async () => {
   const fixture = tempDir();
   const fetchedUrls = [];
+  const pngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const client = {
     callTool: async () => {
       throw new Error("service unavailable");
@@ -243,7 +246,7 @@ test("downloadStitchAsset falls back to signed URL when download_file fails", as
       ok: true,
       url,
       headers: new Headers({ "content-type": "image/png" }),
-      arrayBuffer: async () => Buffer.from([1, 2, 3, 4]),
+      arrayBuffer: async () => pngBytes,
     };
   };
   try {
@@ -259,7 +262,70 @@ test("downloadStitchAsset falls back to signed URL when download_file fails", as
     });
     assert.equal(result.source, "downloadUrl");
     assert.deepEqual(fetchedUrls, ["https://example.test/assets/img.png"]);
-    assert.deepEqual(readFileSync(dest), Buffer.from([1, 2, 3, 4]));
+    assert.deepEqual(readFileSync(dest), pngBytes);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("downloadStitchAsset rejects non-image body for image refs", async () => {
+  const fixture = tempDir();
+  const fetchImpl = async (url) => ({
+    ok: true,
+    url,
+    headers: new Headers({ "content-type": "text/html" }),
+    arrayBuffer: async () => Buffer.from("<!doctype html><html>error</html>"),
+  });
+  try {
+    const dest = path.join(fixture.dir, "error.png");
+    await assert.rejects(
+      () =>
+        downloadStitchAsset({
+          client: null,
+          ref: { downloadUrl: "https://example.test/assets/error.png" },
+          kind: "image",
+          destination: dest,
+          label: "image-ref",
+          apiKey: "test-key",
+          fetchImpl,
+        }),
+      /not a supported image/
+    );
+    assert.equal(existsSync(dest), false);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("publishStagedOutputs replaces outputs only after a completed staging run", async () => {
+  const fixture = tempDir();
+  try {
+    const target = path.join(fixture.dir, "stitch");
+    const staging = path.join(fixture.dir, "stitch-run");
+    mkdirSync(target, { recursive: true });
+    mkdirSync(staging, { recursive: true });
+    writeFileSync(path.join(target, "old.txt"), "old");
+    writeFileSync(path.join(staging, "new.txt"), "new");
+    await publishStagedOutputs(staging, target);
+    assert.deepEqual(readdirSync(target), ["new.txt"]);
+    assert.equal(readFileSync(path.join(target, "new.txt"), "utf8"), "new");
+    assert.equal(existsSync(staging), false);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("publishStagedOutputs preserves previous outputs when the staged swap fails", async () => {
+  const fixture = tempDir();
+  try {
+    const target = path.join(fixture.dir, "stitch");
+    mkdirSync(target, { recursive: true });
+    writeFileSync(path.join(target, "previous.txt"), "previous");
+    await assert.rejects(
+      () => publishStagedOutputs(path.join(fixture.dir, "missing-staging"), target),
+      /ENOENT/
+    );
+    assert.equal(readFileSync(path.join(target, "previous.txt"), "utf8"), "previous");
   } finally {
     fixture.cleanup();
   }
@@ -298,7 +364,23 @@ test("loadPromptSources reads DESIGN.md for Prompt 0 and STITCH-PROMPTS.md for P
   assert.equal(sources.get(1).source, "STITCH-PROMPTS.md");
   assert.match(sources.get(0).text, /ACME-UI/);
   assert.match(sources.get(1).text, /Construye aplicaciones completas/);
+  assert.doesNotMatch(sources.get(1).text, /## Future prompts/);
   assert.equal(sources.get(1).sha256.length, 64);
+});
+
+test("redactClarification redacts question and suggestions", () => {
+  const clarification = redactClarification(
+    {
+      question: "Call https://stitch.googleapis.com/v1/secret?token=abc with key test-key",
+      suggestions: ["Bearer abc", "visit https://example.test/path"],
+    },
+    "test-key"
+  );
+  assert.equal(
+    clarification.question,
+    "Call [redacted-url] with key [redacted-api-key]"
+  );
+  assert.deepEqual(clarification.suggestions, ["Bearer [redacted]", "visit [redacted-url]"]);
 });
 
 test("defaultPlan schedules desktop-only screens for the current phase", () => {
