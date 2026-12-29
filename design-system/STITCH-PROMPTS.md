@@ -1,0 +1,122 @@
+# ACME-UI — Stitch sequential prompts
+
+> **Exploration/reference artifact.** These prompts are visual inputs for Stitch
+> design explorations, not the production design system or acceptance proof.
+> The canonical design system lives in `packages/tokens/globals.css`,
+> `packages/registry/` and `SPEC.md`.
+
+## How to use this file
+
+1. Use Prompt 0 (master brief) to create a new Stitch project with the
+   shared ACME-UI landing foundation. Prompt 0 is sourced from `DESIGN.md` by
+   `design-system/preview/stitch.mjs`.
+2. Add **Prompt 1** to the same project, one prompt at a time, in order. Do not
+   paste all prompts together.
+3. Current scope: **Web / desktop at 1440 px only**. Do not generate mobile or
+   tablet frames in this pass.
+4. Stitch output is a proposal to review. Interfaces in the hero must reference
+   the real ACME-UI block screenshots under `docs/design/landing/`, not invented
+   screens.
+5. Keep Spanish UI copy, the light editorial direction and the restrained
+   blue/violet lighting consistent across prompts.
+
+---
+
+## PROMPT 0 — Master style + landing foundation
+
+See `design-system/DESIGN.md` (the script sources Prompt 0 from that file).
+
+---
+
+## PROMPT 1 — Landing hero (desktop only)
+
+In the same ACME-UI Stitch project, using the master style and landing
+foundation from Prompt 0, create only the **landing hero** at 1440 px desktop.
+
+### Composition
+
+Create a premium editorial hero with two balanced zones:
+
+- **Left/primary text zone:** eyebrow, headline, supporting copy and CTAs.
+- **Right/visual zone:** a three-browser-window composition showing real ACME-UI
+  application blocks.
+
+The three overlapping browser windows are the signature visual:
+
+- **Center: Dashboard** — largest, most prominent window, facing forward. It is
+  the hero's visual anchor.
+- **Left: Master-Detail or CRUD** — slightly behind the Dashboard, angled
+  subtly, providing breadth and depth.
+- **Right: Settings** — behind the Dashboard on the other side, providing depth
+  and completing the triptych.
+- Keep the central Dashboard clearly dominant; side windows must not compete
+  with it.
+- Windows overlap naturally with soft shadows and subtle reflections. Browser
+  chrome is minimal and refined: restrained top bar, URL/title slot or subtle
+  window control dots, crisp border, `xl` container radius (16 px).
+
+Use the real ACME-UI block screenshots as interface reference:
+
+- `docs/design/landing/blocks-dashboard-light.png`
+- `docs/design/landing/blocks-master-detail-light.png`
+- `docs/design/landing/blocks-settings-light.png`
+- `docs/design/landing/blocks-crud-light.png`
+
+Use the dark variants only if a dark-theme treatment is explicitly requested in
+a later pass. Do not invent new dashboard charts, metrics, menus, settings,
+customers or features beyond those screenshots.
+
+### Background and lighting
+
+- Sophisticated **light editorial background** (near-white/soft neutral).
+- Electric blue and violet light trails, soft atmospheric glow, subtle
+  reflections and soft shadows **behind** the windows.
+- The lighting must not cover or tint the interface content inside the windows.
+- Keep it restrained and premium: no dark neon/gaming look, no heavy glass
+  cards, no purple gradient panels, no floating glow blobs in front of content.
+- Optional very subtle grid/noise texture in the background if it stays quiet
+  and does not compete with typography.
+
+### Typography and copy
+
+Use an editorial serif for the hero headline and the clean sans (Inter) for
+navigation, descriptions, badges and controls.
+
+- Eyebrow (Spanish, small metadata): **“Fundamentos para aplicaciones completas”**
+- Headline (editorial serif, 56–64 px desktop):
+  **“Construye aplicaciones completas. No empieces desde cero.”**
+  You may break the headline across two or three lines for editorial rhythm.
+- Supporting copy (clean sans, 17–18 px, max-width ~52ch):
+  **“ACME-UI te proporciona los componentes, patrones de aplicación y fundamentos de diseño para construir productos modernos con consistencia. Código fuente en tu repositorio, adaptable a tu arquitectura y a tu marca.”**
+- Capability tags (small, restrained, not pill spam): **Componentes**, **Bloques
+  de aplicación**, **Tokens semánticos**, **Contratos**.
+- Primary CTA: **“Explorar bloques”**
+- Secondary CTA: **“Cómo empezar”**
+
+Do not use generic badge/icon-card decoration or claims like “WCAG AAA
+contrast”, “WAI-ARIA 1.2 compliant”, “Zero vendor lock-in” or “production-ready”.
+
+### Navigation and footer context
+
+- Include the landing navigation from Prompt 0 (brand lockup at left, real
+  navigation links, theme/search actions at right). Do not invent extra
+  destinations.
+- The hero sits below the navigation with generous top/bottom breathing room and
+  clear separation from the next section.
+- Do not generate the rest of the landing page in this prompt.
+
+### Output
+
+One desktop 1440 px hero frame with the editorial typography, three-window
+application composition, restrained blue/violet lighting behind the windows and
+the exact hero copy above. Static design mock only; do not wire real APIs or
+invent interactions.
+
+---
+
+## Future prompts
+
+Add numbered prompts here as new sections are requested (application blocks
+showcase, component ecosystem, foundations, developer workflow, final CTA,
+inner pages). Update `design-system/preview/manifest.mjs` and `maxPromptNumber`
+in the same change so the workflow can select them.

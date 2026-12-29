@@ -58,6 +58,7 @@ Ver [CONTRIBUTING.md](./CONTRIBUTING.md). Lee [SPEC.md](./SPEC.md) antes de prop
 ## Flujo de trabajo
 
 - [AGENTS.md](./AGENTS.md) — guía operativa para agentes y colaboradores.
+- [Stitch design workflow](./docs/design/stitch-workflow.md) — cómo solicitar exploraciones de diseño a Stitch (manual, con API key).
 - [docs/definition-of-done.md](./docs/definition-of-done.md) — checklist de cierre.
 - [docs/core-vs-demos.md](./docs/core-vs-demos.md) — qué está en core y qué solo en demos (#111).
 - [docs/adoption-feedback-wasistant.md](./docs/adoption-feedback-wasistant.md) — triage del handoff de Wasistant y follow-ups (#146).
