@@ -343,6 +343,7 @@ export function I18nBlockMessagesDemo() {
               <SettingsBlock
                 initialValues={{ name: "Ada Lovelace", description: "Bio", email: "ada@example.com", role: "admin" }}
                 onSave={() => undefined}
+                onAvatarChange={() => undefined}
                 messages={english ? EN.settings : undefined}
               />
             </div>
