@@ -163,3 +163,12 @@ build de producción (no sobre SSR):
   docs. Ahora el contrato se resuelve en el servidor y se pasa por props:
   cada ruta pierde ~41 kB gzip (piso 325 → 284 kB) y el techo de
   `scripts/bundle-budget.json` baja de 326 a 290 kB.
+- **Capturas.** La evidencia visual de este pase son las 4 páginas del kitchen
+  sink en light y dark. Se reproducen sin mergear a `main`:
+
+  ```bash
+  gh workflow run screenshots.yml --ref <rama> -f group=kitchen-sink -f theme=both
+  gh run download <run-id> -n screenshots
+  ```
+
+  Referencia completa de grupos e inputs: [docs/screenshots.md](./screenshots.md).

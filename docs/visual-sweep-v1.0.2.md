@@ -19,10 +19,14 @@ docs en light + dark, con veredicto por ruta y una comprobación medible de WCAG
 Comando (build de producción ya hecho):
 
 ```bash
-node scripts/screenshots.mjs                 # 120 capturas → artifacts/screenshots/
+node scripts/screenshots.mjs                 # todas las rutas → artifacts/screenshots/
 node scripts/screenshots.mjs --focus --focus-shots   # veredicto JSON + capturas de hallazgos
 node scripts/screenshots.mjs --group kitchen-sink   # un grupo con nombre (ver abajo)
 ```
+
+(Las cifras de la tabla son de aquel barrido: 60 rutas y 120 capturas. El catálogo
+ha crecido desde entonces — hoy son 93 rutas y 186 capturas — y el comando de
+arriba captura ya las que haya. Referencia completa: [screenshots.md](./screenshots.md).)
 
 El artefacto oficial se genera en el run manual de `.github/workflows/screenshots.yml`.
 Ese workflow acepta `group` (`all` · `landing` · `docs` · `components` · `blocks` ·

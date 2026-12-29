@@ -39,7 +39,7 @@ pnpm check:tokens     # strict arbitrary-class / 4px-grid guardrail
 pnpm check:drift      # consumer-zero / tokens / contracts drift guard
 pnpm check:counts     # every count stated in docs/artifacts must derive from registry.json / SPEC.md
 pnpm check:routes     # HTTP smoke of the production docs build (next start)
-node scripts/screenshots.mjs            # 120 captures: 60 routes × light/dark (needs Playwright Chromium)
+node scripts/screenshots.mjs            # 186 captures: 93 routes × light/dark (needs Playwright Chromium)
 node scripts/screenshots.mjs --focus    # WCAG 2.4.7 sweep: focus indicator + ring clipping, writes JSON
 node scripts/screenshots.mjs --list     # print the route catalogue derived from the generated catalog
 node scripts/screenshots.mjs --groups   # print the group catalogue
@@ -60,6 +60,8 @@ branch without merging:
 gh workflow run screenshots.yml --ref <branch> -f group=kitchen-sink -f theme=light
 gh run download <run-id> -n screenshots
 ```
+
+Full reference: [docs/screenshots.md](./docs/screenshots.md).
 
 In a network-restricted sandbox (no Playwright CDN, no `apt`) point the script at the
 npm-distributed Chromium — `@sparticuz/chromium` ships the binary and the NSS/NSPR
