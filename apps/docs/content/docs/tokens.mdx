@@ -15,13 +15,13 @@ Todo token de superficie lleva su **par `-foreground` obligatorio (R2)** para ga
 
 | Grupo | Tokens | Light | Dark |
 |---|---|---|---|
-| Base | `background` / `foreground` | `neutral-50` / `neutral-900` | `neutral-950` / `neutral-100` |
-| Superficie | `card` / `card-foreground` | `neutral-0` / `neutral-900` | `neutral-925` / `neutral-100` |
-| Flotante | `popover` / `popover-foreground` | `neutral-0` / `neutral-900` | `neutral-925` / `neutral-100` |
+| Base | `background` / `foreground` | `neutral-100` / `neutral-900` | `neutral-950` / `neutral-100` |
+| Superficie | `card` / `card-foreground` | `neutral-0` / `neutral-900` | `neutral-900` / `neutral-100` |
+| Flotante | `popover` / `popover-foreground` | `neutral-0` / `neutral-900` | `neutral-850` / `neutral-100` |
 | Acción | `primary` / `primary-foreground` | `blue-600` / `neutral-0` | `blue-500` / `neutral-950` |
 | Acción hover | `primary-hover` / `primary-foreground` | `oklch(0.50 0.2202 265.11)` | `oklch(0.68 0.19 263.85)` |
 | Apoyo | `secondary` / `secondary-foreground` | `neutral-200` / `neutral-900` | `neutral-800` / `neutral-100` |
-| Atenuado | `muted` / `muted-foreground` | `neutral-100` / `neutral-500` | `neutral-850` / `neutral-400` |
+| Atenuado | `muted` / `muted-foreground` | `neutral-200` / `neutral-500` | `neutral-850` / `neutral-400` |
 | Acento | `accent` / `accent-foreground` | `blue-50` / `neutral-900` | `oklch(0.27 0.028 262)` / `neutral-100` |
 | Hover | `hover` | alias de `accent` (`blue-50`) | alias de `accent` (superficie azulada) |
 | Scrim Nivel 3 | `scrim` | `neutral-950` al 60% | negro al 70% |
@@ -60,8 +60,8 @@ Via `@theme inline` cada token semántico se expone como utilidad de Tailwind y 
 
 | Par | Mínimo | Resultado |
 |---|---|---|
-| `background/foreground` | 15:1 | 18.37:1 (light) · 18.07:1 (dark) |
-| `muted-foreground` sobre `muted` | 4.5:1 | 5.36:1 / 5.58:1 |
+| `background/foreground` | 15:1 | 16.82:1 (light) · 18.07:1 (dark) |
+| `muted-foreground` sobre `muted` | 4.5:1 | 5.18:1 / 5.58:1 |
 | `primary/primary-foreground` | 4.5:1 | 5.14:1 / 5.73:1 |
 | `primary-hover/primary-foreground` | 4.5:1 | 6.38:1 / 6.85:1 |
 
@@ -125,7 +125,7 @@ La escala base es de **4px**: `space-1 = 4px`, `space-2 = 8px`, `space-3 = 12px`
 
 ### Radio y Motion
 
-- **Radio base:** `--radius: 0.625rem` (10px). La escala derivada es `sm = -4px`, `md = -2px`, `lg = base`, `xl = +4px`. `xs = 4px` (`--radius-xs: 0.25rem`) es **fijo** y no deriva de `--radius`: si cambias el radio base, ajusta `--radius-xs` por separado.
+- **Radio base:** `--radius: 0.75rem` (12px). La escala derivada es `sm = -6px`, `md = -4px`, `lg = base`, `xl = +4px`, lo que da la escala **4 / 6 / 8 / 12 / 16 px** (chip / control pequeño / control / superficie / contenedor). `xs = 4px` (`--radius-xs: 0.25rem`) es **fijo** y no deriva de `--radius`: si cambias el radio base, ajusta `--radius-xs` por separado. Si tu tema redeclara `--radius-sm` o `--radius-md`, esos valores **no** se recalculan al cambiar `--radius`: copia las fórmulas de `theme-base` (`calc(var(--radius) - 6px)` y `calc(var(--radius) - 4px)`) o actualiza los offsets a mano.
 - **Duraciones:** `--duration-fast: 100ms` · `--duration-base: 150ms` · `--duration-slow: 250ms`.
 - **Easing:** `--ease-default: cubic-bezier(0.4, 0, 0.2, 1)` · `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
 

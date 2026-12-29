@@ -26,9 +26,15 @@ description: Cómo migrar desde shadcn/ui estándar o CSS plano.
 
 - **Radios.** `--radius` pasa de `0.625rem` a `0.75rem` y la escala derivada
   cambia a `xs 4px · sm 6px · md 8px · lg 12px · xl 16px` (antes `sm 6 · md 8 ·
-  lg 10 · xl 14`). Si tu tema define `--radius` a mano, actualízalo: el resto de
-  la escala se deriva sola. Los componentes que uses `rounded-*` de Tailwind
-  siguen funcionando; solo cambian los píxeles.
+  lg 10 · xl 14`). Si tu tema define `--radius` a mano, actualízalo **y revisa
+  las fórmulas derivadas**: cambiar solo `--radius` no basta si tu tema
+  redeclara `--radius-sm`/`--radius-md`, porque esos valores no se recalculan.
+  Copia el bloque completo de `theme-base` (`--radius-sm: calc(var(--radius) -
+  6px)`, `--radius-md: calc(var(--radius) - 4px)`, `--radius-lg: var(--radius)`,
+  `--radius-xl: calc(var(--radius) + 4px)`) o aplica esos mismos offsets a
+  mano: con `--radius` a 12px, un `--radius-sm` que aún reste 4px daría 8px y
+  la escala quedaría `4/8/10/12/16` en vez de `4/6/8/12/16`. Los componentes que
+  uses `rounded-*` de Tailwind siguen funcionando; solo cambian los píxeles.
 - **Superficies.** En light el canvas pasa a `--background: neutral-100` y
   `--muted: neutral-200`; en dark `--card: neutral-900`, `--popover: neutral-850`
   y `--sidebar: neutral-900`. Si tu tema mapea `--card`/`--popover` a un valor

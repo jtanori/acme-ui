@@ -15,19 +15,19 @@ npx shadcn@latest add @acme/form-field
 
 ## API
 
-`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).
+`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `messages?: Partial<FormFieldMessages>`, `children: React.ReactElement`). `defaultFormFieldMessages` (`{ required: string }`) fija los textos anunciados por defecto.
 
 ## Anatomía
 
-`data-slot="form-field"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot="form-message" data-state="error|hint">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).
+`data-slot="form-field"` (`grid gap-1.5`) > `Label` + control clonado + hasta tres `<p data-slot="form-message" data-state="error|hint|required">` (error primero, hint debajo y required solo para lectores de pantalla; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).
 
 ## Estados & A11y
 
-Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden="true"` y la obligatoriedad se anuncia en el control: `aria-required="true"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`).
+Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden="true"` y la obligatoriedad se anuncia en el control: `aria-required="true"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`). **Excepción** (`Slider`): `role="slider"` no admite `aria-required` en WAI-ARIA 1.2 (sus únicas propiedades admitidas son `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`; los roles heredados `input` y `range` son abstractos), así que el atributo sería inerte: ni el navegador lo expone en el árbol de accesibilidad ni axe lo marca. El `Slider` declara `__supportsAriaRequired: false` y `FormField` no inyecta el atributo; en su lugar añade un `<p data-slot="form-message" data-state="required">` visible solo para lectores de pantalla y lo referencia con `aria-describedby`, de modo que el thumb anuncie "Campo obligatorio". Con `Slider`, además, el `Label htmlFor` no nombra al control (un `role="slider"` no es un elemento etiquetable): el thumb necesita su propio `aria-label`/`thumbLabels`.
 
 ## Reglas
 
-Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.
+Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente. Un control cuyo rol ARIA no admita `aria-required` lo declara con `__supportsAriaRequired: false`; `FormField` consulta esa marca antes de inyectar el atributo.
 
 ## Checklist
 
@@ -35,3 +35,4 @@ Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El c
 - [ ] Screen reader lee el error vía `aria-describedby`.
 - [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids.
 - [ ] Con `required`, el control expone `aria-required="true"` (y `required` si es nativo).
+- [ ] Con `required` + `Slider`, el thumb no recibe `aria-required` y sí anuncia "Campo obligatorio" por `aria-describedby`.

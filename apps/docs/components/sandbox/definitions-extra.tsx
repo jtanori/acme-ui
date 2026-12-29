@@ -212,7 +212,6 @@ const toggleDefinition: SandboxDefinition = {
       options: [
         { value: "default", label: "default" },
         { value: "outline", label: "outline" },
-        { value: "segmented", label: "segmented" },
       ],
     },
     {

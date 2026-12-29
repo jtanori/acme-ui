@@ -26,7 +26,7 @@
       "css": 20
     },
     "/docs/components/scroll-area": {
-      "js": 297,
+      "js": 298,
       "css": 20
     },
     "/docs/components/toggle-group": {
@@ -38,7 +38,7 @@
       "css": 20
     },
     "/docs/kitchen-sink/data-navigation": {
-      "js": 300,
+      "js": 301,
       "css": 20
     },
     "/docs/components/radio-group": {
@@ -97,6 +97,7 @@
     "2026-12-28 (#201): techo default 328 → 329 kB y excepciones reajustadas al alza. Los catálogos de mensajes de auth/header/navbar/footer/shell añaden ~0.5-0.8 kB gzip al chunk compartido de docs; el presupuesto sigue midiendo por ruta.",
     "2026-12-28 (#202 parte A): techo default 329 → 330 kB y excepciones reajustadas. Catálogos de public-pages/master-detail/dashboard añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
     "2026-12-29 (#226): techo default 330 → 331 kB y excepciones reajustadas. Catálogos de crud/settings/empty-first añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
-    "2026-12-28 (#221): el catálogo de contratos (~235 kB) sale del bundle del cliente. Los componentes `ContractTable`, `A11yNotes` y `DataSlotTable` lo importaban desde un módulo `\"use client\"`, así que los 235 kB de `contracts.json` viajaban al navegador en cada ruta de docs; ahora el contrato se resuelve en el servidor y se pasa por props. Cada ruta de docs pierde ~41 kB gzip (piso 325 → 284 kB) y el techo baja 326 → 290 kB. También se borra `block-install-command.tsx`, que era código muerto y su único efecto era importar ese mismo JSON. Con los catálogos de mensajes de #226 (merged encima) el piso queda en 287 kB, dentro del nuevo techo. La deuda de code-splitting general sigue en #134."
+    "2026-12-28 (#221): el catálogo de contratos (~235 kB) sale del bundle del cliente. Los componentes `ContractTable`, `A11yNotes` y `DataSlotTable` lo importaban desde un módulo `\"use client\"`, así que los 235 kB de `contracts.json` viajaban al navegador en cada ruta de docs; ahora el contrato se resuelve en el servidor y se pasa por props. Cada ruta de docs pierde ~41 kB gzip (piso 325 → 284 kB) y el techo baja 326 → 290 kB. También se borra `block-install-command.tsx`, que era código muerto y su único efecto era importar ese mismo JSON. Con los catálogos de mensajes de #226 (merged encima) el piso queda en 287 kB, dentro del nuevo techo. La deuda de code-splitting general sigue en #134.",
+    "2026-12-29 (#221): excepciones scroll-area 297 → 298 y kitchen-sink/data-navigation 300 → 301 kB. La semántica de obligatoriedad del `FormField` para controles cuyo rol ARIA no admite `aria-required` (el `Slider` lo declara con `__supportsAriaRequired: false`, porque `role=\"slider\"` solo admite `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`) añade ~0.1 kB gzip al chunk compartido de docs: el texto \"Campo obligatorio\" para lectores de pantalla y su cableado por `aria-describedby`. Sin ese texto el asterisco queda `aria-hidden` y la obligatoriedad no se anuncia. El techo default sigue en 290 kB; la deuda de code-splitting general sigue en #134."
   ]
 }

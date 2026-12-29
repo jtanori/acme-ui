@@ -346,6 +346,19 @@ export function FormsActionsKitchenSink() {
               <span className="text-sm">Slider deshabilitado</span>
               <Slider defaultValue={[40]} disabled aria-label="Volumen (deshabilitado)" />
             </div>
+            <div className="grid gap-2">
+              <h3 className="text-sm font-semibold text-foreground">FormField con Slider</h3>
+              {/* `role="slider"` no admite `aria-required`: la obligatoriedad se
+                  anuncia con el texto "Campo obligatorio" que `FormField`
+                  describe en el thumb, no con un atributo inerte. */}
+              <FormField
+                label="Nivel de compresión"
+                hint="Se comprime la imagen antes de subirla."
+                required
+              >
+                <Slider defaultValue={[40]} aria-label="Nivel de compresión" />
+              </FormField>
+            </div>
           </div>
         </div>
       </KitchenSinkSection>
