@@ -14,6 +14,28 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FolderPlus, BookOpen } from "lucide-react";
 
+export type EmptyFirstMessages = {
+  title: string;
+  description: string;
+  createLabel: string;
+  emptyTitle: string;
+  emptyDescription: string;
+  docsLabel: string;
+};
+
+export const defaultEmptyFirstMessages: EmptyFirstMessages = {
+  title: "Proyectos",
+  description: "Gestiona los proyectos de tu equipo.",
+  createLabel: "Nuevo proyecto",
+  emptyTitle: "Crea tu primer proyecto",
+  emptyDescription: "Los proyectos agrupan tareas, documentos y conversaciones de tu equipo.",
+  docsLabel: "Ver documentación",
+};
+
+function resolveEmptyFirstMessages(messages?: Partial<EmptyFirstMessages>): EmptyFirstMessages {
+  return { ...defaultEmptyFirstMessages, ...messages };
+}
+
 type EmptyFirstPageProps = {
   projects?: Array<{
     id: string;
@@ -25,6 +47,7 @@ type EmptyFirstPageProps = {
   onRetry?: () => void;
   onCreate?: () => void;
   documentationHref?: string;
+  messages?: Partial<EmptyFirstMessages>;
 };
 
 export function EmptyFirstPage({
@@ -33,16 +56,18 @@ export function EmptyFirstPage({
   onRetry,
   onCreate,
   documentationHref = "/docs",
+  messages,
 }: EmptyFirstPageProps) {
+  const t = resolveEmptyFirstMessages(messages);
   return (
     <PageContainer>
       <PageHeader>
         <div>
-          <PageTitle>Proyectos</PageTitle>
-          <PageDescription>Gestiona los proyectos de tu equipo.</PageDescription>
+          <PageTitle>{t.title}</PageTitle>
+          <PageDescription>{t.description}</PageDescription>
         </div>
         <PageActions>
-          <Button onClick={onCreate}><FolderPlus className="mr-2 size-4" />Nuevo proyecto</Button>
+          <Button onClick={onCreate}><FolderPlus className="mr-2 size-4" />{t.createLabel}</Button>
         </PageActions>
       </PageHeader>
 
@@ -51,7 +76,7 @@ export function EmptyFirstPage({
         data={projects}
         onRetry={onRetry}
         empty={
-          <EmptyPage onCreate={onCreate} documentationHref={documentationHref} />
+          <EmptyPage onCreate={onCreate} documentationHref={documentationHref} messages={t} />
         }
         loading={<SkeletonPage />}
       >
@@ -78,21 +103,21 @@ export function EmptyFirstPage({
 function EmptyPage({
   onCreate,
   documentationHref,
+  messages,
 }: {
   onCreate?: () => void;
   documentationHref: string;
+  messages: EmptyFirstMessages;
 }) {
   return (
     <div className="grid flex-1 place-items-center p-6">
       <Empty className="max-w-md">
         <EmptyMedia variant="icon"><FolderPlus className="size-10" /></EmptyMedia>
-        <EmptyTitle>Crea tu primer proyecto</EmptyTitle>
-        <EmptyDescription>
-          Los proyectos agrupan tareas, documentos y conversaciones de tu equipo.
-        </EmptyDescription>
+        <EmptyTitle>{messages.emptyTitle}</EmptyTitle>
+        <EmptyDescription>{messages.emptyDescription}</EmptyDescription>
         <EmptyContent>
-          <Button onClick={onCreate}><FolderPlus className="mr-2 size-4" />Nuevo proyecto</Button>
-          <Button variant="ghost" asChild><a href={documentationHref}><BookOpen className="mr-2 size-4" />Ver documentación</a></Button>
+          <Button onClick={onCreate}><FolderPlus className="mr-2 size-4" />{messages.createLabel}</Button>
+          <Button variant="ghost" asChild><a href={documentationHref}><BookOpen className="mr-2 size-4" />{messages.docsLabel}</a></Button>
         </EmptyContent>
       </Empty>
     </div>

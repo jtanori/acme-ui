@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { formatMessage } from "@/lib/utils";
 import {
   PageContainer,
   PageHeader,
@@ -67,6 +68,104 @@ export type CrudStatusFilter = "all" | CrudUser["status"];
 
 type BadgeVariant = NonNullable<React.ComponentProps<typeof Badge>["variant"]>;
 
+export type CrudMessages = {
+  pageTitle: string;
+  pageDescription: string;
+  inviteUser: string;
+  searchPlaceholder: string;
+  searchLabel: string;
+  filterLabel: string;
+  statusAll: string;
+  statusActive: string;
+  statusInactive: string;
+  statusPending: string;
+  statusBadgeActive: string;
+  statusBadgeInactive: string;
+  statusBadgePending: string;
+  roleAdmin: string;
+  roleMember: string;
+  roleViewer: string;
+  emptyResultsTitle: string;
+  emptySearchDescription: string;
+  clearFilters: string;
+  emptyTitle: string;
+  emptyDescription: string;
+  inviteFirst: string;
+  selectAll: string;
+  tableUser: string;
+  tableEmail: string;
+  tableRole: string;
+  tableStatus: string;
+  tableAmount: string;
+  tableActions: string;
+  selectUser: string;
+  actionsFor: string;
+  edit: string;
+  archive: string;
+  delete: string;
+  paginationLabel: string;
+  previous: string;
+  next: string;
+  showing: string;
+  selectedCount: string;
+  clearSelection: string;
+  deleteTitle: string;
+  deleteDescription: string;
+  cancel: string;
+  deleteConfirm: string;
+};
+
+export const defaultCrudMessages: CrudMessages = {
+  pageTitle: "Usuarios",
+  pageDescription: "{total} miembros en el equipo.",
+  inviteUser: "Invitar usuario",
+  searchPlaceholder: "Buscar usuarios…",
+  searchLabel: "Buscar usuarios",
+  filterLabel: "Filtrar por estado",
+  statusAll: "Todos",
+  statusActive: "Activos",
+  statusInactive: "Inactivos",
+  statusPending: "Pendientes",
+  statusBadgeActive: "Activo",
+  statusBadgeInactive: "Inactivo",
+  statusBadgePending: "Pendiente",
+  roleAdmin: "Administrador",
+  roleMember: "Miembro",
+  roleViewer: "Solo lectura",
+  emptyResultsTitle: "Sin resultados",
+  emptySearchDescription: "No hay usuarios para la búsqueda actual{query}.",
+  clearFilters: "Limpiar filtros",
+  emptyTitle: "No hay usuarios",
+  emptyDescription: "Invita al primer miembro de tu equipo.",
+  inviteFirst: "Invitar usuario",
+  selectAll: "Seleccionar todo",
+  tableUser: "Usuario",
+  tableEmail: "Correo",
+  tableRole: "Rol",
+  tableStatus: "Estado",
+  tableAmount: "Monto",
+  tableActions: "Acciones",
+  selectUser: "Seleccionar {name}",
+  actionsFor: "Acciones para {name}",
+  edit: "Editar",
+  archive: "Archivar",
+  delete: "Eliminar",
+  paginationLabel: "Paginación",
+  previous: "Anterior",
+  next: "Siguiente",
+  showing: "Mostrando {from}–{to} de {total} usuarios",
+  selectedCount: "{count} seleccionados",
+  clearSelection: "Limpiar selección",
+  deleteTitle: "Eliminar {count} usuario(s)",
+  deleteDescription: "Esta acción es irreversible y eliminará los usuarios seleccionados.",
+  cancel: "Cancelar",
+  deleteConfirm: "Eliminar definitivamente",
+};
+
+function resolveCrudMessages(messages?: Partial<CrudMessages>): CrudMessages {
+  return { ...defaultCrudMessages, ...messages };
+}
+
 type CrudPageProps = {
   users?: CrudUser[];
   status?: "pending" | "error" | "success";
@@ -89,19 +188,7 @@ type CrudPageProps = {
   onStatusFilterChange?: (value: CrudStatusFilter) => void;
   page?: number;
   onPageChange?: (page: number) => void;
-};
-
-const statusTabs: Array<{ value: CrudStatusFilter; label: string }> = [
-  { value: "all", label: "Todos" },
-  { value: "active", label: "Activos" },
-  { value: "inactive", label: "Inactivos" },
-  { value: "pending", label: "Pendientes" },
-];
-
-const roleLabels: Record<CrudUser["role"], string> = {
-  admin: "Administrador",
-  member: "Miembro",
-  viewer: "Solo lectura",
+  messages?: Partial<CrudMessages>;
 };
 
 function initialsOf(name: string): string {
@@ -141,7 +228,20 @@ export function CrudPage({
   onStatusFilterChange,
   page,
   onPageChange,
+  messages,
 }: CrudPageProps) {
+  const t = resolveCrudMessages(messages);
+  const statusTabs: Array<{ value: CrudStatusFilter; label: string }> = [
+    { value: "all", label: t.statusAll },
+    { value: "active", label: t.statusActive },
+    { value: "inactive", label: t.statusInactive },
+    { value: "pending", label: t.statusPending },
+  ];
+  const roleLabels: Record<CrudUser["role"], string> = {
+    admin: t.roleAdmin,
+    member: t.roleMember,
+    viewer: t.roleViewer,
+  };
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [deleteIds, setDeleteIds] = React.useState<string[] | null>(null);
 
@@ -243,9 +343,9 @@ export function CrudPage({
 
   const statusBadge = (s: CrudUser["status"]) => {
     const map: Record<CrudUser["status"], { variant: BadgeVariant; label: string }> = {
-      active: { variant: "success", label: "Activo" },
-      inactive: { variant: "secondary", label: "Inactivo" },
-      pending: { variant: "warning", label: "Pendiente" },
+      active: { variant: "success", label: t.statusBadgeActive },
+      inactive: { variant: "secondary", label: t.statusBadgeInactive },
+      pending: { variant: "warning", label: t.statusBadgePending },
     };
     const m = map[s];
     return (
@@ -260,12 +360,12 @@ export function CrudPage({
       <PageContainer>
         <PageHeader>
           <div>
-            <PageTitle>Usuarios</PageTitle>
-            <PageDescription>{total} miembros en el equipo.</PageDescription>
+            <PageTitle>{t.pageTitle}</PageTitle>
+            <PageDescription>{formatMessage(t.pageDescription, { total })}</PageDescription>
           </div>
           <PageActions>
             <Button onClick={onCreate}>
-              <Plus />Invitar usuario
+              <Plus />{t.inviteUser}
             </Button>
           </PageActions>
         </PageHeader>
@@ -280,8 +380,8 @@ export function CrudPage({
               <Input
                 value={searchValue}
                 onChange={(e) => changeSearch(e.target.value)}
-                placeholder="Buscar usuarios…"
-                aria-label="Buscar usuarios"
+                placeholder={t.searchPlaceholder}
+                aria-label={t.searchLabel}
                 className="pl-9"
               />
             </div>
@@ -297,7 +397,7 @@ export function CrudPage({
                 if (!value) return;
                 changeStatusFilter(value as CrudStatusFilter);
               }}
-              aria-label="Filtrar por estado"
+              aria-label={t.filterLabel}
             >
               {statusTabs.map((tab) => (
                 <ToggleGroupItem key={tab.value} value={tab.value}>
@@ -336,16 +436,18 @@ export function CrudPage({
             empty={
               hasActiveFilters ? (
                 <EmptyBlock
-                  title="Sin resultados"
-                  description={`No hay usuarios para la búsqueda actual${searchValue ? ` "${searchValue}"` : ""}.`}
-                  actionLabel="Limpiar filtros"
+                  title={t.emptyResultsTitle}
+                  description={formatMessage(t.emptySearchDescription, {
+                    query: searchValue ? ` "${searchValue}"` : "",
+                  })}
+                  actionLabel={t.clearFilters}
                   onAction={clearFilters}
                 />
               ) : (
                 <EmptyBlock
-                  title="No hay usuarios"
-                  description="Invita al primer miembro de tu equipo."
-                  actionLabel="Invitar usuario"
+                  title={t.emptyTitle}
+                  description={t.emptyDescription}
+                  actionLabel={t.inviteFirst}
                   onAction={onCreate}
                 />
               )
@@ -363,15 +465,15 @@ export function CrudPage({
                         <Checkbox
                           checked={allSelected ? true : someSelected ? "indeterminate" : false}
                           onCheckedChange={(checked) => toggleAll(pageItems, checked === true)}
-                          aria-label="Seleccionar todo"
+                          aria-label={t.selectAll}
                         />
                       </TableHead>
-                      <TableHead>Usuario</TableHead>
-                      <TableHead>Correo</TableHead>
-                      <TableHead>Rol</TableHead>
-                      <TableHead className="w-24">Estado</TableHead>
-                      {showAmount ? <TableHead className="text-right">Monto</TableHead> : null}
-                      <TableHead className="w-24 text-right">Acciones</TableHead>
+                      <TableHead>{t.tableUser}</TableHead>
+                      <TableHead>{t.tableEmail}</TableHead>
+                      <TableHead>{t.tableRole}</TableHead>
+                      <TableHead className="w-24">{t.tableStatus}</TableHead>
+                      {showAmount ? <TableHead className="text-right">{t.tableAmount}</TableHead> : null}
+                      <TableHead className="w-24 text-right">{t.tableActions}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -383,7 +485,7 @@ export function CrudPage({
                             <Checkbox
                               checked={isSelected}
                               onCheckedChange={(checked) => toggleOne(user.id, checked === true)}
-                              aria-label={`Seleccionar ${user.name}`}
+                              aria-label={formatMessage(t.selectUser, { name: user.name })}
                             />
                           </TableCell>
                           <TableCell>
@@ -407,22 +509,22 @@ export function CrudPage({
                           <TableCell className="text-right">
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="sm" className="p-1" aria-label={`Acciones para ${user.name}`}>
+                                <Button variant="ghost" size="sm" className="p-1" aria-label={formatMessage(t.actionsFor, { name: user.name })}>
                                   <MoreHorizontal className="size-4" />
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
-                                <DropdownMenuItem>Editar</DropdownMenuItem>
+                                <DropdownMenuItem>{t.edit}</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => archiveSelected([user.id])}>
                                   <Archive aria-hidden="true" className="mr-2 size-4" />
-                                  Archivar
+                                  {t.archive}
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                   variant="destructive"
                                   onClick={() => requestDelete([user.id])}
                                 >
-                                  Eliminar
+                                  {t.delete}
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -439,9 +541,13 @@ export function CrudPage({
           {filtered.length > 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3">
               <p className="text-sm text-muted-foreground tabular-nums">
-                Mostrando {showingFrom}–{showingTo} de {filtered.length} usuarios
+                {formatMessage(t.showing, {
+                  from: showingFrom,
+                  to: showingTo,
+                  total: filtered.length,
+                })}
               </p>
-              <nav aria-label="Paginación" className="flex items-center gap-1">
+              <nav aria-label={t.paginationLabel} className="flex items-center gap-1">
                 <Button
                   variant="outline"
                   size="sm"
@@ -449,7 +555,7 @@ export function CrudPage({
                   onClick={() => changePage(currentPage - 1)}
                 >
                   <ChevronLeft aria-hidden="true" className="size-4" />
-                  Anterior
+                  {t.previous}
                 </Button>
                 {pageWindow(currentPage, pageCount).map((entry, index) =>
                   entry === "…" ? (
@@ -475,7 +581,7 @@ export function CrudPage({
                   disabled={currentPage >= pageCount}
                   onClick={() => changePage(currentPage + 1)}
                 >
-                  Siguiente
+                  {t.next}
                   <ChevronRight aria-hidden="true" className="size-4" />
                 </Button>
               </nav>
@@ -490,22 +596,22 @@ export function CrudPage({
           className="fixed bottom-6 left-1/2 z-(--z-popover) flex -translate-x-1/2 items-center gap-2 rounded-xl border bg-popover px-4 py-2 shadow-md"
         >
           <span className="text-sm font-medium whitespace-nowrap tabular-nums">
-            {selected.size} seleccionados
+            {formatMessage(t.selectedCount, { count: selected.size })}
           </span>
           <div aria-hidden="true" className="h-5 w-px bg-border" />
           <Button variant="ghost" size="sm" onClick={() => archiveSelected([...selected])}>
             <Archive aria-hidden="true" className="size-4" />
-            Archivar
+            {t.archive}
           </Button>
           <Button variant="destructive" size="sm" onClick={() => requestDelete([...selected])}>
             <Trash2 aria-hidden="true" className="size-4" />
-            Eliminar
+            {t.delete}
           </Button>
           <Button
             variant="ghost"
             size="sm"
             className="px-2"
-            aria-label="Limpiar selección"
+            aria-label={t.clearSelection}
             onClick={() => clearSelection()}
           >
             <X aria-hidden="true" className="size-4" />
@@ -516,15 +622,15 @@ export function CrudPage({
       <AlertDialog open={deleteIds !== null} onOpenChange={(open) => { if (!open) setDeleteIds(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Eliminar {deleteIds?.length ?? 0} usuario(s)</AlertDialogTitle>
-            <AlertDialogDescription>
-              Esta acción es irreversible y eliminará los usuarios seleccionados.
-            </AlertDialogDescription>
+            <AlertDialogTitle>
+              {formatMessage(t.deleteTitle, { count: deleteIds?.length ?? 0 })}
+            </AlertDialogTitle>
+            <AlertDialogDescription>{t.deleteDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={handleDelete}>
-              Eliminar definitivamente
+              {t.deleteConfirm}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
