@@ -13,6 +13,18 @@
   `scripts/bundle-budget.json` con 18 excepciones por ruta (mayoría ~1–6 kB por
   preview/demos lazy). El suelo de Next + chrome de docs (~323 kB) sigue siendo
   el límite dominante; no se puede bajar a ≤260 kB sin cambiar el modelo de docs.
+- **Actualización post #221 (rama del pase de coherencia visual):** el suelo de
+  las páginas de docs baja a **~287 kB JS gzip** y el techo default de
+  `scripts/bundle-budget.json` baja de `331 kB` a `290 kB`. La causa: el
+  catálogo de contratos (`apps/docs/lib/generated/contracts.json`, ~235 kB
+  crudo) lo importaban tres componentes `"use client"`, así que viajava entero
+  al navegador en cada ruta de docs; ahora se resuelve en el servidor y se
+  pasa por props (`apps/docs/lib/contracts.ts`). Cada ruta pierde ~41 kB gzip.
+  El suelo que queda (~287 kB) es ya, prácticamente, Next + chrome de docs, así
+  que el objetivo de ≤260 kB sigue dependiendo del modelo de docs, no de este
+  catálogo. El `/r/contracts.json` publicado crece 43,628 → 44,567 B gzip por el
+  texto nuevo de contratos (toggle, toggle-group, button, label, slider,
+  form-field).
 - **Medición local (script estático):**
   - Docs: 388 archivos fuente, 136 con `"use client"`; 32.2% de bytes en módulos
     cliente (684,965 de 2,128,668 bytes). Mayores módulos cliente: `demos/index.tsx`

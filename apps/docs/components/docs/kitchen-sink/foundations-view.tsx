@@ -12,10 +12,11 @@ import { getSemanticPairs, getTokenGroups } from "@/lib/tokens-parser";
 const SPACING_STEPS = [1, 2, 3, 4, 6, 8, 12, 16];
 
 const RADII = [
+  { label: "xs · 4px", className: "rounded-xs" },
   { label: "sm · 6px", className: "rounded-sm" },
   { label: "md · 8px", className: "rounded-md" },
-  { label: "lg · 10px", className: "rounded-lg" },
-  { label: "xl · 14px", className: "rounded-xl" },
+  { label: "lg · 12px", className: "rounded-lg" },
+  { label: "xl · 16px", className: "rounded-xl" },
   { label: "full", className: "rounded-full" },
 ];
 
@@ -35,15 +36,12 @@ export function FoundationsKitchenSink() {
 
   return (
     <div className="mt-8 grid gap-6" aria-label="Kitchen sink de foundations">
-      <KitchenSinkSection {...meta("foundations", 0)}>
-        <p className="text-sm text-muted-foreground">
-          Primitivas OKLCH de la paleta Stitch Grupo A. Prohibidas en componentes (R1).
-        </p>
-        <div className="mt-4 grid gap-6">
+      <KitchenSinkSection {...meta("foundations", 0)} description="Primitivas OKLCH de la paleta Stitch Grupo A. Prohibidas en componentes (R1).">
+        <div className="grid gap-6">
           {tokenGroups.map((group) => (
             <div key={group.id}>
               <h3 className="text-sm font-semibold text-foreground">{group.label}</h3>
-              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                 {group.tokens.map((token) => (
                   <div key={token.name} className="overflow-hidden rounded-lg border border-border bg-card">
                     <div
@@ -53,7 +51,9 @@ export function FoundationsKitchenSink() {
                     />
                     <div className="p-2">
                       <p className="truncate font-mono text-xs text-foreground">--{token.name}</p>
-                      <p className="truncate font-mono text-xs text-muted-foreground">{token.light}</p>
+                      <p className="font-mono text-xs break-words text-muted-foreground">
+                        {token.light}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -63,11 +63,8 @@ export function FoundationsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("foundations", 1)}>
-        <p className="text-sm text-muted-foreground">
-          Cada superficie con su par -foreground obligatorio (R2) y contraste medido (R5).
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <KitchenSinkSection {...meta("foundations", 1)} description="Cada superficie con su par -foreground obligatorio (R2) y contraste medido (R5).">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {semanticPairs.map((pair) => (
             <div
               key={pair.name}
@@ -86,11 +83,8 @@ export function FoundationsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("foundations", 2)}>
-        <p className="text-sm text-muted-foreground">
-          Escala tipográfica del sistema, de 36px a 12px con Inter.
-        </p>
-        <div className="mt-4 grid gap-3">
+      <KitchenSinkSection {...meta("foundations", 2)} description="Escala tipográfica del sistema, de 36px a 12px con Inter.">
+        <div className="grid gap-3">
           {TYPE_SCALE.map((item) => (
             <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3 last:border-0">
               <span className={item.className}>Aa Sistema de diseño</span>
@@ -100,11 +94,8 @@ export function FoundationsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("foundations", 3)}>
-        <p className="text-sm text-muted-foreground">
-          Alturas de botón alineadas con el grid: 32px (sm), 36px (default) y 40px (lg).
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+      <KitchenSinkSection {...meta("foundations", 3)} description="Alturas de botón alineadas con el grid: 32px (sm), 36px (default) y 40px (lg).">
+        <div className="flex flex-wrap items-center gap-3">
           <Button size="sm">sm · 32px</Button>
           <Button size="default">default · 36px</Button>
           <Button size="lg">lg · 40px</Button>
@@ -114,11 +105,12 @@ export function FoundationsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("foundations", 4)}>
+      <KitchenSinkSection {...meta("foundations", 4)} description="Spacing base de 4px del layout y escala semántica de radios derivada de --radius (SPEC §4.1).">
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
-            <p className="text-sm text-muted-foreground">
-              Spacing base de 4px usado por el layout y los componentes.
+            <h3 className="text-sm font-semibold text-foreground">Spacing</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Base de 4px del layout y de los componentes.
             </p>
             <div className="mt-4 grid gap-2">
               {SPACING_STEPS.map((step) => (
@@ -135,8 +127,9 @@ export function FoundationsKitchenSink() {
             </div>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">
-              Escala semántica de radios derivada de --radius (R15).
+            <h3 className="text-sm font-semibold text-foreground">Radios</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Escala derivada de --radius: 4 / 6 / 8 / 12 / 16 px.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {RADII.map((radius) => (
@@ -152,7 +145,7 @@ export function FoundationsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("foundations", 5)}>
+      <KitchenSinkSection {...meta("foundations", 5)} description="Niveles de superficie y su z-index: cómo se ve la profundidad en light y en dark (R13–R15).">
         <div className="grid gap-6">
           <SurfaceVisualizer />
           <ZIndexStack />

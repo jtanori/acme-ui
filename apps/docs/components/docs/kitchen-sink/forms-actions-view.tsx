@@ -42,11 +42,8 @@ export function FormsActionsKitchenSink() {
 
   return (
     <div className="mt-8 grid gap-6" aria-label="Kitchen sink de forms and actions">
-      <KitchenSinkSection {...meta("forms-actions", 0)}>
-        <p className="text-sm text-muted-foreground">
-          Matriz de botones, badges, spinners, avatares y atajos de teclado.
-        </p>
-        <div className="mt-4 grid gap-6">
+      <KitchenSinkSection {...meta("forms-actions", 0)} description="Matriz de botones, badges, spinners, avatares y atajos de teclado.">
+        <div className="grid gap-6">
           <div className="grid gap-3">
             {BUTTON_VARIANTS.map((variant) => (
               <div key={variant} className="flex flex-wrap items-center gap-2">
@@ -79,7 +76,7 @@ export function FormsActionsKitchenSink() {
             </div>
             <div>
               <h3 className="mb-3 text-sm font-semibold text-foreground">Spinners</h3>
-              <div className="flex items-center gap-3 text-primary">
+              <div className="flex flex-wrap items-center gap-3 text-primary">
                 <Spinner className="size-4" />
                 <Spinner className="size-5" />
                 <Spinner className="size-6" />
@@ -89,16 +86,25 @@ export function FormsActionsKitchenSink() {
             <div>
               <h3 className="mb-3 text-sm font-semibold text-foreground">Avatares</h3>
               <div className="flex items-center gap-2">
-                <Avatar><AvatarFallback>AC</AvatarFallback></Avatar>
-                <Avatar><AvatarFallback>JT</AvatarFallback></Avatar>
-                <Avatar><AvatarFallback>+3</AvatarFallback></Avatar>
+                <Avatar>
+                  <AvatarFallback className="bg-primary/10 text-primary-soft-foreground">
+                    AC
+                  </AvatarFallback>
+                </Avatar>
+                <Avatar>
+                  <AvatarFallback className="bg-success/10 text-success-soft-foreground">
+                    JT
+                  </AvatarFallback>
+                </Avatar>
+                <Avatar>
+                  <AvatarFallback className="bg-muted text-muted-foreground">+3</AvatarFallback>
+                </Avatar>
               </div>
             </div>
             <div>
               <h3 className="mb-3 text-sm font-semibold text-foreground">Atajos</h3>
               <div className="flex flex-wrap items-center gap-2">
-                <Kbd>⌘</Kbd>
-                <Kbd>K</Kbd>
+                <Kbd>⌘K</Kbd>
                 <span className="text-xs text-muted-foreground">Buscar</span>
               </div>
             </div>
@@ -106,11 +112,8 @@ export function FormsActionsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("forms-actions", 1)}>
-        <p className="text-sm text-muted-foreground">
-          Controles de formulario y formulario compuesto de invitación.
-        </p>
-        <div className="mt-4 grid gap-6 lg:grid-cols-2">
+      <KitchenSinkSection {...meta("forms-actions", 1)} description="Controles de formulario y formulario compuesto de invitación.">
+        <div className="grid gap-6 lg:grid-cols-2">
           <div className="grid gap-4">
             <div className="grid gap-3">
               <InputGroup>
@@ -216,15 +219,32 @@ export function FormsActionsKitchenSink() {
         </div>
       </KitchenSinkSection>
 
-      <KitchenSinkSection {...meta("forms-actions", 2)}>
-        <p className="text-sm text-muted-foreground">
-          Toggle de estado persistente, grupos de opciones excluyentes o múltiples y sliders de
-          rango. Todos los controles son botones reales: el estado se anuncia, no se adivina.
-        </p>
-        <div className="mt-4 grid gap-6 lg:grid-cols-2">
+      <KitchenSinkSection {...meta("forms-actions", 2)} description="Toggle de estado persistente, grupos de opciones excluyentes o múltiples y sliders de rango. Todos los controles son botones reales: el estado se anuncia, no se adivina.">
+        <div className="grid gap-6 lg:grid-cols-2">
           <div className="grid gap-4">
             <div className="grid gap-2">
               <h3 className="text-sm font-semibold text-foreground">Toggle</h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <Toggle aria-label="Negrita" size="sm">
+                  <Bold aria-hidden="true" />
+                </Toggle>
+                <Toggle aria-label="Cursiva" size="sm">
+                  <Italic aria-hidden="true" />
+                </Toggle>
+                <Toggle aria-label="Subrayado" size="sm" defaultPressed>
+                  <Underline aria-hidden="true" />
+                </Toggle>
+                <Toggle aria-label="Negrita (deshabilitada)" size="sm" disabled>
+                  <Bold aria-hidden="true" />
+                </Toggle>
+                <Toggle aria-label="Silenciar notificaciones">
+                  <Mail aria-hidden="true" />
+                  Silenciar
+                </Toggle>
+              </div>
+            </div>
+            <div className="grid gap-2">
+              <h3 className="text-sm font-semibold text-foreground">Toggle con borde</h3>
               <div className="flex flex-wrap items-center gap-2">
                 <Toggle aria-label="Negrita" variant="outline" size="sm">
                   <Bold aria-hidden="true" />
@@ -238,18 +258,13 @@ export function FormsActionsKitchenSink() {
                 <Toggle aria-label="Negrita (deshabilitada)" variant="outline" size="sm" disabled>
                   <Bold aria-hidden="true" />
                 </Toggle>
-                <Toggle variant="outline" aria-label="Silenciar notificaciones">
-                  <Mail aria-hidden="true" />
-                  Silenciar
-                </Toggle>
               </div>
             </div>
             <div className="grid gap-2">
-              <h3 className="text-sm font-semibold text-foreground">ToggleGroup simple</h3>
+              <h3 className="text-sm font-semibold text-foreground">ToggleGroup segmentado</h3>
               <ToggleGroup
                 type="single"
                 defaultValue="left"
-                variant="outline"
                 aria-label="Alineación del texto"
               >
                 <ToggleGroupItem value="left" aria-label="Izquierda">
@@ -279,6 +294,19 @@ export function FormsActionsKitchenSink() {
                 <ToggleGroupItem value="underline" aria-label="Subrayado">
                   <Underline aria-hidden="true" />
                 </ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+            <div className="grid gap-2">
+              <h3 className="text-sm font-semibold text-foreground">ToggleGroup con borde</h3>
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                defaultValue="pendiente"
+                aria-label="Filtrar por estado"
+              >
+                <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
+                <ToggleGroupItem value="pendiente">Pendientes</ToggleGroupItem>
+                <ToggleGroupItem value="pagada">Pagadas</ToggleGroupItem>
               </ToggleGroup>
             </div>
           </div>
@@ -317,6 +345,19 @@ export function FormsActionsKitchenSink() {
             <div className="grid gap-2">
               <span className="text-sm">Slider deshabilitado</span>
               <Slider defaultValue={[40]} disabled aria-label="Volumen (deshabilitado)" />
+            </div>
+            <div className="grid gap-2">
+              <h3 className="text-sm font-semibold text-foreground">FormField con Slider</h3>
+              {/* `role="slider"` no admite `aria-required`: la obligatoriedad se
+                  anuncia con el texto "Campo obligatorio" que `FormField`
+                  describe en el thumb, no con un atributo inerte. */}
+              <FormField
+                label="Nivel de compresión"
+                hint="Se comprime la imagen antes de subirla."
+                required
+              >
+                <Slider defaultValue={[40]} aria-label="Nivel de compresión" />
+              </FormField>
             </div>
           </div>
         </div>

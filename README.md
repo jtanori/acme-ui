@@ -64,6 +64,7 @@ Ver [CONTRIBUTING.md](./CONTRIBUTING.md). Lee [SPEC.md](./SPEC.md) antes de prop
 - [docs/adoption-feedback-wasistant.md](./docs/adoption-feedback-wasistant.md) — triage del handoff de Wasistant y follow-ups (#146).
 - [docs/i18n.md](./docs/i18n.md) — convención de copy/mensajes por componente y frontera de i18n ACME-UI vs consumidor (#196).
 - [docs/performance-research.md](./docs/performance-research.md) — investigación y priorización de performance (#192).
+- [docs/screenshots.md](./docs/screenshots.md) — capturas del sitio de docs por grupos de rutas (workflow `screenshots`, sin mergear).
 - [Guía de agentes](./apps/docs/content/docs/agents.mdx) — punto de entrada para construir con agentes; guías y prompts en `/docs/agents` (#205/#208/#209).
 - [docs/workflow-plan.md](./docs/workflow-plan.md) — auditoría del flujo, branch protection y plan de issues.
 - [docs/deployment.md](./docs/deployment.md) — despliegue CI-based en Railway (URL actual, variables, health checks).

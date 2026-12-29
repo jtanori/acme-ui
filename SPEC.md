@@ -1,6 +1,6 @@
 # ACME-UI · Design System Specification
 
-> **contractsVersion:** 2.0.0
+> **contractsVersion:** 3.0.0
 > **Esquema:** shadcn registry v1 (compatible)
 > **Estado:** estable · **Temas:** light + dark
 > Este documento es la fuente de verdad. Si el código contradice la spec, el código está mal.
@@ -66,7 +66,7 @@
 ### 4.1 Capa 1 · Primitivos (paleta cruda, OKLCH)
 
 - Escala neutra `--neutral-0…950` (croma 0) + acentos `--{red,amber,green,blue,indigo}-{400,500,600}`
-- `--radius: 0.625rem` — todo el sistema deriva: `sm=-4px · md=-2px · lg=base · xl=+4px`
+- `--radius: 0.75rem` — todo el sistema deriva: `xs=4px · sm=-6px · md=-4px · lg=base · xl=+4px` → escala **4 / 6 / 8 / 12 / 16 px** (chip / control pequeño / control / superficie / contenedor). El radio baja un paso por nivel de anidamiento: chip 4-6, control 8, superficie 12, contenedor 16.
 - ⚠️ Prohibido usarlos en componentes (R1)
 
 ### 4.2 Capa 2 · Tokens semánticos (el contrato)
@@ -91,7 +91,7 @@
 - **R4:** estados sutiles vía opacidad: `bg-primary/10`, `text-destructive/80`.
 - **R5:** contraste mínimo: `fg/bg ≥ 15:1` · `muted ≥ 4.5:1` · `primary ≥ 4.5:1`. Verificable.
 - **R6:** tema de marca = rotar HUE manteniendo L y C. No inventar valores.
-- **Dark:** `--card` se eleva (`950→900`), bordes con alpha (`white/10%`), scrim adaptativo (`--scrim` 70% en dark).
+- **Dark:** `--card` se eleva (`950→900`) y `--popover` sube un nivel más (`--popover: neutral-850`), de modo que Nivel 2 siempre queda por encima de Nivel 1; bordes con alpha (`white/10%`), scrim adaptativo (`--scrim` 70% en dark). En light el canvas es `neutral-100` y `--muted` es `neutral-200`: el card blanco se separa del fondo sin bordes duros.
 - **`accent` ≠ `muted`:** `accent` = tinte azulado para hover/selección (`blue-50` light); `muted` = neutro para superficies atenuadas. Tokenizar el soft de estado: `--success-soft-foreground`/`--warning-soft-foreground` para badges `*Soft` sobre tint `/10`.
 
 ### 4.4 Escala tipográfica (semántica asignada)

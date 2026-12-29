@@ -316,16 +316,17 @@
       "spinner"
     ],
     "surface": "",
-    "api": "`Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n- `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n- `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)",
+    "api": "`Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n- `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n- `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)\n- Todos los tamaños comparten `text-sm`: `sm` reduce la altura, nunca la legibilidad.",
     "anatomy": "`data-slot=\"button\"`, `data-loading` cuando `loading=true`.",
     "structure": "",
     "rules": "`size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).",
-    "states": "**Estados & A11y:** `hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
-    "a11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+    "states": "**Estados & A11y:** `hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Un botón en vuelo **no** es un botón deshabilitado: `loading` añade `disabled:opacity-100` para que no se lea como descolorido (el estado ya se comunica con `aria-busy` + spinner). Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+    "a11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Un botón en vuelo **no** es un botón deshabilitado: `loading` añade `disabled:opacity-100` para que no se lea como descolorido (el estado ya se comunica con `aria-busy` + spinner). Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
     "checklist": [
       "Matriz 6×4 renderiza.",
       "`asChild` con `<a>` funciona.",
-      "`loading` bloquea clicks y anuncia `aria-busy`.",
+      "`loading` bloquea clicks, anuncia `aria-busy` y conserva la opacidad del botón.",
+      "`size=\"sm\"` mantiene `text-sm`.",
       "`className` gana (R7)."
     ],
     "slots": [
@@ -336,11 +337,11 @@
       "Archivo": "`components/ui/button.tsx`",
       "Deps": "`@radix-ui/react-slot`, `class-variance-authority`",
       "RegDeps": "`utils`, `spinner`",
-      "API": "`Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n- `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n- `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)",
+      "API": "`Button`, `buttonVariants` (R12). Props: `variant`, `size`, `asChild?: boolean`, `loading?: boolean` + nativas `<button>`.\n- `variant`: `default` | `destructive` | `outline` | `secondary` | `ghost` | `link` (default: `default`)\n- `size`: `sm` (h-8) | `default` (h-9) | `lg` (h-10) | `icon` (size-9) (default: `default`)\n- Todos los tamaños comparten `text-sm`: `sm` reduce la altura, nunca la legibilidad.",
       "Anatomía": "`data-slot=\"button\"`, `data-loading` cuando `loading=true`.",
-      "Estados & A11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
+      "Estados & A11y": "`hover:bg-[var(--primary-hover,var(--primary))]` (usa `--primary-hover` calibrado R5 ≥4.5:1; fallback a `--primary` si el tema no lo define); `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`; `disabled:pointer-events-none disabled:opacity-50`; `loading` fuerza `disabled`, `aria-busy=\"true\"` e inyecta `<Spinner aria-hidden=\"true\" />`. Un botón en vuelo **no** es un botón deshabilitado: `loading` añade `disabled:opacity-100` para que no se lea como descolorido (el estado ya se comunica con `aria-busy` + spinner). Iconos forzados por `[&_svg]:size-4 [&_svg]:shrink-0` (R10).",
       "Reglas": "`size=\"icon\"` exige `aria-label`. `loading + asChild` no soportado (documentado).",
-      "Checklist": "- [ ] Matriz 6×4 renderiza.\n- [ ] `asChild` con `<a>` funciona.\n- [ ] `loading` bloquea clicks y anuncia `aria-busy`.\n- [ ] `className` gana (R7)."
+      "Checklist": "- [ ] Matriz 6×4 renderiza.\n- [ ] `asChild` con `<a>` funciona.\n- [ ] `loading` bloquea clicks, anuncia `aria-busy` y conserva la opacidad del botón.\n- [ ] `size=\"sm\"` mantiene `text-sm`.\n- [ ] `className` gana (R7)."
     }
   },
   "calendar": {
@@ -1003,16 +1004,18 @@
       "label"
     ],
     "surface": "",
-    "api": "`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).",
-    "anatomy": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot=\"form-message\" data-state=\"error|hint\">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).",
+    "api": "`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `messages?: Partial<FormFieldMessages>`, `children: React.ReactElement`). `defaultFormFieldMessages` (`{ required: string }`) fija los textos anunciados por defecto.",
+    "anatomy": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta tres `<p data-slot=\"form-message\" data-state=\"error|hint|required\">` (error primero, hint debajo y required solo para lectores de pantalla; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).",
     "structure": "",
-    "rules": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.",
-    "states": "**Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.",
-    "a11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.",
+    "rules": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente. Un control cuyo rol ARIA no admita `aria-required` lo declara con `__supportsAriaRequired: false`; `FormField` consulta esa marca antes de inyectar el atributo.",
+    "states": "**Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden=\"true\"` y la obligatoriedad se anuncia en el control: `aria-required=\"true\"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`). **Excepción** (`Slider`): `role=\"slider\"` no admite `aria-required` en WAI-ARIA 1.2 (sus únicas propiedades admitidas son `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`; los roles heredados `input` y `range` son abstractos), así que el atributo sería inerte: ni el navegador lo expone en el árbol de accesibilidad ni axe lo marca. El `Slider` declara `__supportsAriaRequired: false` y `FormField` no inyecta el atributo; en su lugar añade un `<p data-slot=\"form-message\" data-state=\"required\">` visible solo para lectores de pantalla y lo referencia con `aria-describedby`, de modo que el thumb anuncie \"Campo obligatorio\". Con `Slider`, además, el `Label htmlFor` no nombra al control (un `role=\"slider\"` no es un elemento etiquetable): el thumb necesita su propio `aria-label`/`thumbLabels`.",
+    "a11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden=\"true\"` y la obligatoriedad se anuncia en el control: `aria-required=\"true\"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`). **Excepción** (`Slider`): `role=\"slider\"` no admite `aria-required` en WAI-ARIA 1.2 (sus únicas propiedades admitidas son `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`; los roles heredados `input` y `range` son abstractos), así que el atributo sería inerte: ni el navegador lo expone en el árbol de accesibilidad ni axe lo marca. El `Slider` declara `__supportsAriaRequired: false` y `FormField` no inyecta el atributo; en su lugar añade un `<p data-slot=\"form-message\" data-state=\"required\">` visible solo para lectores de pantalla y lo referencia con `aria-describedby`, de modo que el thumb anuncie \"Campo obligatorio\". Con `Slider`, además, el `Label htmlFor` no nombra al control (un `role=\"slider\"` no es un elemento etiquetable): el thumb necesita su propio `aria-label`/`thumbLabels`.",
     "checklist": [
       "Click en label enfoca el control.",
       "Screen reader lee el error vía `aria-describedby`.",
-      "Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids."
+      "Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids.",
+      "Con `required`, el control expone `aria-required=\"true\"` (y `required` si es nativo).",
+      "Con `required` + `Slider`, el thumb no recibe `aria-required` y sí anuncia \"Campo obligatorio\" por `aria-describedby`."
     ],
     "slots": [
       "form-field",
@@ -1022,11 +1025,11 @@
       "Tipo": "`registry:ui`",
       "Archivo": "`components/ui/form-field.tsx`",
       "RegDeps": "`utils`, `label`",
-      "API": "`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).",
-      "Anatomía": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot=\"form-message\" data-state=\"error|hint\">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).",
-      "Estados & A11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden=\"true\"`.",
-      "Reglas": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.",
-      "Checklist": "- [ ] Click en label enfoca el control.\n- [ ] Screen reader lee el error vía `aria-describedby`.\n- [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids."
+      "API": "`FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `messages?: Partial<FormFieldMessages>`, `children: React.ReactElement`). `defaultFormFieldMessages` (`{ required: string }`) fija los textos anunciados por defecto.",
+      "Anatomía": "`data-slot=\"form-field\"` (`grid gap-1.5`) > `Label` + control clonado + hasta tres `<p data-slot=\"form-message\" data-state=\"error|hint|required\">` (error primero, hint debajo y required solo para lectores de pantalla; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).",
+      "Estados & A11y": "Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden=\"true\"` y la obligatoriedad se anuncia en el control: `aria-required=\"true\"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`). **Excepción** (`Slider`): `role=\"slider\"` no admite `aria-required` en WAI-ARIA 1.2 (sus únicas propiedades admitidas son `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`; los roles heredados `input` y `range` son abstractos), así que el atributo sería inerte: ni el navegador lo expone en el árbol de accesibilidad ni axe lo marca. El `Slider` declara `__supportsAriaRequired: false` y `FormField` no inyecta el atributo; en su lugar añade un `<p data-slot=\"form-message\" data-state=\"required\">` visible solo para lectores de pantalla y lo referencia con `aria-describedby`, de modo que el thumb anuncie \"Campo obligatorio\". Con `Slider`, además, el `Label htmlFor` no nombra al control (un `role=\"slider\"` no es un elemento etiquetable): el thumb necesita su propio `aria-label`/`thumbLabels`.",
+      "Reglas": "Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente. Un control cuyo rol ARIA no admita `aria-required` lo declara con `__supportsAriaRequired: false`; `FormField` consulta esa marca antes de inyectar el atributo.",
+      "Checklist": "- [ ] Click en label enfoca el control.\n- [ ] Screen reader lee el error vía `aria-describedby`.\n- [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids.\n- [ ] Con `required`, el control expone `aria-required=\"true\"` (y `required` si es nativo).\n- [ ] Con `required` + `Slider`, el thumb no recibe `aria-required` y sí anuncia \"Campo obligatorio\" por `aria-describedby`."
     }
   },
   "form": {
@@ -1252,11 +1255,12 @@
     "anatomy": "`<LabelPrimitive.Root data-slot=\"label\">` (`flex items-center gap-2 text-sm font-medium leading-none select-none`).",
     "structure": "",
     "rules": "",
-    "states": "**Estados & A11y:** Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).",
-    "a11y": "Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).",
+    "states": "**Estados & A11y:** Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=\"\"]:opacity-50 group-data-[disabled=\"true\"]:opacity-50`). El selector de grupo compara **valor**: Radix emite `data-disabled=\"\"`, así que `group-data-[disabled=true]` nunca casaba y la etiqueta de un grupo deshabilitado se quedaba con su opacidad normal; a la inversa, un selector por presencia (`group-data-[disabled]`) atenuaría también un `data-disabled=\"false\"` explícito de un wrapper del consumidor, por lo que se matchean solo los dos valores con los que se marca un control deshabilitado.",
+    "a11y": "Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=\"\"]:opacity-50 group-data-[disabled=\"true\"]:opacity-50`). El selector de grupo compara **valor**: Radix emite `data-disabled=\"\"`, así que `group-data-[disabled=true]` nunca casaba y la etiqueta de un grupo deshabilitado se quedaba con su opacidad normal; a la inversa, un selector por presencia (`group-data-[disabled]`) atenuaría también un `data-disabled=\"false\"` explícito de un wrapper del consumidor, por lo que se matchean solo los dos valores con los que se marca un control deshabilitado.",
     "checklist": [
       "Click en label enfoca el control `htmlFor`.",
-      "Doble click no selecciona texto accidentalmente."
+      "Doble click no selecciona texto accidentalmente.",
+      "Una etiqueta habilitada con `data-disabled=\"false\"` no se atenúa."
     ],
     "slots": [
       "label"
@@ -1268,8 +1272,8 @@
       "RegDeps": "`utils`",
       "API": "`Label` (`React.ComponentProps<typeof LabelPrimitive.Root>`, `forwardRef`).",
       "Anatomía": "`<LabelPrimitive.Root data-slot=\"label\">` (`flex items-center gap-2 text-sm font-medium leading-none select-none`).",
-      "Estados & A11y": "Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50`).",
-      "Checklist": "- [ ] Click en label enfoca el control `htmlFor`.\n- [ ] Doble click no selecciona texto accidentalmente."
+      "Estados & A11y": "Se atenúa automáticamente cuando el control asociado (peer) o el grupo está deshabilitado (`peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=\"\"]:opacity-50 group-data-[disabled=\"true\"]:opacity-50`). El selector de grupo compara **valor**: Radix emite `data-disabled=\"\"`, así que `group-data-[disabled=true]` nunca casaba y la etiqueta de un grupo deshabilitado se quedaba con su opacidad normal; a la inversa, un selector por presencia (`group-data-[disabled]`) atenuaría también un `data-disabled=\"false\"` explícito de un wrapper del consumidor, por lo que se matchean solo los dos valores con los que se marca un control deshabilitado.",
+      "Checklist": "- [ ] Click en label enfoca el control `htmlFor`.\n- [ ] Doble click no selecciona texto accidentalmente.\n- [ ] Una etiqueta habilitada con `data-disabled=\"false\"` no se atenúa."
     }
   },
   "master-detail": {
@@ -2045,16 +2049,17 @@
       "utils"
     ],
     "surface": "**Nivel 0**. Pista `h-1.5` `bg-muted` con relleno `bg-primary` y thumb circular `size-4` con `border-2 border-primary`. Sin sombra ni degradado: el valor se lee por posición y por `aria-valuenow`.",
-    "api": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.",
+    "api": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` y `aria-errormessage` se reenvían al thumb (que es el elemento enfocable y el único con `role=\"slider\"`): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente. `aria-required` se descarta: `role=\"slider\"` no la admite en WAI-ARIA 1.2.",
     "anatomy": "`data-slot=\"slider\"`, `data-slot=\"slider-track\"`, `data-slot=\"slider-range\"`, `data-slot=\"slider-thumb\"` (uno por valor). Radix emite `role=\"slider\"` con `aria-valuemin`/`max`/`now` por thumb.",
     "structure": "",
     "rules": "R1 (control real), R4, R5, R11, R23.",
-    "states": "**Estados & A11y:** El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).",
-    "a11y": "El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).",
+    "states": "**Estados & A11y:** El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` con los selectores `data-[disabled=\"\"]` y `data-[disabled=\"true\"]`: Radix emite `data-disabled=\"\"` en el root, de modo que el selector anterior `data-[disabled=true]:opacity-50` no casaba nunca y el slider deshabilitado se veía activo (R23: el consumidor explica el motivo). Ningún valor de `data-disabled` distinto de \"\" y \"true\" (por ejemplo `data-disabled=\"false\"`) debe atenuar el control.",
+    "a11y": "El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` con los selectores `data-[disabled=\"\"]` y `data-[disabled=\"true\"]`: Radix emite `data-disabled=\"\"` en el root, de modo que el selector anterior `data-[disabled=true]:opacity-50` no casaba nunca y el slider deshabilitado se veía activo (R23: el consumidor explica el motivo). Ningún valor de `data-disabled` distinto de \"\" y \"true\" (por ejemplo `data-disabled=\"false\"`) debe atenuar el control.",
     "checklist": [
       "Cada thumb tiene nombre accesible distinto (`thumbLabels` o `aria-label`).",
       "El valor actual se muestra en texto junto al slider cuando el dato importa.",
-      "`step` es coherente con el rango y el valor mostrado no tiene más precisión de la que el control permite."
+      "`step` es coherente con el rango y el valor mostrado no tiene más precisión de la que el control permite.",
+      "El estado de error (`aria-invalid`) y su descripción se anuncian desde el thumb, no desde el root."
     ],
     "slots": [
       "slider",
@@ -2068,11 +2073,12 @@
       "Deps": "`@radix-ui/react-slider`",
       "RegDeps": "`utils`",
       "Superficie": "**Nivel 0**. Pista `h-1.5` `bg-muted` con relleno `bg-primary` y thumb circular `size-4` con `border-2 border-primary`. Sin sombra ni degradado: el valor se lee por posición y por `aria-valuenow`.",
-      "API": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`/`aria-describedby` se reenvían al thumb (que es el elemento enfocable): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente.",
+      "API": "`Slider` (props de Radix: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`) + `thumbLabels?: string[]` para nombrar cada thumb. `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` y `aria-errormessage` se reenvían al thumb (que es el elemento enfocable y el único con `role=\"slider\"`): en el root no los anunciaría ningún lector, y `FormField` los inyecta en este componente. `aria-required` se descarta: `role=\"slider\"` no la admite en WAI-ARIA 1.2.",
       "Anatomía": "`data-slot=\"slider\"`, `data-slot=\"slider-track\"`, `data-slot=\"slider-range\"`, `data-slot=\"slider-thumb\"` (uno por valor). Radix emite `role=\"slider\"` con `aria-valuemin`/`max`/`now` por thumb.",
-      "Estados & A11y": "El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).",
+      "Estados & A11y": "El thumb es un `role=\"slider\"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` con los selectores `data-[disabled=\"\"]` y `data-[disabled=\"true\"]`: Radix emite `data-disabled=\"\"` en el root, de modo que el selector anterior `data-[disabled=true]:opacity-50` no casaba nunca y el slider deshabilitado se veía activo (R23: el consumidor explica el motivo). Ningún valor de `data-disabled` distinto de \"\" y \"true\" (por ejemplo `data-disabled=\"false\"`) debe atenuar el control.",
+      "Obligatoriedad": "`role=\"slider\"` solo admite `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`; `aria-required` no está entre ellas (los roles heredados `input` y `range` son abstractos), y el navegador no la expone en el árbol de accesibilidad. El componente declara `__supportsAriaRequired: false` para que `FormField` no inyecte un atributo inerte: la obligatoriedad se comunica con texto visible o con `aria-describedby`.",
       "Reglas": "R1 (control real), R4, R5, R11, R23.",
-      "Checklist": "- [ ] Cada thumb tiene nombre accesible distinto (`thumbLabels` o `aria-label`).\n- [ ] El valor actual se muestra en texto junto al slider cuando el dato importa.\n- [ ] `step` es coherente con el rango y el valor mostrado no tiene más precisión de la que el control permite."
+      "Checklist": "- [ ] Cada thumb tiene nombre accesible distinto (`thumbLabels` o `aria-label`).\n- [ ] El valor actual se muestra en texto junto al slider cuando el dato importa.\n- [ ] `step` es coherente con el rango y el valor mostrado no tiene más precisión de la que el control permite.\n- [ ] El estado de error (`aria-invalid`) y su descripción se anuncian desde el thumb, no desde el root."
     }
   },
   "sonner": {
@@ -2379,17 +2385,18 @@
       "utils",
       "toggle"
     ],
-    "surface": "**Nivel 0**. Contenedor `inline-flex gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants`.",
-    "api": "`ToggleGroup` (`type=\"single\" | \"multiple\"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`), `ToggleGroupItem` (`value` obligatorio).",
+    "surface": "**Nivel 0**. Contenedor `inline-flex items-center gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants` (la escala de tamaños no se duplica).",
+    "api": "`ToggleGroup` (`type=\"single\" | \"multiple\"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`, `variant`, `size`), `ToggleGroupItem` (`value` obligatorio) + `toggleGroupVariants` (CVA, R12).",
     "anatomy": "`data-slot=\"toggle-group\"` (`data-variant`, `data-size`) > `data-slot=\"toggle-group-item\"` con `data-state=\"on\" | \"off\"`.",
     "structure": "",
-    "rules": "R1, R9, R11, R12 (la escala de tamaños viene de `toggle`, no se duplica), R30 (en móvil, `orientation=\"vertical\"` o envolver en `flex-wrap` del consumidor).",
+    "rules": "R1, R9, R11, R12, R30 (en móvil, `orientation=\"vertical\"` o envolver en `flex-wrap` del consumidor). Un grupo segmentado nunca se estira: no usar `w-full` sobre el grupo.",
     "states": "**Estados & A11y:** `type=\"single\"` → `role=\"radiogroup\"` con `aria-checked` y roving tabindex (flechas); `type=\"multiple\"` → grupo de `aria-pressed`. Radix pone el rol y el teclado. Si el grupo es de iconos, cada ítem necesita `aria-label`; si es de texto, el texto es el nombre.",
     "a11y": "`type=\"single\"` → `role=\"radiogroup\"` con `aria-checked` y roving tabindex (flechas); `type=\"multiple\"` → grupo de `aria-pressed`. Radix pone el rol y el teclado. Si el grupo es de iconos, cada ítem necesita `aria-label`; si es de texto, el texto es el nombre.",
     "checklist": [
       "`type=\"single\"` no permite deseleccionar (salvo `type=\"multiple\"`).",
       "Flechas mueven el foco dentro del grupo y `Tab` sale.",
-      "Sin valores duplicados entre ítems."
+      "Sin valores duplicados entre ítems.",
+      "El grupo segmentado no ocupa todo el ancho de su contenedor."
     ],
     "slots": [
       "toggle-group",
@@ -2400,12 +2407,14 @@
       "Archivo": "`components/ui/toggle-group.tsx`",
       "Deps": "`@radix-ui/react-toggle-group`",
       "RegDeps": "`utils`, `toggle`",
-      "Superficie": "**Nivel 0**. Contenedor `inline-flex gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants`.",
-      "API": "`ToggleGroup` (`type=\"single\" | \"multiple\"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`), `ToggleGroupItem` (`value` obligatorio).",
+      "Superficie": "**Nivel 0**. Contenedor `inline-flex items-center gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants` (la escala de tamaños no se duplica).",
+      "Variantes del grupo": "- `segmented` (por defecto): track `w-fit rounded-lg bg-muted p-1`; los ítems son pastillas `rounded-md` y el estado encendido es `bg-background` + `shadow-sm` (`variant=\"segmented\"` de `toggle`). Es el mismo lenguaje que `TabsList variant=\"segmented\"`, que también enciende con `bg-background`. El `w-fit` es obligatorio: un control segmentado no es una barra y no debe estirarse cuando es hijo de una rejilla.\n- `outline`: sin track; cada ítem lleva su propio borde (`border border-input bg-background`) y el estado encendido usa el tinte `accent`. Para filtros y grupos que conviven con otros controles.",
+      "Cambio 3.0.0 (breaking)": "la variante `default` se elimina. Usa `segmented` (track segmentado, por defecto) o `outline` (items con borde).",
+      "API": "`ToggleGroup` (`type=\"single\" | \"multiple\"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`, `variant`, `size`), `ToggleGroupItem` (`value` obligatorio) + `toggleGroupVariants` (CVA, R12).",
       "Anatomía": "`data-slot=\"toggle-group\"` (`data-variant`, `data-size`) > `data-slot=\"toggle-group-item\"` con `data-state=\"on\" | \"off\"`.",
       "Estados & A11y": "`type=\"single\"` → `role=\"radiogroup\"` con `aria-checked` y roving tabindex (flechas); `type=\"multiple\"` → grupo de `aria-pressed`. Radix pone el rol y el teclado. Si el grupo es de iconos, cada ítem necesita `aria-label`; si es de texto, el texto es el nombre.",
-      "Reglas": "R1, R9, R11, R12 (la escala de tamaños viene de `toggle`, no se duplica), R30 (en móvil, `orientation=\"vertical\"` o envolver en `flex-wrap` del consumidor).",
-      "Checklist": "- [ ] `type=\"single\"` no permite deseleccionar (salvo `type=\"multiple\"`).\n- [ ] Flechas mueven el foco dentro del grupo y `Tab` sale.\n- [ ] Sin valores duplicados entre ítems."
+      "Reglas": "R1, R9, R11, R12, R30 (en móvil, `orientation=\"vertical\"` o envolver en `flex-wrap` del consumidor). Un grupo segmentado nunca se estira: no usar `w-full` sobre el grupo.",
+      "Checklist": "- [ ] `type=\"single\"` no permite deseleccionar (salvo `type=\"multiple\"`).\n- [ ] Flechas mueven el foco dentro del grupo y `Tab` sale.\n- [ ] Sin valores duplicados entre ítems.\n- [ ] El grupo segmentado no ocupa todo el ancho de su contenedor."
     }
   },
   "toggle": {
@@ -2420,17 +2429,18 @@
     "registryDependencies": [
       "utils"
     ],
-    "surface": "**Nivel 0**. Variantes `default` (transparente) y `outline` (`border border-input bg-background shadow-sm`); tamaños `sm`, `default`, `lg`, `icon`. Encendido = `bg-accent text-accent-foreground` (estado por atributo, no por color suelto).",
+    "surface": "**Nivel 0**. Variantes `default` (transparente), `outline` (`border border-input bg-background shadow-sm`) y `segmented` (item de un grupo segmentado: vive sobre un track `bg-muted` y se enciende con una pastilla `bg-background` + `shadow-sm`, el mismo lenguaje que `TabsList variant=\"segmented\"`); tamaños `sm`, `default`, `lg`, `icon`. Encendido = `bg-accent text-accent-foreground` en `default`/`outline` y `bg-background text-foreground` en `segmented` (estado por atributo `data-state`, no por color suelto).",
     "api": "`Toggle` (props de Radix: `pressed`, `defaultPressed`, `onPressedChange`, `disabled`) + `toggleVariants` (CVA, contrato R12).",
-    "anatomy": "`data-slot=\"toggle\"` con `data-state=\"on\" | \"off\"`.",
+    "anatomy": "`data-slot=\"toggle\"` con `data-state=\"on\" | \"off\"` y `data-variant` (`default` | `outline` | `segmented`).",
     "structure": "",
     "rules": "R1 (botón real), R4 (estados sutiles), R9, R11, R12.",
-    "states": "**Estados & A11y:** Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `cursor-not-allowed` (R23: el consumidor explica el motivo).",
-    "a11y": "Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `cursor-not-allowed` (R23: el consumidor explica el motivo).",
+    "states": "**Estados & A11y:** Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `pointer-events-none` (R23: el consumidor explica el motivo). El tono de hover y el estado encendido viven en la variante, nunca en la base: así `segmented` no hereda el tinte `accent` de los grupos con borde.",
+    "a11y": "Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `pointer-events-none` (R23: el consumidor explica el motivo). El tono de hover y el estado encendido viven en la variante, nunca en la base: así `segmented` no hereda el tinte `accent` de los grupos con borde.",
     "checklist": [
       "`Space`/`Enter` alternan y se anuncia \"pressed\"/\"not pressed\".",
       "Si es solo icono, tiene `aria-label`.",
-      "`data-state` es la única fuente del estilo encendido."
+      "`data-state` es la única fuente del estilo encendido.",
+      "`variant=\"segmented\"` solo se usa dentro de un `ToggleGroup` segmentado."
     ],
     "slots": [
       "toggle"
@@ -2440,12 +2450,12 @@
       "Archivo": "`components/ui/toggle.tsx`",
       "Deps": "`@radix-ui/react-toggle`",
       "RegDeps": "`utils`",
-      "Superficie": "**Nivel 0**. Variantes `default` (transparente) y `outline` (`border border-input bg-background shadow-sm`); tamaños `sm`, `default`, `lg`, `icon`. Encendido = `bg-accent text-accent-foreground` (estado por atributo, no por color suelto).",
+      "Superficie": "**Nivel 0**. Variantes `default` (transparente), `outline` (`border border-input bg-background shadow-sm`) y `segmented` (item de un grupo segmentado: vive sobre un track `bg-muted` y se enciende con una pastilla `bg-background` + `shadow-sm`, el mismo lenguaje que `TabsList variant=\"segmented\"`); tamaños `sm`, `default`, `lg`, `icon`. Encendido = `bg-accent text-accent-foreground` en `default`/`outline` y `bg-background text-foreground` en `segmented` (estado por atributo `data-state`, no por color suelto).",
       "API": "`Toggle` (props de Radix: `pressed`, `defaultPressed`, `onPressedChange`, `disabled`) + `toggleVariants` (CVA, contrato R12).",
-      "Anatomía": "`data-slot=\"toggle\"` con `data-state=\"on\" | \"off\"`.",
-      "Estados & A11y": "Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `cursor-not-allowed` (R23: el consumidor explica el motivo).",
+      "Anatomía": "`data-slot=\"toggle\"` con `data-state=\"on\" | \"off\"` y `data-variant` (`default` | `outline` | `segmented`).",
+      "Estados & A11y": "Radix emite `<button aria-pressed>`: el estado se anuncia, no se adivina. El icono lo renderiza el consumidor pero el componente lo dimensiona (`[&_svg]:size-4`); si el toggle es solo icono, **necesita** `aria-label`. Foco visible con la receta del sistema (R5/R11) y `disabled:opacity-50` + `pointer-events-none` (R23: el consumidor explica el motivo). El tono de hover y el estado encendido viven en la variante, nunca en la base: así `segmented` no hereda el tinte `accent` de los grupos con borde.",
       "Reglas": "R1 (botón real), R4 (estados sutiles), R9, R11, R12.",
-      "Checklist": "- [ ] `Space`/`Enter` alternan y se anuncia \"pressed\"/\"not pressed\".\n- [ ] Si es solo icono, tiene `aria-label`.\n- [ ] `data-state` es la única fuente del estilo encendido."
+      "Checklist": "- [ ] `Space`/`Enter` alternan y se anuncia \"pressed\"/\"not pressed\".\n- [ ] Si es solo icono, tiene `aria-label`.\n- [ ] `data-state` es la única fuente del estilo encendido.\n- [ ] `variant=\"segmented\"` solo se usa dentro de un `ToggleGroup` segmentado."
     }
   },
   "tooltip": {

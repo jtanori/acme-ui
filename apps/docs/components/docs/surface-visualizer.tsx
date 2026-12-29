@@ -28,7 +28,7 @@ const LEVELS = [
     level: 3,
     name: "Overlay",
     className: "bg-card border border-border shadow-lg",
-    description: "Dialog, Sheet. Scrim `bg-background/80 backdrop-blur-sm`.",
+    description: "Dialog, Sheet. Scrim `bg-scrim` (60 % light · 70 % dark).",
     z: "40 / 50",
   },
 ] as const;

@@ -2,6 +2,35 @@ name: screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      group:
+        description: "Which routes to capture"
+        type: choice
+        default: all
+        options:
+          - all
+          - landing
+          - docs
+          - components
+          - blocks
+          - kitchen-sink
+          - changed
+      theme:
+        description: "Theme(s) to capture"
+        type: choice
+        default: both
+        options:
+          - both
+          - light
+          - dark
+      focus:
+        description: "Also run the WCAG 2.4.7 focus sweep"
+        type: boolean
+        default: true
+      base_ref:
+        description: "Base ref the 'changed' group diffs against"
+        type: string
+        default: origin/main
 
 permissions:
   contents: read
@@ -11,9 +40,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The `changed` group diffs against a base ref and needs the merge
+          # base: a shallow clone would fall back to a tree-to-tree diff and
+          # widen the selection to every route.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -27,11 +60,23 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Capture full-page screenshots (light/dark, all routes)
-        run: node scripts/screenshots.mjs
+      - name: Capture full-page screenshots (light/dark)
+        run: |
+          node scripts/screenshots.mjs \
+            --group "${{ inputs.group }}" \
+            --theme "${{ inputs.theme }}" \
+            --base "${{ inputs.base_ref }}" \
+            --out artifacts/screenshots
 
       - name: Focus sweep (WCAG 2.4.7 evidence)
-        run: node scripts/screenshots.mjs --focus --focus-shots
+        if: inputs.focus
+        run: |
+          node scripts/screenshots.mjs \
+            --focus --focus-shots \
+            --group "${{ inputs.group }}" \
+            --theme "${{ inputs.theme }}" \
+            --base "${{ inputs.base_ref }}" \
+            --out artifacts/screenshots/focus
 
       - name: Upload screenshots artifact
         uses: actions/upload-artifact@v4

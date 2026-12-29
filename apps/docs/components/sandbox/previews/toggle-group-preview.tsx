@@ -6,7 +6,7 @@ import type { SandboxProps } from "../types";
 import { asBoolean, asString } from "./shared";
 
 export function ToggleGroupPreview(props: SandboxProps) {
-  const variant = asString(props, "variant", "default") === "outline" ? "outline" : "default";
+  const variant = asString(props, "variant", "segmented") === "outline" ? "outline" : "segmented";
   const size = asString(props, "size", "default") as "sm" | "default" | "lg";
   const disabled = asBoolean(props, "disabled");
   const multiple = asString(props, "type", "single") === "multiple";
