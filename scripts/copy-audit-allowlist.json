@@ -1,0 +1,20 @@
+[
+  {
+    "file": "packages/registry/blocks/auth/page.tsx",
+    "pattern": "^(o continúa con|Continuar con Google|Atrás)$",
+    "reason": "Copy legacy/demo de AuthBlock (separador OAuth, proveedor demo y enlace Atrás) aún fuera de AuthMessages; follow-up de #201.",
+    "date": "2026-12-29"
+  },
+  {
+    "file": "packages/registry/blocks/settings/page.tsx",
+    "pattern": "^Cancelar$",
+    "reason": "Botón Cancelar de un AlertDialog de SettingsBlock pendiente de migrar a SettingsMessages.cancel; follow-up de #226.",
+    "date": "2026-12-29"
+  },
+  {
+    "file": "packages/registry/blocks/shell/app-sidebar.tsx",
+    "pattern": "^Acme$",
+    "reason": "Marca demo por defecto del AppSidebar (contenido/demo, el consumidor pasa su brand).",
+    "date": "2026-12-29"
+  }
+]
