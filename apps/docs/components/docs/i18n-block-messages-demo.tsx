@@ -3,11 +3,14 @@
 import * as React from "react";
 
 import { AuthBlock } from "@/components/blocks/auth/page";
+import { CrudPage } from "@/components/blocks/crud/page";
 import { DashboardBlock } from "@/components/blocks/dashboard/page";
+import { EmptyFirstPage } from "@/components/blocks/empty-first/page";
 import { FooterBlock } from "@/components/blocks/footer/page";
 import { AppHeaderBlock } from "@/components/blocks/header/page";
 import { MasterDetailBlock } from "@/components/blocks/master-detail/page";
 import { NavbarBlock } from "@/components/blocks/navbar/page";
+import { SettingsBlock } from "@/components/blocks/settings/page";
 import {
   PublicContactPage,
   PublicPageLayout,
@@ -75,6 +78,114 @@ const EN = {
     selectItem: "Select an item",
     selectItemDescription: "Choose an item from the list to see its details.",
   },
+  crud: {
+    pageTitle: "Users",
+    pageDescription: "{total} team members.",
+    inviteUser: "Invite user",
+    searchPlaceholder: "Search users…",
+    searchLabel: "Search users",
+    filterLabel: "Filter by status",
+    statusAll: "All",
+    statusActive: "Active",
+    statusInactive: "Inactive",
+    statusPending: "Pending",
+    statusBadgeActive: "Active",
+    statusBadgeInactive: "Inactive",
+    statusBadgePending: "Pending",
+    roleAdmin: "Admin",
+    roleMember: "Member",
+    roleViewer: "Read only",
+    emptyResultsTitle: "No results",
+    emptySearchDescription: "No users for current search{query}.",
+    clearFilters: "Clear filters",
+    emptyTitle: "No users",
+    emptyDescription: "Invite the first member of your team.",
+    inviteFirst: "Invite user",
+    selectAll: "Select all",
+    tableUser: "User",
+    tableEmail: "Email",
+    tableRole: "Role",
+    tableStatus: "Status",
+    tableAmount: "Amount",
+    tableActions: "Actions",
+    selectUser: "Select {name}",
+    actionsFor: "Actions for {name}",
+    edit: "Edit",
+    archive: "Archive",
+    delete: "Delete",
+    paginationLabel: "Pagination",
+    previous: "Previous",
+    next: "Next",
+    showing: "Showing {from}–{to} of {total} users",
+    selectedCount: "{count} selected",
+    clearSelection: "Clear selection",
+    deleteTitle: "Delete {count} user(s)",
+    deleteDescription: "This action is irreversible and will delete the selected users.",
+    cancel: "Cancel",
+    deleteConfirm: "Delete permanently",
+  },
+  settings: {
+    pageTitle: "Settings",
+    pageDescription: "Manage general workspace information.",
+    profileLabel: "Profile",
+    profileDescription: "Your name, email and role visible to the team.",
+    changeAvatar: "Change avatar",
+    remove: "Remove",
+    nameLabel: "Name",
+    emailLabel: "Email",
+    roleLabel: "Role / Title",
+    rolePlaceholder: "Administrator",
+    bioLabel: "Bio",
+    bioPlaceholder: "Tell us about yourself or the workspace…",
+    accountLabel: "Account",
+    accountDescription: "Access email and role in the workspace.",
+    accountEmailLabel: "Account email",
+    accountEmailHint: "Used for security notifications.",
+    currentRoleLabel: "Current role",
+    noRolePlaceholder: "No role assigned",
+    notificationsLabel: "Notifications",
+    notificationsDescription: "Choose which emails you want to receive.",
+    notificationEmailTitle: "Email updates",
+    notificationEmailDescription: "Important workspace and plan changes.",
+    notificationMentionsTitle: "Mentions",
+    notificationMentionsDescription: "When someone mentions you in a comment.",
+    notificationDigestTitle: "Weekly digest",
+    notificationDigestDescription: "A Monday email with team activity.",
+    appearanceLabel: "Appearance",
+    appearanceDescription: "Interface visual theme.",
+    appearanceAria: "Appearance theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeSystem: "System",
+    densityLabel: "Interface density",
+    densityHint: "Vertical space left by each table and list row.",
+    densityValue: "{value}% density",
+    billingLabel: "Billing",
+    billingDescription: "Current plan and billing email.",
+    planName: "Pro plan",
+    planMeta: "Monthly renewal · 48 users",
+    planBadge: "Pro",
+    storageLabel: "Storage",
+    storageValue: "6.4 GB of 10 GB",
+    storageAria: "Plan storage: 6.4 GB of 10 GB (64%)",
+    storageHint: "Attachments from the last 90 days count toward the quota.",
+    billingEmailLabel: "Billing email",
+    dangerLabel: "Danger zone",
+    dangerDescription: "Deleting the workspace is irreversible.",
+    deleteWorkspace: "Delete workspace",
+    deleteWorkspaceTitle: "Delete workspace?",
+    deleteWorkspaceDescription: "This action is irreversible. All projects and associated data will be deleted.",
+    cancel: "Cancel",
+    deleteConfirm: "Delete permanently",
+  },
+  emptyFirst: {
+    title: "Projects",
+    description: "Manage your team's projects.",
+    createLabel: "New project",
+    emptyTitle: "Create your first project",
+    emptyDescription: "Projects group tasks, documents and conversations for your team.",
+    docsLabel: "View documentation",
+  },
   dashboard: {
     pageTitle: "Overview",
     pageDescription: "Team activity summary.",
@@ -101,6 +212,7 @@ const EN = {
 export function I18nBlockMessagesDemo() {
   const [english, setEnglish] = React.useState(false);
   const [showDashboard, setShowDashboard] = React.useState(false);
+  const [showDataBlocks, setShowDataBlocks] = React.useState(false);
 
   return (
     <div data-i18n-block-demo className="grid gap-4 rounded-xl border border-border bg-card p-4">
@@ -201,7 +313,7 @@ export function I18nBlockMessagesDemo() {
       </div>
 
       <div className="grid gap-2 rounded-lg border border-border p-3">
-        <div>
+        <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             size="sm"
@@ -210,7 +322,39 @@ export function I18nBlockMessagesDemo() {
           >
             {showDashboard ? "Ocultar dashboard" : "Probar dashboard"}
           </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => setShowDataBlocks((value) => !value)}
+          >
+            {showDataBlocks ? "Ocultar data blocks" : "Probar data blocks"}
+          </Button>
         </div>
+        {showDataBlocks ? (
+          <div className="grid gap-4">
+            <div data-i18n-crud className="rounded-lg border border-border p-2">
+              <CrudPage
+                users={[{ id: "u1", name: "Ada Lovelace", email: "ada@example.com", role: "admin", status: "active" }]}
+                messages={english ? EN.crud : undefined}
+              />
+            </div>
+            <div data-i18n-settings-block className="rounded-lg border border-border p-2">
+              <SettingsBlock
+                initialValues={{ name: "Ada Lovelace", description: "Bio", email: "ada@example.com", role: "admin" }}
+                onSave={() => undefined}
+                onAvatarChange={() => undefined}
+                messages={english ? EN.settings : undefined}
+              />
+            </div>
+            <div data-i18n-empty-first className="rounded-lg border border-border p-2">
+              <EmptyFirstPage
+                projects={[]}
+                messages={english ? EN.emptyFirst : undefined}
+              />
+            </div>
+          </div>
+        ) : null}
         {showDashboard ? (
           <div data-i18n-dashboard>
             <DashboardBlock

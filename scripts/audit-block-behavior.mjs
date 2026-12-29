@@ -488,6 +488,46 @@ check("i18n data blocks: public-pages, master-detail and dashboard default ES an
   assert((await publicPages.locator('nav[aria-label="Páginas públicas"]').count()) === 1, "public-pages nav restored ES");
 });
 
+check("i18n data blocks B: crud, settings and empty-first default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-block-demo]");
+  await demo.waitFor({ state: "visible" });
+  await demo.getByRole("button", { name: "Probar data blocks" }).click();
+
+  const crud = demo.locator("[data-i18n-crud]");
+  await crud.getByText("Usuarios").first().waitFor({ state: "visible" });
+  await crud.getByLabel("Buscar usuarios").waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: /Invitar usuario/ }).first().waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: "Acciones para Ada Lovelace" }).waitFor({ state: "visible" });
+
+  const settings = demo.locator("[data-i18n-settings-block]");
+  await settings.getByText("Configuración").first().waitFor({ state: "visible" });
+  await settings.getByLabel("Nombre").first().waitFor({ state: "visible" });
+  await settings.getByRole("button", { name: "Cambiar avatar" }).waitFor({ state: "visible" });
+
+  const empty = demo.locator("[data-i18n-empty-first]");
+  await empty.getByText("Proyectos").first().waitFor({ state: "visible" });
+  await empty.getByText("Nuevo proyecto").first().waitFor({ state: "visible" });
+  await empty.getByText("Ver documentación").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
+  await crud.getByText("Users").first().waitFor({ state: "visible" });
+  await crud.getByLabel("Search users").waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: "Invite user" }).first().waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: "Actions for Ada Lovelace" }).waitFor({ state: "visible" });
+
+  await settings.getByText("Settings").first().waitFor({ state: "visible" });
+  await settings.getByLabel("Name").first().waitFor({ state: "visible" });
+  await settings.getByRole("button", { name: "Change avatar" }).waitFor({ state: "visible" });
+
+  await empty.getByText("Projects").first().waitFor({ state: "visible" });
+  await empty.getByText("New project").first().waitFor({ state: "visible" });
+  await empty.getByText("View documentation").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
+  await crud.getByText("Usuarios").first().waitFor({ state: "visible" });
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

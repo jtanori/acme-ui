@@ -1,7 +1,7 @@
 {
   "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note in `notes` saying what the new bytes buy.",
   "default": {
-    "js": 330,
+    "js": 331,
     "css": 20
   },
   "routes": {
@@ -9,56 +9,36 @@
       "js": 341,
       "css": 20
     },
-    "/docs/components/alert": {
-      "js": 331,
-      "css": 20
-    },
-    "/docs/components/alert-dialog": {
-      "js": 331,
-      "css": 20
-    },
     "/docs/components/calendar": {
       "js": 351,
       "css": 20
     },
     "/docs/components/collapsible": {
-      "js": 336,
+      "js": 337,
       "css": 20
     },
     "/docs/components/combobox": {
-      "js": 333,
+      "js": 334,
       "css": 20
     },
     "/docs/components/command": {
       "js": 337,
       "css": 20
     },
-    "/docs/components/dropdown-menu": {
-      "js": 331,
-      "css": 20
-    },
     "/docs/components/form": {
-      "js": 345,
-      "css": 20
-    },
-    "/docs/components/input-group": {
-      "js": 331,
+      "js": 346,
       "css": 20
     },
     "/docs/components/navigation-menu": {
       "js": 348,
       "css": 20
     },
-    "/docs/components/pagination": {
-      "js": 331,
-      "css": 20
-    },
     "/docs/components/progress": {
-      "js": 332,
+      "js": 333,
       "css": 20
     },
     "/docs/components/radio-group": {
-      "js": 343,
+      "js": 344,
       "css": 20
     },
     "/docs/components/scroll-area": {
@@ -66,15 +46,11 @@
       "css": 20
     },
     "/docs/components/settings-layout": {
-      "js": 331,
+      "js": 332,
       "css": 20
     },
     "/docs/components/slider": {
       "js": 343,
-      "css": 20
-    },
-    "/docs/components/tabs": {
-      "js": 331,
       "css": 20
     },
     "/docs/components/toggle": {
@@ -131,6 +107,7 @@
     "2026-12-28 (#216): techo default 326 → 328 kB y excepciones reajustadas al alza. El rediseño layered rail del sidebar (iconos lucide por grupo, Separator, superficies/active state) añade ~1.5-2 kB gzip al chunk compartido de docs en todas las rutas; el presupuesto sigue midiendo por ruta.",
     "2026-12-28 (#200): excepciones reajustadas por catálogos de mensajes de breadcrumb/combobox/command/sidebar/settings-layout (+~0.2-0.5 kB gzip en el chunk compartido): combobox 331, radio-group 341, calendar 349, form 343, slider 341, alert-dialog 329, navigation-menu 346, command 335, collapsible 334, pagination 329, settings-layout 329, kitchen-sink/data-navigation 340; default 328 kB.",
     "2026-12-28 (#201): techo default 328 → 329 kB y excepciones reajustadas al alza. Los catálogos de mensajes de auth/header/navbar/footer/shell añaden ~0.5-0.8 kB gzip al chunk compartido de docs; el presupuesto sigue midiendo por ruta.",
-    "2026-12-28 (#202 parte A): techo default 329 → 330 kB y excepciones reajustadas. Catálogos de public-pages/master-detail/dashboard añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta."
+    "2026-12-28 (#202 parte A): techo default 329 → 330 kB y excepciones reajustadas. Catálogos de public-pages/master-detail/dashboard añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
+    "2026-12-29 (#226): techo default 330 → 331 kB y excepciones reajustadas. Catálogos de crud/settings/empty-first añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta."
   ]
 }
