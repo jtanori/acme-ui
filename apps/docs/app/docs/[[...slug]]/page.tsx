@@ -102,8 +102,8 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   return (
     <article className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
       {kitchenSinkMeta ? (
-        <header className="mb-8 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
-          <div className="min-w-0">
+        <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-3 border-b border-border pb-4">
+          <div className="min-w-0 flex-1">
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {kitchenSinkMeta.eyebrow}
             </p>

@@ -117,3 +117,24 @@ input height 36px and invalid treatment, checkbox geometry/states, switch
 geometry/shortcuts/submenus, tooltip inversion/padding, skeleton colour,
 separator primitive, label behaviour, DataState resolution order (R19),
 z-index tiers, motion tokens, and the 4px spacing grid.
+
+---
+
+## 8. Follow-up aplicado después — issue #221 (pase de coherencia visual)
+
+Este documento es el registro de un pase concreto; lo que vino después no lo
+reescribe, pero sí corrige dos afirmaciones que ya no son ciertas:
+
+- **Radios (fila T8).** La escala pasó de `6/8/10/14` a **`4/6/8/12/16`**
+  (`--radius: 0.75rem`, derivación `xs=4 · sm=-6 · md=-4 · lg=base · xl=+4`)
+  para que el radio baje un paso por nivel de anidamiento. SPEC §4.1 se
+  actualizó en el mismo pase.
+- **Superficies.** El canvas light pasó a `--background: neutral-100` y
+  `--muted: neutral-200`; en dark `--card: neutral-900`, `--popover: neutral-850`
+  y `--sidebar: neutral-900` → Nivel 2 por encima de Nivel 1 (SPEC §4.3).
+- **Select.** El viewport **no** se recortaba: con `h-(--radix-select-trigger-height)`
+  Radix aplica `flex: 1` (`flex-basis: 0`) y `min-height: auto` sobre el
+  viewport, así que la altura la fija el contenido. Medido en el navegador con
+  hidratación real: 3 ítems → viewport de 104 px, `scrollHeight === clientHeight`,
+  los tres ítems visibles, sin scroll. El `h-` original se conserva.
+

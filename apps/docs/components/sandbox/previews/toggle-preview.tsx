@@ -6,7 +6,8 @@ import type { SandboxProps } from "../types";
 import { asBoolean, asString } from "./shared";
 
 export function TogglePreview(props: SandboxProps) {
-  const variant = asString(props, "variant", "default") === "outline" ? "outline" : "default";
+  const rawVariant = asString(props, "variant", "default");
+  const variant = rawVariant === "outline" || rawVariant === "segmented" ? rawVariant : "default";
   const size = asString(props, "size", "default") as "sm" | "default" | "lg";
   return (
     <Toggle

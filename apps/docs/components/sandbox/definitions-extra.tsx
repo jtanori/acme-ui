@@ -212,6 +212,7 @@ const toggleDefinition: SandboxDefinition = {
       options: [
         { value: "default", label: "default" },
         { value: "outline", label: "outline" },
+        { value: "segmented", label: "segmented" },
       ],
     },
     {
@@ -250,7 +251,7 @@ const toggleGroupDefinition: SandboxDefinition = {
       key: "variant",
       label: "Variante",
       options: [
-        { value: "default", label: "default" },
+        { value: "segmented", label: "segmented" },
         { value: "outline", label: "outline" },
       ],
     },
@@ -275,12 +276,12 @@ const toggleGroupDefinition: SandboxDefinition = {
     },
     { type: "boolean", key: "disabled", label: "Deshabilitado" },
   ],
-  defaultProps: { type: "single", variant: "default", size: "default", orientation: "horizontal", disabled: false },
+  defaultProps: { type: "single", variant: "segmented", size: "default", orientation: "horizontal", disabled: false },
   render: (props) => <ToggleGroupPreview key={JSON.stringify(props)} {...props} />,
   generateCode: (props) => {
     const type = asString(props, "type", "single");
     const defaultValue = type === "multiple" ? '{["left"]}' : '"left"';
-    return `<ToggleGroup type="${type}" defaultValue=${defaultValue} variant=${quote(asString(props, "variant", "default"))} size=${quote(asString(props, "size", "default"))} orientation=${quote(asString(props, "orientation", "horizontal"))}${boolProp("disabled", asBoolean(props, "disabled"))}>\n  <ToggleGroupItem value="left" aria-label="Izquierda"><AlignLeft /></ToggleGroupItem>\n  <ToggleGroupItem value="center" aria-label="Centro"><AlignCenter /></ToggleGroupItem>\n</ToggleGroup>`;
+    return `<ToggleGroup type="${type}" defaultValue=${defaultValue} variant=${quote(asString(props, "variant", "segmented"))} size=${quote(asString(props, "size", "default"))} orientation=${quote(asString(props, "orientation", "horizontal"))}${boolProp("disabled", asBoolean(props, "disabled"))}>\n  <ToggleGroupItem value="left" aria-label="Izquierda"><AlignLeft /></ToggleGroupItem>\n  <ToggleGroupItem value="center" aria-label="Centro"><AlignCenter /></ToggleGroupItem>\n</ToggleGroup>`;
   },
 };
 

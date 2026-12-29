@@ -20,6 +20,13 @@ function FormField({ label, error, hint, required, children, className, ...props
     .filter(Boolean)
     .join(" ");
 
+  // El asterisco es decorativo (`aria-hidden`), así que la obligatoriedad tiene
+  // que anunciarse en el control: `required` para controles nativos y
+  // `aria-required` para cualquier control (Radix, Switch, Select…).
+  const isNativeControl =
+    typeof children.type === "string" &&
+    ["input", "textarea", "select"].includes(children.type as string);
+
   return (
     <div data-slot="form-field" className={cn("grid gap-1.5", className)} {...props}>
       <Label htmlFor={id}>
@@ -33,6 +40,12 @@ function FormField({ label, error, hint, required, children, className, ...props
         id,
         "aria-invalid": !!error || undefined,
         "aria-describedby": describedBy || undefined,
+        ...(required
+          ? {
+              "aria-required": true,
+              ...(isNativeControl ? { required: true } : {}),
+            }
+          : {}),
       } as Partial<unknown>)}
 
       {error && (

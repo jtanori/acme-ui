@@ -22,6 +22,25 @@ description: Cómo migrar desde shadcn/ui estándar o CSS plano.
 
 - **Checkbox (`rounded-xs`):** si actualizas solo `checkbox`, actualiza también `theme-base`/`globals.css` para incluir `--radius-xs: 0.25rem`. Sin ese token, Tailwind 4.0/4.1 usa su valor por defecto `0.125rem` (2px) en lugar de 4px.
 
+## Coherencia visual: superficies, radios y toggles (contractsVersion 3.0.0)
+
+- **Radios.** `--radius` pasa de `0.625rem` a `0.75rem` y la escala derivada
+  cambia a `xs 4px · sm 6px · md 8px · lg 12px · xl 16px` (antes `sm 6 · md 8 ·
+  lg 10 · xl 14`). Si tu tema define `--radius` a mano, actualízalo: el resto de
+  la escala se deriva sola. Los componentes que uses `rounded-*` de Tailwind
+  siguen funcionando; solo cambian los píxeles.
+- **Superficies.** En light el canvas pasa a `--background: neutral-100` y
+  `--muted: neutral-200`; en dark `--card: neutral-900`, `--popover: neutral-850`
+  y `--sidebar: neutral-900`. Si tu tema mapea `--card`/`--popover` a un valor
+  propio, el orden de niveles (canvas < contenido < flotante) se mantiene.
+- **`ToggleGroup` (breaking).** La variante `default` se elimina: el grupo
+  usa ahora un track segmentado (`variant="segmented"`, por defecto) alineado
+  con `TabsList variant="segmented"`, y `variant="outline"` conserva los items
+  sueltos con borde. Sustituye `variant="default"` por `variant="segmented"`
+  (o por `variant="outline"` si querías items con borde).
+- **`Toggle` (aditivo).** Se añade la variante `segmented` para usar el toggle
+  suelto dentro de un grupo segmentado. `default` y `outline` no cambian.
+
 ## Bloques router-neutral (contractsVersion 2.0.0)
 
 - **`crud`**: el item ahora distribuye solo `CrudPage` puro en `components/crud-block.tsx` (tipo `registry:component`). Se eliminaron del registry el entry point Next `UsersPage` y el demo sembrado `users-table.tsx`. Si usabas ese entry point, copia el adapter de URL desde `apps/docs/components/block-demos/crud-users-table.tsx` y conecta `search`/`onSearchChange`, `statusFilter`/`onStatusFilterChange` y `page`/`onPageChange` a tu router.

@@ -23,7 +23,9 @@ const Slider = React.forwardRef<
       data-slot="slider"
       className={cn(
         "relative flex w-full touch-none select-none items-center",
-        "data-[disabled=true]:opacity-50",
+        // Radix emite `data-disabled` (sin valor), no `data-disabled="true"`:
+        // el selector debe mirar la presencia del atributo.
+        "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         className
       )}
       {...props}

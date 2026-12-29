@@ -27,7 +27,7 @@ npx shadcn@latest add @acme/slider
 
 ## Estados & A11y
 
-El thumb es un `role="slider"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` (R23: el consumidor explica el motivo).
+El thumb es un `role="slider"` enfocable: `←/→` mueven un `step`, `Home`/`End` van a los extremos y `PageUp`/`PageDown` saltan. Foco visible con `focus-visible:ring-2` (R5/R11). Si hay varios thumbs, cada uno **necesita** nombre propio: usa `thumbLabels` o `aria-label` por posición; con un solo thumb basta `aria-label`. `disabled` aplica `opacity-50` y `pointer-events-none` con el selector `data-[disabled]:opacity-50` (**presencia de atributo**): Radix emite `data-disabled=""` en el root, de modo que el selector anterior `data-[disabled=true]:opacity-50` no casaba nunca y el slider deshabilitado se veía activo (R23: el consumidor explica el motivo).
 
 ## Reglas
 

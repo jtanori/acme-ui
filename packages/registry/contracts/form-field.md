@@ -2,9 +2,10 @@
 - **Tipo:** `registry:ui` · **Archivo:** `components/ui/form-field.tsx` · **RegDeps:** `utils`, `label`
 - **API:** `FormField` (`label: string`, `error?: string`, `hint?: string`, `required?: boolean`, `children: React.ReactElement`).
 - **Anatomía:** `data-slot="form-field"` (`grid gap-1.5`) > `Label` + control clonado + hasta dos `<p data-slot="form-message" data-state="error|hint">` (error primero, hint debajo; misma slot por compatibilidad R35, distinguibles por `data-state` e `id`).
-- **Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden="true"`.
+- **Estados & A11y:** Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden="true"` y la obligatoriedad se anuncia en el control: `aria-required="true"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`).
 - **Reglas:** Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El consumidor nunca escribe `htmlFor` ni `aria-describedby` manualmente.
 - **Checklist:**
   - [ ] Click en label enfoca el control.
   - [ ] Screen reader lee el error vía `aria-describedby`.
   - [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids.
+  - [ ] Con `required`, el control expone `aria-required="true"` (y `required` si es nativo).

@@ -23,7 +23,7 @@ npx shadcn@latest add @acme/form-field
 
 ## Estados & A11y
 
-Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Asterisco requerido es `aria-hidden="true"`.
+Genera `id` vía `useId()`. Inyecta `id`, `aria-invalid={!!error || undefined}`, `aria-describedby` en el control hijo. `error` y `hint` pueden coexistir (error primero, descripción debajo); `aria-describedby` incluye ambos ids cuando ambos existen. Con `required`, el asterisco es `aria-hidden="true"` y la obligatoriedad se anuncia en el control: `aria-required="true"` siempre y `required` adicional cuando el hijo es un control nativo (`input`/`textarea`/`select`).
 
 ## Reglas
 
@@ -34,3 +34,4 @@ Acepta cualquier control compatible (`Input`, `Textarea`, `SelectTrigger`). El c
 - [ ] Click en label enfoca el control.
 - [ ] Screen reader lee el error vía `aria-describedby`.
 - [ ] Con `error` + `hint`, ambos se renderizan y `aria-describedby` contiene los dos ids.
+- [ ] Con `required`, el control expone `aria-required="true"` (y `required` si es nativo).

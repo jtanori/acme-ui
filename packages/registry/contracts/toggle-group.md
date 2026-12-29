@@ -1,11 +1,16 @@
 # Contrato: toggle-group
 - **Tipo:** `registry:ui` · **Archivo:** `components/ui/toggle-group.tsx` · **Deps:** `@radix-ui/react-toggle-group` · **RegDeps:** `utils`, `toggle`
-- **Superficie:** **Nivel 0**. Contenedor `inline-flex gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants`.
-- **API:** `ToggleGroup` (`type="single" | "multiple"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`), `ToggleGroupItem` (`value` obligatorio).
+- **Superficie:** **Nivel 0**. Contenedor `inline-flex items-center gap-1` que propaga `variant`/`size` a sus ítems vía contexto; cada ítem usa `toggleVariants` (la escala de tamaños no se duplica).
+- **Variantes del grupo:**
+  - `segmented` (por defecto): track `w-fit rounded-lg bg-muted p-1`; los ítems son pastillas `rounded-md` y el estado encendido es `bg-background` + `shadow-sm` (`variant="segmented"` de `toggle`). Es el mismo lenguaje que `TabsList variant="segmented"`, que también enciende con `bg-background`. El `w-fit` es obligatorio: un control segmentado no es una barra y no debe estirarse cuando es hijo de una rejilla.
+  - `outline`: sin track; cada ítem lleva su propio borde (`border border-input bg-background`) y el estado encendido usa el tinte `accent`. Para filtros y grupos que conviven con otros controles.
+- **Cambio 3.0.0 (breaking):** la variante `default` se elimina. Usa `segmented` (track segmentado, por defecto) o `outline` (items con borde).
+- **API:** `ToggleGroup` (`type="single" | "multiple"`, `value`/`defaultValue`/`onValueChange`, `disabled`, `orientation`, `variant`, `size`), `ToggleGroupItem` (`value` obligatorio) + `toggleGroupVariants` (CVA, R12).
 - **Anatomía:** `data-slot="toggle-group"` (`data-variant`, `data-size`) > `data-slot="toggle-group-item"` con `data-state="on" | "off"`.
 - **Estados & A11y:** `type="single"` → `role="radiogroup"` con `aria-checked` y roving tabindex (flechas); `type="multiple"` → grupo de `aria-pressed`. Radix pone el rol y el teclado. Si el grupo es de iconos, cada ítem necesita `aria-label`; si es de texto, el texto es el nombre.
-- **Reglas:** R1, R9, R11, R12 (la escala de tamaños viene de `toggle`, no se duplica), R30 (en móvil, `orientation="vertical"` o envolver en `flex-wrap` del consumidor).
+- **Reglas:** R1, R9, R11, R12, R30 (en móvil, `orientation="vertical"` o envolver en `flex-wrap` del consumidor). Un grupo segmentado nunca se estira: no usar `w-full` sobre el grupo.
 - **Checklist:**
   - [ ] `type="single"` no permite deseleccionar (salvo `type="multiple"`).
   - [ ] Flechas mueven el foco dentro del grupo y `Tab` sale.
   - [ ] Sin valores duplicados entre ítems.
+  - [ ] El grupo segmentado no ocupa todo el ancho de su contenedor.
