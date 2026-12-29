@@ -1,0 +1,119 @@
+# Stitch design workflow
+
+Reusable, manually dispatched workflow for requesting **Stitch design explorations** for ACME-UI (starting with the landing hero, #231).
+
+> Stitch output is an **exploration/proposal**, not production UI and not design-system acceptance proof. Implementable UI still follows `SPEC.md`, `packages/tokens/globals.css`, component contracts and review.
+
+## What is included
+
+| Path | Purpose |
+| --- | --- |
+| `design-system/DESIGN.md` | Master Stitch brief (Prompt 0): visual direction, semantic token/surface rules, typography, landing foundation and reference assets. |
+| `design-system/STITCH-PROMPTS.md` | Numbered sequential prompts. Prompt 0 points to `DESIGN.md`; Prompt 1 is the hero-only desktop prompt for #231. |
+| `design-system/preview/manifest.mjs` | Prompt/screen inventory, default prompt selection, `maxPromptNumber` and `referenceAssets`. |
+| `design-system/preview/stitch.mjs` | `@google/stitch-sdk@0.4.0` generation script: creates/reuses a project, validates inputs, downloads HTML + PNG, writes `artifacts/stitch/manifest.json`, redacts secrets/signed URLs. |
+| `design-system/preview/stitch.test.mjs` | Unit tests for prompt/device/model validation, downloads, redaction and atomic manifest writes. |
+| `.github/workflows/stitch-designs.yml` | Manual `workflow_dispatch` path that requires `STITCH_API_KEY`, runs `pnpm design:stitch` and uploads the `stitch-designs` artifact. |
+
+This workflow is intentionally **not** part of `pnpm verify` or normal CI. Paid/network generation only happens when an operator dispatches it.
+
+## One-time setup
+
+1. Create a Stitch API key.
+2. Add it as a GitHub Actions repository secret named **`STITCH_API_KEY`**.
+3. Optionally add a repository variable **`STITCH_PROJECT_ID`** if you always want to reuse one Stitch project by default.
+4. Never commit the key, a `.env` with the key, or signed output URLs.
+
+Local runs also need `STITCH_API_KEY` in the environment. The script fails before importing the SDK or making network calls when it is missing.
+
+## Requesting designs
+
+The current prompt catalogue is desktop-only (1440 px Web):
+
+- **Prompt 0** — master style + landing foundation (sourced from `design-system/DESIGN.md`)
+- **Prompt 1** — landing hero only (#231)
+
+Dispatch from a branch:
+
+```bash
+# New Stitch project: generate the master foundation and the hero in order
+gh workflow run stitch-designs.yml --ref <branch> -f prompts=0-1
+
+# Reuse an existing project that already has the master foundation
+gh workflow run stitch-designs.yml --ref <branch> \
+  -f project_id=<stitch-project-id> -f prompts=1
+```
+
+Workflow inputs:
+
+| Input | Meaning |
+| --- | --- |
+| `project_id` | Optional existing Stitch project ID. Blank creates a new project and records its ID in the manifest before paid generation. |
+| `prompts` | Prompt numbers/ranges, e.g. `1`, `0-1`, `1,2`. Default `0-1`. |
+| `device_type` | Blank plans desktop-only. `MOBILE`, `TABLET` or `AGNOSTIC` are only for an explicit later pass. |
+| `model_id` | Optional Stitch model (`GEMINI_3_PRO`, `GEMINI_3_FLASH`, `GEMINI_3_1_PRO`, `GEMINI_3_8_FLASH`, `GEMINI_3_5_FLASH_LITE`). |
+
+The workflow sets a concurrency group per ref so parallel paid runs cannot overlap, and uses read-only repository permissions.
+
+### Downloading artifacts
+
+The workflow uploads a `stitch-designs` artifact (7-day retention) containing:
+
+```text
+artifacts/stitch/
+  manifest.json                  # project ID, prompt hashes, screen statuses, artifact paths
+  html/prompt-01-desktop-<id>.html
+  screenshots/prompt-01-desktop-<id>.png
+```
+
+```bash
+gh run list --workflow stitch-designs.yml --limit 5
+gh run download <run-id> -n stitch-designs
+```
+
+`manifest.json` records the created/reused project ID, SDK version, prompt selection, device mode, model ID, reference asset paths, and per-screen status. It deliberately omits API keys and signed URLs.
+
+## Reference images
+
+Reference assets live in the repository and are listed in `manifest.referenceAssets` for traceability:
+
+- `docs/design/landing-hero-reference.png` — hero concept/mood reference (composition and lighting only; not final UI)
+- `docs/design/landing/blocks-dashboard-{light,dark}.png`
+- `docs/design/landing/blocks-master-detail-{light,dark}.png`
+- `docs/design/landing/blocks-settings-{light,dark}.png`
+- `docs/design/landing/blocks-crud-{light,dark}.png`
+- `docs/design/brand/logo-{light,dark}.webp`
+
+The generation script currently sends the prompt text from `DESIGN.md` / `STITCH-PROMPTS.md`. Attach the reference images to the Stitch project manually in the Stitch UI when reference upload is needed, or extend the script if the SDK adds reference-image inputs. Do not let Stitch replace the real block screenshots with invented interfaces.
+
+## Prompt and manifest maintenance
+
+To add a prompt:
+
+1. Add `## PROMPT <N> — <title>` to `design-system/STITCH-PROMPTS.md`.
+2. Add the corresponding screen entry to `design-system/preview/manifest.mjs`.
+3. Update `stitchPromptNumbers` and `maxPromptNumber` in `manifest.mjs`.
+4. Run `pnpm design:test` and, if relevant, `node --test` for new script helpers.
+5. Record any new reference assets in `referenceAssets`.
+
+Keep prompts **one screen/view at a time**, desktop 1440 default, Spanish UI copy, and avoid inventing features, metrics, endpoints or compliance claims.
+
+## Failure, security and cost behavior
+
+- Missing `STITCH_API_KEY` fails before dependency import/network operation.
+- Invalid prompt range, duplicate prompt, unsupported device or unknown model fails before generation.
+- A `CLARIFICATION_REQUIRED` response is recorded with the question/suggested replies; no automatic retry is attempted.
+- A paid generation is recorded (screen ID + status) before asset downloads, so the result is recoverable if a download fails.
+- API keys, bearer tokens and signed URLs are redacted from errors, logs and the manifest.
+- Stitch generation is an external paid operation; dispatch only when you intend to spend generation credit.
+
+## Local checks
+
+```bash
+pnpm design:test          # unit tests, no network or key required
+pnpm check:workflow       # workflow/docs parity checks
+pnpm secrets              # secret scan
+git diff --check
+```
+
+Do not run `pnpm design:stitch` without `STITCH_API_KEY`, and do not add it to `pnpm verify`.
