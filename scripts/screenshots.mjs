@@ -293,6 +293,36 @@ function printSelection() {
 }
 
 if (routes.length === 0) {
+  if (groupArg === "changed") {
+    // "Nothing to capture" is an answer, not a failure: the diff touched no
+    // page (only tooling, or its own docs). Say so and leave a manifest, so
+    // the artifact still documents why it is empty.
+    const selection = changedSelectionCached(baseRef);
+    console.log(
+      `📸 group "changed" (${GROUPS[groupArg].label}) · 0 routes · ` +
+        `nothing in the diff against ${baseRef} can change a page`,
+    );
+    for (const file of selection.files.slice(0, 8)) console.log(`   · ${file}`);
+    mkdirSync(OUT_DIR, { recursive: true });
+    writeFileSync(
+      path.join(OUT_DIR, "manifest.json"),
+      `${JSON.stringify(
+        {
+          generatedAt: new Date().toISOString(),
+          mode: "screenshots",
+          group: groupArg,
+          baseRef,
+          changedFiles: selection.files,
+          routes: 0,
+          expected: 0,
+          captured: 0,
+        },
+        null,
+        2,
+      )}\n`,
+    );
+    process.exit(0);
+  }
   console.error(
     `screenshots: group "${groupArg}"${only ? ` + --only "${only}"` : ""} matched no route ` +
       `(catalogue has ${allRoutes.length}).`,
