@@ -21,9 +21,24 @@ Comando (build de producción ya hecho):
 ```bash
 node scripts/screenshots.mjs                 # 120 capturas → artifacts/screenshots/
 node scripts/screenshots.mjs --focus --focus-shots   # veredicto JSON + capturas de hallazgos
+node scripts/screenshots.mjs --group kitchen-sink   # un grupo con nombre (ver abajo)
 ```
 
 El artefacto oficial se genera en el run manual de `.github/workflows/screenshots.yml`.
+Ese workflow acepta `group` (`all` · `landing` · `docs` · `components` · `blocks` ·
+`kitchen-sink` · `changed`), `theme` (`both` · `light` · `dark`), `focus` (barrido
+WCAG 2.4.7) y `base_ref` (la base contra la que se calcula el grupo `changed`), y
+corre sobre cualquier rama sin mergear:
+
+```bash
+gh workflow run screenshots.yml --ref <rama> -f group=kitchen-sink -f theme=light
+gh run download <run-id> -n screenshots
+```
+
+El grupo `changed` mapea el diff contra `base_ref` a las rutas que puede afectar y
+se amplía a todas cuando un archivo no se puede atribuir (tokens, temas, el chrome de
+docs): preferimos una captura de más a una que falte.
+
 En un sandbox restringido (sin CDN de Playwright) el mismo script corre apuntando al
 Chromium de npm: `CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=… node scripts/screenshots.mjs --focus`.
 

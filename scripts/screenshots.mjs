@@ -16,6 +16,7 @@
  *
  * Usage
  *   node scripts/screenshots.mjs                       # every route, light + dark
+ *   node scripts/screenshots.mjs --group kitchen-sink   # one named group of routes
  *   node scripts/screenshots.mjs --only button,switch   # substring filter on slugs
  *   node scripts/screenshots.mjs --theme dark           # light | dark | both (default)
  *   node scripts/screenshots.mjs --skip-block-shells    # 8 doc pages only (104 captures)
@@ -23,6 +24,7 @@
  *   node scripts/screenshots.mjs --focus                # WCAG 2.4.7 sweep (no full pages)
  *   node scripts/screenshots.mjs --focus --focus-max 60 --focus-shots
  *   node scripts/screenshots.mjs --list                 # print the route catalogue
+ *   node scripts/screenshots.mjs --groups               # print the group catalogue
  *
  * Focus mode walks every keyboard-focusable element of every route with real
  * keyboard-modality focus, then for each one records whether the computed style
@@ -31,7 +33,7 @@
  * `focus-<theme>.json` plus captures for the failures so a verdict can cite an
  * artifact instead of an opinion.
  */
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -53,6 +55,8 @@ function readFlag(name, fallback = undefined) {
   return next && !next.startsWith("--") ? next : true;
 }
 const only = readFlag("only");
+const groupArg = String(readFlag("group", "all"));
+const baseRef = String(readFlag("base", "origin/main"));
 const themeArg = String(readFlag("theme", "both"));
 const focusMode = Boolean(readFlag("focus", false));
 const focusShots = Boolean(readFlag("focus-shots", false));
@@ -102,15 +106,201 @@ function buildRoutes() {
 }
 
 const allRoutes = buildRoutes();
-const routes = only && only !== true
-  ? allRoutes.filter((route) => String(only).split(",").some((needle) => route.slug.includes(needle.trim())))
-  : allRoutes;
+
+// ---------------------------------------------------------------------------
+// route groups
+//
+// `--only` filters by substring, which answers "just the button" but not
+// "the four kitchen-sink pages" without knowing the slug vocabulary. Named
+// groups give the workflow (and a human running it by hand) a stable menu:
+//   all · landing · docs · components · blocks · kitchen-sink · changed
+// `changed` is the one that needs git: it maps the diff against a base ref to
+// the routes it can affect, and widens to "everything" whenever a file cannot
+// be attributed (tokens, themes, the docs chrome…).
+// ---------------------------------------------------------------------------
+const KITCHEN_SINK_PATHS = allRoutes.filter((r) => r.group === "kitchen-sink").map((r) => r.path);
+
+function gitChangedFiles(base) {
+  // Prefer the merge base: a branch that already merged main must not see
+  // main's own changes as its own.
+  let range = [`${base}...HEAD`];
+  try {
+    execFileSync("git", ["merge-base", base, "HEAD"], { cwd: ROOT, stdio: "pipe" });
+  } catch {
+    range = [base, "HEAD"]; // no merge base (shallow clone): tree-to-tree diff
+  }
+  try {
+    const out = execFileSync("git", ["diff", "--name-only", ...range], { cwd: ROOT, encoding: "utf8" });
+    return out.split("\n").map((line) => line.trim()).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Routes a changed file can affect.
+ *   · array → those routes
+ *   · []    → the file cannot change any page (repo tooling, its own docs)
+ *   · null  → "cannot be attributed" → the caller must fall back to every
+ *             route, because a missing capture is worse than an extra one.
+ */
+function routesForFile(file) {
+  const f = file.replace(/^\/+/, "");
+  if (f.startsWith("apps/docs/components/docs/kitchen-sink/")) return KITCHEN_SINK_PATHS;
+  // A content page is its own route.
+  if (f.startsWith("apps/docs/content/docs/")) {
+    const page = f.slice("apps/docs/content/docs/".length).replace(/\.mdx?$/, "").replace(/\/index$/, "");
+    return [`/docs/${page}`];
+  }
+  // Repo tooling and its own documentation cannot change a rendered page.
+  if (
+    f.startsWith("scripts/") ||
+    f.startsWith("docs/") ||
+    f.startsWith(".github/") ||
+    f.startsWith(".changeset/") ||
+    f.startsWith("packages/registry/scripts/") ||
+    f === "pnpm-lock.yaml" ||
+    f === "package.json" ||
+    (f.endsWith(".md") && !f.includes("/"))
+  ) {
+    return [];
+  }
+  // Tokens, themes, the registry manifest and the docs chrome reach every page.
+  if (
+    f === "SPEC.md" ||
+    f.startsWith("packages/tokens/") ||
+    f.startsWith("packages/registry/themes/") ||
+    f === "packages/registry/registry.json" ||
+    f.startsWith("apps/docs/app/") ||
+    f.startsWith("apps/docs/lib/") ||
+    f.startsWith("apps/docs/components/")
+  ) {
+    return null;
+  }
+  let m;
+  if ((m = f.match(/^packages\/registry\/components\/ui\/([a-z0-9-]+)\.tsx$/))) {
+    return [`/docs/components/${m[1]}`];
+  }
+  if ((m = f.match(/^packages\/registry\/contracts\/([a-z0-9-]+)\.md$/))) {
+    // A contract is named after its component *or* its block; resolve it
+    // against the catalogue so `crud.md` lands on the block page, not on a
+    // component page that does not exist.
+    const name = m[1];
+    const component = `/docs/components/${name}`;
+    const block = `/docs/blocks/${name}`;
+    if (allRoutes.some((r) => r.path === component)) return [component];
+    if (allRoutes.some((r) => r.path === block)) return [block, `${block}/docs`];
+    return [];
+  }
+  if ((m = f.match(/^packages\/registry\/blocks\/([^/]+)\//))) {
+    const block = `/docs/blocks/${m[1]}`;
+    return [block, `${block}/docs`];
+  }
+  return null;
+}
+
+function changedSelection(base) {
+  const files = gitChangedFiles(base);
+  if (files.length === 0) {
+    return { paths: [], files, global: false, reason: `no changes against ${base}` };
+  }
+  const paths = new Set();
+  const unmapped = [];
+  for (const file of files) {
+    const mapped = routesForFile(file);
+    if (mapped === null) {
+      unmapped.push(file);
+      continue;
+    }
+    for (const p of mapped) paths.add(p);
+  }
+  if (unmapped.length > 0) {
+    // A file nobody can attribute to a route may change any of them, so the
+    // selection widens to every route instead of silently missing one.
+    return { paths: allRoutes.map((r) => r.path), files, global: true, unmapped };
+  }
+  return { paths: [...paths], files, global: false };
+}
+
+// The selection shells out to git, so it is computed once and reused.
+let changedCache = null;
+function changedSelectionCached(base) {
+  if (!changedCache) changedCache = changedSelection(base);
+  return changedCache;
+}
+
+const GROUPS = {
+  all: { label: "every route", match: () => true },
+  landing: { label: "the landing page", match: (r) => r.group === "landing" },
+  docs: {
+    label: "the prose pages (Getting Started, Agents, Foundations & Tokens)",
+    match: (r) => r.group === "foundations" || r.group === "agents",
+  },
+  components: { label: "the component pages", match: (r) => r.group === "components" },
+  blocks: {
+    label: "the block pages and their standalone shells",
+    match: (r) => r.group === "blocks" || r.group === "blocks-shell",
+  },
+  "kitchen-sink": { label: "the 4 kitchen-sink pages", match: (r) => r.group === "kitchen-sink" },
+  changed: {
+    label: "the routes the diff against the base ref can affect",
+    match: (r) => changedSelectionCached(baseRef).paths.includes(r.path),
+  },
+};
+
+if (!Object.hasOwn(GROUPS, groupArg)) {
+  console.error(
+    `screenshots: unknown --group "${groupArg}". Known groups: ${Object.keys(GROUPS).join(", ")}`,
+  );
+  process.exit(1);
+}
+
+if (readFlag("groups", false)) {
+  console.log("groups:");
+  for (const [name, group] of Object.entries(GROUPS)) {
+    const count = allRoutes.filter(group.match).length;
+    console.log(`  ${name.padEnd(14)} ${String(count).padStart(3)} routes · ${group.label}`);
+  }
+  console.log("");
+}
+
+let routes = allRoutes.filter(GROUPS[groupArg].match);
+if (only && only !== true) {
+  routes = routes.filter((route) =>
+    String(only).split(",").some((needle) => route.slug.includes(needle.trim())),
+  );
+}
+
+/** The selection is part of the evidence: a reviewer must be able to tell
+ *  *which* routes a run covered without opening the artifact. */
+function printSelection() {
+  console.log(
+    `📸 group "${groupArg}" (${GROUPS[groupArg].label}) · ${routes.length} routes · ${THEMES.join("+")}`,
+  );
+  if (groupArg !== "changed") return;
+  const selection = changedSelectionCached(baseRef);
+  if (selection.global) {
+    const count = selection.unmapped?.length ?? 0;
+    console.log(
+      `   ↳ every route: ${count} changed file(s) cannot be attributed to a route ` +
+        `(${selection.unmapped?.slice(0, 3).join(", ")}${count > 3 ? ", …" : ""})`,
+    );
+    return;
+  }
+  console.log(`   ↳ diff vs ${baseRef}: ${selection.files.length} changed file(s)`);
+  for (const file of selection.files.slice(0, 8)) console.log(`     · ${file}`);
+  if (selection.files.length > 8) console.log(`     · … ${selection.files.length - 8} more`);
+}
 
 if (routes.length === 0) {
-  console.error(`screenshots: --only matched no route (catalogue has ${allRoutes.length})`);
+  console.error(
+    `screenshots: group "${groupArg}"${only ? ` + --only "${only}"` : ""} matched no route ` +
+      `(catalogue has ${allRoutes.length}).`,
+  );
   process.exit(1);
 }
 if (listOnly) {
+  printSelection();
   for (const route of routes) console.log(`${route.slug.padEnd(34)} ${route.path}`);
   console.log(`\n${routes.length} routes · ${routes.length * THEMES.length} captures (${THEMES.join("+")})`);
   process.exit(0);
@@ -401,6 +591,7 @@ async function sweepFocus(page, route, theme, browserLabel) {
 try {
   await waitReady();
   mkdirSync(OUT_DIR, { recursive: true });
+  printSelection();
   const launchOptions = EXECUTABLE_PATH
     ? { executablePath: EXECUTABLE_PATH, args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] }
     : {};
@@ -468,6 +659,10 @@ try {
     executablePath: EXECUTABLE_PATH || "playwright-bundled",
     themes: THEMES,
     mode: focusMode ? "focus" : "screenshots",
+    group: groupArg,
+    groupLabel: GROUPS[groupArg].label,
+    baseRef: groupArg === "changed" ? baseRef : undefined,
+    changedFiles: groupArg === "changed" ? changedSelectionCached(baseRef).files : undefined,
     routes: routes.length,
     expected: routes.length * THEMES.length,
     captured,

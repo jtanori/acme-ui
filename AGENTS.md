@@ -42,8 +42,23 @@ pnpm check:routes     # HTTP smoke of the production docs build (next start)
 node scripts/screenshots.mjs            # 120 captures: 60 routes × light/dark (needs Playwright Chromium)
 node scripts/screenshots.mjs --focus    # WCAG 2.4.7 sweep: focus indicator + ring clipping, writes JSON
 node scripts/screenshots.mjs --list     # print the route catalogue derived from the generated catalog
+node scripts/screenshots.mjs --groups   # print the group catalogue
+node scripts/screenshots.mjs --group kitchen-sink --theme light   # one named group of routes
+node scripts/screenshots.mjs --group changed --base origin/main   # only the routes the diff can affect
 node scripts/screenshots.mjs --only button,switch --theme dark   # iterate on one thing
 node scripts/screenshots.mjs --focus --focus-shots                # + a capture per finding
+```
+
+Route groups (`--group`): `all` · `landing` · `docs` · `components` · `blocks` ·
+`kitchen-sink` · `changed`. `changed` maps the diff against `--base` to the
+routes it can affect and widens to every route when a file cannot be
+attributed (tokens, themes, the docs chrome). The `screenshots` workflow
+exposes the same menu (`group`, `theme`, `focus`, `base_ref`) and runs on any
+branch without merging:
+
+```bash
+gh workflow run screenshots.yml --ref <branch> -f group=kitchen-sink -f theme=light
+gh run download <run-id> -n screenshots
 ```
 
 In a network-restricted sandbox (no Playwright CDN, no `apt`) point the script at the
