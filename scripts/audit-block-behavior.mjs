@@ -353,6 +353,181 @@ check("landing: inline agent prompt generator edits placeholders and copies prom
   );
 });
 
+check("i18n messages: navigation/input components default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  const breadcrumb = demo.locator("[data-i18n-breadcrumb] nav");
+  assert((await breadcrumb.getAttribute("aria-label")) === "breadcrumb", "breadcrumb default ES");
+  const combobox = demo.getByRole("combobox", { name: "Mercados i18n" });
+  assert((await combobox.getAttribute("placeholder")) === "Seleccionar…", "combobox default placeholder ES");
+  await demo.getByRole("button", { name: "Quitar México" }).waitFor({ state: "visible" });
+  const commandList = demo.locator('[data-i18n-command] [data-slot="command-list"]');
+  assert((await commandList.getAttribute("aria-label")) === "Sugerencias", "command default ES");
+  const sidebarTrigger = demo.getByRole("button", { name: "Alternar sidebar" });
+  assert((await sidebarTrigger.getAttribute("title")) === "Alternar sidebar (⌘B / Ctrl+B)", "sidebar title default ES");
+  const settingsNav = demo.locator("[data-i18n-settings] nav").first();
+  assert((await settingsNav.getAttribute("aria-label")) === "Secciones", "settings-layout default ES");
+
+  await demo.getByRole("button", { name: "Ver copy EN" }).click();
+  assert((await breadcrumb.getAttribute("aria-label")) === "Breadcrumb", "breadcrumb override EN");
+  assert((await combobox.getAttribute("placeholder")) === "Select…", "combobox override placeholder EN");
+  await demo.getByRole("button", { name: "Remove México" }).waitFor({ state: "visible" });
+  assert((await commandList.getAttribute("aria-label")) === "Suggestions", "command override EN");
+  const sidebarEn = demo.getByRole("button", { name: "Toggle sidebar" });
+  assert((await sidebarEn.getAttribute("title")) === "Toggle sidebar (⌘B / Ctrl+B)", "sidebar title override EN");
+  assert((await settingsNav.getAttribute("aria-label")) === "Sections", "settings-layout override EN");
+
+  await demo.getByRole("button", { name: "Ver copy ES" }).click();
+  assert((await breadcrumb.getAttribute("aria-label")) === "breadcrumb", "breadcrumb restored ES");
+});
+
+check("i18n block messages: chrome blocks default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-block-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  const authTitle = demo.locator('[data-i18n-auth] [data-slot="card-title"]');
+  await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
+  await demo.locator('[data-i18n-header] [aria-label="Cuenta de Ada"]').waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-header] button[aria-label="Abrir navegación"]').count()) === 1,
+    "header open navigation default ES"
+  );
+  assert(
+    (await demo.locator('[data-i18n-navbar] nav[aria-label="Navegación del sitio"]').count()) === 1 &&
+      (await demo.locator('[data-i18n-navbar] button[aria-label="Abrir menú"]').count()) === 1,
+    "navbar default ES"
+  );
+  await demo.locator("[data-i18n-footer]").getByText("Recibe las novedades").waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByRole("button", { name: "Suscribirme" }).waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByText("Un correo al mes. Sin ruido.").waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-footer] input[placeholder="tu@empresa.com"]').count()) === 1,
+    "footer placeholder default ES"
+  );
+  await demo.locator('[data-i18n-shell] [aria-label="Alternar sidebar"]').first().waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-shell]").getByText("Buscar…").waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-shell] [aria-label="Cuenta de Ada"]').count()) === 1,
+    "shell account label default ES"
+  );
+
+  await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
+  await authTitle.filter({ hasText: "Sign in" }).waitFor({ state: "visible" });
+  await demo.locator('[data-i18n-header] [aria-label="Account of Ada"]').waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-header] button[aria-label="Open navigation"]').count()) === 1,
+    "header open navigation override EN"
+  );
+  assert(
+    (await demo.locator('[data-i18n-navbar] nav[aria-label="Site navigation"]').count()) === 1 &&
+      (await demo.locator('[data-i18n-navbar] button[aria-label="Open menu"]').count()) === 1,
+    "navbar override EN"
+  );
+  await demo.locator("[data-i18n-footer]").getByText("Get updates").waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByRole("button", { name: "Subscribe" }).waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-footer]").getByText("One email a month. No noise.").waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-footer] input[placeholder="you@company.com"]').count()) === 1,
+    "footer placeholder override EN"
+  );
+  await demo.locator('[data-i18n-shell] [aria-label="Toggle sidebar"]').first().waitFor({ state: "visible" });
+  await demo.locator("[data-i18n-shell]").getByText("Search…").waitFor({ state: "visible" });
+  assert(
+    (await demo.locator('[data-i18n-shell] [aria-label="Account of Ada"]').count()) === 1,
+    "shell account label override EN"
+  );
+
+  await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
+  await authTitle.filter({ hasText: "Inicia sesión" }).waitFor({ state: "visible" });
+});
+
+check("i18n data blocks: public-pages, master-detail and dashboard default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-block-demo]");
+  await demo.waitFor({ state: "visible" });
+
+  const publicPages = demo.locator("[data-i18n-public-pages]");
+  assert((await publicPages.locator('nav[aria-label="Páginas públicas"]').count()) === 1, "public-pages nav default ES");
+  await publicPages.getByText("Actualizado: 2026-12-27").first().waitFor({ state: "visible" });
+  await publicPages.getByLabel("Nombre").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Enviar mensaje" }).waitFor({ state: "visible" });
+  await publicPages.getByText("Confirma que quieres dejar de recibir estos correos.").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Confirmar baja" }).waitFor({ state: "visible" });
+
+  const masterDetail = demo.locator("[data-i18n-master-detail]");
+  const mdSearch = masterDetail.getByRole("textbox", { name: "Buscar elementos" });
+  assert((await mdSearch.getAttribute("placeholder")) === "Buscar…", "master-detail placeholder default ES");
+  await masterDetail.getByText("Selecciona un elemento").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Probar dashboard" }).click();
+  const dashboard = demo.locator("[data-i18n-dashboard]");
+  await dashboard.getByText("Resumen de actividad del equipo.").waitFor({ state: "visible" });
+  await dashboard.getByText("Actividad reciente").waitFor({ state: "visible" });
+  await dashboard.getByText("Ingresos mensuales").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
+  assert((await publicPages.locator('nav[aria-label="Public pages"]').count()) === 1, "public-pages nav override EN");
+  await publicPages.getByText("Updated: 2026-12-27").first().waitFor({ state: "visible" });
+  await publicPages.getByLabel("Name").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Send message" }).waitFor({ state: "visible" });
+  await publicPages.getByText("Confirm you want to stop receiving these emails.").waitFor({ state: "visible" });
+  await publicPages.getByRole("button", { name: "Confirm removal" }).waitFor({ state: "visible" });
+
+  const mdSearchEn = masterDetail.getByRole("textbox", { name: "Search items" });
+  assert((await mdSearchEn.getAttribute("placeholder")) === "Search…", "master-detail placeholder override EN");
+  await masterDetail.getByText("Select an item").waitFor({ state: "visible" });
+
+  await dashboard.getByText("Team activity summary.").waitFor({ state: "visible" });
+  await dashboard.getByText("Recent activity").waitFor({ state: "visible" });
+  await dashboard.getByText("Monthly revenue").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
+  assert((await publicPages.locator('nav[aria-label="Páginas públicas"]').count()) === 1, "public-pages nav restored ES");
+});
+
+check("i18n data blocks B: crud, settings and empty-first default ES and override EN", async (page) => {
+  await page.goto(`${base}/docs/guides/i18n`, { waitUntil: "networkidle", timeout: 60000 });
+  const demo = page.locator("[data-i18n-block-demo]");
+  await demo.waitFor({ state: "visible" });
+  await demo.getByRole("button", { name: "Probar data blocks" }).click();
+
+  const crud = demo.locator("[data-i18n-crud]");
+  await crud.getByText("Usuarios").first().waitFor({ state: "visible" });
+  await crud.getByLabel("Buscar usuarios").waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: /Invitar usuario/ }).first().waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: "Acciones para Ada Lovelace" }).waitFor({ state: "visible" });
+
+  const settings = demo.locator("[data-i18n-settings-block]");
+  await settings.getByText("Configuración").first().waitFor({ state: "visible" });
+  await settings.getByLabel("Nombre").first().waitFor({ state: "visible" });
+  await settings.getByRole("button", { name: "Cambiar avatar" }).waitFor({ state: "visible" });
+
+  const empty = demo.locator("[data-i18n-empty-first]");
+  await empty.getByText("Proyectos").first().waitFor({ state: "visible" });
+  await empty.getByText("Nuevo proyecto").first().waitFor({ state: "visible" });
+  await empty.getByText("Ver documentación").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy EN bloques" }).click();
+  await crud.getByText("Users").first().waitFor({ state: "visible" });
+  await crud.getByLabel("Search users").waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: "Invite user" }).first().waitFor({ state: "visible" });
+  await crud.getByRole("button", { name: "Actions for Ada Lovelace" }).waitFor({ state: "visible" });
+
+  await settings.getByText("Settings").first().waitFor({ state: "visible" });
+  await settings.getByLabel("Name").first().waitFor({ state: "visible" });
+  await settings.getByRole("button", { name: "Change avatar" }).waitFor({ state: "visible" });
+
+  await empty.getByText("Projects").first().waitFor({ state: "visible" });
+  await empty.getByText("New project").first().waitFor({ state: "visible" });
+  await empty.getByText("View documentation").waitFor({ state: "visible" });
+
+  await demo.getByRole("button", { name: "Ver copy ES bloques" }).click();
+  await crud.getByText("Usuarios").first().waitFor({ state: "visible" });
+});
+
 check("combobox: keyboard, filtering, selection and async states work", async (page) => {
   await page.goto(`${base}/docs/components/combobox`, { waitUntil: "networkidle", timeout: 60000 });
   const combobox = page.getByRole("combobox", { name: "País" });

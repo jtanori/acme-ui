@@ -19,7 +19,7 @@ Desktop = tokens `--sidebar-*` (`z-(--z-sticky)`; `--sidebar-accent` = `var(--ac
 
 ## API
 
-`SidebarProvider` (`defaultOpen`, `open?`, `onOpenChange?`, `mobileOpen?`, `onMobileOpenChange?`; controlled/uncontrolled: si `open` o `mobileOpen` están definidos, el consumidor posee ese estado; sin callback el estado es solo lectura), `useSidebar` → `{ state, open, setOpen, mobileOpen, setMobileOpen, toggle, isMobile, sidebarId }` (**dos estados**: `open` es el sidebar de escritorio y `mobileOpen` el drawer; `toggle` alterna el del modo activo), `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger`, `SidebarInset`.
+`SidebarProvider` (`defaultOpen`, `open?`, `onOpenChange?`, `mobileOpen?`, `onMobileOpenChange?`; controlled/uncontrolled: si `open` o `mobileOpen` están definidos, el consumidor posee ese estado; sin callback el estado es solo lectura), `useSidebar` → `{ state, open, setOpen, mobileOpen, setMobileOpen, toggle, isMobile, sidebarId }` (**dos estados**: `open` es el sidebar de escritorio y `mobileOpen` el drawer; `toggle` alterna el del modo activo), `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`asChild`, `isActive`, `tooltip`), `SidebarTrigger` (`messages?: Partial<SidebarMessages>` con `toggleLabel` `"Alternar sidebar"`, `toggleTitle` `"Alternar sidebar (⌘B / Ctrl+B)"`; `defaultSidebarMessages` exportado; `aria-label`/`title` explícitos ganan), `SidebarInset`.
 
 ## Anatomía
 

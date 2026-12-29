@@ -32,6 +32,16 @@ export type NavbarItem = {
   links?: NavbarLink[];
 };
 
+export type NavbarMessages = {
+  navLabel: string;
+  openMenu: string;
+};
+
+export const defaultNavbarMessages: NavbarMessages = {
+  navLabel: "Navegación del sitio",
+  openMenu: "Abrir menú",
+};
+
 type NavbarBlockProps = {
   brand?: React.ReactNode;
   /** Destino de la marca; por defecto `/`. El consumidor debe pasar su ruta real. */
@@ -42,6 +52,7 @@ type NavbarBlockProps = {
   secondaryCta?: { label: string; href: string };
   /** `aria-label` de la navegación: dos navbar en una página necesitan nombres distintos. */
   navLabel?: string;
+  messages?: Partial<NavbarMessages>;
   /** Componente de enlace del consumidor (`next/link`, React Router Link…); default `<a>`. */
   linkComponent?: React.ElementType;
   /** Controles extra a la derecha (búsqueda, tema, etc.). */
@@ -79,12 +90,15 @@ export function NavbarBlock({
   ctaLabel = "Empezar",
   ctaHref = "#empezar",
   secondaryCta,
-  navLabel = "Navegación del sitio",
+  navLabel,
+  messages,
   linkComponent,
   actions,
 }: NavbarBlockProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const Link = linkComponent ?? "a";
+  const t = { ...defaultNavbarMessages, ...messages };
+  const resolvedNavLabel = navLabel ?? t.navLabel;
 
   return (
     <header
@@ -106,7 +120,7 @@ export function NavbarBlock({
         </Link>
 
         <div className="hidden md:flex">
-          <NavigationMenu aria-label={navLabel}>
+          <NavigationMenu aria-label={resolvedNavLabel}>
             <NavigationMenuList>
               {items.map((item) => (
                 <NavigationMenuItem key={item.label}>
@@ -162,7 +176,7 @@ export function NavbarBlock({
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="md:hidden" aria-label="Abrir menú">
+              <Button variant="outline" size="icon" className="md:hidden" aria-label={t.openMenu}>
                 <Menu aria-hidden="true" className="size-4" />
               </Button>
             </SheetTrigger>
@@ -170,7 +184,7 @@ export function NavbarBlock({
               <SheetHeader>
                 <SheetTitle>{brand}</SheetTitle>
               </SheetHeader>
-              <nav aria-label={navLabel} className="mt-4 grid gap-4 px-4">
+              <nav aria-label={resolvedNavLabel} className="mt-4 grid gap-4 px-4">
                 {items.map((item) => (
                   <div key={item.label} className="grid gap-1">
                     <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">

@@ -19,7 +19,7 @@ lista con list-header opcional (título + chip de conteo + acción) sobre búsqu
 
 ## API
 
-**API genérica:** `items` (con `searchText?` opcional para el haystack), `selectedId`, `onSelect`, `renderDetail`, `renderItem?(item, { selected })`, `listTitle?`, `listCount?`, `listHeaderAction?`, `status`, `onRetry`.
+**API genérica:** `items` (con `searchText?` opcional para el haystack), `selectedId`, `onSelect`, `renderDetail`, `renderItem?(item, { selected })`, `listTitle?`, `listCount?`, `listHeaderAction?`, `status`, `onRetry`, `messages?: Partial<MasterDetailMessages>` (`searchPlaceholder` `"Buscar…"`, `searchLabel` `"Buscar elementos"`, `emptyResultsTitle` `"Sin resultados"`, `emptyResultsDescription` `"No hay elementos para «{query}»."`, `clearSearch` `"Limpiar búsqueda"`, `selectItem` `"Selecciona un elemento"`, `selectItemDescription` `"Elige un elemento de la lista para ver su detalle."`; `defaultMasterDetailMessages` exportado).
 
 ## Fila
 

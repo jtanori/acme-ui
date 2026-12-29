@@ -545,6 +545,14 @@ try {
     railMissingExpanded === 0,
     `${railMissingExpanded} without aria-expanded`
   );
+  const railGroupIcons = (railHtml.match(/data-sidebar-group-icon="true"/g) || []).length;
+  check(
+    "docs rail renders layered rail: group icons and active surface",
+    railGroupIcons === 9 &&
+      railHtml.includes('data-active="true"') &&
+      railHtml.includes('aria-current="page"') &&
+      railHtml.includes("data-sidebar-group-toggle=")
+  );
 
   const blockFullHtml = await (await fetch(`${base}/docs/blocks/dashboard`)).text();
   check(

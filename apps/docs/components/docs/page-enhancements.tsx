@@ -40,6 +40,10 @@ const I18nMessagesDemo = dynamic(
   () => import("./i18n-messages-demo").then((mod) => mod.I18nMessagesDemo),
   { loading: () => <KitchenSinkFallback /> },
 );
+const I18nBlockMessagesDemo = dynamic(
+  () => import("./i18n-block-messages-demo").then((mod) => mod.I18nBlockMessagesDemo),
+  { loading: () => <KitchenSinkFallback /> },
+);
 
 function KitchenSinkFallback() {
   return (
@@ -143,9 +147,15 @@ export function PageEnhancements({
 
   if (slug === "guides/i18n") {
     return (
-      <section className="mt-8">
-        <SectionHeading id="demo-messages" title="Demo de copy/messages" />
-        <I18nMessagesDemo />
+      <section className="mt-8 grid gap-8">
+        <div>
+          <SectionHeading id="demo-messages" title="Demo de copy/messages" />
+          <I18nMessagesDemo />
+        </div>
+        <div>
+          <SectionHeading id="demo-blocks" title="Demo de copy/messages en bloques" />
+          <I18nBlockMessagesDemo />
+        </div>
       </section>
     );
   }

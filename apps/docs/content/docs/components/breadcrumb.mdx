@@ -15,7 +15,7 @@ npx shadcn@latest add @acme/breadcrumb
 
 ## API
 
-`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (decorativo por defecto — `<span>` presentacional, contrato previo preservado; modo operable con `asChild` sobre un `<button type="button">` propio, a envolver en `DropdownMenuTrigger asChild`/`PopoverTrigger asChild` para el menú de ruta colapsada).
+`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (`asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (decorativo por defecto — `<span>` presentacional, contrato previo preservado; modo operable con `asChild` sobre un `<button type="button">` propio, a envolver en `DropdownMenuTrigger asChild`/`PopoverTrigger asChild` para el menú de ruta colapsada). `Breadcrumb` y `BreadcrumbEllipsis` aceptan `messages?: Partial<BreadcrumbMessages>` (`label` `"breadcrumb"`, `showHiddenPath` `"Mostrar ruta oculta"`, `more` `"Más"`; `defaultBreadcrumbMessages` exportado); `Breadcrumb` provee contexto local a `BreadcrumbEllipsis`; `aria-label` explícito gana.
 
 ## Anatomía
 

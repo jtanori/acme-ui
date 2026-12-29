@@ -26,6 +26,48 @@ export type PublicPageMeta = {
   version?: string;
 };
 
+export type PublicPagesMessages = {
+  navLabel: string;
+  metaUpdatedPrefix: string;
+  metaEffectivePrefix: string;
+  metaVersionPrefix: string;
+  contactNameLabel: string;
+  contactEmailLabel: string;
+  contactMessageLabel: string;
+  contactSubmitLabel: string;
+  unsubscribeEmailLabel: string;
+  unsubscribeSubmitLabel: string;
+  unsubscribeConfirmLabel: string;
+  unsubscribeConfirmPrompt: string;
+  unsubscribeInvalidMessage: string;
+  unsubscribeExpiredMessage: string;
+  unsubscribeSuccessMessage: string;
+  unsubscribeErrorMessage: string;
+};
+
+export const defaultPublicPagesMessages: PublicPagesMessages = {
+  navLabel: "Páginas públicas",
+  metaUpdatedPrefix: "Actualizado:",
+  metaEffectivePrefix: "Vigente:",
+  metaVersionPrefix: "Versión:",
+  contactNameLabel: "Nombre",
+  contactEmailLabel: "Correo electrónico",
+  contactMessageLabel: "Mensaje",
+  contactSubmitLabel: "Enviar mensaje",
+  unsubscribeEmailLabel: "Correo electrónico",
+  unsubscribeSubmitLabel: "Solicitar baja",
+  unsubscribeConfirmLabel: "Confirmar baja",
+  unsubscribeConfirmPrompt: "Confirma que quieres dejar de recibir estos correos.",
+  unsubscribeInvalidMessage: "El enlace de baja no es válido.",
+  unsubscribeExpiredMessage: "El enlace de baja expiró. Solicita uno nuevo.",
+  unsubscribeSuccessMessage: "Tu baja se procesó correctamente.",
+  unsubscribeErrorMessage: "No se pudo procesar la solicitud. Inténtalo de nuevo.",
+};
+
+function resolvePublicPagesMessages(messages?: Partial<PublicPagesMessages>): PublicPagesMessages {
+  return { ...defaultPublicPagesMessages, ...messages };
+}
+
 export type PublicPageLayoutProps = {
   brand?: React.ReactNode;
   nav?: PublicPageNavItem[];
@@ -41,6 +83,7 @@ export type PublicPageLayoutProps = {
   metaUpdatedPrefix?: string;
   metaEffectivePrefix?: string;
   metaVersionPrefix?: string;
+  messages?: Partial<PublicPagesMessages>;
   children: React.ReactNode;
   className?: string;
 };
@@ -48,23 +91,29 @@ export type PublicPageLayoutProps = {
 export function PublicPageLayout({
   brand,
   nav,
-  navLabel = "Páginas públicas",
+  navLabel,
   linkComponent,
   footer,
   title,
   description,
   meta,
-  metaUpdatedPrefix = "Actualizado:",
-  metaEffectivePrefix = "Vigente:",
-  metaVersionPrefix = "Versión:",
+  metaUpdatedPrefix,
+  metaEffectivePrefix,
+  metaVersionPrefix,
+  messages,
   children,
   className,
 }: PublicPageLayoutProps) {
   const Link = linkComponent ?? "a";
+  const t = resolvePublicPagesMessages(messages);
+  const resolvedNavLabel = navLabel ?? t.navLabel;
+  const resolvedMetaUpdated = metaUpdatedPrefix ?? t.metaUpdatedPrefix;
+  const resolvedMetaEffective = metaEffectivePrefix ?? t.metaEffectivePrefix;
+  const resolvedMetaVersion = metaVersionPrefix ?? t.metaVersionPrefix;
   const metaItems = [
-    meta?.updatedAt ? `${metaUpdatedPrefix} ${meta.updatedAt}` : null,
-    meta?.effectiveDate ? `${metaEffectivePrefix} ${meta.effectiveDate}` : null,
-    meta?.version ? `${metaVersionPrefix} ${meta.version}` : null,
+    meta?.updatedAt ? `${resolvedMetaUpdated} ${meta.updatedAt}` : null,
+    meta?.effectiveDate ? `${resolvedMetaEffective} ${meta.effectiveDate}` : null,
+    meta?.version ? `${resolvedMetaVersion} ${meta.version}` : null,
   ].filter((item): item is string => Boolean(item));
 
   return (
@@ -73,7 +122,7 @@ export function PublicPageLayout({
         <div className="mx-auto flex min-h-14 w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           {brand ? <div data-slot="public-pages-brand">{brand}</div> : null}
           {nav && nav.length > 0 ? (
-            <nav aria-label={navLabel} className="flex flex-wrap items-center gap-1">
+            <nav aria-label={resolvedNavLabel} className="flex flex-wrap items-center gap-1">
               {nav.map((item) => (
                 <Link
                   key={item.id}
@@ -150,15 +199,17 @@ export function PublicContactPage({
   isPending = false,
   error,
   success,
-  submitLabel = "Enviar mensaje",
+  submitLabel,
+  messages,
   ...layout
 }: PublicContactPageProps) {
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [message, setMessage] = React.useState("");
+  const t = resolvePublicPagesMessages(messages);
 
   return (
-    <PublicPageLayout {...layout}>
+    <PublicPageLayout {...layout} messages={messages}>
       <form
         className="grid gap-4"
         onSubmit={(event) => {
@@ -166,10 +217,10 @@ export function PublicContactPage({
           onSubmit?.({ name, email, message });
         }}
       >
-        <FormField label="Nombre" required>
+        <FormField label={t.contactNameLabel} required>
           <Input value={name} onChange={(event) => setName(event.target.value)} required disabled={isPending} />
         </FormField>
-        <FormField label="Correo electrónico" required>
+        <FormField label={t.contactEmailLabel} required>
           <Input
             type="email"
             value={email}
@@ -178,7 +229,7 @@ export function PublicContactPage({
             disabled={isPending}
           />
         </FormField>
-        <FormField label="Mensaje" required>
+        <FormField label={t.contactMessageLabel} required>
           <Textarea
             value={message}
             onChange={(event) => setMessage(event.target.value)}
@@ -199,7 +250,7 @@ export function PublicContactPage({
         ) : null}
         <div>
           <Button type="submit" loading={isPending} disabled={!onSubmit || isPending}>
-            {submitLabel}
+            {submitLabel ?? t.contactSubmitLabel}
           </Button>
         </div>
       </form>
@@ -237,39 +288,39 @@ export function PublicUnsubscribePage({
   onSubmit,
   onConfirm,
   error,
-  submitLabel = "Solicitar baja",
-  confirmLabel = "Confirmar baja",
-  invalidMessage = "El enlace de baja no es válido.",
-  expiredMessage = "El enlace de baja expiró. Solicita uno nuevo.",
-  successMessage = "Tu baja se procesó correctamente.",
+  submitLabel,
+  confirmLabel,
+  invalidMessage,
+  expiredMessage,
+  successMessage,
+  messages,
   ...layout
 }: PublicUnsubscribePageProps) {
   const [email, setEmail] = React.useState(defaultEmail);
   const busy = state === "loading";
+  const t = resolvePublicPagesMessages(messages);
 
   return (
-    <PublicPageLayout {...layout}>
+    <PublicPageLayout {...layout} messages={messages}>
       {state === "success" ? (
         <p role="status" className="rounded-md border border-success/30 bg-success/10 px-3 py-2 text-sm text-success">
-          {successMessage}
+          {successMessage ?? t.unsubscribeSuccessMessage}
         </p>
       ) : state === "invalid" ? (
         <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          {invalidMessage}
+          {invalidMessage ?? t.unsubscribeInvalidMessage}
         </p>
       ) : state === "expired" ? (
         <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          {expiredMessage}
+          {expiredMessage ?? t.unsubscribeExpiredMessage}
         </p>
       ) : state === "error" ? (
         <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          {error ?? "No se pudo procesar la solicitud. Inténtalo de nuevo."}
+          {error ?? t.unsubscribeErrorMessage}
         </p>
       ) : state === "valid" ? (
         <div className="grid gap-4">
-          <p className="text-sm text-muted-foreground">
-            Confirma que quieres dejar de recibir estos correos.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.unsubscribeConfirmPrompt}</p>
           <div>
             <Button
               type="button"
@@ -277,7 +328,7 @@ export function PublicUnsubscribePage({
               disabled={!onConfirm || busy}
               onClick={() => onConfirm?.({ email, token })}
             >
-              {confirmLabel}
+              {confirmLabel ?? t.unsubscribeConfirmLabel}
             </Button>
           </div>
         </div>
@@ -289,7 +340,7 @@ export function PublicUnsubscribePage({
             onSubmit?.({ email });
           }}
         >
-          <FormField label="Correo electrónico" required>
+          <FormField label={t.unsubscribeEmailLabel} required>
             <Input
               type="email"
               value={email}
@@ -300,7 +351,7 @@ export function PublicUnsubscribePage({
           </FormField>
           <div>
             <Button type="submit" loading={busy} disabled={!onSubmit || busy}>
-              {submitLabel}
+              {submitLabel ?? t.unsubscribeSubmitLabel}
             </Button>
           </div>
         </form>

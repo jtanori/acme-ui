@@ -30,6 +30,55 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { formatMessage } from "@/lib/utils";
+
+export type DashboardMessages = {
+  pageTitle: string;
+  pageDescription: string;
+  monthLabels: string[];
+  chartTitle: string;
+  chartPeriodsLabel: string;
+  goalLabel: string;
+  goalProgress: string;
+  activityTitle: string;
+  viewAll: string;
+  invoicesTitle: string;
+  recentInvoices: string;
+  tableInvoice: string;
+  tableCustomer: string;
+  tableStatus: string;
+  tableDate: string;
+  tableAmount: string;
+  statusPaid: string;
+  statusPending: string;
+  statusOverdue: string;
+};
+
+export const defaultDashboardMessages: DashboardMessages = {
+  pageTitle: "Dashboard",
+  pageDescription: "Resumen de actividad del equipo.",
+  monthLabels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+  chartTitle: "Ingresos mensuales",
+  chartPeriodsLabel: "{title}: {count} periodos",
+  goalLabel: "{label}: {current} de {target}",
+  goalProgress: "{current} de {target}",
+  activityTitle: "Actividad reciente",
+  viewAll: "Ver todo",
+  invoicesTitle: "Últimas facturas",
+  recentInvoices: "{count} recientes",
+  tableInvoice: "Factura",
+  tableCustomer: "Cliente",
+  tableStatus: "Estado",
+  tableDate: "Fecha",
+  tableAmount: "Importe",
+  statusPaid: "Pagada",
+  statusPending: "Pendiente",
+  statusOverdue: "Vencida",
+};
+
+function resolveDashboardMessages(messages?: Partial<DashboardMessages>): DashboardMessages {
+  return { ...defaultDashboardMessages, ...messages };
+}
 
 export type DashboardKpi = {
   id: string;
@@ -100,9 +149,8 @@ type DashboardBlockProps = {
   empty?: React.ReactNode;
   /** When given, the activity card shows the "Ver todo" action. */
   onActivityViewAll?: () => void;
+  messages?: Partial<DashboardMessages>;
 };
-
-const monthLabels = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
 /** Sequential single-hue ramp: primary opacity steps, light → strong. */
 const rampSteps = [
@@ -133,7 +181,10 @@ const invoiceStatusVariants: Record<DashboardInvoiceStatus, React.ComponentProps
   Vencida: "destructive",
 };
 
-function normalizeSeries(series: DashboardData["series"]): DashboardSeriesPoint[] {
+function normalizeSeries(
+  series: DashboardData["series"],
+  monthLabels: string[]
+): DashboardSeriesPoint[] {
   return series.map((point, index) =>
     typeof point === "number"
       ? { label: monthLabels[index % monthLabels.length], value: point }
@@ -179,21 +230,23 @@ export function DashboardBlock({
   onRetry,
   empty,
   onActivityViewAll,
+  messages,
 }: DashboardBlockProps) {
+  const t = resolveDashboardMessages(messages);
   return (
     <PageContainer>
       <PageHeader>
         <div>
-          <PageTitle>Dashboard</PageTitle>
-          <PageDescription>Resumen de actividad del equipo.</PageDescription>
+          <PageTitle>{t.pageTitle}</PageTitle>
+          <PageDescription>{t.pageDescription}</PageDescription>
         </div>
       </PageHeader>
 
       <DataState status={status} data={data} onRetry={onRetry} loading={<DashboardSkeleton />} empty={empty}>
         {(dashboard) => {
-          const points = normalizeSeries(dashboard.series);
+          const points = normalizeSeries(dashboard.series, t.monthLabels);
           const max = Math.max(...points.map((point) => point.value), 1);
-          const chartTitle = dashboard.chartTitle ?? "Ingresos mensuales";
+          const chartTitle = dashboard.chartTitle ?? t.chartTitle;
           return (
             <div className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -231,12 +284,17 @@ export function DashboardBlock({
                         {kpi.goal ? (
                           <div className="col-span-full mt-3 grid gap-1">
                             <Progress value={goalPercent(kpi.goal.current, kpi.goal.target)}
-                              aria-label={`${kpi.label}: ${kpi.goal.current} de ${kpi.goal.target}${
-                                kpi.goal.label ? ` ${kpi.goal.label}` : ""
-                              }`}
+                              aria-label={`${formatMessage(t.goalLabel, {
+                                label: kpi.label,
+                                current: kpi.goal.current,
+                                target: kpi.goal.target,
+                              })}${kpi.goal.label ? ` ${kpi.goal.label}` : ""}`}
                             />
                             <span className="text-xs text-muted-foreground tabular-nums">
-                              {kpi.goal.current} de {kpi.goal.target}
+                              {formatMessage(t.goalProgress, {
+                                current: kpi.goal.current,
+                                target: kpi.goal.target,
+                              })}
                               {kpi.goal.label ? ` ${kpi.goal.label}` : ""}
                             </span>
                           </div>
@@ -261,7 +319,10 @@ export function DashboardBlock({
                     <div>
                       <div
                         role="img"
-                        aria-label={`${chartTitle}: ${points.length} periodos`}
+                        aria-label={formatMessage(t.chartPeriodsLabel, {
+                          title: chartTitle,
+                          count: points.length,
+                        })}
                         className="flex h-40 items-end gap-2 border-b border-border"
                       >
                         {points.map((point, index) => {
@@ -296,7 +357,7 @@ export function DashboardBlock({
 
                 <Card className="lg:col-span-3">
                   <CardHeader>
-                    <CardTitle>Actividad reciente</CardTitle>
+                    <CardTitle>{t.activityTitle}</CardTitle>
                     {onActivityViewAll ? (
                       <CardAction>
                         <Button
@@ -305,7 +366,7 @@ export function DashboardBlock({
                           className="h-auto px-2 py-1"
                           onClick={onActivityViewAll}
                         >
-                          Ver todo
+                          {t.viewAll}
                         </Button>
                       </CardAction>
                     ) : null}
@@ -339,10 +400,10 @@ export function DashboardBlock({
               {dashboard.invoices && dashboard.invoices.length > 0 ? (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Últimas facturas</CardTitle>
+                    <CardTitle>{t.invoicesTitle}</CardTitle>
                     <CardAction>
                       <span className="text-sm text-muted-foreground">
-                        {dashboard.invoices.length} recientes
+                        {formatMessage(t.recentInvoices, { count: dashboard.invoices.length })}
                       </span>
                     </CardAction>
                   </CardHeader>
@@ -350,11 +411,11 @@ export function DashboardBlock({
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Factura</TableHead>
-                          <TableHead>Cliente</TableHead>
-                          <TableHead>Estado</TableHead>
-                          <TableHead>Fecha</TableHead>
-                          <TableHead className="text-right">Importe</TableHead>
+                          <TableHead>{t.tableInvoice}</TableHead>
+                          <TableHead>{t.tableCustomer}</TableHead>
+                          <TableHead>{t.tableStatus}</TableHead>
+                          <TableHead>{t.tableDate}</TableHead>
+                          <TableHead className="text-right">{t.tableAmount}</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -367,7 +428,11 @@ export function DashboardBlock({
                                 variant={invoiceStatusVariants[invoice.status]}
                                 className="rounded-full"
                               >
-                                {invoice.status}
+                                {invoice.status === "Pagada"
+                                  ? t.statusPaid
+                                  : invoice.status === "Pendiente"
+                                    ? t.statusPending
+                                    : t.statusOverdue}
                               </Badge>
                             </TableCell>
                             <TableCell className="text-muted-foreground">{invoice.date}</TableCell>

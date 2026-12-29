@@ -5,7 +5,7 @@ import { Check, ChevronDown, X } from "lucide-react";
 
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
+import { cn, formatMessage } from "@/lib/utils";
 
 interface ComboboxOption {
   value: string;
@@ -13,6 +13,22 @@ interface ComboboxOption {
   description?: string;
   disabled?: boolean;
 }
+
+export type ComboboxMessages = {
+  placeholder: string;
+  empty: string;
+  loading: string;
+  removeValue: string;
+  optionsLabel: string;
+};
+
+export const defaultComboboxMessages: ComboboxMessages = {
+  placeholder: "Seleccionar…",
+  empty: "Sin resultados.",
+  loading: "Cargando opciones…",
+  removeValue: "Quitar {label}",
+  optionsLabel: "Opciones",
+};
 
 type ComboboxFilter = (option: ComboboxOption, query: string) => boolean;
 
@@ -35,6 +51,7 @@ interface ComboboxProps
   emptyMessage?: string;
   loading?: boolean;
   loadingMessage?: string;
+  messages?: Partial<ComboboxMessages>;
   error?: string;
   shouldFilter?: boolean;
   filter?: ComboboxFilter;
@@ -75,11 +92,12 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
       open: openProp,
       defaultOpen = false,
       onOpenChange,
-      placeholder = "Seleccionar…",
+      placeholder,
       searchPlaceholder,
-      emptyMessage = "Sin resultados.",
+      emptyMessage,
       loading = false,
-      loadingMessage = "Cargando opciones…",
+      loadingMessage,
+      messages,
       error,
       shouldFilter = true,
       filter = defaultFilter,
@@ -97,6 +115,10 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
     },
     ref
   ) => {
+    const t = { ...defaultComboboxMessages, ...messages };
+    const resolvedPlaceholder = placeholder ?? t.placeholder;
+    const resolvedEmptyMessage = emptyMessage ?? t.empty;
+    const resolvedLoadingMessage = loadingMessage ?? t.loading;
     const generatedId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
     const inputId = id ?? `combobox-${generatedId}`;
     const listboxId = `${inputId}-listbox`;
@@ -353,7 +375,9 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
       : isOpen
         ? query
         : (selectedOption?.label ?? "");
-    const activePlaceholder = isOpen ? (searchPlaceholder ?? placeholder) : placeholder;
+    const activePlaceholder = isOpen
+      ? (searchPlaceholder ?? resolvedPlaceholder)
+      : resolvedPlaceholder;
     const describedBy =
       [ariaDescribedBy, isOpen && error ? errorId : undefined].filter(Boolean).join(" ") ||
       undefined;
@@ -431,7 +455,7 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
                     <span className="max-w-32 truncate">{option.label}</span>
                     <button
                       type="button"
-                      aria-label={`Quitar ${option.label}`}
+                      aria-label={formatMessage(t.removeValue, { label: option.label })}
                       data-slot="combobox-chip-remove"
                       disabled={disabled}
                       onMouseDown={(event) => event.preventDefault()}
@@ -477,7 +501,7 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
                 className="flex items-center gap-2 px-2 py-1.5 text-sm text-muted-foreground"
               >
                 <Spinner aria-hidden="true" className="size-4" />
-                <span>{loadingMessage}</span>
+                <span>{resolvedLoadingMessage}</span>
               </div>
             ) : error ? (
               <p
@@ -492,7 +516,7 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
               <div
                 id={listboxId}
                 role="listbox"
-                aria-label={ariaLabel ?? "Opciones"}
+                aria-label={ariaLabel ?? t.optionsLabel}
                 aria-multiselectable={isMultiple || undefined}
                 data-slot="combobox-listbox"
                 className="max-h-72 overflow-y-auto scroll-py-2"
@@ -505,7 +529,7 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
                     data-slot="combobox-empty"
                     className="px-2 py-4 text-center text-sm text-muted-foreground"
                   >
-                    {emptyMessage}
+                    {resolvedEmptyMessage}
                   </div>
                 ) : (
                   filteredOptions.map((option, index) => {
