@@ -830,6 +830,67 @@ check("sidebar: controlled open state works without remount", async (page) => {
   );
 });
 
+check("sidebar: submenu expands inline and opens a flyout in collapsed rail", async (page) => {
+  await page.goto(`${base}/docs/components/sidebar`, { waitUntil: "networkidle", timeout: 60000 });
+  const wrapper = page.locator('[data-slot="sidebar-wrapper"]').first();
+  await wrapper.waitFor({ state: "visible" });
+  const parent = page.getByRole("button", { name: "Proyectos" }).first();
+  await parent.waitFor({ state: "visible" });
+
+  assert(
+    (await parent.getAttribute("aria-expanded")) === "true",
+    "submenu parent did not start expanded from defaultOpen"
+  );
+  assert(
+    await page.getByRole("link", { name: "Resumen" }).isVisible(),
+    "inline submenu link is not visible while expanded"
+  );
+
+  await parent.click();
+  await page.waitForFunction(
+    () => document.querySelector('button[aria-label="Proyectos"]')?.getAttribute("aria-expanded") === "false"
+  );
+  assert(
+    !(await page.getByRole("link", { name: "Resumen" }).isVisible()),
+    "inline submenu stayed visible after collapsing"
+  );
+
+  await parent.click();
+  await page.waitForFunction(
+    () => document.querySelector('button[aria-label="Proyectos"]')?.getAttribute("aria-expanded") === "true"
+  );
+
+  await page.getByRole("switch", { name: "Abierto" }).click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-slot="sidebar-wrapper"]')?.getAttribute("data-state") === "collapsed"
+  );
+  assert(
+    !(await page.getByRole("link", { name: "Resumen" }).isVisible()),
+    "inline submenu should not be visible in the collapsed rail"
+  );
+
+  await parent.click();
+  const flyout = page.getByRole("dialog", { name: "Proyectos" });
+  await flyout.waitFor({ state: "visible" });
+  assert(
+    (await page.evaluate(() => document.activeElement?.textContent ?? "")).includes("Resumen"),
+    "flyout did not move focus to the first submenu item"
+  );
+
+  await page.keyboard.press("ArrowDown");
+  assert(
+    (await page.evaluate(() => document.activeElement?.textContent ?? "")).includes("Tareas"),
+    "ArrowDown did not move focus within the flyout submenu"
+  );
+  await page.keyboard.press("Escape");
+  await flyout.waitFor({ state: "hidden" });
+
+  await parent.click();
+  await flyout.waitFor({ state: "visible" });
+  await flyout.getByRole("link", { name: "Tareas" }).click();
+  await flyout.waitFor({ state: "hidden" });
+});
+
 const selected = only && only !== true
   ? checks.filter((item) => String(only).split(",").some((needle) => item.name.includes(needle.trim())))
   : checks;

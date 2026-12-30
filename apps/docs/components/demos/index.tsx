@@ -22,6 +22,7 @@ import {
   Sparkles,
   Trash2,
   User,
+  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -157,7 +158,11 @@ import {
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
+  SidebarMenuCollapsible,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
@@ -979,6 +984,27 @@ function SidebarDemo() {
                     <span>Notificaciones</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+                <SidebarMenuCollapsible
+                  label="Proyectos"
+                  icon={<Users aria-hidden="true" className="size-4" />}
+                  tooltip="Proyectos"
+                  isActive
+                  defaultOpen
+                >
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton href="#resumen" isActive aria-current="page">
+                        Resumen
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton href="#tareas">Tareas</SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton href="#archivo">Archivo</SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                </SidebarMenuCollapsible>
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>

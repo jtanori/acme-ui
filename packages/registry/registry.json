@@ -349,9 +349,9 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Navegación lateral colapsable a riel de iconos, persistencia cookie, ⌘B y offcanvas móvil.",
+      "description": "Navegación lateral colapsable a riel de iconos con submenús y flyout, persistencia cookie, ⌘B y offcanvas móvil.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "lucide-react"],
-      "registryDependencies": ["@acme/utils", "@acme/button", "@acme/tooltip", "@acme/separator"],
+      "registryDependencies": ["@acme/utils", "@acme/button", "@acme/tooltip", "@acme/separator", "@acme/collapsible", "@acme/popover"],
       "files": [
         { "path": "components/ui/sidebar.tsx", "type": "registry:ui" }
       ]
