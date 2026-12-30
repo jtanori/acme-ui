@@ -179,6 +179,7 @@ Stitch project as image screens and records their stable titles/IDs):
   interface source).
 - `ref:block-dashboard-{light,dark}` — real Dashboard block screenshot.
 - `ref:block-master-detail-{light,dark}` — real Master-Detail block screenshot.
+- `ref:block-three-column-{light,dark}` — real Three-Column block screenshot.
 - `ref:block-settings-{light,dark}` — real Settings block screenshot.
 - `ref:block-crud-{light,dark}` — real CRUD block screenshot.
 - `ref:logo-{light,dark}` — proposed logo assets for brand context; the final

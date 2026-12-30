@@ -137,6 +137,83 @@ invent interactions.
 
 ---
 
+## PROMPT 2 — Landing hero v2 (secondary: gradient chrome + richer background)
+
+In the same ACME-UI Stitch project, create a **secondary / alternate version**
+of the landing hero at 1440 px desktop. Keep the positioning, editorial
+typography and exact hero copy from Prompt 1, but make this variant visibly
+richer in its browser-window chrome and hero background.
+
+### Uploaded reference screens
+
+Use these uploaded reference screens as generation context:
+
+- `ref:hero-mood` — use for three-window composition, overlap balance, gradient
+  chrome treatment, lighting, reflections and mood. **Do not copy its
+  AI-generated interfaces, metrics, charts, navigation content or claims.**
+- `ref:block-dashboard-light` — real ACME-UI Dashboard; use it for the center
+  window.
+- `ref:block-master-detail-light` — real ACME-UI Master-Detail; use it for the
+  left window.
+- `ref:block-three-column-light` — real ACME-UI Three-Column block; use it for
+  the right window.
+- `ref:logo-light` — ACME-UI logo/brand reference for the compact header
+  lockup; use it as brand context rather than inventing a different logo.
+
+### Composition
+
+Keep the two-zone editorial hero (headline/CTA copy + three-window application
+composition) and build the triptych from exactly these real blocks:
+
+- **Center: Dashboard** — largest, most prominent window, facing forward.
+- **Left: Master-Detail** — slightly behind the Dashboard, angled subtly.
+- **Right: Three-Column** — slightly behind the Dashboard on the opposite side,
+  angled subtly to complete the triptych.
+- Keep Dashboard visually dominant; side windows provide breadth and depth.
+- Preserve the real interface content of each block screenshot; do not invent
+  new metrics, rows, columns or settings beyond the reference screenshots.
+
+### Gradient chrome (as in the hero sample)
+
+Give the browser windows a refined **gradient chrome** treatment inspired by
+the hero sample:
+
+- Use the ACME-UI brand blue → indigo → violet gradient on window chrome
+  details: subtle gradient frame/border edges, top-bar sheen, thin gradient
+  rules or edge highlights, and restrained reflections.
+- Keep the chrome thin and premium; the gradient must frame the windows, never
+  wash over or tint the real interface content inside them.
+- Use soft shadow depth and a subtle gradient glow/reflection around the outer
+  window edges to make the three windows feel cohesive.
+
+### Compact logo lockup
+
+- **Reduce the whitespace around the logo**: make the header brand lockup
+  compact and tight — logo mark and wordmark close together, minimal padding
+  and gap, no oversized empty box or floating whitespace around the logo.
+- Keep the navigation aligned and balanced with the tighter brand lockup; do
+  not add invented destinations.
+
+### Richer hero background (as in the demo image)
+
+- **Enrich the hero background** beyond a flat light canvas, inspired by the
+  demo image: layered electric blue and violet light trails, soft radial
+  glows, subtle diagonal light beams, restrained reflections and depth.
+- Keep the overall direction a sophisticated **light editorial** background,
+  not dark neon or a gaming product. Lighting stays behind the windows and
+  typography, never over the interface content.
+- Add subtle depth texture (very quiet grid/noise or gradient mesh) if it
+  supports the atmosphere without competing with text.
+- Keep copy legible and maintain the editorial serif headline + clean sans UI.
+
+### Copy and output
+
+Use the exact Prompt 1 copy, CTAs, capability tags, Spanish UI and unverified
+claim restrictions. Generate one desktop 1440 px secondary hero frame. Static
+design mock only; do not generate mobile frames or wire real APIs.
+
+---
+
 ## Future prompts
 
 Add numbered prompts here as new sections are requested (application blocks

@@ -32,6 +32,7 @@ The current prompt catalogue is desktop-only (1440 px Web):
 
 - **Prompt 0** — master style + landing foundation (sourced from `design-system/DESIGN.md`, text-only)
 - **Prompt 1** — landing hero only (#231), reference-guided via uploaded reference screens
+- **Prompt 2** — secondary landing hero variant (Dashboard + Master-Detail + Three-Column, gradient chrome, compact logo lockup, richer background), reference-guided
 
 Dispatch from a branch:
 
@@ -87,6 +88,7 @@ Reference assets live in the repository and are listed in
 - `ref:hero-mood` — `docs/design/landing-hero-reference.png` (composition, lighting and mood only; **not** the UI source)
 - `ref:block-dashboard-{light,dark}` — `docs/design/landing/blocks-dashboard-{light,dark}.png`
 - `ref:block-master-detail-{light,dark}` — `docs/design/landing/blocks-master-detail-{light,dark}.png`
+- `ref:block-three-column-{light,dark}` — `docs/design/landing/blocks-three-column-{light,dark}.png`
 - `ref:block-settings-{light,dark}` — `docs/design/landing/blocks-settings-{light,dark}.png`
 - `ref:block-crud-{light,dark}` — `docs/design/landing/blocks-crud-{light,dark}.png`
 - `ref:logo-{light,dark}` — `docs/design/brand/logo-{light,dark}.webp`
@@ -104,6 +106,9 @@ script:
    screen IDs as context instead of `generate_screen_from_text`.
 
 Prompt 1 selects `ref:hero-mood`, the light block screenshots and `ref:logo-light`.
+Prompt 2 selects `ref:hero-mood`, Dashboard, Master-Detail, Three-Column and
+`ref:logo-light` for the secondary variant with gradient chrome, compact logo
+lockup and richer background.
 The hero reference is explicitly treated as composition/lighting/mood only; the
 real block screenshots are the interface source. The logo is brand context for
 exploration — the final implementation applies the actual brand asset.

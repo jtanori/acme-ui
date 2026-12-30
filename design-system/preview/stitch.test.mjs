@@ -340,10 +340,11 @@ test("publishStagedOutputs preserves previous outputs when the staged swap fails
 test("parsePromptSelection expands ranges and rejects invalid selections", () => {
   assert.deepEqual(parsePromptSelection("0-1"), [0, 1]);
   assert.deepEqual(parsePromptSelection("1"), [1]);
+  assert.deepEqual(parsePromptSelection("2"), [2]);
   assert.deepEqual(parsePromptSelection("1,0"), [0, 1]);
   assert.throws(() => parsePromptSelection("1,1"), /duplicate prompts/);
-  assert.throws(() => parsePromptSelection("0-2"), /invalid prompt range/);
-  assert.throws(() => parsePromptSelection("2"), /between 0 and 1/);
+  assert.throws(() => parsePromptSelection("0-3"), /invalid prompt range/);
+  assert.throws(() => parsePromptSelection("3"), /between 0 and 2/);
   assert.throws(() => parsePromptSelection("hero"), /invalid prompt selection/);
 });
 
@@ -374,20 +375,31 @@ test("loadPromptSources reads DESIGN.md for Prompt 0 and STITCH-PROMPTS.md for P
   assert.equal(sources.get(1).sha256.length, 64);
 });
 
-test("manifest reference assets exist and prompt 1 selects the light editorial set", async () => {
+test("manifest reference assets exist and prompts 1/2 select the expected light editorial sets", async () => {
   const assets = normalizeReferenceAssets(manifest.referenceAssets);
   await validateReferenceAssets(assets);
-  const titles = validateReferenceTitles(manifest, manifest.stitchPromptNumbers);
-  assert.deepEqual(titles, [
+  const prompt1Titles = [
     "ref:hero-mood",
     "ref:block-dashboard-light",
     "ref:block-master-detail-light",
     "ref:block-crud-light",
     "ref:block-settings-light",
     "ref:logo-light",
-  ]);
-  assert.deepEqual(referenceTitlesForPrompts(manifest, [0, 1]), titles);
+  ];
+  const prompt2Titles = [
+    "ref:hero-mood",
+    "ref:block-dashboard-light",
+    "ref:block-master-detail-light",
+    "ref:block-three-column-light",
+    "ref:logo-light",
+  ];
+  assert.deepEqual(referenceTitlesForPrompts(manifest, [0, 1]), prompt1Titles);
+  assert.deepEqual(referenceTitlesForPrompts(manifest, [2]), prompt2Titles);
   assert.deepEqual(referenceTitlesForPrompts(manifest, [0]), []);
+  assert.deepEqual(
+    validateReferenceTitles(manifest, manifest.stitchPromptNumbers),
+    [...prompt1Titles, "ref:block-three-column-light"]
+  );
 });
 
 test("validateReferenceAssets rejects missing, unsupported and duplicate assets", async () => {
