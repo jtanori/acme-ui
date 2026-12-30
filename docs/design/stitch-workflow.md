@@ -108,9 +108,19 @@ The hero reference is explicitly treated as composition/lighting/mood only; the
 real block screenshots are the interface source. The logo is brand context for
 exploration — the final implementation applies the actual brand asset.
 
-Set `upload_references=false` for a text-only fallback pass; the workflow also
-documents the manual Stitch UI attachment path if the API reference edit does
-not condition generation as expected.
+Set `upload_references=false` for a text-only fallback pass. If API reference
+conditioning does not behave as expected, use the manual Stitch UI fallback:
+
+1. Open the Stitch project (`STITCH_PROJECT_ID`, e.g. `13968749909549078611`) in
+   the Stitch UI.
+2. Upload or drag the files from `docs/design/landing/` and
+   `docs/design/brand/` onto the project canvas (the workflow already uploads
+   them as `ref:*` image screens when `upload_references=true`).
+3. Select the hero mood reference, the light block screenshots and the light
+   logo screen as context (Ctrl/Cmd-click), attach Prompt 1 from
+   `design-system/STITCH-PROMPTS.md`, and generate/edit there.
+4. Keep the role rules: hero mood is composition/lighting only; real block
+   screenshots are the UI source; the logo is brand context.
 
 ## Prompt and manifest maintenance
 

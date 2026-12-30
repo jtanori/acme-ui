@@ -173,35 +173,49 @@ export function planReferenceUploads(existingScreens, assets) {
   }));
 }
 
-export function extractGeneratedScreenIds(raw, toolName = "edit_screens") {
+function screenIdFromItem(item) {
+  const nameId = typeof item?.name === "string" ? item.name.split("/").pop() : undefined;
+  return item?.id ?? item?.screenId ?? nameId;
+}
+
+function generatedScreenError(raw, toolName) {
+  const components = Array.isArray(raw?.outputComponents) ? raw.outputComponents : [];
+  const question = components
+    .map((component) => (typeof component?.text === "string" ? component.text.trim() : ""))
+    .filter(Boolean)
+    .join("\n\n");
+  const suggestions = components
+    .map((component) => (typeof component?.suggestion === "string" ? component.suggestion.trim() : ""))
+    .filter(Boolean);
+  const error = new Error(
+    question
+      ? `Stitch asked a question instead of generating screens: ${question}`
+      : `Incomplete API response from ${toolName}: no screens in response`
+  );
+  error.code = question ? "CLARIFICATION_REQUIRED" : "UNKNOWN_ERROR";
+  if (question) error.clarification = { question, suggestions };
+  return error;
+}
+
+export function extractGeneratedScreenItems(raw, toolName = "edit_screens") {
   const components = Array.isArray(raw?.outputComponents) ? raw.outputComponents : [];
   const items = components.flatMap((component) =>
     Array.isArray(component?.design?.screens) ? component.design.screens : []
   );
-  const ids = [];
+  const found = [];
+  const seen = new Set();
   for (const item of items) {
-    const nameId = typeof item?.name === "string" ? item.name.split("/").pop() : undefined;
-    const id = item?.id ?? item?.screenId ?? nameId;
-    if (id && !ids.includes(id)) ids.push(id);
+    const screenId = screenIdFromItem(item);
+    if (!screenId || seen.has(screenId)) continue;
+    seen.add(screenId);
+    found.push({ item, screenId });
   }
-  if (ids.length === 0) {
-    const question = components
-      .map((component) => (typeof component?.text === "string" ? component.text.trim() : ""))
-      .filter(Boolean)
-      .join("\n\n");
-    const suggestions = components
-      .map((component) => (typeof component?.suggestion === "string" ? component.suggestion.trim() : ""))
-      .filter(Boolean);
-    const error = new Error(
-      question
-        ? `Stitch asked a question instead of generating screens: ${question}`
-        : `Incomplete API response from ${toolName}: no screens in response`
-    );
-    error.code = question ? "CLARIFICATION_REQUIRED" : "UNKNOWN_ERROR";
-    if (question) error.clarification = { question, suggestions };
-    throw error;
-  }
-  return ids;
+  if (found.length === 0) throw generatedScreenError(raw, toolName);
+  return found;
+}
+
+export function extractGeneratedScreenIds(raw, toolName = "edit_screens") {
+  return extractGeneratedScreenItems(raw, toolName).map(({ screenId }) => screenId);
 }
 
 function defaultPlan(promptNumbers, deviceType, useManifestDevices) {
@@ -706,7 +720,7 @@ async function main() {
   let client;
   let project;
   try {
-    const { Stitch, StitchToolClient } = await import("@google/stitch-sdk");
+    const { Stitch, StitchToolClient, Screen } = await import("@google/stitch-sdk");
     client = new StitchToolClient({ apiKey });
     const sdk = new Stitch(client);
     if (suppliedProjectId) {
@@ -766,8 +780,15 @@ async function main() {
           deviceType: item.device,
           modelId,
         });
-        const generatedScreenIds = extractGeneratedScreenIds(raw, "edit_screens");
-        const generatedScreens = generatedScreenIds.map((id) => project.screen(id));
+        const generatedItems = extractGeneratedScreenItems(raw, "edit_screens");
+        const activeProjectId = project.projectId || artifact.projectId;
+        const generatedScreens = generatedItems.map(({ item, screenId }) =>
+          client.entities.resolve(Screen, ["projectId", "screenId"], {
+            ...item,
+            screenId,
+            projectId: activeProjectId,
+          })
+        );
         generation = { first: generatedScreens[0], screens: generatedScreens, raw };
       } else {
         generation = await project.generate(source.text, {

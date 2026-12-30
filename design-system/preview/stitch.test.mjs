@@ -9,6 +9,7 @@ import {
   defaultPlan,
   downloadStitchAsset,
   extractGeneratedScreenIds,
+  extractGeneratedScreenItems,
   loadPromptSources,
   normalizeFileRef,
   normalizeReferenceAssets,
@@ -450,14 +451,28 @@ test("planReferenceUploads reuses existing reference screens by stable title", (
 });
 
 test("extractGeneratedScreenIds parses edit_screens responses and surfaces clarifications", () => {
-  assert.deepEqual(
-    extractGeneratedScreenIds({
-      outputComponents: [
-        { design: { screens: [{ id: "screen-a" }, { name: "projects/p/screens/screen-b" }] } },
-      ],
-    }),
-    ["screen-a", "screen-b"]
-  );
+  const raw = {
+    outputComponents: [
+      {
+        design: {
+          screens: [
+            {
+              id: "screen-a",
+              htmlCode: { name: "projects/p/files/a-html" },
+              screenshot: { name: "projects/p/files/a-shot" },
+            },
+            { name: "projects/p/screens/screen-b" },
+          ],
+        },
+      },
+    ],
+  };
+  assert.deepEqual(extractGeneratedScreenIds(raw), ["screen-a", "screen-b"]);
+  const items = extractGeneratedScreenItems(raw);
+  assert.equal(items.length, 2);
+  assert.deepEqual(items[0].item.htmlCode, { name: "projects/p/files/a-html" });
+  assert.deepEqual(items[0].item.screenshot, { name: "projects/p/files/a-shot" });
+  assert.equal(items[0].screenId, "screen-a");
   assert.throws(
     () =>
       extractGeneratedScreenIds({
