@@ -359,6 +359,9 @@ function SidebarMenuSubButton({
   isActive = false,
   className,
   ref,
+  onClick,
+  onKeyDown,
+  "aria-disabled": ariaDisabled,
   ...props
 }: React.ComponentProps<"a"> & {
   ref?: React.Ref<HTMLAnchorElement>;
@@ -367,12 +370,28 @@ function SidebarMenuSubButton({
   isActive?: boolean;
 }) {
   const Comp = asChild ? Slot : "a";
+  const isAriaDisabled = ariaDisabled === true || ariaDisabled === "true";
   return (
     <Comp
       ref={ref}
       data-slot="sidebar-menu-sub-button"
       data-size={size}
       data-active={isActive || undefined}
+      aria-disabled={ariaDisabled}
+      onClick={(event) => {
+        if (isAriaDisabled) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+      onKeyDown={(event) => {
+        if (isAriaDisabled && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          return;
+        }
+        onKeyDown?.(event);
+      }}
       className={cn(
         "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-none transition-colors",
         "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -398,7 +417,8 @@ function getSubmenuFocusableItems(root: HTMLElement) {
     (element) =>
       !element.hasAttribute("disabled") &&
       element.getAttribute("aria-disabled") !== "true" &&
-      element.tabIndex !== -1
+      element.tabIndex !== -1 &&
+      !element.closest('[hidden], [inert], [aria-hidden="true"]')
   );
 }
 
@@ -424,6 +444,7 @@ type SidebarMenuCollapsibleProps = Omit<
   onOpenChange?: (open: boolean) => void;
   className?: string;
   flyoutClassName?: string;
+  flyoutContainer?: HTMLElement | null;
   "aria-label"?: string;
 };
 
@@ -438,6 +459,7 @@ function SidebarMenuCollapsible({
   onOpenChange,
   className,
   flyoutClassName,
+  flyoutContainer,
   "aria-label": ariaLabel,
   ref,
   ...buttonProps
@@ -448,6 +470,7 @@ function SidebarMenuCollapsible({
   const baseId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const submenuId = `sidebar-submenu-${baseId}`;
   const flyoutId = `sidebar-flyout-${baseId}`;
+  const flyoutLabelId = `sidebar-flyout-label-${baseId}`;
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
   const inlineOpen = openProp ?? uncontrolledOpen;
   const [uncontrolledFlyoutOpen, setUncontrolledFlyoutOpen] = React.useState(false);
@@ -521,7 +544,7 @@ function SidebarMenuCollapsible({
   const triggerContent = (
     <>
       {icon}
-      <span className="min-w-0 flex-1 truncate group-data-[state=collapsed]:hidden">{label}</span>
+      <span className="min-w-0 flex-1 truncate group-data-[state=collapsed]:sr-only">{label}</span>
       <ChevronRight
         aria-hidden="true"
         className={cn(
@@ -612,6 +635,8 @@ function SidebarMenuCollapsible({
           sideOffset={8}
           role="dialog"
           aria-label={accessibleLabel}
+          aria-labelledby={accessibleLabel ? undefined : flyoutLabelId}
+          portalContainer={flyoutContainer}
           tabIndex={-1}
           className={cn(
             "w-56 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-md outline-none",
@@ -623,6 +648,7 @@ function SidebarMenuCollapsible({
         >
           <div ref={flyoutRef} tabIndex={-1} data-slot="sidebar-menu-flyout" className="grid gap-1 outline-none">
             <div
+              id={flyoutLabelId}
               data-slot="sidebar-menu-flyout-label"
               className="px-2 py-1 text-xs font-medium tracking-wide text-muted-foreground uppercase"
             >

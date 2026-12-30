@@ -850,10 +850,7 @@ check("sidebar: submenu expands inline and opens a flyout in collapsed rail", as
   await page.waitForFunction(
     () => document.querySelector('button[aria-label="Proyectos"]')?.getAttribute("aria-expanded") === "false"
   );
-  assert(
-    !(await page.getByRole("link", { name: "Resumen" }).isVisible()),
-    "inline submenu stayed visible after collapsing"
-  );
+  await page.getByRole("link", { name: "Resumen" }).waitFor({ state: "hidden", timeout: 5000 });
 
   await parent.click();
   await page.waitForFunction(
@@ -864,22 +861,21 @@ check("sidebar: submenu expands inline and opens a flyout in collapsed rail", as
   await page.waitForFunction(
     () => document.querySelector('[data-slot="sidebar-wrapper"]')?.getAttribute("data-state") === "collapsed"
   );
-  assert(
-    !(await page.getByRole("link", { name: "Resumen" }).isVisible()),
-    "inline submenu should not be visible in the collapsed rail"
-  );
+  await page.getByRole("link", { name: "Resumen" }).waitFor({ state: "hidden", timeout: 5000 });
 
   await parent.click();
   const flyout = page.getByRole("dialog", { name: "Proyectos" });
   await flyout.waitFor({ state: "visible" });
+  const resumenLink = flyout.getByRole("link", { name: "Resumen" });
+  const tareasLink = flyout.getByRole("link", { name: "Tareas" });
   assert(
-    (await page.evaluate(() => document.activeElement?.textContent ?? "")).includes("Resumen"),
+    await resumenLink.evaluate((element) => document.activeElement === element),
     "flyout did not move focus to the first submenu item"
   );
 
   await page.keyboard.press("ArrowDown");
   assert(
-    (await page.evaluate(() => document.activeElement?.textContent ?? "")).includes("Tareas"),
+    await tareasLink.evaluate((element) => document.activeElement === element),
     "ArrowDown did not move focus within the flyout submenu"
   );
   await page.keyboard.press("Escape");

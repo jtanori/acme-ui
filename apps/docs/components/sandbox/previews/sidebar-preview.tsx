@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { Bell, Search, Users } from "lucide-react";
 import {
   Sidebar,
@@ -18,6 +19,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 
+import { SandboxPortalContext } from "../sandbox-portal";
 import type { SandboxProps, SandboxUpdate } from "../types";
 
 const asString = (props: SandboxProps, key: string, fallback: string): string =>
@@ -25,6 +27,7 @@ const asString = (props: SandboxProps, key: string, fallback: string): string =>
 const asBoolean = (props: SandboxProps, key: string): boolean => props[key] === true;
 
 export function SidebarPreview({ previewProps: props, update }: { previewProps: SandboxProps; update: SandboxUpdate }) {
+  const portalContainer = React.useContext(SandboxPortalContext);
   return ((props: SandboxProps, update: SandboxUpdate) => {
     const open = asBoolean(props, "open");
     // Two layout facts drive this composition, both verified in the browser:
@@ -79,6 +82,7 @@ export function SidebarPreview({ previewProps: props, update }: { previewProps: 
                     tooltip="Proyectos"
                     isActive
                     defaultOpen
+                    flyoutContainer={portalContainer}
                   >
                     <SidebarMenuSub>
                       <SidebarMenuSubItem>
