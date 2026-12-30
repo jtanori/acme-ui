@@ -22,15 +22,16 @@ function add(id, title, group, promptNumbers, device = "DESKTOP", options = {}) 
   });
 }
 
-// Current scope: the landing hero only, desktop-first.
+// Hero variants, desktop-first.
 add("landing-hero-desktop", "Landing hero — desktop", "Landing", [0, 1]);
+add("landing-hero-v2-desktop", "Landing hero v2 — secondary", "Landing", [0, 2]);
 
 export const manifest = {
   version: 1,
   design: "ACME-UI — editorial landing and application foundation",
   note: "Stitch outputs are design explorations, not production UI or acceptance proof.",
-  stitchPromptNumbers: [0, 1],
-  maxPromptNumber: 1,
+  stitchPromptNumbers: [0, 1, 2],
+  maxPromptNumber: 2,
   referenceAssets: [
     {
       id: "hero-mood",
@@ -64,6 +65,20 @@ export const manifest = {
       id: "block-master-detail-dark",
       path: "docs/design/landing/blocks-master-detail-dark.png",
       title: "ref:block-master-detail-dark",
+      role: "real-block-dark",
+      upload: true,
+    },
+    {
+      id: "block-three-column-light",
+      path: "docs/design/landing/blocks-three-column-light.png",
+      title: "ref:block-three-column-light",
+      role: "real-block",
+      upload: true,
+    },
+    {
+      id: "block-three-column-dark",
+      path: "docs/design/landing/blocks-three-column-dark.png",
+      title: "ref:block-three-column-dark",
       role: "real-block-dark",
       upload: true,
     },
@@ -110,8 +125,8 @@ export const manifest = {
       upload: true,
     },
   ],
-  // Prompt 1 is reference-guided via edit_screens on the selected uploaded
-  // reference screens. Prompt 0 stays text-only.
+  // Prompts 1 and 2 are reference-guided via edit_screens on the selected
+  // uploaded reference screens. Prompt 0 stays text-only.
   promptReferences: {
     1: [
       "ref:hero-mood",
@@ -119,6 +134,13 @@ export const manifest = {
       "ref:block-master-detail-light",
       "ref:block-crud-light",
       "ref:block-settings-light",
+      "ref:logo-light",
+    ],
+    2: [
+      "ref:hero-mood",
+      "ref:block-dashboard-light",
+      "ref:block-master-detail-light",
+      "ref:block-three-column-light",
       "ref:logo-light",
     ],
   },
