@@ -3,21 +3,29 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import manifest from "./manifest.mjs";
 import {
   DEFAULT_STITCH_DEVICE,
   defaultPlan,
   downloadStitchAsset,
+  extractGeneratedScreenIds,
+  extractGeneratedScreenItems,
   loadPromptSources,
   normalizeFileRef,
+  normalizeReferenceAssets,
   parseDeviceType,
   parseDownloadFileResult,
   parsePromptSelection,
+  planReferenceUploads,
   publishStagedOutputs,
   redactClarification,
   redactSensitiveText,
+  referenceTitlesForPrompts,
   requireApiKey,
   resolveScreenAssets,
   validateModelId,
+  validateReferenceAssets,
+  validateReferenceTitles,
   writeJsonAtomic,
 } from "./stitch.mjs";
 
@@ -99,8 +107,6 @@ test("resolveScreenAssets falls back to get_screen when refs are missing", async
   assert.equal(calls.length, 1);
   assert.equal(calls[0].name, "get_screen");
   assert.deepEqual(calls[0].args, {
-    projectId: "p",
-    screenId: "screen-1",
     name: "projects/p/screens/screen-1",
   });
   assert.equal(refs.screenshotRef.name, "projects/p/files/shot");
@@ -367,6 +373,119 @@ test("loadPromptSources reads DESIGN.md for Prompt 0 and STITCH-PROMPTS.md for P
   assert.doesNotMatch(sources.get(1).text, /## Future prompts/);
   assert.equal(sources.get(1).sha256.length, 64);
 });
+
+test("manifest reference assets exist and prompt 1 selects the light editorial set", async () => {
+  const assets = normalizeReferenceAssets(manifest.referenceAssets);
+  await validateReferenceAssets(assets);
+  const titles = validateReferenceTitles(manifest, manifest.stitchPromptNumbers);
+  assert.deepEqual(titles, [
+    "ref:hero-mood",
+    "ref:block-dashboard-light",
+    "ref:block-master-detail-light",
+    "ref:block-crud-light",
+    "ref:block-settings-light",
+    "ref:logo-light",
+  ]);
+  assert.deepEqual(referenceTitlesForPrompts(manifest, [0, 1]), titles);
+  assert.deepEqual(referenceTitlesForPrompts(manifest, [0]), []);
+});
+
+test("validateReferenceAssets rejects missing, unsupported and duplicate assets", async () => {
+  const fixture = tempDir();
+  try {
+    writeFileSync(path.join(fixture.dir, "ref.png"), "not-a-real-png");
+    await validateReferenceAssets(
+      [{ path: "ref.png", title: "ref:valid", upload: true }],
+      fixture.dir
+    );
+    await assert.rejects(
+      () => validateReferenceAssets([{ path: "missing.png", title: "ref:missing" }], fixture.dir),
+      /reference asset not found/
+    );
+    await assert.rejects(
+      () => validateReferenceAssets([{ path: "ref.txt", title: "ref:bad-ext" }], fixture.dir),
+      /unsupported reference asset extension/
+    );
+    await assert.rejects(
+      () =>
+        validateReferenceAssets(
+          [
+            { path: "ref.png", title: "ref:dupe" },
+            { path: "ref.png", title: "ref:dupe" },
+          ],
+          fixture.dir
+        ),
+      /duplicate reference asset title/
+    );
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("validateReferenceTitles rejects unknown or non-uploadable references", () => {
+  const validationManifest = {
+    referenceAssets: [{ path: "a.png", title: "ref:a", upload: true }],
+    promptReferences: { 1: ["ref:missing"] },
+  };
+  assert.throws(
+    () => validateReferenceTitles(validationManifest, [1]),
+    /unknown reference asset/
+  );
+  validationManifest.promptReferences[1] = ["ref:a"];
+  validationManifest.referenceAssets[0].upload = false;
+  assert.throws(
+    () => validateReferenceTitles(validationManifest, [1]),
+    /unknown reference asset/
+  );
+});
+
+test("planReferenceUploads reuses existing reference screens by stable title", () => {
+  const assets = [
+    { id: "a", path: "a.png", title: "ref:a" },
+    { id: "b", path: "b.png", title: "ref:b" },
+  ];
+  assert.deepEqual(planReferenceUploads([{ id: "screen-1", title: "ref:a" }], assets), [
+    { asset: assets[0], existingScreenId: "screen-1" },
+    { asset: assets[1], existingScreenId: null },
+  ]);
+});
+
+test("extractGeneratedScreenIds parses edit_screens responses and surfaces clarifications", () => {
+  const raw = {
+    outputComponents: [
+      {
+        design: {
+          screens: [
+            {
+              id: "screen-a",
+              htmlCode: { name: "projects/p/files/a-html" },
+              screenshot: { name: "projects/p/files/a-shot" },
+            },
+            { name: "projects/p/screens/screen-b" },
+          ],
+        },
+      },
+    ],
+  };
+  assert.deepEqual(extractGeneratedScreenIds(raw), ["screen-a", "screen-b"]);
+  const items = extractGeneratedScreenItems(raw);
+  assert.equal(items.length, 2);
+  assert.deepEqual(items[0].item.htmlCode, { name: "projects/p/files/a-html" });
+  assert.deepEqual(items[0].item.screenshot, { name: "projects/p/files/a-shot" });
+  assert.equal(items[0].screenId, "screen-a");
+  assert.throws(
+    () =>
+      extractGeneratedScreenIds({
+        outputComponents: [{ text: "Choose a direction?", suggestion: "Use the editorial one" }],
+      }),
+    (error) => {
+      assert.equal(error.code, "CLARIFICATION_REQUIRED");
+      assert.equal(error.clarification.question, "Choose a direction?");
+      assert.deepEqual(error.clarification.suggestions, ["Use the editorial one"]);
+      return true;
+    }
+  );
+} );
 
 test("redactClarification redacts question and suggestions", () => {
   const clarification = redactClarification(

@@ -6,7 +6,7 @@
  * workflow. It never runs during normal CI, static fixtures or pnpm verify.
  */
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import manifest from "./manifest.mjs";
@@ -103,6 +103,120 @@ async function loadPromptSources() {
 }
 
 export const DEFAULT_STITCH_DEVICE = "DESKTOP";
+
+const SUPPORTED_REFERENCE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".html", ".htm"]);
+
+export function normalizeReferenceAssets(value) {
+  return (Array.isArray(value) ? value : []).map((item) => {
+    if (typeof item === "string") {
+      return { id: item, path: item, title: item, upload: true };
+    }
+    return {
+      id: item.id ?? item.title ?? item.path,
+      path: item.path,
+      title: item.title ?? item.path,
+      role: item.role ?? null,
+      upload: item.upload !== false,
+    };
+  });
+}
+
+export async function validateReferenceAssets(assets, root = repositoryRoot) {
+  const titles = new Set();
+  for (const asset of assets) {
+    if (!asset.path || !asset.title) fail("reference asset requires both path and title");
+    if (titles.has(asset.title)) fail(`duplicate reference asset title: ${asset.title}`);
+    titles.add(asset.title);
+    const ext = path.extname(asset.path).toLowerCase();
+    if (!SUPPORTED_REFERENCE_EXTENSIONS.has(ext)) {
+      fail(`unsupported reference asset extension for ${asset.path}`);
+    }
+    const absolutePath = path.resolve(root, asset.path);
+    try {
+      await access(absolutePath);
+    } catch {
+      fail(`reference asset not found: ${asset.path}`);
+    }
+  }
+  return assets;
+}
+
+export function referenceTitlesForPrompts(manifestData, promptNumbers) {
+  const map = manifestData.promptReferences ?? {};
+  const titles = [];
+  for (const number of promptNumbers) {
+    for (const title of map[number] ?? []) {
+      if (!titles.includes(title)) titles.push(title);
+    }
+  }
+  return titles;
+}
+
+export function validateReferenceTitles(manifestData, promptNumbers) {
+  const assets = normalizeReferenceAssets(manifestData.referenceAssets);
+  const uploadableTitles = new Set(assets.filter((asset) => asset.upload).map((asset) => asset.title));
+  const required = referenceTitlesForPrompts(manifestData, promptNumbers);
+  for (const title of required) {
+    if (!uploadableTitles.has(title)) fail(`prompt references unknown reference asset: ${title}`);
+  }
+  return required;
+}
+
+export function planReferenceUploads(existingScreens, assets) {
+  const existingByTitle = new Map();
+  for (const screen of existingScreens ?? []) {
+    if (screen?.title) existingByTitle.set(screen.title, screen.id ?? screen.screenId ?? null);
+  }
+  return assets.map((asset) => ({
+    asset,
+    existingScreenId: existingByTitle.get(asset.title) ?? null,
+  }));
+}
+
+function screenIdFromItem(item) {
+  const nameId = typeof item?.name === "string" ? item.name.split("/").pop() : undefined;
+  return item?.id ?? item?.screenId ?? nameId;
+}
+
+function generatedScreenError(raw, toolName) {
+  const components = Array.isArray(raw?.outputComponents) ? raw.outputComponents : [];
+  const question = components
+    .map((component) => (typeof component?.text === "string" ? component.text.trim() : ""))
+    .filter(Boolean)
+    .join("\n\n");
+  const suggestions = components
+    .map((component) => (typeof component?.suggestion === "string" ? component.suggestion.trim() : ""))
+    .filter(Boolean);
+  const error = new Error(
+    question
+      ? `Stitch asked a question instead of generating screens: ${question}`
+      : `Incomplete API response from ${toolName}: no screens in response`
+  );
+  error.code = question ? "CLARIFICATION_REQUIRED" : "UNKNOWN_ERROR";
+  if (question) error.clarification = { question, suggestions };
+  return error;
+}
+
+export function extractGeneratedScreenItems(raw, toolName = "edit_screens") {
+  const components = Array.isArray(raw?.outputComponents) ? raw.outputComponents : [];
+  const items = components.flatMap((component) =>
+    Array.isArray(component?.design?.screens) ? component.design.screens : []
+  );
+  const found = [];
+  const seen = new Set();
+  for (const item of items) {
+    const screenId = screenIdFromItem(item);
+    if (!screenId || seen.has(screenId)) continue;
+    seen.add(screenId);
+    found.push({ item, screenId });
+  }
+  if (found.length === 0) throw generatedScreenError(raw, toolName);
+  return found;
+}
+
+export function extractGeneratedScreenIds(raw, toolName = "edit_screens") {
+  return extractGeneratedScreenItems(raw, toolName).map(({ screenId }) => screenId);
+}
 
 function defaultPlan(promptNumbers, deviceType, useManifestDevices) {
   if (!useManifestDevices) {
@@ -434,8 +548,6 @@ export async function resolveScreenAssets(client, screen, projectId, screenId) {
   if (client?.callTool && (!hasRefContent(screenshotRef) || !hasRefContent(htmlRef))) {
     try {
       const got = await client.callTool("get_screen", {
-        projectId,
-        screenId,
         name: `projects/${projectId}/screens/${screenId}`,
       });
       if (got && typeof got === "object") {
@@ -568,6 +680,13 @@ async function main() {
   if (missing.length > 0) fail(`missing prompt source(s): ${missing.join(", ")}`);
   const plan = defaultPlan(promptNumbers, requestedDevice, useManifestDevices);
   if (plan.length === 0) fail("the selected prompt plan is empty");
+  const uploadReferences = !["false", "0", "no"].includes(
+    (process.env.STITCH_UPLOAD_REFERENCES ?? "true").trim().toLowerCase()
+  );
+  const promptReferenceTitles = uploadReferences ? validateReferenceTitles(manifest, promptNumbers) : [];
+  const referencesEnabled = uploadReferences && promptReferenceTitles.length > 0;
+  const uploadableAssets = normalizeReferenceAssets(manifest.referenceAssets).filter((asset) => asset.upload);
+  if (referencesEnabled) await validateReferenceAssets(uploadableAssets);
   const stagingRoot = path.join(
     path.dirname(outputRoot),
     `.${path.basename(outputRoot)}.run-${process.pid}-${Date.now()}`
@@ -588,7 +707,9 @@ async function main() {
     requestedDevice: useManifestDevices ? "MANIFEST" : requestedDevice,
     plannedRequests: plan.length,
     modelId: modelId ?? null,
-    referenceAssets: manifest.referenceAssets ?? [],
+    referenceAssets: normalizeReferenceAssets(manifest.referenceAssets),
+    promptReferenceTitles,
+    references: [],
     note: "Stitch designs are proposals, not implemented application routes or acceptance proof. Download URLs and API keys are not stored in this manifest.",
     screens: [],
   };
@@ -599,7 +720,7 @@ async function main() {
   let client;
   let project;
   try {
-    const { Stitch, StitchToolClient } = await import("@google/stitch-sdk");
+    const { Stitch, StitchToolClient, Screen } = await import("@google/stitch-sdk");
     client = new StitchToolClient({ apiKey });
     const sdk = new Stitch(client);
     if (suppliedProjectId) {
@@ -613,12 +734,68 @@ async function main() {
       await writeArtifact(artifact);
     }
 
+    const referenceScreenIds = new Map();
+    if (referencesEnabled) {
+      const existingScreens = await project.screens();
+      const uploadPlan = planReferenceUploads(existingScreens, uploadableAssets);
+      for (const { asset, existingScreenId } of uploadPlan) {
+        let screenId = existingScreenId;
+        let status = "existing";
+        if (!screenId) {
+          const uploaded = await project.upload(path.resolve(repositoryRoot, asset.path), {
+            title: asset.title,
+          });
+          const uploadedScreen = uploaded?.[0];
+          screenId = uploadedScreen?.id ?? uploadedScreen?.screenId ?? null;
+          if (!screenId) fail(`reference upload returned no screen ID for ${asset.title}`);
+          status = "uploaded";
+        }
+        referenceScreenIds.set(asset.title, screenId);
+        artifact.references.push({
+          id: asset.id,
+          path: asset.path,
+          title: asset.title,
+          role: asset.role,
+          screenId,
+          status,
+        });
+        await writeArtifact(artifact);
+      }
+    }
+
     for (const item of plan) {
       const source = promptSources.get(item.prompt);
-      const generation = await project.generate(source.text, {
-        deviceType: item.device,
-        modelId,
-      });
+      const selectedReferenceTitles = referencesEnabled ? (manifest.promptReferences?.[item.prompt] ?? []) : [];
+      let generation;
+      if (selectedReferenceTitles.length > 0) {
+        const selectedScreenIds = selectedReferenceTitles.map((title) => {
+          const id = referenceScreenIds.get(title);
+          if (!id) fail(`reference screen not available for ${title}`);
+          return id;
+        });
+        const raw = await client.callTool("edit_screens", {
+          projectId: project.projectId || artifact.projectId,
+          selectedScreenIds,
+          prompt: source.text,
+          deviceType: item.device,
+          modelId,
+        });
+        const generatedItems = extractGeneratedScreenItems(raw, "edit_screens");
+        const activeProjectId = project.projectId || artifact.projectId;
+        const generatedScreens = generatedItems.map(({ item, screenId }) =>
+          client.entities.resolve(Screen, ["projectId", "screenId"], {
+            ...item,
+            screenId,
+            projectId: activeProjectId,
+          })
+        );
+        generation = { first: generatedScreens[0], screens: generatedScreens, raw };
+      } else {
+        generation = await project.generate(source.text, {
+          deviceType: item.device,
+          modelId,
+        });
+      }
       // SDK 0.4.0 returns a Generation container. Keep the existing
       // one-screen-per-plan-item contract by selecting its first screen.
       const screen = generation?.first;
@@ -635,6 +812,8 @@ async function main() {
         screenId,
         promptSource: source.source,
         promptSha256: source.sha256,
+        generationMode: selectedReferenceTitles.length > 0 ? "reference-edit" : "text",
+        references: selectedReferenceTitles,
         html: path.relative(stagingRoot, htmlPath),
         screenshot: path.relative(stagingRoot, imagePath),
         status: "generated",
