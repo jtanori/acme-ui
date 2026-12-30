@@ -208,9 +208,26 @@ the hero sample:
 
 ### Copy and output
 
-Use the exact Prompt 1 copy, CTAs, capability tags, Spanish UI and unverified
-claim restrictions. Generate one desktop 1440 px secondary hero frame. Static
-design mock only; do not generate mobile frames or wire real APIs.
+Use this exact Spanish copy, typography and claim rules (self-contained for this
+generation):
+
+- Editorial serif headline + clean sans-serif (Inter) for navigation,
+  descriptions, badges and controls; Spanish UI.
+- Eyebrow (small metadata): **“Fundamentos para aplicaciones completas”**
+- Headline (editorial serif, 56–64 px desktop):
+  **“Construye aplicaciones completas. No empieces desde cero.”** (may break
+  across two or three lines for editorial rhythm)
+- Supporting copy (clean sans, 17–18 px, max-width ~52ch):
+  **“ACME-UI te proporciona los componentes, patrones de aplicación y fundamentos de diseño para construir productos modernos con consistencia. Código fuente en tu repositorio, adaptable a tu arquitectura y a tu marca.”**
+- Capability tags (small, restrained, not pill spam): **Componentes**, **Bloques
+  de aplicación**, **Tokens semánticos**, **Contratos**.
+- Primary CTA: **“Explorar bloques”**
+- Secondary CTA: **“Cómo empezar”**
+- Do not use generic badge/icon-card decoration or claims like “WCAG AAA
+  contrast”, “WAI-ARIA 1.2 compliant”, “Zero vendor lock-in” or “production-ready”.
+
+Generate one desktop 1440 px secondary hero frame. Static design mock only; do
+not generate mobile frames or wire real APIs.
 
 ---
 
