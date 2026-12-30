@@ -1,16 +1,16 @@
 {
   "$comment": "Per-route gzip budget in kB (encodedBodySize, i.e. what crosses the wire). Written by `node scripts/audit-bundle.mjs --update` from a production build. `default` is the ceiling for any route; `routes` holds explicit exceptions. Raise a number only together with a note in `notes` saying what the new bytes buy.",
   "default": {
-    "js": 290,
+    "js": 296,
     "css": 20
   },
   "routes": {
     "/docs/components/combobox": {
-      "js": 291,
+      "js": 297,
       "css": 20
     },
     "/docs/components/toggle": {
-      "js": 293,
+      "js": 295,
       "css": 20
     },
     "/docs/components/collapsible": {
@@ -18,19 +18,19 @@
       "css": 20
     },
     "/docs/components/command": {
-      "js": 295,
+      "js": 299,
       "css": 20
     },
     "/docs/kitchen-sink/overlays": {
-      "js": 295,
+      "js": 299,
       "css": 20
     },
     "/docs/components/scroll-area": {
-      "js": 298,
+      "js": 299,
       "css": 20
     },
     "/docs/components/toggle-group": {
-      "js": 299,
+      "js": 301,
       "css": 20
     },
     "/docs/components/accordion": {
@@ -38,31 +38,31 @@
       "css": 20
     },
     "/docs/kitchen-sink/data-navigation": {
-      "js": 301,
+      "js": 302,
       "css": 20
     },
     "/docs/components/radio-group": {
-      "js": 301,
+      "js": 302,
       "css": 20
     },
     "/docs/components/slider": {
-      "js": 301,
-      "css": 20
-    },
-    "/docs/components/form": {
       "js": 303,
       "css": 20
     },
+    "/docs/components/form": {
+      "js": 309,
+      "css": 20
+    },
     "/docs/components/navigation-menu": {
-      "js": 306,
+      "js": 307,
       "css": 20
     },
     "/docs/kitchen-sink/forms-actions": {
-      "js": 308,
+      "js": 310,
       "css": 20
     },
     "/docs/components/calendar": {
-      "js": 309,
+      "js": 315,
       "css": 20
     }
   },
@@ -98,6 +98,7 @@
     "2026-12-28 (#202 parte A): techo default 329 → 330 kB y excepciones reajustadas. Catálogos de public-pages/master-detail/dashboard añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
     "2026-12-29 (#226): techo default 330 → 331 kB y excepciones reajustadas. Catálogos de crud/settings/empty-first añaden ~0.5-1 kB gzip al chunk compartido de docs; presupuesto sigue por ruta.",
     "2026-12-28 (#221): el catálogo de contratos (~235 kB) sale del bundle del cliente. Los componentes `ContractTable`, `A11yNotes` y `DataSlotTable` lo importaban desde un módulo `\"use client\"`, así que los 235 kB de `contracts.json` viajaban al navegador en cada ruta de docs; ahora el contrato se resuelve en el servidor y se pasa por props. Cada ruta de docs pierde ~41 kB gzip (piso 325 → 284 kB) y el techo baja 326 → 290 kB. También se borra `block-install-command.tsx`, que era código muerto y su único efecto era importar ese mismo JSON. Con los catálogos de mensajes de #226 (merged encima) el piso queda en 287 kB, dentro del nuevo techo. La deuda de code-splitting general sigue en #134.",
-    "2026-12-29 (#221): excepciones scroll-area 297 → 298 y kitchen-sink/data-navigation 300 → 301 kB. La semántica de obligatoriedad del `FormField` para controles cuyo rol ARIA no admite `aria-required` (el `Slider` lo declara con `__supportsAriaRequired: false`, porque `role=\"slider\"` solo admite `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`) añade ~0.1 kB gzip al chunk compartido de docs: el texto \"Campo obligatorio\" para lectores de pantalla y su cableado por `aria-describedby`. Sin ese texto el asterisco queda `aria-hidden` y la obligatoriedad no se anuncia. El techo default sigue en 290 kB; la deuda de code-splitting general sigue en #134."
+    "2026-12-29 (#221): excepciones scroll-area 297 → 298 y kitchen-sink/data-navigation 300 → 301 kB. La semántica de obligatoriedad del `FormField` para controles cuyo rol ARIA no admite `aria-required` (el `Slider` lo declara con `__supportsAriaRequired: false`, porque `role=\"slider\"` solo admite `aria-errormessage`, `aria-haspopup`, `aria-invalid`, `aria-orientation` y `aria-readonly`) añade ~0.1 kB gzip al chunk compartido de docs: el texto \"Campo obligatorio\" para lectores de pantalla y su cableado por `aria-describedby`. Sin ese texto el asterisco queda `aria-hidden` y la obligatoriedad no se anuncia. El techo default sigue en 290 kB; la deuda de code-splitting general sigue en #134.",
+    "2026-12-30 (#241): techo default 290 → 296 kB y excepciones reajustadas (calendar 315, forms-actions 310, form 309, navigation-menu 307, slider 303, radio-group/data-navigation 302, toggle-group 301, command/overlays/scroll-area/accordion 299, combobox 297, toggle 295, collapsible 294). El submenú y flyout del Sidebar añaden Radix Popover + Collapsible al componente Sidebar, que entra en el chunk compartido de docs (~5–6 kB gzip por ruta); los bytes compran submenús accesibles inline/flyout en todos los viewports. CSS sigue en 16.3 kB; la deuda de code-splitting general sigue en #134."
   ]
 }
