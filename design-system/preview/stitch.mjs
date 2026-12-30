@@ -534,8 +534,6 @@ export async function resolveScreenAssets(client, screen, projectId, screenId) {
   if (client?.callTool && (!hasRefContent(screenshotRef) || !hasRefContent(htmlRef))) {
     try {
       const got = await client.callTool("get_screen", {
-        projectId,
-        screenId,
         name: `projects/${projectId}/screens/${screenId}`,
       });
       if (got && typeof got === "object") {
