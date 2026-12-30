@@ -24,6 +24,11 @@ on:
         required: false
         default: ""
         type: string
+      upload_references:
+        description: "Upload manifest reference images into the project and use them as generation context for reference-guided prompts"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -38,10 +43,12 @@ jobs:
     timeout-minutes: 90
     env:
       STITCH_API_KEY: ${{ secrets.STITCH_API_KEY }}
-      STITCH_PROJECT_ID_INPUT: ${{ inputs.project_id || vars.STITCH_PROJECT_ID }}
+      STITCH_PROJECT_ID_INPUT: ${{ inputs.project_id }}
+      STITCH_PROJECT_ID: ${{ vars.STITCH_PROJECT_ID }}
       STITCH_PROMPTS: ${{ inputs.prompts }}
       STITCH_DEVICE_TYPE: ${{ inputs.device_type }}
       STITCH_MODEL_ID: ${{ inputs.model_id }}
+      STITCH_UPLOAD_REFERENCES: ${{ inputs.upload_references }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -171,18 +171,21 @@ alone is not enough).
 
 ### Reference assets
 
-Use these committed references (paths are in the repository; attach them to the
-Stitch project when reference image upload is available):
+Use these committed references (the workflow uploads uploadable assets to the
+Stitch project as image screens and records their stable titles/IDs):
 
-- `docs/design/landing-hero-reference.png` — composition/lighting/mood reference
-  only (concept image; not final UI).
-- `docs/design/landing/blocks-dashboard-{light,dark}.png` — real Dashboard block.
-- `docs/design/landing/blocks-master-detail-{light,dark}.png` — real Master-Detail
-  block.
-- `docs/design/landing/blocks-settings-{light,dark}.png` — real Settings block.
-- `docs/design/landing/blocks-crud-{light,dark}.png` — real CRUD block.
-- `docs/design/brand/logo-{light,dark}.webp` — proposed logo assets for brand
-  context.
+- `ref:hero-mood` / `docs/design/landing-hero-reference.png` — composition,
+  lighting and mood reference **only** (concept image; not final UI and not an
+  interface source).
+- `ref:block-dashboard-{light,dark}` — real Dashboard block screenshot.
+- `ref:block-master-detail-{light,dark}` — real Master-Detail block screenshot.
+- `ref:block-settings-{light,dark}` — real Settings block screenshot.
+- `ref:block-crud-{light,dark}` — real CRUD block screenshot.
+- `ref:logo-{light,dark}` — proposed logo assets for brand context; the final
+  implementation applies the exact brand asset.
+
+For the light editorial hero, use the light block references and `ref:logo-light`.
+Other uploaded references remain available for future dark-theme prompts.
 
 ## 6. Output for Prompt 0
 

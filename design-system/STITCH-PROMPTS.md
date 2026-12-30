@@ -33,6 +33,29 @@ See `design-system/DESIGN.md` (the script sources Prompt 0 from that file).
 In the same ACME-UI Stitch project, using the master style and landing
 foundation from Prompt 0, create only the **landing hero** at 1440 px desktop.
 
+### Uploaded reference screens
+
+The workflow uploads these reference images as image screens in the project
+before this prompt is sent. Treat them as visual context for this generation:
+
+- `ref:hero-mood` — use ONLY for three-window composition, overlap balance,
+  lighting, reflections and mood. **Do not copy its AI-generated interfaces,
+  metrics, charts, navigation content or claims.** Replace them with the real
+  ACME-UI blocks below.
+- `ref:block-dashboard-light` — real ACME-UI Dashboard; use it for the center
+  window.
+- `ref:block-master-detail-light` — real ACME-UI Master-Detail; candidate for
+  the left window.
+- `ref:block-crud-light` — real ACME-UI CRUD; alternative candidate for the
+  left window.
+- `ref:block-settings-light` — real ACME-UI Settings; use it for the right
+  window.
+- `ref:logo-light` — ACME-UI logo/brand reference for the header/brand lockup;
+  use it as brand context rather than inventing a different logo.
+
+Other uploaded references (`ref:block-*-dark`, `ref:logo-dark`) are for future
+dark-theme passes and are not the target for this light editorial hero.
+
 ### Composition
 
 Create a premium editorial hero with two balanced zones:
