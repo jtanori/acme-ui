@@ -557,13 +557,15 @@
         {
           "name": "sidebar",
           "title": "Sidebar",
-          "description": "Navegación lateral colapsable a riel de iconos, persistencia cookie, ⌘B y offcanvas móvil.",
+          "description": "Navegación lateral colapsable a riel de iconos con submenús y flyout, persistencia cookie, ⌘B y offcanvas móvil.",
           "href": "/docs/components/sidebar",
           "registryDependencies": [
             "@acme/utils",
             "@acme/button",
             "@acme/tooltip",
-            "@acme/separator"
+            "@acme/separator",
+            "@acme/collapsible",
+            "@acme/popover"
           ]
         },
         {

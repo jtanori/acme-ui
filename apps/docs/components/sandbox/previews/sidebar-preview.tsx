@@ -1,8 +1,25 @@
 "use client";
 
-import { Bell, Search } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import * as React from "react";
+import { Bell, Search, Users } from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuCollapsible,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 
+import { SandboxPortalContext } from "../sandbox-portal";
 import type { SandboxProps, SandboxUpdate } from "../types";
 
 const asString = (props: SandboxProps, key: string, fallback: string): string =>
@@ -10,6 +27,7 @@ const asString = (props: SandboxProps, key: string, fallback: string): string =>
 const asBoolean = (props: SandboxProps, key: string): boolean => props[key] === true;
 
 export function SidebarPreview({ previewProps: props, update }: { previewProps: SandboxProps; update: SandboxUpdate }) {
+  const portalContainer = React.useContext(SandboxPortalContext);
   return ((props: SandboxProps, update: SandboxUpdate) => {
     const open = asBoolean(props, "open");
     // Two layout facts drive this composition, both verified in the browser:
@@ -58,6 +76,28 @@ export function SidebarPreview({ previewProps: props, update }: { previewProps: 
                       <span className="group-data-[state=collapsed]:hidden">Notificaciones</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
+                  <SidebarMenuCollapsible
+                    label="Proyectos"
+                    icon={<Users aria-hidden="true" className="size-4" />}
+                    tooltip="Proyectos"
+                    isActive
+                    defaultOpen
+                    flyoutContainer={portalContainer}
+                  >
+                    <SidebarMenuSub>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton href="#resumen" isActive aria-current="page">
+                          Resumen
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton href="#tareas">Tareas</SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton href="#archivo">Archivo</SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    </SidebarMenuSub>
+                  </SidebarMenuCollapsible>
                 </SidebarMenu>
               </SidebarGroup>
             </SidebarContent>

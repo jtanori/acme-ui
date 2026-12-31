@@ -16,6 +16,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SANDBOX_DEFINITIONS } from "./definitions";
+import { SandboxPortalContext } from "./sandbox-portal";
 import type { SandboxControl, SandboxPropValue, SandboxProps } from "./types";
 
 const LazyComponentDemo = React.lazy(() =>
@@ -119,6 +120,7 @@ export function ComponentSandbox({
   const [selected, setSelected] = React.useState(fallbackName);
   const [view, setView] = React.useState<"preview" | "code">("preview");
   const [sandboxTheme, setSandboxTheme] = React.useState<SandboxTheme>("light");
+  const [portalContainer, setPortalContainer] = React.useState<HTMLDivElement | null>(null);
   const [copiedCode, setCopiedCode] = React.useState(false);
   const [props, setProps] = React.useState<SandboxProps>(
     () => SANDBOX_DEFINITIONS[fallbackName]?.defaultProps ?? {}
@@ -282,26 +284,29 @@ export function ComponentSandbox({
         <div className="flex min-h-0 flex-1 flex-col">
           {view === "preview" ? (
             <div
+              ref={setPortalContainer}
               data-sandbox-theme={sandboxTheme}
               style={sandboxStyle}
               className={`flex min-h-64 flex-1 items-center justify-center bg-background p-8 text-foreground sm:p-10 ${
                 sandboxTheme === "dark" ? "dark" : ""
               }`}
             >
-              <React.Suspense
-                fallback={
-                  <div aria-hidden="true" className="grid w-full max-w-xs gap-2">
-                    <Skeleton className="h-5 w-40" />
-                    <Skeleton className="h-24 w-full" />
-                  </div>
-                }
-              >
-                {definition ? (
-                  definition.render(props, updateProp)
-                ) : (
-                  <LazyComponentDemo name={selected} />
-                )}
-              </React.Suspense>
+              <SandboxPortalContext.Provider value={portalContainer}>
+                <React.Suspense
+                  fallback={
+                    <div aria-hidden="true" className="grid w-full max-w-xs gap-2">
+                      <Skeleton className="h-5 w-40" />
+                      <Skeleton className="h-24 w-full" />
+                    </div>
+                  }
+                >
+                  {definition ? (
+                    definition.render(props, updateProp)
+                  ) : (
+                    <LazyComponentDemo name={selected} />
+                  )}
+                </React.Suspense>
+              </SandboxPortalContext.Provider>
             </div>
           ) : (
             <div className="flex min-h-64 flex-1 flex-col">

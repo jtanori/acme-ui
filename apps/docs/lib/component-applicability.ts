@@ -462,9 +462,9 @@ export const COMPONENT_APPLICABILITY: Record<ComponentName, ComponentApplicabili
     variantsMatrix: false,
     statesMatrix: false,
     variantsAndSizesInfo:
-      "Sidebar no tiene variantes visuales; SidebarProvider controla expanded/collapsed y SidebarMenuButton aplica data-active.",
+      "Sidebar no tiene variantes visuales; SidebarProvider controla expanded/collapsed y SidebarMenuButton/SubButton aplican data-active y tamaños sm/md en subitems.",
     statesInfo:
-      "Sidebar no tiene estados visuales adicionales; expanded/collapsed y active se demuestran en la vista previa.",
+      "Estados: expanded/collapsed del riel y active de items; un submenú se expande inline y, con el riel colapsado, se abre como flyout (Popover) en desktop/tablet y como disclosure inline en el drawer móvil.",
   },
   sonner: {
     hasVariants: false,
